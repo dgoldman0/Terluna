@@ -30,13 +30,15 @@ from __future__ import annotations
 
 import argparse
 import os
+import shlex
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-BLENDER = '/usr/bin/blender'
+BLENDER = os.environ.get('TERLUNA_BLENDER') or shutil.which('blender') or '/usr/bin/blender'
 DRIVE = Path('/media/projectspace/terluna-research/humanities')
 DANCER = DRIVE / 'dance-runs' / 'renders' / 'dancer_rigged.blend'
 REPORT = DRIVE / 'agents' / 'render'
@@ -53,8 +55,14 @@ def gpu_env():
     return env
 
 
-def blender(args, threads=3):
-    cmd = [BLENDER, '-b', '--factory-startup', '--threads', str(threads), '--python', str(HERE / 'render.py'), '--']
+def blender(args, threads=None):
+    """Run Blender on render.py. Two settings come from the machine's environment: TERLUNA_BLENDER_THREADS, Blender's
+    CPU threads (3 by default, the laptop's share), and TERLUNA_RENDER_WRAP, a command put before Blender's own. A
+    headless machine needs the second for EEVEE, which draws through a display: on the GEEKOM `xwfb-run -c cage --`
+    gives it one on the Radeon."""
+    threads = threads or int(os.environ.get('TERLUNA_BLENDER_THREADS', '3'))
+    cmd = shlex.split(os.environ.get('TERLUNA_RENDER_WRAP', ''))
+    cmd += [BLENDER, '-b', '--factory-startup', '--threads', str(threads), '--python', str(HERE / 'render.py'), '--']
     return subprocess.run(cmd + [str(a) for a in args], cwd=ROOT, env=gpu_env()).returncode
 
 

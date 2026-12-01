@@ -102,6 +102,8 @@ From the worktree root (any Python 3 works; the launcher only calls Blender):
   still peaks at 1.27 GB and differs from the other by 0.4 of 255 per pixel on average, the sheer cloth's dither.
   Rendering on the GPU's subdivision or not made no difference.
 
+**Another machine.** The launcher takes three settings from the environment: `TERLUNA_BLENDER`, Blender's path (the first `blender` on PATH by default); `TERLUNA_BLENDER_THREADS` (3 by default, the laptop's share); and `TERLUNA_RENDER_WRAP`, a command placed before Blender's own. EEVEE draws through a display, so the headless GEEKOM needs `TERLUNA_RENDER_WRAP="xwfb-run -c cage --"`, which gives Blender a display on its Radeon 8060S. There, on 1 December with 8 threads and the laptop's cloth files, the phrase's four 1080p stills at 256 samples took 3.4 to 4.1 s each after a first of 11.8 s, where the laptop took 5.3 to 8.8 s, and they differ from the laptop's by 0.13 to 0.15 of 255 per pixel on average. 121 frames of the 480p video took 1.86 s each, where the laptop took about 3.0 s, and the Radeon was 92 to 97% busy while they rendered.
+
 ## Pipeline
 
 `render.py build` (Blender side):

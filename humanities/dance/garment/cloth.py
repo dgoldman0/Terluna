@@ -219,10 +219,40 @@ def bending_energy(piece: Piece, X: np.ndarray, B: float) -> float:
     return float((B / (2 * Av) * (C * C).sum(1)).sum())
 
 
+# Graph replays sent since the device last caught up, over every cloth (Cloth.substep). AMD's HIP crashes in a replay
+# (a segmentation fault; ROCm 7.2 on a Radeon 8060S, between 64 and 128 replays of a 32-vertex strip) when too many
+# wait unfinished, and with a wait every 16, 48 or single replay the same strip ran whole.
+_HIP_REPLAYS = 0
+_HIP_REPLAY_LIMIT = 16
+
+
 def _csr(m, dev):
     m = m.tocsr()
     return torch.sparse_csr_tensor(torch.as_tensor(m.indptr, dtype=torch.int64), torch.as_tensor(m.indices, dtype=torch.int64),
                                    torch.as_tensor(m.data, dtype=torch.float32), size=m.shape).to(dev)
+
+
+def _padded_rows(m, dev):
+    """A sparse matrix as rows padded to the longest row's count K: column indices (R, K) and float32 values (R, K),
+    the padding a zero at column 0. Its product with a field is then a gather and a sum over K (_rows_mul), which a
+    captured graph holds on either GPU back end. AMD's HIP refuses the sparse product inside a capture
+    (hipErrorStreamCaptureUnsupported, ROCm 7.2 on a Radeon 8060S), so the solver takes this form there."""
+    m = m.tocsr()
+    counts = np.diff(m.indptr)
+    K = max(int(counts.max()), 1)
+    row = np.repeat(np.arange(m.shape[0]), counts)
+    slot = np.arange(m.nnz) - np.repeat(m.indptr[:-1], counts)
+    cols = np.zeros((m.shape[0], K), dtype=np.int64)
+    vals = np.zeros((m.shape[0], K), dtype=np.float32)
+    cols[row, slot] = m.indices
+    vals[row, slot] = m.data
+    return torch.as_tensor(cols, device=dev), torch.as_tensor(vals, device=dev)
+
+
+def _rows_mul(rows, X):
+    """The product of a matrix held as padded rows (_padded_rows) with the field X (V, 3)."""
+    cols, vals = rows
+    return (vals[:, :, None] * X[cols]).sum(1)
 
 
 def quat_rotate(q, v):
@@ -365,6 +395,11 @@ class Cloth:
         self.W12 = torch.as_tensor(W12, **f32)
         self.M = _csr(M, dev)
         self.MT = _csr(M.T.tocsr(), dev)
+        # on AMD's back end (HIP) the captured substep takes the bending operator as padded rows (_padded_rows)
+        self.hip = dev.type == 'cuda' and getattr(torch.version, 'hip', None) is not None
+        if self.hip:
+            self.M_rows = _padded_rows(M, dev)
+            self.MT_rows = _padded_rows(M.T.tocsr(), dev)
         self.S_bend = torch.as_tensor(S_bend, **f32)
         self.Av = torch.as_tensor(Av, **f32)
         self.bend_active = torch.as_tensor((S_bend > 0) & (B > 0) if B.ndim else S_bend > 0, device=dev)
@@ -516,11 +551,12 @@ class Cloth:
         if not self.bend_on:
             return torch.zeros_like(x)
         gam = self.s.bend_damping_time / dt
-        C = self.M @ ((1 + gam) * x - gam * x_start)
+        z = (1 + gam) * x - gam * x_start
+        C = _rows_mul(self.M_rows, z) if self.hip else self.M @ z
         alpha = self.Av / (self.bend_B * dt * dt)
         dl = -C / ((1 + gam) * self.S_bend + alpha)[:, None]
         dl = dl * self.bend_active[:, None]
-        return self.w[:, None] * (self.MT @ dl)
+        return self.w[:, None] * (_rows_mul(self.MT_rows, dl) if self.hip else self.MT @ dl)
 
     def build_pairs(self):
         x = self.x
@@ -743,6 +779,12 @@ class Cloth:
             if self.graph is None or self.graph_dt != dt:
                 self._capture(dt)
             self.graph.replay()
+            if self.hip:
+                global _HIP_REPLAYS
+                _HIP_REPLAYS += 1
+                if _HIP_REPLAYS >= _HIP_REPLAY_LIMIT:
+                    torch.cuda.synchronize()
+                    _HIP_REPLAYS = 0
         else:
             self._step(dt)
         self.n_sub += 1

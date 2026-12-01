@@ -23,6 +23,8 @@ motion's fps in the motion's world frame, `time`, `uv` (pattern coordinates in m
 settings, the dressing sequence, timing and peak GPU memory, and the evidence statement (schema
 `terluna.humanities.dance-garment/1`).
 
+**Two GPU back ends.** The solver runs on an NVIDIA GPU through CUDA and on an AMD GPU through ROCm's HIP (PyTorch 2.12.1 built for ROCm 7.2, on the GEEKOM's Radeon 8060S). HIP differs in two ways, and the solver allows for both there while its CUDA path stays as it was. HIP refuses a sparse product inside a captured graph, so there the bending operator is held as padded rows and multiplied by a gather and a sum (`_padded_rows`, checked against the sparse product in test_garment.py). HIP also crashes when many graph replays wait unfinished (a 32-vertex strip crashed between its 64th and 128th replay), so there the solver lets the device catch up every 16 replays. The two back ends round differently in float32, so the cloth of one comparison comes from one machine. The whole phrase in round 7's gown (40,239 vertices, 36.7 s of dance) took 1,052 s on the Radeon on 1 December, beside a one-core motion solve, and 1,164 s on the laptop's RTX 3080 on 6 November; the longest tier's worst stretched share is 0.32% at 7.5 s in both.
+
 ## What is in here
 
 | File | Content |

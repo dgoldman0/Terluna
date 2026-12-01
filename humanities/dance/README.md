@@ -261,3 +261,15 @@ a still kneel at the end), its footholds, the pivot friction's direction and der
 places every joint where the engine's Pinocchio model does, and that the aerial figures' plans turn the body once on
 the momentum their shapes need (the salto's backward revolution, the corkscrew's twist, the flat spin laid over about
 the vertical) while phrases without figures are planned as before.
+
+**On the compute machine.** The heavy runs also run on the GEEKOM, the project's compute machine, which holds no version control. `/media/projectspace/terluna-research/session-tools/send_checkout.sh <worktree> geekom:/media/projectspace/terluna-research/branches/humanities [commit]` sends a commit's tracked files to `branches/humanities/checkout` there and names the commit in `checkout.json`. The dance environment there is `/media/projectspace/terluna-research/venvs/dance` (this folder's requirements with numpy 2.3.3, scipy 1.16.2 and PyTorch 2.12.1 built for ROCm 7.2), and the run folders keep the drive's paths under `/media/projectspace/terluna-research/humanities`. Run from the checkout with that Python at nice 10, with the thread counts set and detached from the connection, one heavy GPU job at a time; the renderer needs `TERLUNA_RENDER_WRAP="xwfb-run -c cage --"` ([visualization/dance](../../visualization/dance/README.md)), and the cloth solver adapts to the Radeon by itself ([garment](garment/README.md), "Two GPU back ends"). Nothing backs the GEEKOM up, so a round's finished results are copied to the research drive when it ends.
+
+Measured on 1 December 2026 at commit 33652197 with the two solver changes (records in `dance-runs/geekom_trial_2026-12-01` on the drive):
+
+| Work | Laptop | GEEKOM |
+|---|---|---|
+| `pytest humanities/tests` (240 tests) | 169 s | 94 s |
+| The longer phrase's first 14 solve windows, one core, the same iterations and costs | 4,733 s | 2,329 s |
+| The whole phrase's cloth in round 7's gown | 1,164 s | 1,052 s |
+| A 1080p still at 256 samples | 5.3 to 8.8 s | 3.4 to 4.1 s |
+| A 480p video frame at 256 samples | about 3.0 s | 1.86 s |

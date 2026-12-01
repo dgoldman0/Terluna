@@ -111,3 +111,15 @@ def test_garment_builders():
     assert len(sl.pinned) == 2 * len(sl.piece.rings['L_start'])
     cl = Cloth(sl.piece, sl.X0, FABRICS['silk_georgette'], MOON, Settings(), pinned=sl.pinned, device='cpu')
     assert abs(cl.strain_stats()['max_stretch']) < 1e-3         # the straight tube is the rolled pattern
+
+
+def test_padded_rows_give_the_sparse_product():
+    """The bending operator as padded rows, the form the captured substep takes on AMD's back end, multiplies a
+    field as the sparse matrix does, and so does its transpose."""
+    from humanities.dance.garment.cloth import _padded_rows, _rows_mul
+    M, _ = bending_operator(rectangle(0.2, 0.3, 0.02))
+    X = np.random.default_rng(3).normal(size=(M.shape[0], 3))
+    for m in (M.tocsr(), M.T.tocsr()):
+        got = _rows_mul(_padded_rows(m, 'cpu'), torch.as_tensor(X, dtype=torch.float32)).numpy()
+        want = m @ X
+        assert np.abs(got - want).max() <= 2e-5 * np.abs(want).max()
