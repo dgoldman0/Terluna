@@ -551,3 +551,51 @@ def test_tacked_sash_holds_its_top_edge_and_turns_as_one_piece():
     t_one, t_rows = turned(T), turned(E)
     assert np.ptp(t_one) < 1e-6 and t_one[0] == pytest.approx(math.degrees(np.angle(0.8 + 0.2 * np.exp(1j * math.radians(20.0)))))
     assert np.ptp(t_rows) > 1.0
+
+
+def test_draped_sash_binds_its_tails_free_edges():
+    """With binding, the strip of triangles along each tail's two long sides and its end is listed for the binding's
+    fabric and those edges carry the binding's weight; the band, the knot and the sash's start are as without it."""
+    from humanities.dance.garment.body import Body
+    from humanities.dance.garment.garments import draped_sash
+    body = Body()
+    body.waist, axis_x, z_w = _oval_waist(body)
+    p0 = (body.origin, np.tile([1.0, 0.0, 0.0, 0.0], (len(body.names), 1)))
+    kw = dict(h=0.012, h_tail=0.03)
+    plain, bound = draped_sash(body, p0, **kw), draped_sash(body, p0, binding=True, **kw)
+    assert plain.params['binding_tris'] == [] and plain.extra_mass is None
+    assert np.allclose(plain.X0, bound.X0) and (plain.pinned == bound.pinned).all()
+    bt, offs = np.array(bound.params['binding_tris']), bound.params['offsets']
+    assert len(bt) and (bound.piece.F[bt] >= offs[2]).all()                  # tails only: after the band and the knot
+    assert not np.isin(bound.piece.F[bt], bound.pinned).all(1).any()         # no bound triangle lies on a sewn top
+    edges = sum(2 * L + w1 for L, _, w1, _ in ((0.55, 0.06, 0.13, 0.03), (0.75, 0.06, 0.13, -0.03)))
+    assert bound.extra_mass[:offs[2]].sum() == 0.0
+    assert abs(bound.extra_mass.sum() - 0.0023 * edges) < 1e-9
+
+
+def test_yoke_sleeves_are_sewn_over_the_shoulder_and_open_under_the_arm():
+    """Each sleeve's top edge is pinned along its outer half, to the outer side of the shoulder joint and above the
+    free half, which hangs lower on the arm's inner side, unpinned, and is listed with its row of triangles for the
+    binding; the cuff is pinned all round, and every pin starts on its target."""
+    from humanities.dance.garment.body import Body
+    from humanities.dance.garment.garments import yoke_sleeves
+    body = Body()
+    p0 = (body.origin, np.tile([1.0, 0.0, 0.0, 0.0], (len(body.names), 1)))
+    G = yoke_sleeves(body, p0, h=0.03)
+    assert np.allclose(G.attachment.targets(*p0), G.X0[G.pinned], atol=1e-9)
+    assert (np.diff(G.pinned) > 0).all()
+    sp = {s['name']: s for s in body.spec['segments']}
+    uv, n = G.piece.vertex_uv, G.piece.n_vertices // 2
+    for side, sgn, sl in (('L', 1.0, slice(0, n)), ('R', -1.0, slice(n, 2 * n))):
+        idx = np.arange(2 * n)[sl]
+        top = idx[uv[idx, 1] < 1e-9]
+        sewn, free = top[np.isin(top, G.pinned)], top[~np.isin(top, G.pinned)]
+        joint = np.array(sp[f'{side}_upper_arm']['origin'], float)
+        assert abs(len(sewn) - len(free)) <= 2
+        assert (sgn * (G.X0[sewn, 1] - joint[1]) > -1e-9).all() and (sgn * (G.X0[free, 1] - joint[1]) < 1e-9).all()
+        assert G.X0[sewn, 2].mean() > G.X0[free, 2].mean() + 0.02
+        cuff = idx[uv[idx, 1] > uv[idx, 1].max() - 1e-9]
+        assert np.isin(cuff, G.pinned).all()
+    bt = np.array(G.params['binding_tris'])
+    assert len(bt) and not np.isin(G.piece.F[bt], G.pinned).any()
+    assert abs(G.extra_mass.sum() - 2 * 0.0023 * 0.25) < 1e-9

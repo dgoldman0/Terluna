@@ -104,12 +104,20 @@ def main(argv=None) -> int:
                     help='STYLE[,NECKLINE]: make the bodice a shell over the torso (structured, ruched or pleated; '
                          'sweetheart, vee or straight neckline), coloured by --bodice')
     ap.add_argument('--trim', default='0.70,0.52,0.25', help="sRGB r,g,b of the bodice shell's piped edge")
-    ap.add_argument('--waist-band', default='', choices=['', 'obi'],
+    ap.add_argument('--waist-band', default='', choices=['', 'obi', 'seam'],
                     help='draw a stiff waist band over the gown, for runs dressed without a sash: obi (13 cm, piped, '
                          'with a cord round its middle)')
     ap.add_argument('--waist-band-rgb', default='0.70,0.52,0.25', help='sRGB r,g,b of the waist band')
     ap.add_argument('--light', choices=['stage', 'soft'], default='soft',
                     help='the lighting: soft (an even, stronger front light, the default) or stage (side light from coloured booms)')
+    ap.add_argument('--engine', choices=['eevee', 'cycles'], default='eevee',
+                    help='eevee (rasterised on the GPU, the default) or cycles (path traced; samples are then its own)')
+    ap.add_argument('--yoke-form', choices=['shell', 'paint'], default='shell',
+                    help='the sheer yoke as a garment standing off the skin with bound edges (shell, the default) or as '
+                         'a tint painted on the skin (paint, the form before 2 December)')
+    ap.add_argument('--yoke-cap', action='store_true',
+                    help="extend the yoke over the point of the shoulder to the seam of sleeves sewn there")
+    ap.add_argument('--haze', type=float, default=1.0, help="the stage haze's density as a multiple of the designed one")
     a = ap.parse_args(argv)
     if a.rebuild or not Path(a.dancer).exists():
         rc = blender(['build', '--blend', a.dancer, '--report-dir', a.report_dir])
@@ -147,7 +155,9 @@ def main(argv=None) -> int:
         args += ['--bodice-shell', a.bodice_shell, '--trim', a.trim]
     if a.waist_band:
         args += ['--waist-band', a.waist_band, '--waist-band-rgb', a.waist_band_rgb]
-    args += ['--light', a.light]
+    args += ['--light', a.light, '--engine', a.engine, '--haze', a.haze, '--yoke-form', a.yoke_form]
+    if a.yoke_cap:
+        args += ['--yoke-cap']
     return blender(args)
 
 

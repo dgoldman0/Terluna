@@ -24,6 +24,7 @@ the skin above it (set_yoke).
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import math
 import struct
@@ -1435,6 +1436,8 @@ def write_pc2(path, verts, fps):
 # apart. (fabric -> kind)
 SHEER_METHOD = {'hashed': 'HASHED', 'blend': 'BLEND'}
 SAMPLES = 0                         # render samples; 0 keeps the preset's
+ENGINE = 'eevee'                    # --engine: eevee (rasterised, on the GPU) or cycles (path traced)
+HAZE = 1.0                          # --haze: the stage haze's density as a multiple of the designed one
 FABRIC_LOOK = {'silk_chiffon': 'sheer', 'silk_georgette': 'sheer', 'silk_organza': 'sheer', 'nylon_tulle': 'sheer',
                'silk_habotai': 'silk', 'silk_crepe_de_chine': 'silk', 'silk_taffeta': 'silk',
                'silk_satin_soft': 'satin', 'silk_satin_heavy': 'satin',
@@ -1679,9 +1682,10 @@ def build_stage(cam_az_deg=30.0, centre=(0.0, 0.0), R=7.5, light='soft'):
     w.use_nodes = True
     w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.0006, 0.0007, 0.001, 1)
     vol = w.node_tree.nodes.new('ShaderNodeVolumePrincipled')
-    vol.inputs['Density'].default_value = 0.008
+    vol.inputs['Density'].default_value = 0.008 * HAZE
     vol.inputs['Anisotropy'].default_value = 0.45
-    w.node_tree.links.new(vol.outputs['Volume'], w.node_tree.nodes['World Output'].inputs['Volume'])
+    if HAZE > 0:
+        w.node_tree.links.new(vol.outputs['Volume'], w.node_tree.nodes['World Output'].inputs['Volume'])
     # lights: side light from booms (warm stage left, cool stage right), soft key, rim, top pool. The 'soft' rig
     # (LIGHT_RIGS) evens the skin out: the booms' colours paler and their power 0.8 (the shin-level pair 0.4, which
     # had left the legs pale beside the rest of her), a key five times as strong, a soft fill from the camera's side and
@@ -1750,6 +1754,8 @@ def setup_render(preset, out_path, n_frames, light='soft'):
     ee.volumetric_end = 25.0
     ee.use_motion_blur = False          # EEVEE's motion blur returned black frames in background renders (4.0.2, integrated GPU)
     ee.motion_blur_shutter = 0.4
+    if ENGINE == 'cycles':
+        cycles_setup(sc, final)
     vs = sc.view_settings
     try:
         vs.view_transform = 'AgX'
@@ -1762,6 +1768,58 @@ def setup_render(preset, out_path, n_frames, light='soft'):
     sc.frame_start, sc.frame_end = 1, n_frames
     if out_path.suffix.lower() == '.mp4':
         video_output(sc, out_path)
+
+
+def cycles_setup(sc, final):
+    """Path tracing with Cycles in place of EEVEE's rasteriser (--engine cycles). The scene is the same one: the lights
+    keep their powers and sizes, the cyclorama's emission now lights the stage as a lit cloth would, and the haze
+    scatters once. Sheer cloth is transparent in truth, so its layers need no dither and cast soft shadows; a deep
+    stack of sheer layers needs many transparent bounces (seven garments, both sides, folded). EEVEE's bloom, ambient
+    occlusion and screen-space reflections have no part here. TERLUNA_CYCLES_DEVICE names a GPU back end (HIP, OPTIX,
+    CUDA, ONEAPI); without it Cycles runs on the CPU."""
+    sc.render.engine = 'CYCLES'
+    cy = sc.cycles
+    backend = os.environ.get('TERLUNA_CYCLES_DEVICE', '').upper()
+    cy.device = 'CPU'
+    if backend:
+        prefs = bpy.context.preferences.addons['cycles'].preferences
+        prefs.compute_device_type = backend
+        prefs.get_devices()
+        for d in prefs.devices:
+            d.use = d.type == backend
+        if any(d.use for d in prefs.devices):
+            cy.device = 'GPU'
+        log('cycles devices', [(d.name, d.type, d.use) for d in prefs.devices])
+    cy.samples = SAMPLES or (256 if final else 96)
+    cy.use_adaptive_sampling = True
+    cy.adaptive_threshold = 0.02 if final else 0.05
+    cy.use_denoising = True
+    cy.denoiser = 'OPENIMAGEDENOISE'
+    cy.max_bounces = 8
+    cy.diffuse_bounces = 3
+    cy.glossy_bounces = 4
+    cy.transmission_bounces = 8
+    cy.transparent_max_bounces = 48
+    cy.volume_bounces = 0
+    cy.caustics_reflective = cy.caustics_refractive = False
+    cy.sample_clamp_indirect = 10.0
+    sc.cycles_curves.shape = 'RIBBONS'
+    sc.render.use_persistent_data = True
+    # EEVEE cuts a clipped material at its alpha threshold; Cycles would blend across the cut, so the cut is made in
+    # the material: whatever feeds an Alpha input passes through a comparison with the threshold first
+    for m in bpy.data.materials:
+        if not m.use_nodes or m.blend_method != 'CLIP' or m.get('cycles_clip'):
+            continue
+        nt = m.node_tree
+        for link in [l for l in nt.links if l.to_socket.name == 'Alpha']:
+            src, dst = link.from_socket, link.to_socket
+            nt.links.remove(link)
+            gt = nt.nodes.new('ShaderNodeMath')
+            gt.operation = 'GREATER_THAN'
+            gt.inputs[1].default_value = m.alpha_threshold
+            nt.links.new(src, gt.inputs[0])
+            nt.links.new(gt.outputs['Value'], dst)
+        m['cycles_clip'] = True
 
 
 def video_output(sc, out_path):
@@ -1989,7 +2047,7 @@ def set_yoke(body, rgba):
 # bodice_shell makes it a garment: a shell over the torso that spans the body's hollows, lifted 3 mm off it, given
 # cloth's thickness and skinned as the body is, with a neckline cut by the shader, a surface style and a piped edge in
 # the trim colour.
-BODICE_STYLES = ('structured', 'ruched', 'pleated')
+BODICE_STYLES = ('structured', 'ruched', 'pleated', 'soft')
 BODICE_NECKLINES = ('sweetheart', 'vee', 'straight')
 BODICE_BOTTOM = 1.0                    # m, rest height of the lower edge: under the sash, 2 cm below the natural waist
 BUST_APEX = (0.158, 0.076, 1.183)      # forward, to the side and up (m): the rest mesh's bust apex (measured 3 November)
@@ -2056,12 +2114,15 @@ def bodice_shell(body, names, style='structured', neckline='sweetheart', rgb=(0.
     S = V.copy()
     for _ in range(60):
         S = smooth_field(smooth_field(S, E, 1, mask=~boundary, lam=0.5), E, 1, mask=~boundary, lam=-0.53)
-    dn = np.clip(((S - V) * N).sum(1), -0.0015, 0.015)
+    span = 0.006 if style == 'soft' else 0.015       # a soft bodice follows the torso; a boned one spans its relief
+    dn = np.clip(((S - V) * N).sum(1), -0.0015, span)
     for _ in range(300):
         X = V + N * dn[:, None]
         rise = ((smooth_field(X, E, 1, mask=~boundary) - X) * N).sum(1)
-        dn = np.minimum(dn + np.maximum(rise, 0.0), 0.015)
+        dn = np.minimum(dn + np.maximum(rise, 0.0), span)
     D = smooth_field(N * (dn + 0.003)[:, None], E, 8)
+    if style == 'soft':
+        D = D + N * soft_gathers(rest, neckline)[:, None]
     shell.data.vertices.foreach_set('co', (V + D).ravel())
     shell.data.update()
     # the copy brings the body's custom split normals, which shade the shell as the body itself, its abdominal muscles
@@ -2085,6 +2146,24 @@ def bodice_shell(body, names, style='structured', neckline='sweetheart', rgb=(0.
     log('bodice shell: %s, %s neckline, %d vertices; lift %.1f-%.1f mm' % (
         style, neckline, len(V), 1e3 * np.linalg.norm(D, axis=1).min(), 1e3 * np.linalg.norm(D, axis=1).max()))
     return shell
+
+
+def soft_gathers(rest, neckline):
+    """Heights (m) of the soft bodice's gathers at the shell's rest points: stretch silk gathered into the two side
+    seams lies in folds that run round the torso from seam to seam, about 17 mm apart, sagging 1.2 cm toward the centre
+    front and the centre back and deepest beside the seams (up to 4.5 mm), each fold shifted and varied in depth by
+    noise so that no two run alike; they fade out toward the neckline's piping and the lower edge. They are real
+    relief in the shell, where the ruched style draws its folds as shading only."""
+    from mathutils import Vector, noise as mnoise
+    x, y, z = rest.T
+    th = np.arctan2(y, x + 0.03)
+    zs = z + 0.012 * np.cos(2 * th)
+    n1 = np.array([mnoise.noise(Vector((2.2 * a, 9.0 * b, 0.3))) for a, b in zip(th, zs)])
+    n2 = np.array([mnoise.noise(Vector((1.3 * a + 7.1, 22.0 * b, 4.7))) for a, b in zip(th, zs)])
+    crest = (0.5 + 0.5 * np.sin(2 * np.pi * zs / 0.017 + 2.6 * n1)) ** 0.7
+    side = 0.55 + 0.45 * np.abs(np.sin(th))
+    fade = smoothstep(0.004, 0.02, neckline_z(x, np.abs(y), neckline) - z) * smoothstep(0.004, 0.02, z - BODICE_BOTTOM)
+    return 0.0045 * crest * np.clip(0.6 + 0.5 * n2, 0.15, 1.2) * side * fade
 
 
 def bodice_material(style, rgb, trim):
@@ -2140,6 +2219,11 @@ def bodice_material(style, rgb, trim):
         phase = op('MULTIPLY_ADD', op('SUBTRACT', noise(14.0), 0.5), 4.0, op('MULTIPLY', line, 2 * math.pi / 0.017))
         crest = op('POWER', op('MULTIPLY_ADD', op('SINE', phase), 0.5, 0.5), 0.6)
         height, strength, dist = op('MULTIPLY', crest, op('MULTIPLY_ADD', noise(9.0), 1.2, 0.4)), 0.4, 0.003
+    elif style == 'soft':                          # the gathers are in the shell's shape; the silk has a fine grain
+        grain = nt.nodes.new('ShaderNodeTexNoise')
+        grain.inputs['Scale'].default_value = 260.0
+        L(rest.outputs['Vector'], grain.inputs['Vector'])
+        height, strength, dist = grain.outputs['Fac'], 0.12, 0.0006
     else:                                          # pleats fanning from 7 cm below the waist
         theta = op('ARCTAN2', Y, op('SUBTRACT', Z, 0.93))
         height, strength, dist = op('FRACT', op('MULTIPLY', theta, 1.0 / 0.055)), 0.5, 0.0025
@@ -2152,6 +2236,15 @@ def bodice_material(style, rgb, trim):
     below = neck.outputs['Fac']
     alpha = op('GREATER_THAN', below, 0.0)
     piping = ramp(below, 0.007, 0.009, 1.0, 0.0)
+    if style == 'soft':
+        # the closure down the centre back: covered buttons in the trim's satin, 7 mm across and 2.2 cm apart, on a
+        # placket whose two edges show as fine lines 7 mm either side of the centre
+        back = op('LESS_THAN', X, 0.0)
+        dz = op('SUBTRACT', op('FRACT', op('DIVIDE', Z, 0.022)), 0.5)
+        r2 = op('ADD', op('POWER', Y, 2.0), op('POWER', op('MULTIPLY', dz, 0.022), 2.0))
+        button = op('MULTIPLY', back, op('LESS_THAN', r2, 0.0035 ** 2))
+        edge = op('MULTIPLY', back, op('LESS_THAN', op('ABSOLUTE', op('SUBTRACT', AY, 0.007)), 0.0006))
+        piping = op('MAXIMUM', piping, op('MAXIMUM', button, edge))
     silk = principled(nt, **{'Base Color': srgb(*rgb), 'Roughness': 0.5, 'Sheen Weight': 0.4, 'Sheen Roughness': 0.5,
                              'Specular IOR Level': 0.3})
     satin = principled(nt, **{'Base Color': srgb(*trim), 'Roughness': 0.35, 'Specular IOR Level': 0.5,
@@ -2173,9 +2266,170 @@ def bodice_material(style, rgb, trim):
 
 BAND_SPAN = (1.00, 1.13)    # m, rest heights of an obi-style band's edges: 2 cm below the natural waist to 11 cm above
 BAND_LIFT = 0.020           # m off the smoothed torso, clear of the bodice shell and the skirts' gathered waistbands
+# obi: the stiff band above. seam: the band of a one-piece gown, 4 cm tall at the natural waist, into which the three
+# skirt tiers are gathered and which is sewn to the bodice's lower edge; the sash ties over it. It takes the colour
+# given (the bodice's silk), piped at both edges, without a cord, and stands 1.3 cm out, over the tiers' gathered tops.
+BANDS = {'obi': (BAND_SPAN, BAND_LIFT, True), 'seam': ((1.000, 1.040), 0.013, False)}
 
 
-def waist_band(body, names, style='obi', rgb=(0.70, 0.52, 0.25)):
+# The plane of the top ring of sleeves sewn over the shoulder (garments.yoke_sleeves: a ring of radius 6 cm slanting
+# from 1.5 cm below the shoulder joint on the arm's outer side to 10 cm below it on the inner side): the distance
+# down the arm from the joint plus SLEEVE_SEAM[1] times the distance to the arm's outer side equals SLEEVE_SEAM[0].
+SLEEVE_SEAM = (0.0575, 0.708)
+
+
+def yoke_shell(body, names, rgba, trim=(0.70, 0.52, 0.25), neckline=None, cap=False):
+    """The sheer yoke as a garment of its own (--yoke-form shell, the default since 2 December): a single sheer surface
+    cut from the body's mesh over the yoke's zone and skinned as the body is. Painted on the skin as a tint (set_yoke),
+    the yoke read as part of her skin: it had no surface, no gap and no cut edge. The shell stands 2.6 mm off the rest
+    skin and spans its hollows as stretched net does (the collarbones' hollows, the groove between the shoulder
+    blades: relief a few centimetres across taken out by Taubin's smoothing, the shell never inside the skin and at
+    most 12 mm out), and it runs 1.2 cm under the bodice's top edge at 2.6 mm, between the body, whose old leotard
+    zone the build's Displace modifier still carries 1.8 mm out, and the bodice shell at 3 mm. A first shell that
+    flattened to 0.8 mm toward the bodice let that displaced skin through in a ragged band above the bodice's edge.
+    Its neckline and armholes are cut by the material where the field edge_d crosses zero (the neck's elliptic
+    cylinder and the leotard's armhole line, as yoke_mask draws them), and bound in satin of the trim colour for 5 mm
+    inside the cut; a 4 mm seam closes it down the centre back. neckline names the bodice shell's neckline; without a
+    bodice shell the yoke ends at the leotard's edge height (1.12 m)."""
+    import bmesh
+    V = mesh_coords(body)
+    W = weights_matrix(body, names)
+    col = {n: j for j, n in enumerate(names)}
+    x, y, z = V.T
+    arm = sum(W[:, col[f'{s_}_{q}']] for s_ in 'LR' for q in ('upper_arm', 'forearm', 'hand'))
+    x0, z0, tilt = NECK_AXIS
+    a, b = NECK_SEMI
+    r = np.sqrt(((x - x0 - tilt * (z - z0)) / a) ** 2 + (y / b) ** 2)
+    nh = neck_height(V)
+    d_arm = (0.32 - arm) * 0.08
+    if cap:
+        # the cap over the point of the shoulder, down to the seam of sleeves sewn there (garments.yoke_sleeves): the
+        # arm above the plane of the sleeve's top ring, SLEEVE_SEAM, except a strip under the arm (more than 2 cm to
+        # the inner side of the joint and within 3 cm of the arm's mid-plane), which stays open as the sleeve does.
+        # A first cap that took only the arm's outer side left leaf-shaped openings of skin, bound all round, between
+        # it and the armhole in front of and behind each shoulder.
+        spec = {q['name']: q for q in body_spec()['segments']}
+        for side, sgn in (('L', 1.0), ('R', -1.0)):
+            J = np.array(spec[f'{side}_upper_arm']['origin'], float)
+            ax = np.array(spec[f'{side}_forearm']['origin'], float) - J
+            ax /= np.linalg.norm(ax)
+            lat = np.array([0.0, sgn, 0.0])
+            out = lat - (lat @ ax) * ax
+            out /= np.linalg.norm(out)
+            q = V - J
+            plane = SLEEVE_SEAM[0] - (q @ ax + SLEEVE_SEAM[1] * (q @ out))
+            open_under = np.maximum(q @ out + 0.02, np.abs(q @ np.cross(out, ax)) - 0.03)
+            d_arm = np.maximum(d_arm, np.minimum.reduce([plane, open_under, q @ out + 0.07]))
+    edge = np.minimum.reduce([np.maximum((r - 1.0) * min(a, b), -(nh + 0.6) * 0.08), (0.6 - nh) * 0.08, d_arm])
+    above = z - (neckline_z(x, np.abs(y), neckline) if neckline else 1.12)
+    keep = (edge > -0.02) & (above > -0.012)
+    shell = body.copy()
+    shell.data = body.data.copy()
+    shell.name = shell.data.name = 'yoke_shell'
+    bpy.context.scene.collection.objects.link(shell)
+    for nm, typ, val in (('rest_co', 'FLOAT_VECTOR', V), ('edge_d', 'FLOAT', edge), ('above_bodice', 'FLOAT', above)):
+        at = shell.data.attributes.get(nm) or shell.data.attributes.new(nm, typ, 'POINT')
+        at.data.foreach_set('vector' if typ == 'FLOAT_VECTOR' else 'value', val.astype(np.float32).ravel())
+    bm = bmesh.new()
+    bm.from_mesh(shell.data)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.where(~keep)[0]], context='VERTS')
+    bm.verts.ensure_lookup_table()
+    boundary = np.array([v.is_boundary for v in bm.verts])
+    bm.to_mesh(shell.data)
+    bm.free()
+    shell.data.update()
+    V = mesh_coords(shell)
+    E = mesh_edges(shell)
+    N = np.empty(len(V) * 3)
+    shell.data.vertices.foreach_get('normal', N)
+    N = N.reshape(-1, 3)
+    above = np.empty(len(V))
+    shell.data.attributes['above_bodice'].data.foreach_get('value', above)
+    S = V.copy()
+    for _ in range(40):
+        S = smooth_field(smooth_field(S, E, 1, mask=~boundary, lam=0.5), E, 1, mask=~boundary, lam=-0.53)
+    dn = np.clip(((S - V) * N).sum(1), 0.0, 0.012)
+    for _ in range(200):
+        X = V + N * dn[:, None]
+        rise = ((smooth_field(X, E, 1, mask=~boundary) - X) * N).sum(1)
+        dn = np.minimum(dn + np.maximum(rise, 0.0), 0.012)
+    free = smoothstep(0.0, 0.03, above)              # no bridging at the bodice's edge and under it
+    D = smooth_field(N * (dn * free + 0.0026)[:, None], E, 6)
+    shell.data.vertices.foreach_set('co', (V + D).ravel())
+    shell.data.update()
+    with bpy.context.temp_override(object=shell, active_object=shell, selected_objects=[shell],
+                                   selected_editable_objects=[shell]):
+        bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    for m in list(shell.modifiers):
+        if m.type == 'DISPLACE':
+            shell.modifiers.remove(m)
+    sm = shell.modifiers.new('smooth', 'SUBSURF')
+    sm.levels = sm.render_levels = 1
+    shell.data.materials.clear()
+    shell.data.materials.append(yoke_material(rgba, trim))
+    lift = np.linalg.norm(D, axis=1)
+    log('yoke shell: %d vertices; lift %.1f-%.1f mm, over 4 mm at %d' % (len(V), 1e3 * lift.min(), 1e3 * lift.max(),
+                                                                    (lift > 0.004).sum()))
+    return shell
+
+
+def yoke_material(rgba, trim):
+    """The yoke shell's sheer net: the share of the skin it veils is a seen face on and thickens toward the silhouette
+    as a sheet's does, 1 - (1 - a) ** (1 / cos theta) with cos theta floored at 0.3; the bound edge and the centre-back
+    seam are opaque; everything beyond the cut (edge_d below zero) is clear. The threads' colour is the painted
+    yoke's: 0.35 of the fabric's plus 0.25 of the skin's mean albedo, for light that passes through the threads to the
+    skin and back. In the fabric's full colour under the stage's light the net read as an opaque white top, since lit
+    ivory is several times brighter than the skin it covers."""
+    m, nt, out = node_mat('yoke_net')
+    L = nt.links.new
+
+    def op(kind, a, b=None, c=None):
+        n = nt.nodes.new('ShaderNodeMath')
+        n.operation = kind
+        for k, v in enumerate((a, b, c)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[k].default_value = float(v)
+            else:
+                L(v, n.inputs[k])
+        return n.outputs[0]
+
+    def attr(name):
+        n = nt.nodes.new('ShaderNodeAttribute')
+        n.attribute_name = name
+        return n
+    edge = attr('edge_d').outputs['Fac']
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    L(attr('rest_co').outputs['Vector'], sep.inputs[0])
+    lw = nt.nodes.new('ShaderNodeLayerWeight')
+    lw.inputs['Blend'].default_value = 0.5
+    cos = op('MAXIMUM', op('SUBTRACT', 1.0, lw.outputs['Facing']), 0.3)
+    veil = op('SUBTRACT', 1.0, op('POWER', 1.0 - rgba[3], op('DIVIDE', 1.0, cos)))
+    bind = op('LESS_THAN', edge, 0.005)
+    seam = op('MULTIPLY', op('LESS_THAN', op('ABSOLUTE', sep.outputs[1]), 0.002), op('LESS_THAN', sep.outputs[0], 0.0))
+    alpha = op('MULTIPLY', op('MAXIMUM', veil, op('MAXIMUM', bind, seam)), op('GREATER_THAN', edge, 0.0))
+    skin = [0.5 * (u + v) for u, v in zip(srgb(*SKIN_RAMP[0])[:3], srgb(*SKIN_RAMP[1])[:3])]
+    thread = tuple(0.35 * f + 0.25 * k for f, k in zip(srgb(*rgba[:3])[:3], skin)) + (1.0,)
+    net = principled(nt, **{'Base Color': thread, 'Roughness': 0.55, 'Sheen Weight': 0.35,
+                            'Sheen Roughness': 0.4, 'Specular IOR Level': 0.2})
+    satin = principled(nt, **{'Base Color': srgb(*trim), 'Roughness': 0.3, 'Specular IOR Level': 0.6,
+                              'Anisotropic': 0.3})
+    for bsdf in (net, satin):
+        L(alpha, bsdf.inputs['Alpha'])
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    L(bind, mix.inputs['Fac'])
+    L(net.outputs['BSDF'], mix.inputs[1])
+    L(satin.outputs['BSDF'], mix.inputs[2])
+    L(mix.outputs['Shader'], out.inputs['Surface'])
+    m.blend_method = 'HASHED'
+    m.shadow_method = 'HASHED'
+    m.use_backface_culling = False
+    return m
+
+
+def waist_band(body, names, style='obi', rgb=(0.70, 0.52, 0.25), piping=None):
     """A stiff waist band drawn over the gown at render time (6 November), for runs dressed without a sash: an
     obi-style band 13 cm tall from just below the natural waist up the midriff, skinned as the body is. Built as the
     bodice shell is, from the body's rest mesh, but smoothed further (a stiff band spans the navel, the abdomen's
@@ -2183,8 +2437,9 @@ def waist_band(body, names, style='obi', rgb=(0.70, 0.52, 0.25)):
     cord runs round its middle, without tassels. The band cannot press the skirts' tops in as a tied band would; drawn
     2 cm out, it covers their gathered waistbands."""
     import bmesh
-    if style != 'obi':
-        raise SystemExit("waist band: style 'obi'")
+    if style not in BANDS:
+        raise SystemExit(f'waist band: style in {tuple(BANDS)}')
+    BAND_SPAN, BAND_LIFT, cord = BANDS[style]
     V = mesh_coords(body)
     W = weights_matrix(body, names)
     col = {n: j for j, n in enumerate(names)}
@@ -2234,13 +2489,13 @@ def waist_band(body, names, style='obi', rgb=(0.70, 0.52, 0.25)):
     sm = band.modifiers.new('smooth', 'SUBSURF')
     sm.levels = sm.render_levels = 1
     band.data.materials.clear()
-    band.data.materials.append(band_material(rgb))
+    band.data.materials.append(band_material(rgb, BAND_SPAN, cord, piping))
     log('waist band: %s, %d vertices, %.2f-%.2f m; lift %.1f-%.1f mm' % (
         style, len(V), *BAND_SPAN, 1e3 * np.linalg.norm(D, axis=1).min(), 1e3 * np.linalg.norm(D, axis=1).max()))
     return band
 
 
-def band_material(rgb):
+def band_material(rgb, BAND_SPAN=(1.00, 1.13), with_cord=True, piping=None):
     """Satin in rgb with a fine woven texture, its edges cut by alpha clipping at BAND_SPAN and piped 6 mm deep in a
     darker shade, and a round cord 7 mm wide at mid-height in a lighter one."""
     m, nt, out = node_mat('waist_band')
@@ -2268,7 +2523,7 @@ def band_material(rgb):
     inside = op('MULTIPLY', op('GREATER_THAN', Z, lo), op('LESS_THAN', Z, hi))
     edge = op('LESS_THAN', op('MINIMUM', op('SUBTRACT', Z, lo), op('SUBTRACT', hi, Z)), 0.006)
     dc = op('ABSOLUTE', op('SUBTRACT', Z, mid))
-    cord = op('LESS_THAN', dc, 0.0035)
+    cord = op('LESS_THAN', dc, 0.0035 if with_cord else -1.0)
     cord_h = op('SQRT', op('MAXIMUM', op('SUBTRACT', 1.0, op('POWER', op('DIVIDE', dc, 0.0035), 2.0)), 0.0))
     weave = nt.nodes.new('ShaderNodeTexNoise')
     weave.inputs['Scale'].default_value = 1400.0
@@ -2281,7 +2536,7 @@ def band_material(rgb):
     shade = lambda f: tuple(min(1.0, c * f) for c in rgb)
     base = principled(nt, **{'Base Color': srgb(*rgb), 'Roughness': 0.32, 'Specular IOR Level': 0.5,
                              'Anisotropic': 0.4})
-    pipe = principled(nt, **{'Base Color': srgb(*shade(0.7)), 'Roughness': 0.3, 'Specular IOR Level': 0.5})
+    pipe = principled(nt, **{'Base Color': srgb(*(piping or shade(0.7))), 'Roughness': 0.3, 'Specular IOR Level': 0.5})
     rope = principled(nt, **{'Base Color': srgb(*shade(1.15)), 'Roughness': 0.4, 'Specular IOR Level': 0.45})
     for b in (base, pipe, rope):
         L(bump.outputs['Normal'], b.inputs['Normal'])
@@ -2317,15 +2572,20 @@ def render(args):
         rgba = [float(v) for v in args.yoke.split(',')]
         if len(rgba) != 4:
             raise SystemExit('--yoke takes r,g,b,a')
-        set_yoke(bpy.data.objects['dancer_body'], rgba)
+        if args.yoke_form == 'paint':
+            set_yoke(bpy.data.objects['dancer_body'], rgba)
     if args.bodice_shell:
         style, neckline = (args.bodice_shell.split(',') + ['sweetheart'])[:2]
         rgb = [float(v) for v in args.bodice.split(',')] if args.bodice else [0.93, 0.90, 0.84]
         bodice_shell(bpy.data.objects['dancer_body'], names, style, neckline, rgb,
                      [float(v) for v in args.trim.split(',')])
+    if args.yoke and args.yoke_form == 'shell':
+        yoke_shell(bpy.data.objects['dancer_body'], names, rgba, [float(v) for v in args.trim.split(',')],
+                   (args.bodice_shell.split(',') + ['sweetheart'])[1] if args.bodice_shell else None, args.yoke_cap)
     if args.waist_band:
         waist_band(bpy.data.objects['dancer_body'], names, args.waist_band,
-                   [float(v) for v in args.waist_band_rgb.split(',')])
+                   [float(v) for v in args.waist_band_rgb.split(',')],
+                   [float(v) for v in args.trim.split(',')] if args.waist_band == 'seam' else None)
     az, dist, path = camera_plan(com, t, quat[:, names.index('pelvis')], args.cam_az, args.cam_dist)
     centre = 0.5 * (path.min(0) + path.max(0))
     radius = 7.5 + 0.5 * float(np.linalg.norm(path.max(0) - path.min(0)))
@@ -2394,9 +2654,15 @@ def main():
     ap.add_argument('--light', default='soft', choices=LIGHT_RIGS)
     ap.add_argument('--cam-fstop', type=float, default=2.8)
     ap.add_argument('--save-scene', default='')
+    ap.add_argument('--engine', default='eevee', choices=['eevee', 'cycles'])
+    ap.add_argument('--yoke-form', default='shell', choices=['shell', 'paint'])
+    ap.add_argument('--yoke-cap', action='store_true')
+    ap.add_argument('--haze', type=float, default=1.0)
     args = ap.parse_args(argv)
-    global SAMPLES
+    global SAMPLES, ENGINE, HAZE
     SAMPLES = args.samples
+    ENGINE = args.engine
+    HAZE = args.haze
     if args.cmd == 'build':
         build(args)
     else:

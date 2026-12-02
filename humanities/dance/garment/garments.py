@@ -549,6 +549,75 @@ def arm_sleeves(body: Body, pose0, width=0.50, length=0.58, armhole_r=0.070, arm
     return G
 
 
+def yoke_sleeves(body: Body, pose0, width=0.50, length=0.64, cap_r=0.060, cap_drop=0.015, scoop_drop=0.10,
+                 cuff_r=0.048, h=0.015, binding=True, binding_kg_m=0.0023) -> Garment:
+    """A pair of full sleeves sewn to the yoke over the shoulder and open under the arm. Each is a tube `width` round
+    and `length` long. Its top edge lies on a ring of radius cap_r round the upper arm that slants from cap_drop below
+    the shoulder joint on the arm's outer side to scoop_drop below it on the inner side. The outer half of that edge
+    is sewn (pinned, following the upper arm) where the yoke's cap ends over the point of the shoulder; the inner half
+    hangs free under the arm, bound like the gown's hems, so no cloth is drawn into the armpit. The cuff is gathered
+    round the wrist as arm_sleeves' is. The seam sits on the arm, a dropped shoulder: a seam on the torso's side of
+    the joint would be carried through the shoulder whenever the arm rises overhead.
+
+    With binding, the strip of triangles along the free half of the top edge is listed in params['binding_tris'], and
+    that edge carries binding_kg_m more along its length."""
+    sp = {s['name']: s for s in body.spec['segments']}
+    pos, quat = pose0
+    gs = []
+    for side, sgn in (('L', 1.0), ('R', -1.0)):
+        ua, fa, hand = sp[f'{side}_upper_arm'], sp[f'{side}_forearm'], sp[f'{side}_hand']
+        lat = np.array([0.0, sgn, 0.0])
+
+        def frame(seg):                                   # the segment's axis, its outer side and its front
+            cap = seg['capsules'][0]
+            ax = np.array(cap['b'], float) - np.array(cap['a'], float)
+            ax /= np.linalg.norm(ax)
+            out = lat - (lat @ ax) * ax
+            out /= np.linalg.norm(out)
+            front = np.cross(out, ax)
+            return ax, out, (front if front[0] >= 0 else -front)
+        axis, u_out, u_front = frame(ua)
+        _, f_out, f_front = frame(fa)
+        joint, c_cuff = np.array(ua['origin'], float), np.array(hand['origin'], float)
+        pc = rectangle(width, length, h, wrap=True, warp=(0.0, 1.0))
+        uv = pc.vertex_uv
+        top, end = np.array(pc.rings['start']), np.array(pc.rings['end'])
+        phi = 2 * np.pi * uv[:, 0] / width - np.pi          # 0 on the arm's outer side, +-pi on its inner side
+        drop = 0.5 * (cap_drop + scoop_drop) - 0.5 * (scoop_drop - cap_drop) * np.cos(phi)
+        ring_top = joint + drop[:, None] * axis + cap_r * (np.cos(phi)[:, None] * u_out + np.sin(phi)[:, None] * u_front)
+        ring_cuff = c_cuff + cuff_r * (np.cos(phi)[:, None] * f_out + np.sin(phi)[:, None] * f_front)
+        sewn = np.sort(top[np.abs(phi[top]) <= np.pi / 2 + 1e-9])
+        a_top = Attachment(body, ring_top[sewn], [f'{side}_upper_arm'], [1.0])
+        a_cuff = Attachment(body, ring_cuff[end], [f'{side}_forearm'], [1.0])
+        A = Attachment(body, ring_top, [f'{side}_upper_arm'], [1.0]).targets(pos, quat)
+        C = Attachment(body, ring_cuff, [f'{side}_forearm'], [1.0]).targets(pos, quat)
+        t = (uv[:, 1] / length)[:, None]
+        X0 = (1 - t) * A + t * C
+        pinned = np.concatenate([sewn, end])
+        if not (np.argsort(pinned) == np.arange(len(pinned))).all():
+            raise ValueError('sleeve rings out of index order')
+        extra, bt = None, []
+        if binding:
+            row1 = np.unique(np.round(uv[:, 1], 6))[1]
+            free = np.abs(phi) > np.pi / 2 + 1e-9
+            bt = [int(k) for k in np.where(((uv[:, 1] <= row1 + 1e-6) & free)[pc.F].all(1))[0]]
+            free_top = top[free[top]]
+            extra = np.zeros(pc.n_vertices)
+            extra[free_top] = binding_kg_m * 0.5 * width / len(free_top)
+        gs.append(Garment(f'{side}_yoke_sleeve', pc, X0, pinned, CombinedAttachment([a_top, a_cuff]),
+                          dict(kind='full sleeve sewn over the shoulder, open under the arm', width_m=width,
+                               length_m=length, cap_radius_m=cap_r, cap_drop_m=cap_drop, scoop_drop_m=scoop_drop,
+                               cuff_radius_m=cuff_r, vertices=pc.n_vertices, binding_tris=bt), extra))
+    G, offs = combine(gs, 'yoke_sleeves', dict(kind='a pair of full sleeves sewn to the yoke over the shoulder, open '
+                                                    'under the arm', width_m=width, length_m=length, cap_radius_m=cap_r,
+                                               cap_drop_m=cap_drop, scoop_drop_m=scoop_drop, bound_scoop=binding))
+    n_tri = np.cumsum([0] + [len(g.piece.F) for g in gs])
+    G.params['binding_tris'] = [int(k) + int(o) for g, o in zip(gs, n_tri[:-1]) for k in g.params['binding_tris']]
+    for part in G.params['parts']:
+        part.pop('binding_tris', None)
+    return G
+
+
 def cuff_flounces(body: Body, pose0, ring_r=0.078, cut=1.5 * np.pi, length=0.22, h=0.015) -> Garment:
     """A pair of flounces at the wrists: each a circle cut from `cut` radians, sewn at its ends into the cone it makes,
     its inner edge pinned on a ring of radius ring_r round the wrist joint and opening along the forearm toward and
@@ -862,7 +931,7 @@ def draped_sash(body: Body, pose0, knot_deg=55.0, top=(0.025, 0.02), bottom=(0.0
                 clearance=0.018, knot_r=0.028, knot_tilt_deg=25.0,
                 tails=((0.55, 0.06, 0.13, 0.03), (0.75, 0.06, 0.13, -0.03)), tail_slant_deg=35.0, h=0.006,
                 h_tail=0.012, envelope=None, margin=0.018, fold_drift=1.0, seed=0, hold='edges', tack_every=0.08,
-                share=None) -> Garment:
+                share=None, binding=False, binding_kg_m=0.0023) -> Garment:
     """A draped sash knotted at the hip. The band (sash_band) is a strip of soft satin gathered across its width into
     `folds` folds of unequal depth, which drift across it fold_drift times round the waist (its cut width `gather` times the 6-10 cm it covers), held along both edges
     `clearance` off the body on a slant that falls toward the knot at the left hip, so it covers the skirts' waistbands;
@@ -880,7 +949,11 @@ def draped_sash(body: Body, pose0, knot_deg=55.0, top=(0.025, 0.02), bottom=(0.0
     hold='top' holds the band's top edge all round and tacks its bottom edge every tack_every round the waist, so the
     gathered cloth between the tacks can settle into its own folds; 'edges' (the default) holds both edges all round.
     share sets one pelvis share for every held part (band, knot and tails), so that a twist of the torso turns the
-    sash as one piece; None keeps the shares above."""
+    sash as one piece; None keeps the shares above.
+
+    With binding, each tail's free edges (its two long sides and its end) are bound as the skirts' hems are: the
+    outermost strip of triangles along them is listed in params['binding_tris'] for the binding's own fabric, and the
+    edge carries binding_kg_m more along its length for the fold."""
     z_top, z_bot, base, axis_x = sash_band(body, knot_deg, top, bottom, clearance)
     env = envelope if envelope is not None else (lambda th, z: np.zeros(np.broadcast(th, z).shape))
     tk = math.radians(knot_deg)
@@ -969,13 +1042,26 @@ def draped_sash(body: Body, pose0, knot_deg=55.0, top=(0.025, 0.02), bottom=(0.0
         tail = grid(flat, warp=(0.0, 1.0))
         Xtv = Xt.transpose(1, 0, 2).reshape(-1, 3)
         top_ids = np.asarray(tail.rings['start'])
+        extra_t, bt = None, []
+        if binding:                                           # vertex k is grid point (k % n_u, k // n_u)
+            iu, iv = np.arange(tail.n_vertices) % n_u, np.arange(tail.n_vertices) // n_u
+            assert set(top_ids) == set(np.where(iv == 0)[0]), 'sash tail: the grid order differs from the top ring'
+            strip = (iu <= 1) | (iu >= n_u - 2) | (iv >= n_v - 2)
+            bt = [int(t) for t in np.where(strip[tail.F].all(1))[0]]
+            edge_v = np.where(((iu == 0) | (iu == n_u - 1) | (iv == n_v - 1)) & (iv > 0))[0]
+            extra_t = np.zeros(tail.n_vertices)
+            extra_t[edge_v] = binding_kg_m * (2 * L + w1) / len(edge_v)
         gs.append(Garment(f'sash_tail_{k}', tail,
                           _BlendAttachment(body, Xtv, segs, np.full(len(Xtv), k_tail)).targets(*pose0), top_ids,
                           _BlendAttachment(body, Xtv[top_ids], segs, np.full(len(top_ids), k_tail)),
                           dict(kind='sash tail', length_m=L, width_m=[w0, w1], tilt_deg=float(np.degrees(alpha)),
-                               vertices=tail.n_vertices)))
+                               vertices=tail.n_vertices, bound_edges=binding, binding_tris=bt), extra_t))
     G, offs = combine(gs, 'draped_sash', dict(kind='draped sash knotted at the hip', knot_deg=knot_deg, gather=gather,
                                               folds=folds, knot_radius_m=knot_r,
                                               over_dressed_cloth=envelope is not None))
     G.params['offsets'] = [int(o) for o in offs]
+    n_tri = np.cumsum([0] + [len(g.piece.F) for g in gs])
+    G.params['binding_tris'] = [int(t) + int(o) for g, o in zip(gs, n_tri[:-1]) for t in g.params.get('binding_tris', [])]
+    for part in G.params['parts']:
+        part.pop('binding_tris', None)
     return G
