@@ -1438,6 +1438,9 @@ SHEER_METHOD = {'hashed': 'HASHED', 'blend': 'BLEND'}
 SAMPLES = 0                         # render samples; 0 keeps the preset's
 ENGINE = 'eevee'                    # --engine: eevee (rasterised, on the GPU) or cycles (path traced)
 HAZE = 1.0                          # --haze: the stage haze's density as a multiple of the designed one
+EXPOSURE = 0.0                      # --exposure: stops added to the picture's exposure
+PALETTE = {}                        # --palette: colours for garment files by a part of their names
+PALETTE_NOTES = {}                  # the palette's keys that begin with '_': _leggings is the leggings' colour
 FABRIC_LOOK = {'silk_chiffon': 'sheer', 'silk_georgette': 'sheer', 'silk_organza': 'sheer', 'nylon_tulle': 'sheer',
                'silk_habotai': 'silk', 'silk_crepe_de_chine': 'silk', 'silk_taffeta': 'silk',
                'silk_satin_soft': 'satin', 'silk_satin_heavy': 'satin',
@@ -1471,6 +1474,13 @@ def add_garment(npz_path, motion_fps, t_render, pc2_dir: Path, index, sheer='has
         gfps = float(z['fps']) if 'fps' in z.files else motion_fps
         fabric = garment_fabric(z)
         own = garment_render(z)
+    # a palette recolours a garment at render time: the longest key that is part of the file's name gives its sRGB
+    # colour, or a dict with color and alpha; the file's own look and whatever the palette leaves out stay
+    for key in sorted(PALETTE, key=len, reverse=True):
+        if key in Path(npz_path).name:
+            new = PALETTE[key]
+            own = dict(own or {}, **(new if isinstance(new, dict) else dict(color=new)))
+            break
     f = np.clip(t_render * gfps, 0, len(verts) - 1)
     i0 = np.floor(f).astype(int)
     i1 = np.minimum(i0 + 1, len(verts) - 1)
@@ -1528,17 +1538,24 @@ def garment_material(look, own, sleeves, sheer):
         if own.get('color'):
             base = srgb(*own['color'])
         rough = {'satin': 0.38, 'silk': 0.38, 'matte': 0.8, 'velvet': 0.7}[look]
+        # a matte cloth's sheen is slight and in its own colour: at 0.6 and white it laid a pale haze over a deep colour
         p = principled(nt, **{'Base Color': base, 'Roughness': rough,
-                              'Sheen Weight': {'satin': 0.2, 'silk': 0.5, 'matte': 0.6, 'velvet': 1.0}[look],
+                              'Sheen Weight': {'satin': 0.2, 'silk': 0.5, 'matte': 0.25, 'velvet': 1.0}[look],
                               'Sheen Roughness': 0.4, 'Specular IOR Level': {'satin': 0.45, 'silk': 0.45}.get(look, 0.25),
                               'Anisotropic': 0.3 if look == 'satin' else 0.0})
+        if look == 'matte':
+            p.inputs['Sheen Tint'].default_value = tuple(0.5 + 0.5 * c for c in base[:3]) + (1.0,)
         nt.links.new(p.outputs['BSDF'], out.inputs['Surface'])
         m.use_backface_culling = False
         return m
     # sheer silk (chiffon, georgette): pale rose, translucent, partly see-through (alpha hashed)
     tint = own.get('color') or (0.93, 0.74, 0.74)
-    p = principled(nt, **{'Base Color': srgb(*tint), 'Roughness': 0.5, 'Sheen Weight': 0.9,
-                          'Sheen Roughness': 0.35, 'Sheen Tint': srgb(1.0, 0.9, 0.9), 'Specular IOR Level': 0.3,
+    # matte, as chiffon and georgette are: with roughness 0.5, sheen 0.9 and specular 0.3 a deep colour read as wet
+    # film under the path tracer's side light; a first matte, rougher with a broad near-white sheen of 0.55, laid a
+    # pale haze over every piece and turned the wine palette one salmon shade. The sheen is now slight and in the
+    # cloth's own colour, so a deep colour keeps its depth (2 December)
+    p = principled(nt, **{'Base Color': srgb(*tint), 'Roughness': 0.7, 'Sheen Weight': 0.12,
+                          'Sheen Roughness': 0.5, 'Sheen Tint': srgb(*[0.5 + 0.5 * c for c in tint]), 'Specular IOR Level': 0.1,
                           'Alpha': own.get('alpha', 0.72 if sleeves else 0.6)})
     tr = nt.nodes.new('ShaderNodeBsdfTranslucent')
     tr.inputs['Color'].default_value = srgb(*[min(1.0, 1.02 * c) for c in tint]) if own.get('color') \
@@ -1593,8 +1610,11 @@ def add_light(name, kind, loc, target, energy, color, size=None, spot_deg=None, 
 # AgX's medium-high contrast; the dancer's skin turns orange or blue-grey with the side it faces and her face dark
 # when it turns from the booms to the camera. soft (the default since 3 November): the booms paler and at 0.8 of their
 # power, the shin-level pair at half that again so the legs light like the rest of her, a key five times as strong, a
-# soft fill from the camera's side, half the rim and AgX's base contrast.
-LIGHT_RIGS = ('stage', 'soft')
+# soft fill from the camera's side, half the rim and AgX's base contrast. form (2 December) turns the soft rig's key
+# from 14 to 54 degrees off the camera's bearing and raises it a fifth in power, cuts the fill to 0.3 and the booms
+# by a quarter, so that light falls across the gown from one side and its folds and the body's roundness show;
+# under the soft rig's frontal key and fill the path tracer left ivory cloth almost without shading.
+LIGHT_RIGS = ('stage', 'soft', 'form')
 
 
 def build_stage(cam_az_deg=30.0, centre=(0.0, 0.0), R=7.5, light='soft'):
@@ -1690,19 +1710,21 @@ def build_stage(cam_az_deg=30.0, centre=(0.0, 0.0), R=7.5, light='soft'):
     # (LIGHT_RIGS) evens the skin out: the booms' colours paler and their power 0.8 (the shin-level pair 0.4, which
     # had left the legs pale beside the rest of her), a key five times as strong, a soft fill from the camera's side and
     # half the rim.
-    soft = light == 'soft'
+    form = light == 'form'
+    soft = light in ('soft', 'form')
+    key_turn = 0.95 if form else 0.25
     warm, cool = ((1.0, 0.86, 0.72), (0.78, 0.85, 1.0)) if soft else ((1.0, 0.70, 0.42), (0.50, 0.64, 1.0))
     lights = []
     for side, colr, y in (('SL', warm, 4.2), ('SR', cool, -4.2)):
         for lvl, z, e in (('shin', 0.35, 1400), ('mid', 1.45, 1700), ('head', 2.45, 1500)):
-            scale = (0.4 if lvl == 'shin' else 0.8) if soft else 1.0
+            scale = ((0.3 if lvl == 'shin' else 0.6) if form else (0.4 if lvl == 'shin' else 0.8)) if soft else 1.0
             lights.append(add_light(f'boom_{side}_{lvl}', 'SPOT', (0.0, y, z), (0.0, 0.0, max(z * 0.6, 0.5)),
                                     e * 1.6 * scale, colr, spot_deg=36, blend=0.45, soft=0.16))
-    lights.append(add_light('key_soft', 'AREA', (5.2 * math.cos(math.radians(30) + 0.25), 5.2 * math.sin(math.radians(30) + 0.25), 4.2),
-                            (0, 0, 1.1), 950 if soft else 190, (1.0, 0.93, 0.86), size=(2.4, 2.4)))
+    lights.append(add_light('key_soft', 'AREA', (5.2 * math.cos(math.radians(30) + key_turn), 5.2 * math.sin(math.radians(30) + key_turn), 4.2),
+                            (0, 0, 1.1), (1150 if form else 950) if soft else 190, (1.0, 0.93, 0.86), size=(2.4, 2.4)))
     if soft:
         lights.append(add_light('fill', 'AREA', (4.0 * math.cos(math.radians(30)), 4.0 * math.sin(math.radians(30)), 1.5),
-                                (0, 0, 1.1), 300, (1.0, 0.96, 0.92), size=(3.0, 2.0)))
+                                (0, 0, 1.1), 90 if form else 300, (1.0, 0.96, 0.92), size=(3.0, 2.0)))
     lights.append(add_light('rim', 'SPOT', (-3.6, -1.0, 5.4), (0, 0, 1.3), 2100 if soft else 4200, (0.85, 0.9, 1.0),
                             spot_deg=24, blend=0.5, soft=0.15))
     lights.append(add_light('top_pool', 'SPOT', (0.0, 0.0, 7.5), (0, 0, 0), 210, (1.0, 0.92, 0.82),
@@ -1759,11 +1781,11 @@ def setup_render(preset, out_path, n_frames, light='soft'):
     vs = sc.view_settings
     try:
         vs.view_transform = 'AgX'
-        vs.look = 'AgX - Base Contrast' if light == 'soft' else 'AgX - Medium High Contrast'
+        vs.look = 'AgX - Medium High Contrast' if light == 'stage' else 'AgX - Base Contrast'
     except TypeError:
         vs.view_transform = 'Filmic'
         vs.look = 'Medium High Contrast'
-    vs.exposure = 0.0
+    vs.exposure = EXPOSURE
     sc.render.film_transparent = False
     sc.frame_start, sc.frame_end = 1, n_frames
     if out_path.suffix.lower() == '.mp4':
@@ -1966,6 +1988,29 @@ def set_bodice(body, rgb, look='matte'):
     return False
 
 
+def set_leggings(body, names, rgb):
+    """Slim leggings and matching slippers under the skirts (--leggings, 2 December): the leotard's zone, which the
+    trunks already are, is carried down both legs to the slippers' top edge, so the legs take the bodice's colour and
+    look, and the slippers' satin takes that colour too. On the Moon the gown's chiffon falls at a quarter of a metre a
+    second and any vigorous step lifts the skirts for seconds, so what shows beneath them is part of the costume;
+    bare legs under high-cut trunks read as underwear. The leggings are a zone of the body's surface, as the trunks
+    are, without cloth of their own."""
+    V = mesh_coords(body)
+    W = weights_matrix(body, names)
+    col = {n: j for j, n in enumerate(names)}
+    leg = sum(W[:, col[f'{s_}_{q}']] for s_ in 'LR' for q in ('thigh', 'shank', 'foot', 'toes'))
+    zone = smoothstep(0.35, 0.65, leg) * smoothstep(0.050, 0.060, V[:, 2])
+    a = body.data.attributes['leotard']
+    leo = np.empty(len(V))
+    a.data.foreach_get('value', leo)
+    a.data.foreach_set('value', np.maximum(leo, zone).astype(np.float32))
+    pink = srgb(0.95, 0.70, 0.70)
+    for n in body.data.materials[0].node_tree.nodes:
+        if n.type == 'BSDF_PRINCIPLED' and all(abs(u - v) < 1e-3 for u, v in zip(n.inputs['Base Color'].default_value, pink)):
+            n.inputs['Base Color'].default_value = srgb(*rgb)
+    log('leggings: %d vertices join the leotard zone' % int(((zone > 0.5) & (leo < 0.5)).sum()))
+
+
 def set_yoke(body, rgba):
     """Lay a sheer chiffon yoke over the skin in the build's 'yoke' zone (yoke_mask), at render time.
 
@@ -2047,7 +2092,7 @@ def set_yoke(body, rgba):
 # bodice_shell makes it a garment: a shell over the torso that spans the body's hollows, lifted 3 mm off it, given
 # cloth's thickness and skinned as the body is, with a neckline cut by the shader, a surface style and a piped edge in
 # the trim colour.
-BODICE_STYLES = ('structured', 'ruched', 'pleated', 'soft')
+BODICE_STYLES = ('structured', 'ruched', 'pleated', 'soft', 'lining')
 BODICE_NECKLINES = ('sweetheart', 'vee', 'straight')
 BODICE_BOTTOM = 1.0                    # m, rest height of the lower edge: under the sash, 2 cm below the natural waist
 WAIST_SEAM = 1.014                     # m, rest height of the bodice's lower edge at a waist seam: the tiers hang from 1.020
@@ -2121,13 +2166,17 @@ def bodice_shell(body, names, style='structured', neckline='sweetheart', rgb=(0.
     S = V.copy()
     for _ in range(60):
         S = smooth_field(smooth_field(S, E, 1, mask=~boundary, lam=0.5), E, 1, mask=~boundary, lam=-0.53)
-    span = 0.006 if style == 'soft' else 0.015       # a soft bodice follows the torso; a boned one spans its relief
+    # a soft bodice follows the torso and a boned one spans its relief; the lining of a bodice whose outer layer is
+    # simulated cloth (garments.bodice_overlay) lies closest, plain, 2 mm off the skin, so the cloth stays outside it
+    span = {'soft': 0.006, 'lining': 0.0005}.get(style, 0.015)
     dn = np.clip(((S - V) * N).sum(1), -0.0015, span)
     for _ in range(300):
         X = V + N * dn[:, None]
         rise = ((smooth_field(X, E, 1, mask=~boundary) - X) * N).sum(1)
         dn = np.minimum(dn + np.maximum(rise, 0.0), span)
-    D = smooth_field(N * (dn + 0.003)[:, None], E, 8)
+    # the lining lies 3.2 mm off the rest skin: above the body's own leotard layer (1.8 mm) and the yoke's net (2.6 mm),
+    # with either of which a lining at their depth made a dotted pattern, and under the cloth it backs
+    D = smooth_field(N * (dn + (0.0032 if style == 'lining' else 0.003))[:, None], E, 8)
     if style == 'soft':
         D = D + N * soft_gathers(rest, neckline)[:, None]
     if waist_seam:
@@ -2146,8 +2195,9 @@ def bodice_shell(body, names, style='structured', neckline='sweetheart', rgb=(0.
     for m in list(shell.modifiers):
         if m.type == 'DISPLACE':
             shell.modifiers.remove(m)
-    so = shell.modifiers.new('thickness', 'SOLIDIFY')
-    so.thickness, so.offset = 0.0015, 1.0
+    if style != 'lining':                          # a lining is one surface close on the skin, under the cloth it backs
+        so = shell.modifiers.new('thickness', 'SOLIDIFY')
+        so.thickness, so.offset = 0.0015, 1.0
     sm = shell.modifiers.new('smooth', 'SUBSURF')
     sm.levels = sm.render_levels = 1
     shell.data.materials.clear()
@@ -2228,7 +2278,7 @@ def bodice_material(style, rgb, trim, waist_seam=False):
         phase = op('MULTIPLY_ADD', op('SUBTRACT', noise(14.0), 0.5), 4.0, op('MULTIPLY', line, 2 * math.pi / 0.017))
         crest = op('POWER', op('MULTIPLY_ADD', op('SINE', phase), 0.5, 0.5), 0.6)
         height, strength, dist = op('MULTIPLY', crest, op('MULTIPLY_ADD', noise(9.0), 1.2, 0.4)), 0.4, 0.003
-    elif style == 'soft':                          # the gathers are in the shell's shape; the silk has a fine grain
+    elif style in ('soft', 'lining'):              # the gathers are in the shell's shape or in the cloth over it
         grain = nt.nodes.new('ShaderNodeTexNoise')
         grain.inputs['Scale'].default_value = 260.0
         L(rest.outputs['Vector'], grain.inputs['Vector'])
@@ -2259,6 +2309,9 @@ def bodice_material(style, rgb, trim, waist_seam=False):
         piping = op('MAXIMUM', piping, op('LESS_THAN', Z, WAIST_SEAM + 0.0075))
     silk = principled(nt, **{'Base Color': srgb(*rgb), 'Roughness': 0.5, 'Sheen Weight': 0.4, 'Sheen Roughness': 0.5,
                              'Specular IOR Level': 0.3})
+    if style == 'lining':                          # plain and matte: it only gives the cloth over it its ground colour
+        for name, value in (('Roughness', 0.7), ('Sheen Weight', 0.08), ('Specular IOR Level', 0.1)):
+            silk.inputs[name].default_value = value
     satin = principled(nt, **{'Base Color': srgb(*trim), 'Roughness': 0.35, 'Specular IOR Level': 0.5,
                               'Anisotropic': 0.3})
     for b in (silk, satin):
@@ -2577,6 +2630,11 @@ def render(args):
     key_armature(rig, names, pos, quat)
     if args.bodice:
         set_bodice(bpy.data.objects['dancer_body'], [float(v) for v in args.bodice.split(',')], args.bodice_look)
+    if args.leggings:
+        # the palette's own leggings colour, or the bodice's: under sheer skirts leggings as light as the bodice turned
+        # the whole gown one shade, where bare legs had shown darker through the layers (2 December)
+        set_leggings(bpy.data.objects['dancer_body'], names, PALETTE_NOTES.get('_leggings') or (
+            [float(v) for v in args.bodice.split(',')] if args.bodice else [0.17, 0.016, 0.042]))
     if args.yoke:
         rgba = [float(v) for v in args.yoke.split(',')]
         if len(rgba) != 4:
@@ -2667,12 +2725,20 @@ def main():
     ap.add_argument('--engine', default='eevee', choices=['eevee', 'cycles'])
     ap.add_argument('--yoke-form', default='shell', choices=['shell', 'paint'])
     ap.add_argument('--yoke-cap', action='store_true')
+    ap.add_argument('--leggings', action='store_true')
+    ap.add_argument('--exposure', type=float, default=0.0)
+    ap.add_argument('--palette', default='')
     ap.add_argument('--haze', type=float, default=1.0)
     args = ap.parse_args(argv)
-    global SAMPLES, ENGINE, HAZE
+    global SAMPLES, ENGINE, HAZE, EXPOSURE, PALETTE, PALETTE_NOTES
     SAMPLES = args.samples
     ENGINE = args.engine
     HAZE = args.haze
+    EXPOSURE = args.exposure
+    if args.palette:
+        entries = json.loads(Path(args.palette).read_text())
+        PALETTE = {k: v for k, v in entries.items() if not k.startswith('_')}
+        PALETTE_NOTES = {k: v for k, v in entries.items() if k.startswith('_')}
     if args.cmd == 'build':
         build(args)
     else:

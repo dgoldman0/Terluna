@@ -1065,3 +1065,121 @@ def draped_sash(body: Body, pose0, knot_deg=55.0, top=(0.025, 0.02), bottom=(0.0
     for part in G.params['parts']:
         part.pop('binding_tris', None)
     return G
+
+
+# The bodice's sweetheart top edge (rest heights, m): straight across the back, a dip at the centre front and an arch
+# over each breast, whose apex lies apex_side to the side. The renderer cuts its bodice shell on the same line.
+BODICE_TOP = dict(back=1.205, dip=1.212, arch=0.040, apex_side=0.076)
+
+
+def bodice_top_height(x, ay):
+    """Rest height (m) of the bodice's top edge at a point x forward of the trunk's axis plane and ay to the side."""
+    zf = BODICE_TOP['dip'] + BODICE_TOP['arch'] * np.sin(np.pi * np.clip(ay / (2 * BODICE_TOP['apex_side']), 0.0, 1.0))
+    f = np.clip((np.asarray(x, float) + 0.03) / 0.06, 0.0, 1.0)
+    return BODICE_TOP['back'] + (zf - BODICE_TOP['back']) * f * f * (3.0 - 2.0 * f)
+
+
+def bodice_overlay(body: Body, pose0, fullness=1.4, clearance=0.007, h=0.008, hv=0.005, below_top=0.006,
+                   above_waist=0.018, fold=0.025, seed=0) -> Garment:
+    """The bodice's gathered outer layer: soft silk round the trunk from above_waist over the waist seam to below_top
+    under the sweetheart top edge, in four panels between seams down the centre front, the two sides and the centre
+    back. Each panel is cut to the body: its rows are as long as the way across it at their heights and its columns
+    about `fullness` times the span they cover. Its lower and upper edges and both its seam edges are sewn (pinned), so
+    the extra height is gathered into the seams and lies between them in folds against the body that move as she
+    moves, as a ruched bodice's do either side of its centre seam. The folds run into the seams, whose edges carry
+    the same fullness gathered onto the seam's line, so a bend of the trunk that parts the held points by a quarter
+    unfolds the seam's cloth where a seam cut to the body's length would stretch. Held points follow the abdomen at
+    the waist and the thorax at the top, in shares that change evenly with height: the body bends between those two
+    segments at one joint, and a share that passed from one to the other within 10 cm of it put the whole bend into
+    that much cloth (stretched by 44% or more over a tenth of it in a running pose).
+
+    The cloth starts `clearance` off the body as an accordion of folds about `fold` apart in the cloth, pushed outward
+    only, whose crests drift round the trunk by a smooth random phase and whose depth varies by half either way round
+    the depth that gives the columns their fullness. A panel's pattern takes its rows from that shape with the folds
+    smoothed out (so that a crest's longer way round does not slant the columns beside it, which shears the cloth) and
+    its columns from the folds' own run. Two earlier cuts failed and say why this one is as it is. A plain tube as
+    wide everywhere as the bust took its extra height as one smooth bulge standing off the ribs and waist: under lunar
+    gravity georgette holds a puffed arc and does not fall into folds, so the rows are cut snug. One piece round the
+    whole trunk, each row at its own length, slanted its columns by half the difference between neighbouring rows
+    at the seam and started stretched by 42% over a hundredth of its cloth: four panels halve and halve again the
+    slant that her narrowing waist gives. A bodice drawn as a shell skinned to the body read as rigid in three forms;
+    this layer is cloth."""
+    sp = {s_['name']: s_ for s_ in body.spec['segments']}
+    ab = sp['abdomen']
+    axis_x = ab['origin'][0] + ab['capsules'][0]['a'][0]
+    z_bot = ab['origin'][2] + WAIST_ABOVE_OMPHALION + above_waist
+    rest_pose = (body.origin, np.tile([1.0, 0.0, 0.0, 0.0], (len(body.names), 1)))
+    pos, quat = pose0
+
+    def surface(th, z):
+        th, z = np.broadcast_arrays(np.asarray(th, float), np.asarray(z, float))
+        P = np.stack([axis_x + 0.02 * np.cos(th), 0.02 * np.sin(th), z], -1)
+        return _clear_radially(body, rest_pose, P.reshape(-1, 3), axis_x, clearance).reshape(P.shape)
+
+    def top(th):
+        z = np.full(np.shape(th), BODICE_TOP['dip'])
+        for _ in range(16):                  # damped: the trunk's surface steps out where the shoulders' piece begins
+            P = surface(th, z)
+            z = 0.5 * z + 0.5 * (bodice_top_height(P[..., 0], np.abs(P[..., 1])) - below_top)
+        return z
+    span = float(np.mean(top(np.linspace(-np.pi, np.pi, 361)) - z_bot))
+    nj = max(4, int(round(fullness * span / hv))) + 1
+    seams = (-np.pi, -np.pi / 2, 0.0, np.pi / 2, np.pi)     # centre back, a side, centre front, the other side
+    step = lambda e0, e1, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - e0) / (e1 - e0), 0.0, 1.0))
+    q = np.random.default_rng(seed).uniform(0.0, 2 * np.pi, 6)
+    sf = np.linspace(0.0, 1.0, 241)                         # fine steps up each column, to measure the folds' run
+    panels = []
+    for a, b in zip(seams[:-1], seams[1:]):
+        across = surface(np.linspace(a, b, 91), np.full(91, z_bot + 0.5 * span))
+        n = max(4, int(round(float(np.linalg.norm(np.diff(across, axis=0), axis=1).sum()) / h)))
+        TH, S = np.meshgrid(np.linspace(a, b, n + 1), sf, indexing='ij')
+        ztop = top(TH[:, 0])[:, None]
+        base = surface(TH, z_bot + S * (ztop - z_bot))
+        window = step(0.0, 0.10, S) * step(0.0, 0.10, 1.0 - S)       # the folds run into the seams, gathered there
+        # the crests drift by about a quarter of a fold round the trunk and no faster: a fold that climbs across the
+        # rows lengthens them (a height that changes along a row is cloth the row does not have), and with four times
+        # this drift a tenth of the cloth started stretched 12% or more along its rows
+        phase = (2 * np.pi * S * fullness * span / fold + 1.4 * np.sin(TH + q[0]) + 0.9 * np.sin(2 * TH + q[1])
+                 + 0.5 * np.sin(3 * TH + q[2]))
+        uneven = 1.0 + 0.3 * np.sin(2 * TH + 4.4 * S + q[4]) + 0.2 * np.sin(3 * TH - 8.2 * S + q[5])
+        out = np.stack([np.cos(TH), np.sin(TH), np.zeros_like(TH)], -1)
+        panels.append((base, out, window, uneven * (0.5 + 0.5 * np.sin(phase)), z_bot, ztop))
+    run = lambda C: np.concatenate([np.zeros((C.shape[0], 1)), np.cumsum(np.linalg.norm(np.diff(C, axis=1), axis=2), 1)], 1)
+    depth = 0.6366 * math.sqrt(max(fullness - 1.0, 0.0)) * fold / fullness      # crest to trough, for the extra height
+    for _ in range(4):                       # the folds die out toward the two edges, so their depth is raised until the
+        runs = [run(base + (depth * w * f)[..., None] * out)[:, -1] for base, out, w, f, _, _ in panels]   # columns' mean
+        got, used = float(np.mean(np.concatenate(runs)) / span), depth                              # run is `fullness` spans
+        depth *= math.sqrt(max(fullness - 1.0, 1e-6) / max(got - 1.0, 1e-6))
+    gs = []
+    frac = np.linspace(0.0, 1.0, nj)
+    for k, (base, out, w, f, zb, zt) in enumerate(panels):
+        # each column's points lie at equal steps of its own run along the folds, so the cloth is as long as cut
+        # between every pair of rows; laid at equal steps of height it started stretched down the folds' flanks and
+        # squeezed over their crests (a tenth of its triangles by 13% or more)
+        fine, smooth = base + (used * w * f)[..., None] * out, base + (0.6 * used * w)[..., None] * out
+        arc = run(fine)
+        at = np.stack([np.interp(frac * arc[i, -1], arc[i], np.arange(len(sf))) for i in range(arc.shape[0])])
+        lo = np.clip(np.floor(at).astype(int), 0, len(sf) - 2)
+        t = (at - lo)[..., None]
+        take = lambda C: np.take_along_axis(C, lo[..., None], 1) * (1 - t) + np.take_along_axis(C, lo[..., None] + 1, 1) * t
+        X, Xs = take(fine), take(smooth)
+        u = np.concatenate([np.zeros((1, nj)), np.cumsum(np.linalg.norm(np.diff(Xs, axis=0), axis=2), 0)])
+        v = frac[None, :] * arc[:, -1:]
+        pc = grid(np.stack([u - u[-1:] / 2, v], -1), warp=(0.0, 1.0))
+        rest = X.transpose(1, 0, 2).reshape(-1, 3)             # vertex k is grid point (k % columns, k // columns)
+        sv = take(np.broadcast_to(sf[None, :, None], fine.shape[:2] + (1,)))[..., 0].T.reshape(-1)     # the share of the thorax
+        held = np.unique(np.r_[pc.rings['start'], pc.rings['end'], pc.rings['left'], pc.rings['right']])
+        X0 = sv[:, None] * Attachment(body, rest, ['thorax'], [1.0]).targets(pos, quat) \
+            + (1.0 - sv[:, None]) * Attachment(body, rest, ['abdomen'], [1.0]).targets(pos, quat)
+        gs.append(Garment(f'bodice_panel_{k}', pc, X0, held,
+                          _BlendAttachment(body, rest[held], ['thorax', 'abdomen'], sv[held]),
+                          dict(kind='bodice overlay panel', columns=X.shape[0], rows=nj, vertices=pc.n_vertices,
+                               cut_rows_m=[float(u[-1].min()), float(u[-1].max())],
+                               cut_columns_m=[float(arc[:, -1].min()), float(arc[:, -1].max())])))
+    G, offs = combine(gs, 'bodice_overlay',
+                      dict(kind='gathered bodice overlay in four panels cut to the body, sewn at the waist, the top '
+                                'edge, the centre front, the sides and the centre back',
+                           fullness=got, span_m=span, fold_m=fold, fold_depth_m=used, clearance_m=clearance,
+                           waist_edge_height_rest_m=z_bot))
+    G.params['offsets'] = [int(o) for o in offs]
+    return G

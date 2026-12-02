@@ -108,13 +108,19 @@ def main(argv=None) -> int:
                     help='draw a stiff waist band over the gown, for runs dressed without a sash: obi (13 cm, piped, '
                          'with a cord round its middle)')
     ap.add_argument('--waist-band-rgb', default='0.70,0.52,0.25', help='sRGB r,g,b of the waist band')
-    ap.add_argument('--light', choices=['stage', 'soft'], default='soft',
+    ap.add_argument('--light', choices=['stage', 'soft', 'form'], default='soft',
                     help='the lighting: soft (an even, stronger front light, the default) or stage (side light from coloured booms)')
     ap.add_argument('--engine', choices=['eevee', 'cycles'], default='eevee',
                     help='eevee (rasterised on the GPU, the default) or cycles (path traced; samples are then its own)')
     ap.add_argument('--yoke-form', choices=['shell', 'paint'], default='shell',
                     help='the sheer yoke as a garment standing off the skin with bound edges (shell, the default) or as '
                          'a tint painted on the skin (paint, the form before 2 December)')
+    ap.add_argument('--exposure', type=float, default=0.0, help="stops added to the picture's exposure")
+    ap.add_argument('--palette', default='',
+                    help='a JSON file of colours for garment files, keyed by a part of their names (the longest key '
+                         'that matches wins): an sRGB colour [r, g, b] or {"color": [r, g, b], "alpha": a}')
+    ap.add_argument('--leggings', action='store_true',
+                    help="slim leggings and slippers in the bodice's colour under the skirts")
     ap.add_argument('--yoke-cap', action='store_true',
                     help="extend the yoke over the point of the shoulder to the seam of sleeves sewn there")
     ap.add_argument('--haze', type=float, default=1.0, help="the stage haze's density as a multiple of the designed one")
@@ -158,6 +164,12 @@ def main(argv=None) -> int:
     args += ['--light', a.light, '--engine', a.engine, '--haze', a.haze, '--yoke-form', a.yoke_form]
     if a.yoke_cap:
         args += ['--yoke-cap']
+    if a.leggings:
+        args += ['--leggings']
+    if a.exposure:
+        args += ['--exposure', a.exposure]
+    if a.palette:
+        args += ['--palette', str(Path(a.palette).resolve())]
     return blender(args)
 
 

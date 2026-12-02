@@ -1,0 +1,90 @@
+{
+ "_note": "The gown's colours, chosen on 2 December 2026 from a sheet of six: deep wine throughout, darkest at the longest hems, with the cloth files' gold bindings. Keys are parts of garment file names (run_render.py --palette); _bodice and _yoke are the --bodice and --yoke colours that go with it. _leggings is the leggings' and slippers' colour, deeper than the longest tier's so that the legs read darker through the skirts. The bodice's outer layer is opaque matte silk; the skirts and sleeves are sheer.",
+ "_bodice": [
+  0.48,
+  0.08,
+  0.18
+ ],
+ "_yoke": [
+  0.8,
+  0.55,
+  0.52
+ ],
+ "02_skirt.npz": {
+  "color": [
+   0.62,
+   0.14,
+   0.24
+  ],
+  "alpha": 0.5
+ },
+ "01_skirt.npz": {
+  "color": [
+   0.52,
+   0.1,
+   0.2
+  ],
+  "alpha": 0.55
+ },
+ "00_skirt.npz": {
+  "color": [
+   0.4,
+   0.07,
+   0.16
+  ],
+  "alpha": 0.6
+ },
+ "03_yoke_sleeves.npz": {
+  "color": [
+   0.62,
+   0.14,
+   0.24
+  ],
+  "alpha": 0.42
+ },
+ "06_sleeve_tier.npz": {
+  "color": [
+   0.62,
+   0.14,
+   0.24
+  ],
+  "alpha": 0.45
+ },
+ "05_sleeve_tier.npz": {
+  "color": [
+   0.52,
+   0.1,
+   0.2
+  ],
+  "alpha": 0.5
+ },
+ "04_sleeve_tier.npz": {
+  "color": [
+   0.4,
+   0.07,
+   0.16
+  ],
+  "alpha": 0.55
+ },
+ "draped_sash.npz": {
+  "color": [
+   0.7,
+   0.2,
+   0.28
+  ],
+  "alpha": 0.5
+ },
+ "bodice_overlay.npz": {
+  "look": "matte",
+  "color": [
+   0.5,
+   0.09,
+   0.19
+  ]
+ },
+ "_leggings": [
+  0.26,
+  0.04,
+  0.1
+ ]
+}

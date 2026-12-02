@@ -599,3 +599,38 @@ def test_yoke_sleeves_are_sewn_over_the_shoulder_and_open_under_the_arm():
     bt = np.array(G.params['binding_tris'])
     assert len(bt) and not np.isin(G.piece.F[bt], G.pinned).any()
     assert abs(G.extra_mass.sum() - 2 * 0.0023 * 0.25) < 1e-9
+
+
+def test_bodice_overlay_starts_gathered_on_its_seams_and_clear_of_the_body():
+    """The bodice's cloth overlay starts with every panel's four edges on their targets, every point at least its
+    clearance off the trunk, the upper edges 6 mm under the sweetheart line, and the cloth near its cut: each column's
+    steps the chords of its run up the pattern and never longer, each row within a tenth of its pattern's (which
+    smooths the folds out), and the columns about the overlay's fullness times the span."""
+    from humanities.dance.garment.body import Body
+    from humanities.dance.garment.garments import bodice_overlay, bodice_top_height
+    body = Body()
+    p0 = (body.origin, np.tile([1.0, 0.0, 0.0, 0.0], (len(body.names), 1)))
+    G = bodice_overlay(body, p0, h=0.012, hv=0.008)
+    X, par, uv = G.X0, G.params, G.piece.vertex_uv
+    assert np.allclose(G.attachment.targets(*p0), X[G.pinned], atol=1e-9) and (np.diff(G.pinned) > 0).all()
+    trunk = np.array([not any(k in n for k in ('upper_arm', 'forearm', 'hand')) for n in body.cap_name])
+    A, B, r = (v[trunk] for v in body.capsules(*p0))
+    ab = B - A
+    t = np.clip(((X[:, None] - A[None]) * ab[None]).sum(2) / (ab * ab).sum(1)[None], 0.0, 1.0)
+    gap = (np.linalg.norm(X[:, None] - (A[None] + t[..., None] * ab[None]), axis=2)
+           - r[None] - t * (body.cap_rb - body.cap_r)[trunk][None]).min(1)
+    assert gap.min() > par['clearance_m'] - 5e-4
+    assert len(par['parts']) == 4 and 1.25 < par['fullness'] < 1.6
+    along = lambda a, axis: np.linalg.norm(np.diff(a, axis=axis), axis=2)
+    for part, o in zip(par['parts'], par['offsets']):
+        cols, rows = part['columns'], part['rows']
+        idx = np.arange(o, o + cols * rows)
+        grid, flat = X[idx].reshape(rows, cols, 3), uv[idx].reshape(rows, cols, 2)
+        edge = np.unique(np.r_[idx[:cols], idx[-cols:], idx[::cols], idx[cols - 1::cols]])
+        assert np.isin(edge, G.pinned).all() and np.isin(G.pinned[(G.pinned >= o) & (G.pinned < o + cols * rows)], edge).all()
+        top = grid[-1]
+        assert np.abs(top[:, 2] - (bodice_top_height(top[:, 0], np.abs(top[:, 1])) - 0.006)).max() < 0.003
+        up, cut = along(grid, 0), np.diff(flat[..., 1], axis=0)        # chords of the folds' run, never longer than it
+        assert (up <= cut * (1 + 1e-9)).all() and (up >= 0.55 * cut).all()      # this coarse mesh steps over half a fold
+        ratio = along(grid, 1).sum(1) / (flat[:, -1, 0] - flat[:, 0, 0])
+        assert 0.85 < ratio.min() and ratio.max() < 1.10
