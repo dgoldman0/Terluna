@@ -117,6 +117,8 @@ def main(argv=None) -> int:
                          'a tint painted on the skin (paint, the form before 2 December)')
     ap.add_argument('--cam-height', type=float, default=1.1,
                     help='the camera\'s height (m): 1.1 for the stage views; near her head\'s height for a portrait')
+    ap.add_argument('--hair-sim', default='', help='simulated loose hair (humanities.dance.hair.run)')
+    ap.add_argument('--hair-children', type=int, default=90000)
     ap.add_argument('--cam-follow', default='',
                     help='a body segment for the camera to follow in place of the centre of mass, level with it (head, L_hand)')
     ap.add_argument('--exposure', type=float, default=0.0, help="stops added to the picture's exposure")
@@ -176,6 +178,8 @@ def main(argv=None) -> int:
         args += ['--cam-height', a.cam_height]
     if a.cam_follow:
         args += ['--cam-follow', a.cam_follow]
+    if a.hair_sim:
+        args += ['--hair-sim', a.hair_sim, '--hair-children', str(a.hair_children)]
     if a.palette:
         args += ['--palette', str(Path(a.palette).resolve())]
     return blender(args)

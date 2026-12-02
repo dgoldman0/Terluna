@@ -405,13 +405,7 @@ def groom(body, W_head, fields, n_strands=110000, n_bun=30000, n_baby=3000, npts
 
 
 def hair_material(name='hair_strands'):
-    """Dark strands with a low sheen. Blender's hair shader, at its physical index of refraction, turned black hair
-    grey under the stage key (its mirror lobe is some 5% against the hair's 2% colour), so the strands keep the plain
-    dark surface the base-mesh dancer's strands had, with a little more gloss."""
-    m, nt, out = R.node_mat(name)
-    h = R.principled(nt, **{'Base Color': R.srgb(0.032, 0.021, 0.016), 'Roughness': 0.45, 'Specular IOR Level': 0.18})
-    nt.links.new(h.outputs['BSDF'], out.inputs['Surface'])
-    return m
+    return R.strand_material(name)
 
 
 def near_field(body, other, far, near):
@@ -436,7 +430,8 @@ def main():
     ap.add_argument('--src', required=True)
     ap.add_argument('--blend', required=True)
     ap.add_argument('--subdiv', type=int, default=2)
-    ap.add_argument('--hair', default='bun', choices=['bun', 'none'])
+    ap.add_argument('--hair', default='bun', choices=['bun', 'loose', 'none'],
+                    help='bun: strands combed into a bun; loose: the scalp alone, for simulated hair (hair_setup.py)')
     ap.add_argument('--bun-elev', type=float, default=30.0)
     ap.add_argument('--skin-tone', default='0.46,0.265,0.1825',
                     help="the skin's sRGB colour (the base-mesh dancer's by default), or 'texture' for the texture's own")
@@ -482,6 +477,9 @@ def main():
     set_attribute(body, 'lips', 0.55 * fields['lips'])
     set_attribute(body, 'gloss', np.clip(fields['fingernails'] + fields['toenails'] + 0.45 * fields['lips'], 0, 1))
     fields['scalp'] = R.smooth_field(fields['scalp'], R.mesh_edges(body), 80)
+    set_attribute(body, 'scalp', fields['scalp'])
+    if args.hair == 'loose':
+        set_attribute(body, 'hair_under', R.smoothstep(0.80, 0.97, fields['scalp']))
     hair = []
     if args.hair == 'bun':
         strands, core = groom(body, W[:, names.index('head')], fields, bun_elev_deg=args.bun_elev)

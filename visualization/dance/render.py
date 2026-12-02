@@ -1528,6 +1528,109 @@ def build(args):
     log('saved', args.blend)
 
 
+def strand_material(name='hair_strands', rgb=(0.032, 0.021, 0.016)):
+    """Dark strands with a low sheen. Blender's hair shader, at its physical index of refraction, turned black hair
+    grey under the stage key (its mirror lobe is some 5% against the hair's 2% colour), so strands take a plain dark
+    surface with a little gloss."""
+    m, nt, out = node_mat(name)
+    h = principled(nt, **{'Base Color': srgb(*rgb), 'Roughness': 0.45, 'Specular IOR Level': 0.18})
+    nt.links.new(h.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def add_sim_hair(path, t, head_quat, n_children=90000, clump=(0.3, 0.7), frizz=0.002, seed=9):
+    """Simulated loose hair (humanities.dance.hair.run) as strands: the simulated strands are drawn as the hairs they
+    stand for. A hair starts at its own root on the scalp and follows its three nearest strands: beside each it keeps
+    its offset from that strand's root, closing over the first few centimetres to three to seven tenths of it and
+    turned about the strand by an angle of its own, so that a lock is round; the three are averaged where they run
+    together (within 2 cm), and the hair goes with its nearest strand alone where they part (beyond 6 cm), so hair
+    that hangs together fills in and hair that flies apart separates into locks. Each strand is first measured out at
+    its true length along its simulated path, so a strand the solver left stretched is drawn no longer than it is.
+    The hairs are set again at every frame."""
+    z = np.load(path, allow_pickle=True)
+    meta = json.loads(str(z['meta']))
+    guides, head, zt = z['guides'], z['head_pos'].astype(np.float32), z['time']
+    if len(zt) < len(t) or not np.allclose(zt[:len(t)], t, atol=2e-3):
+        raise SystemExit('--hair-sim: the hair file\'s frames are not the render\'s (record it at %d fps)' % RENDER_FPS)
+    rng = np.random.default_rng(seed)
+    groot = z['guide_root'].astype(np.float32)
+    pick = rng.choice(len(z['child_root']), size=min(n_children, len(z['child_root'])), replace=False)
+    croot = z['child_root'][pick].astype(np.float32)
+    R_, P = len(croot), guides.shape[2]
+    near = np.empty((R_, 3), np.int64)
+    dist = np.empty((R_, 3), np.float32)
+    for a in range(0, R_, 4000):
+        d = ((croot[a:a + 4000, None] - groot[None]) ** 2).sum(-1)
+        k = np.argpartition(d, 3, axis=1)[:, :3]
+        dk = np.take_along_axis(d, k, 1)
+        o = np.argsort(dk, 1)
+        near[a:a + 4000] = np.take_along_axis(k, o, 1)
+        dist[a:a + 4000] = np.sqrt(np.take_along_axis(dk, o, 1))
+    share = 1.0 / (dist ** 2 + 1e-6)
+    share /= share.sum(1, keepdims=True)
+    off = croot[:, None, :] - groot[near]                                   # (R, 3, 3): to each strand's root, at rest
+    l0 = float(meta['segment_m'])
+    arc = np.arange(P, dtype=np.float32) * l0
+    c = rng.uniform(*clump, size=(R_, 1)).astype(np.float32)
+    taper = (c + (1 - c) * np.exp(-arc[None] / 0.03))[:, :, None]
+    twist = rng.uniform(-math.pi, math.pi, size=(R_, 1)).astype(np.float32) * (1 - np.exp(-arc[None] / 0.03))
+    ct, st = np.cos(twist)[:, :, None], np.sin(twist)[:, :, None]
+    spread = (rng.normal(size=(R_, 3)) * frizz).astype(np.float32)
+    grow = ((arc / arc[-1]) ** 0.7)[None, :, None]
+    cv = bpy.data.hair_curves.new('hair_loose')
+    cv.add_curves([P] * R_)
+    rad = cv.attributes.get('radius') or cv.attributes.new('radius', 'FLOAT', 'POINT')
+    rad.data.foreach_set('value', np.tile(np.linspace(0.000055, 0.000038, P), R_).astype(np.float32))
+    ob = bpy.data.objects.new('hair_loose', cv)
+    bpy.context.scene.collection.objects.link(ob)
+    cv.materials.append(strand_material('hair_loose'))
+
+    def turn(q, v):
+        w, u = q[0], q[1:]
+        tt = 2 * np.cross(u, v)
+        return v + w * tt + np.cross(u, tt)
+
+    def true_length(g):
+        """Each strand's points at its own spacing along its path (a stretched strand ends early)."""
+        seg = np.linalg.norm(np.diff(g, axis=1), axis=2)
+        if np.abs(seg / l0 - 1.0).max() < 0.02:
+            return g
+        cum = np.concatenate([np.zeros((len(g), 1), np.float32), np.cumsum(seg, 1)], 1)
+        out = g.copy()
+        for k in np.nonzero(np.abs(seg / l0 - 1.0).max(1) >= 0.02)[0]:
+            for ax in range(3):
+                out[k, :, ax] = np.interp(arc, cum[k], g[k, :, ax])
+        return out
+
+    def update(scene, *_):
+        i = min(max(scene.frame_current - 1, 0), len(t) - 1)
+        g = true_length(guides[i].astype(np.float32))
+        tan = np.gradient(g, axis=1)
+        tan /= np.maximum(np.linalg.norm(tan, axis=2, keepdims=True), 1e-9)
+        q = np.asarray(head_quat[i], np.float32)
+        pts = np.zeros((R_, P, 3), np.float32)
+        total = np.zeros((R_, P, 1), np.float32)
+        first = None
+        for k in range(3):
+            o = turn(q, off[:, k])[:, None, :]
+            cand = g[near[:, k]] + (o * ct + np.cross(tan[near[:, k]], o) * st) * taper
+            if k == 0:
+                first, wk = cand, share[:, 0, None, None] * np.ones((1, P, 1), np.float32)
+            else:
+                apart = np.linalg.norm(cand - first, axis=2, keepdims=True)
+                wk = share[:, k, None, None] * (1.0 - smoothstep(0.02, 0.06, apart))
+            pts += wk * cand
+            total += wk
+        pts = pts / total + head[i] + turn(q, spread)[:, None, :] * grow
+        cv.attributes['position'].data.foreach_set('vector', pts.astype(np.float32).reshape(-1))
+        cv.update_tag()
+
+    bpy.app.handlers.frame_change_post.append(update)
+    update(bpy.context.scene)
+    log('simulated hair: %s, %d strands drawn as %d hairs of %d points' % (meta['style'], guides.shape[1], R_, P))
+    return ob
+
+
 # ----------------------------------------------------------------------------------------------- render: motion
 def load_motion(path):
     with np.load(path, allow_pickle=False) as z:
@@ -2921,6 +3024,8 @@ def render(args):
     out.parent.mkdir(parents=True, exist_ok=True)
     for i, g in enumerate(args.garment or []):
         add_garment(g, float(mot['fps']), t, out.parent / 'pc2', i, args.sheer)
+    if args.hair_sim:
+        add_sim_hair(args.hair_sim, t, quat[:, names.index('head')], args.hair_children)
     setup_render(args.stills_preset if args.stills else args.preset, out, len(t), args.light)
     if args.save_scene:
         bpy.ops.wm.save_as_mainfile(filepath=str(args.save_scene), compress=True)
@@ -2979,6 +3084,8 @@ def main():
     ap.add_argument('--light', default='soft', choices=LIGHT_RIGS)
     ap.add_argument('--cam-fstop', type=float, default=2.8)
     ap.add_argument('--save-scene', default='')
+    ap.add_argument('--hair-sim', default='', help='simulated loose hair (humanities.dance.hair.run), on a dancer built with --hair loose')
+    ap.add_argument('--hair-children', type=int, default=90000)
     ap.add_argument('--engine', default='eevee', choices=['eevee', 'cycles'])
     ap.add_argument('--yoke-form', default='shell', choices=['shell', 'paint'])
     ap.add_argument('--yoke-cap', action='store_true')

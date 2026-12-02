@@ -1,0 +1,32 @@
+{
+ "schema": "terluna.humanities.dance-hair-sources/1",
+ "note": "Inputs of the loose-hair study and where each comes from. 'read' names what was actually read on 2 December 2026; a value marked 'recalled' is the standard figure as remembered, not re-read from its source, and should be checked before it carries a published claim.",
+ "fibre": {
+  "modulus_Pa": {
+   "value": 6.0e9,
+   "range": [3.8e9, 1.0e10],
+   "basis": "Between the dry fibre's tensile modulus (about 3.8 to 3.9 GPa, Scott and Robbins as cited in the study below) and the modulus from bending tests (about 10 GPa for Japanese and Caucasian women's hair, independent of diameter over 40 to 90 micrometres). Wet hair is several times softer.",
+   "read": "search summaries of: A study of the volume and bounce decrease in hair with aging using bending elasticity measurements, J. Cosmet. Sci. 58(5), 2007 (https://pubmed.ncbi.nlm.nih.gov/17938824/, https://library.scconline.org/v058n05/6). The paper's own tables were not read.",
+   "effect": "The elasto-gravity length goes with the cube root of the modulus: 3.8 to 10 GPa moves it by -14% to +19%."
+  },
+  "diameter_m": {"value": 8.0e-5, "range": [4.0e-5, 1.2e-4], "basis": "recalled: scalp hair is 40 to 120 micrometres across, finer or coarser by person; the bending study above spans 40 to 90"},
+  "density_kg_m3": {"value": 1300.0, "basis": "recalled: keratin fibre, about 1.3 g/cm3 (Robbins, Chemical and Physical Behavior of Human Hair)"},
+  "count": {"value": 100000, "basis": "recalled: about 100,000 scalp hairs"}
+ },
+ "air": {
+  "viscosity_Pa_s": {"value": 1.85e-5, "basis": "recalled: air at 300 K; independent of pressure"},
+  "cylinder_drag": {"law": "C_d = 1 + 10 Re^(-2/3)", "basis": "recalled: White, Viscous Fluid Flow, fit for a cylinder across the flow, 1 < Re < 2e5; within a fifth of Lamb's low-Reynolds-number solution down to Re 0.1"},
+  "lock_face_drag": {"value": 1.2, "basis": "recalled: a cylinder or strip across the flow at Re 1e2 to 1e5"},
+  "shielding": {"law": "1 / (1 + coverage C_d / 1.2)", "basis": "this study's model: the single hair's drag and the lock face's drag joined in series; exact in both limits, unmeasured between"},
+  "worlds": "gravity and air density are the cloth solver's (humanities/dance/garment/cloth.py: Moon 1.6242 m/s2 and 1.40 kg/m3, Earth 9.80665 and 1.225)"
+ },
+ "bulk": {
+  "law": "p = K E (phi^3 - phi0^3)",
+  "basis": "recalled: van Wyk, Note on the compressibility of wool, J. Textile Inst. 37 (1946), with K about 0.01 for wool",
+  "values": "curly K is wool's; straight and wavy K and all three phi0 are this study's estimates (see physics.Bulk)"
+ },
+ "friction": {
+  "skin": {"value": 0.4, "basis": "estimate: hair on skin or fabric, within the 0.3 to 0.6 usually quoted"},
+  "hair_on_hair_time_s": {"value": 0.06, "basis": "estimate: the time over which neighbouring hairs' velocities come together at the packing phi0"}
+ }
+}
