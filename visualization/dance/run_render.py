@@ -115,6 +115,10 @@ def main(argv=None) -> int:
     ap.add_argument('--yoke-form', choices=['shell', 'paint'], default='shell',
                     help='the sheer yoke as a garment standing off the skin with bound edges (shell, the default) or as '
                          'a tint painted on the skin (paint, the form before 2 December)')
+    ap.add_argument('--cam-height', type=float, default=1.1,
+                    help='the camera\'s height (m): 1.1 for the stage views; near her head\'s height for a portrait')
+    ap.add_argument('--cam-follow', default='',
+                    help='a body segment for the camera to follow in place of the centre of mass, level with it (head, L_hand)')
     ap.add_argument('--exposure', type=float, default=0.0, help="stops added to the picture's exposure")
     ap.add_argument('--palette', default='',
                     help='a JSON file of colours for garment files, keyed by a part of their names (the longest key '
@@ -168,6 +172,10 @@ def main(argv=None) -> int:
         args += ['--leggings']
     if a.exposure:
         args += ['--exposure', a.exposure]
+    if a.cam_height != 1.1:
+        args += ['--cam-height', a.cam_height]
+    if a.cam_follow:
+        args += ['--cam-follow', a.cam_follow]
     if a.palette:
         args += ['--palette', str(Path(a.palette).resolve())]
     return blender(args)

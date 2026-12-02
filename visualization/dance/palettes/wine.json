@@ -1,38 +1,38 @@
 {
- "_note": "The gown's colours, chosen on 2 December 2026 from a sheet of six: deep wine throughout, darkest at the longest hems, with the cloth files' gold bindings. Keys are parts of garment file names (run_render.py --palette); _bodice and _yoke are the --bodice and --yoke colours that go with it. _leggings is the leggings' and slippers' colour, deeper than the longest tier's so that the legs read darker through the skirts. The bodice's outer layer is opaque matte silk; the skirts and sleeves are sheer.",
+ "_note": "The gown's colours. Wine was chosen on 2 December 2026 from a sheet of six: deep wine throughout with the cloth files' gold bindings. The same day the skirt's three tiers alone were made a darker red, darkest at the longest hems, and the yoke's net was tinted wine. Keys are parts of garment file names (run_render.py --palette). _bodice and _yoke take the place of the --bodice and --yoke colours, _leggings is the leggings' and slippers' colour, deeper than the longest tier's so that the legs read darker through the skirts. The bodice's outer layer is opaque matte silk; the skirts and sleeves are sheer.",
  "_bodice": [
   0.48,
   0.08,
   0.18
  ],
  "_yoke": [
-  0.8,
-  0.55,
-  0.52
+  0.62,
+  0.14,
+  0.24
  ],
  "02_skirt.npz": {
   "color": [
-   0.62,
-   0.14,
-   0.24
+   0.42,
+   0.07,
+   0.15
   ],
-  "alpha": 0.5
+  "alpha": 0.6
  },
  "01_skirt.npz": {
   "color": [
-   0.52,
-   0.1,
-   0.2
+   0.34,
+   0.05,
+   0.12
   ],
-  "alpha": 0.55
+  "alpha": 0.65
  },
  "00_skirt.npz": {
   "color": [
-   0.4,
-   0.07,
-   0.16
+   0.26,
+   0.035,
+   0.09
   ],
-  "alpha": 0.6
+  "alpha": 0.7
  },
  "03_yoke_sleeves.npz": {
   "color": [

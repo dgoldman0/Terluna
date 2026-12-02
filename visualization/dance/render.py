@@ -218,6 +218,81 @@ def polys(body):
     return [list(p.vertices) for p in body.data.polygons]
 
 
+# ----------------------------------------------------------------------------------------------- build: hands
+# The base mesh's face sets on a hand: the palm, and for each digit three phalanges and a nail in consecutive sets.
+HAND_SETS = {'L': (9, (64, 68, 72, 76, 80)), 'R': (10, (84, 88, 92, 96, 100))}
+# A soft dance hand, in degrees: each finger's bend toward the palm at its knuckle, middle and end joints (index,
+# middle, ring, little), the spread left between a finger and the middle finger, and the thumb's turn toward the index
+# finger and the bend of its two outer joints.
+HAND_SHAPE = dict(knuckle=(12.0, 22.0, 18.0, 10.0), middle=(18.0, 20.0, 20.0, 15.0), end=(8.0, 8.0, 8.0, 8.0),
+                  spread=(4.0, 0.0, 4.0, 8.0), thumb_in=18.0, thumb_bend=(10.0, 12.0))
+
+
+def shape_hands(body):
+    """Give the base mesh's hands a soft dance shape before anything else is built on it (2 December). The mesh's
+    hands are flat with the fingers spread wide, which reads as a splayed, stiff hand, and they reach through sleeves
+    that a hand held together passes inside. Each digit turns as a chain about its own joints, found where its face
+    sets meet: the fingers close toward the middle finger about the palm's normal and bend toward the palm, the middle
+    finger most; the thumb turns in toward the index finger. A point's turn about a joint grows over 8 mm past it, so
+    the skin bends without a crease. The body has no finger joints, so the hand keeps this one shape."""
+    V = mesh_coords(body)
+    Nv = np.empty(len(V) * 3)
+    body.data.vertices.foreach_get('normal', Nv)
+    Nv = Nv.reshape(-1, 3)
+    fs, P = face_sets(body), polys(body)
+    members = {}
+    for poly, k in zip(P, fs):
+        members.setdefault(int(k), set()).update(poly)
+    vs = lambda k: np.array(sorted(members[k]))
+    unit = lambda v: v / max(np.linalg.norm(v), 1e-12)
+    step = lambda e0, e1, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - e0) / (e1 - e0), 0.0, 1.0))
+
+    def turn(X, idx, origin, axis, angle):                  # Rodrigues, each point by its own angle (radians)
+        q = X[idx] - origin
+        c, sn = np.cos(angle)[:, None], np.sin(angle)[:, None]
+        X[idx] = origin + q * c + np.cross(axis, q) * sn + axis * (q @ axis)[:, None] * (1 - c)
+
+    X = V.copy()
+    for side, (palm_set, firsts) in HAND_SETS.items():
+        palm = vs(palm_set)
+        digits = [[vs(k0 + j) for j in range(4)] for k0 in firsts]
+        prox = np.array([V[d[0]].mean(0) for d in digits])
+        ti = int(np.argmin(np.linalg.norm(prox - V[palm].mean(0), axis=1)))                  # the thumb starts nearest the palm
+        fingers = sorted((i for i in range(5) if i != ti), key=lambda i: np.linalg.norm(prox[i] - prox[ti]))
+        chains = {}
+        for i, d in enumerate(digits):
+            J = [V[np.intersect1d(a, b)].mean(0) for a, b in ((palm, d[0]), (d[0], d[1]), (d[1], d[2]))]
+            tip = V[d[3]].mean(0)
+            bones = [unit(J[1] - J[0]), unit(J[2] - J[1]), unit(tip - J[2])]
+            chains[i] = (np.unique(np.concatenate(d)), J, bones, unit(-Nv[d[3]].mean(0)))   # toward the pad, off the nail
+        normal = unit(np.mean([chains[i][3] for i in fingers], 0))                           # the palm's normal, palmward
+        mid = chains[fingers[1]][2][0]
+        flat = lambda v: unit(v - (v @ normal) * normal)
+        for rank, i in enumerate(fingers):
+            idx, J, bones, pad = chains[i]
+            for k, deg in ((2, HAND_SHAPE['end'][rank]), (1, HAND_SHAPE['middle'][rank])):
+                w = step(-0.004, 0.004, (V[idx] - J[k]) @ bones[k])
+                turn(X, idx, J[k], unit(np.cross(bones[k], pad)), np.radians(deg) * w)
+            w = step(0.0, 0.008, (V[idx] - J[0]) @ bones[0])
+            turn(X, idx, J[0], unit(np.cross(bones[0], pad)), np.radians(HAND_SHAPE['knuckle'][rank]) * w)
+            a, b = flat(bones[0]), flat(mid)
+            close = np.arctan2(normal @ np.cross(a, b), a @ b)                               # the turn that would lay it along the middle finger
+            keep = np.radians(HAND_SHAPE['spread'][rank])
+            close = np.sign(close) * max(abs(close) - keep, 0.0)
+            turn(X, idx, J[0], normal, close * w)
+        idx, J, bones, pad = chains[ti]
+        for k, deg in ((2, HAND_SHAPE['thumb_bend'][1]), (1, HAND_SHAPE['thumb_bend'][0])):
+            w = step(-0.004, 0.004, (V[idx] - J[k]) @ bones[k])
+            turn(X, idx, J[k], unit(np.cross(bones[k], pad)), np.radians(deg) * w)
+        w = step(0.0, 0.010, (V[idx] - J[0]) @ bones[0])
+        turn(X, idx, J[0], unit(np.cross(bones[0], chains[fingers[0]][2][0])), np.radians(HAND_SHAPE['thumb_in']) * w)
+        spread = [np.degrees(np.arccos(np.clip(flat(chains[i][2][0]) @ flat(mid), -1, 1))) for i in fingers]
+        log('hand %s: fingers were spread %s degrees from the middle finger; thumb set %d' % (
+            side, ', '.join('%.0f' % v for v in spread), firsts[ti]))
+    body.data.vertices.foreach_set('co', X.ravel())
+    body.data.update()
+
+
 # ----------------------------------------------------------------------------------------------- build: landmarks
 def measure_landmarks(body):
     """Joint landmarks of the A-posed mesh in the dance frame (left side measured, right side mirrored).
@@ -818,23 +893,35 @@ def face_paint(body, eyes):
     lips = smooth_field(lips, E, 3)
     brow = np.zeros(len(V))
     lash = np.zeros(len(V))
+    shadow = np.zeros(len(V))
+    blush = np.zeros(len(V))
     for e in eyes:
         Ve = mesh_coords(e)
         c = Ve.mean(0)
         r = np.linalg.norm(Ve - c, axis=1).max()
         dy = (V[:, 1] - c[1]) * np.sign(c[1])          # outward from the nose
         zc = c[2] + 0.0185 + 0.005 * (1 - np.clip(((dy - 0.004) / 0.022) ** 2, 0, 1))
-        hw = 0.003 - 0.0015 * np.clip((dy + 0.012) / 0.04, 0, 1)          # half the brow's full height, to the tail
+        hw = 0.0036 - 0.0017 * np.clip((dy + 0.012) / 0.04, 0, 1)         # half the brow's full height, to the tail
         band = smoothstep(hw + 0.0025, hw, np.abs(V[:, 2] - zc)) * smoothstep(-0.018, -0.012, dy) \
             * smoothstep(0.03, 0.024, dy) * smoothstep(c[0] - 0.02, c[0] - 0.008, V[:, 0])
         brow = np.maximum(brow, band)
         p = V - c
-        rim = smoothstep(r + 0.0035, r + 0.0012, np.linalg.norm(p, axis=1)) \
-            * smoothstep(0.0155, 0.0125, np.abs(p[:, 1])) * (p[:, 0] > 0)
-        lash = np.maximum(lash, rim * np.where(p[:, 2] > 0, 1.0, 0.4))
+        # stage makeup (2 December), so that the features read at the distance she is seen from: the lash line drawn as
+        # liner, thicker and carried 5 mm past the outer corner, a shadow over the lid up toward the brow, and a blush
+        # on the cheek below and outside the eye
+        reach = np.where(dy > 0, 0.0205, 0.0155)
+        rim = smoothstep(r + 0.0048, r + 0.0012, np.linalg.norm(p, axis=1)) \
+            * smoothstep(reach, reach - 0.003, np.abs(p[:, 1])) * (p[:, 0] > 0)
+        lash = np.maximum(lash, rim * np.where(p[:, 2] > 0, 1.0, 0.45))
+        lid = smoothstep(r + 0.017, r + 0.005, np.linalg.norm(p, axis=1)) * smoothstep(0.001, 0.005, p[:, 2]) \
+            * smoothstep(0.024, 0.017, np.abs(p[:, 1])) * (p[:, 0] > 0)
+        shadow = np.maximum(shadow, lid)
+        cheek = c + np.array([-0.004, np.sign(c[1]) * 0.020, -0.031])
+        blush = np.maximum(blush, np.exp(-((V - cheek) ** 2).sum(1) / (2 * 0.016 ** 2)) * (V[:, 0] > c[0] - 0.03))
     brow = smooth_field(brow, E, 2)
     lash = smooth_field(lash, E, 1)
-    for nm, val in (('lips', lips), ('brow', brow), ('lash', lash)):
+    shadow = smooth_field(shadow, E, 2)
+    for nm, val in (('lips', lips), ('brow', brow), ('lash', lash), ('shadow', shadow), ('blush', blush)):
         a = body.data.attributes.get(nm) or body.data.attributes.new(nm, 'FLOAT', 'POINT')
         a.data.foreach_set('value', np.clip(val, 0, 1).astype(np.float32))
 
@@ -890,7 +977,9 @@ def build_hair(body, names):
             if hops[w_] > hops[v_] + 1:
                 hops[w_] = hops[v_] + 1
                 q.append(w_)
-    off = 0.0015 + 0.0045 * smoothstep(0, 7, hops)
+    # the cap is the hair's dark ground, close on the scalp; the strands over it carry the hair's body. A cap raised
+    # to 12 mm for volume stood at the hairline as a rolled rim and read as a helmet (2 December)
+    off = 0.0010 + 0.0035 * smoothstep(0, 9, hops)
     verts = (V[used] + off[:, None] * N[used]).tolist()
     edge = smoothstep(0, 6, hops)
     hm = bpy.data.meshes.new('hair_cap')
@@ -903,7 +992,7 @@ def build_hair(body, names):
     sm = cap.modifiers.new('smooth', 'SMOOTH')
     sm.factor, sm.iterations = 0.6, 6
     so = cap.modifiers.new('thick', 'SOLIDIFY')
-    so.thickness, so.offset = 0.004, 1.0
+    so.thickness, so.offset = 0.0015, 1.0
     sub = cap.modifiers.new('sub', 'SUBSURF')
     sub.levels = sub.render_levels = 1
     # bun: behind the crown
@@ -912,7 +1001,7 @@ def build_hair(body, names):
                                          location=(back - 0.016, 0.0, 1.592))
     bun = bpy.context.active_object
     bun.name = 'hair_bun'
-    bun.scale = (0.034, 0.048, 0.046)
+    bun.scale = (0.044, 0.060, 0.057)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     bpy.ops.object.shade_smooth()
     # comb lines: azimuth about the axis from the cranium's centre to the bun (meridians converge on the bun)
@@ -929,15 +1018,33 @@ def build_hair(body, names):
     at.data.foreach_set('value', phi.astype(np.float32))
     ae = hm.attributes.new('hair_edge', 'FLOAT', 'POINT')
     ae.data.foreach_set('value', edge.astype(np.float32))
+    # a narrow band of the gown's gold round the bun's base, joined into the bun's mesh as its second material
+    import bmesh
+    from mathutils import Vector
+    n_hair = len(bun.data.polygons)
+    bpy.ops.mesh.primitive_torus_add(major_segments=64, minor_segments=12, major_radius=0.052, minor_radius=0.0042,
+                                     location=tuple(-0.020 * ax_),        # in the bun's own frame, whose origin is its centre
+                                     rotation=tuple(Vector((0.0, 0.0, 1.0)).rotation_difference(Vector(ax_)).to_euler()))
+    band = bpy.context.active_object
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    bm = bmesh.new()
+    bm.from_mesh(bun.data)
+    bm.from_mesh(band.data)
+    bm.to_mesh(bun.data)
+    bm.free()
+    bpy.data.objects.remove(band)
+    for poly in bun.data.polygons:
+        poly.use_smooth = True
+        poly.material_index = 1 if poly.index >= n_hair else 0
     for o in (cap, bun):
         g = o.vertex_groups.new(name='head')
         g.add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')
     strands = build_strands(C, faces, edge, bc, np.array(bun.scale) if tuple(bun.scale) != (1, 1, 1)
-                            else np.array((0.034, 0.048, 0.046)), ax_)
+                            else np.array((0.044, 0.060, 0.057)), ax_)
     return cap, bun, strands
 
 
-def build_strands(Vc, Fc, edge, bc, brad, bun_axis, n_strands=16000, n_rings=2600, npts=10, seed=7):
+def build_strands(Vc, Fc, edge, bc, brad, bun_axis, n_strands=60000, n_rings=8000, npts=10, seed=7):
     """Hair as curves: strands rooted over the cap, combed along the scalp to the bun (each step moves toward the
     bun in the scalp's tangent plane and is snapped back onto the cap at its own height), plus strands wound round
     the bun. Rooting thins toward the hairline. Returns a hair-curves object, or None if this Blender lacks the API."""
@@ -956,7 +1063,7 @@ def build_strands(Vc, Fc, edge, bc, brad, bun_axis, n_strands=16000, n_rings=260
     flip = u.sum(1) > 1
     u[flip] = 1 - u[flip]
     roots = A[idx] + u[:, :1] * (B[idx] - A[idx]) + u[:, 1:] * (Cc[idx] - A[idx])
-    lift = 0.0006 + 0.0032 * rng.random(n_strands) ** 1.5
+    lift = 0.0005 + 0.0060 * rng.random(n_strands) ** 1.5      # up to 6.5 mm off the cap: the hair's body is its strands
     bias = rng.normal(0.0, 0.10, n_strands)
     rb = float(np.mean(brad))
     bcv = Vector(bc)
@@ -1041,8 +1148,10 @@ def srgb(*c):
 SKIN_RAMP = ((0.43, 0.26, 0.175), (0.49, 0.27, 0.19))     # the skin's sRGB colour range (blotch noise between them)
 
 
-def body_material():
-    """Skin (subsurface), the leotard and the slippers as zones of one material, mixed by vertex fields."""
+def body_material(skin_image=None, skin_gain=None):
+    """Skin (subsurface), the leotard and the slippers as zones of one material, mixed by vertex fields. `skin_image`
+    is a skin texture on the mesh's UV map, in place of the noise between the two skin colours, and `skin_gain` a
+    linear gain per channel on it, which sets the skin's tone and keeps the texture's detail."""
     m, nt, out = node_mat('dancer_body')
     L = nt.links
     tex = nt.nodes.new('ShaderNodeTexCoord')
@@ -1063,18 +1172,42 @@ def body_material():
     a_brow = nt.nodes.new('ShaderNodeAttribute')
     a_brow.attribute_name = 'brow'
     mlip = nt.nodes.new('ShaderNodeMixRGB')
-    mlip.inputs['Color2'].default_value = srgb(0.36, 0.14, 0.13)
+    mlip.inputs['Color2'].default_value = srgb(0.44, 0.10, 0.14)         # a deeper lip, toward the gown's wine
     flip = nt.nodes.new('ShaderNodeMath')
     flip.operation = 'MULTIPLY'
-    flip.inputs[1].default_value = 0.85
+    flip.inputs[1].default_value = 0.95
     L.new(a_lip.outputs['Fac'], flip.inputs[0])
     L.new(flip.outputs['Value'], mlip.inputs['Fac'])
-    L.new(ramp.outputs['Color'], mlip.inputs['Color1'])
+    made_up = ramp.outputs['Color']                  # the skin's colour under a blush and the lid's shadow
+    if skin_image:
+        img = nt.nodes.new('ShaderNodeTexImage')
+        img.image = bpy.data.images.load(str(skin_image), check_existing=True)
+        made_up = img.outputs['Color']
+        if skin_gain is not None:
+            tone = nt.nodes.new('ShaderNodeMixRGB')
+            tone.blend_type = 'MULTIPLY'
+            tone.inputs['Fac'].default_value = 1.0
+            tone.inputs['Color2'].default_value = (*[float(g) for g in skin_gain], 1.0)
+            L.new(made_up, tone.inputs['Color1'])
+            made_up = tone.outputs['Color']
+    for field, colour, strength in (('blush', (0.60, 0.22, 0.22), 0.30), ('shadow', (0.28, 0.11, 0.12), 0.5)):
+        a_ = nt.nodes.new('ShaderNodeAttribute')
+        a_.attribute_name = field
+        mx_ = nt.nodes.new('ShaderNodeMixRGB')
+        mx_.inputs['Color2'].default_value = srgb(*colour)
+        f_ = nt.nodes.new('ShaderNodeMath')
+        f_.operation = 'MULTIPLY'
+        f_.inputs[1].default_value = strength
+        L.new(a_.outputs['Fac'], f_.inputs[0])
+        L.new(f_.outputs['Value'], mx_.inputs['Fac'])
+        L.new(made_up, mx_.inputs['Color1'])
+        made_up = mx_.outputs['Color']
+    L.new(made_up, mlip.inputs['Color1'])
     mbrow = nt.nodes.new('ShaderNodeMixRGB')
     mbrow.inputs['Color2'].default_value = srgb(0.07, 0.045, 0.035)
     fbrow = nt.nodes.new('ShaderNodeMath')
     fbrow.operation = 'MULTIPLY'
-    fbrow.inputs[1].default_value = 0.85
+    fbrow.inputs[1].default_value = 0.95
     L.new(a_brow.outputs['Fac'], fbrow.inputs[0])
     L.new(fbrow.outputs['Value'], mbrow.inputs['Fac'])
     L.new(mlip.outputs['Color'], mbrow.inputs['Color1'])
@@ -1084,11 +1217,26 @@ def body_material():
     mlash.inputs['Color2'].default_value = srgb(0.025, 0.018, 0.014)
     flash = nt.nodes.new('ShaderNodeMath')
     flash.operation = 'MULTIPLY'
-    flash.inputs[1].default_value = 0.9
+    flash.inputs[1].default_value = 1.0
     L.new(a_lash.outputs['Fac'], flash.inputs[0])
     L.new(flash.outputs['Value'], mlash.inputs['Fac'])
     L.new(mbrow.outputs['Color'], mlash.inputs['Color1'])
-    L.new(mlash.outputs['Color'], skin.inputs['Base Color'])
+    # under strand hair the scalp takes the hair's colour, so that no skin shows between the strands ('hair_under');
+    # nails and lips are glossier than skin ('gloss'). Both fields are absent on a mesh without them and read as 0.
+    a_under = nt.nodes.new('ShaderNodeAttribute')
+    a_under.attribute_name = 'hair_under'
+    munder = nt.nodes.new('ShaderNodeMixRGB')
+    munder.inputs['Color2'].default_value = srgb(0.045, 0.030, 0.024)
+    L.new(a_under.outputs['Fac'], munder.inputs['Fac'])
+    L.new(mlash.outputs['Color'], munder.inputs['Color1'])
+    L.new(munder.outputs['Color'], skin.inputs['Base Color'])
+    a_gloss = nt.nodes.new('ShaderNodeAttribute')
+    a_gloss.attribute_name = 'gloss'
+    rough = nt.nodes.new('ShaderNodeMapRange')
+    rough.inputs['To Min'].default_value = 0.6
+    rough.inputs['To Max'].default_value = 0.28
+    L.new(a_gloss.outputs['Fac'], rough.inputs['Value'])
+    L.new(rough.outputs['Result'], skin.inputs['Roughness'])
     pores = nt.nodes.new('ShaderNodeTexNoise')
     pores.inputs['Scale'].default_value = 900.0
     L.new(tex.outputs['Object'], pores.inputs['Vector'])
@@ -1162,8 +1310,10 @@ def hair_material(comb=False):
         wave.inputs['Detail'].default_value = 4.0
         L.new(tex.outputs['Object'], wave.inputs['Vector'])
         wave_out = wave.outputs['Fac']
-    p = principled(nt, **{'Base Color': srgb(0.05, 0.032, 0.026), 'Roughness': 0.5, 'Specular IOR Level': 0.3,
-                          'Sheen Weight': 0.5, 'Sheen Tint': srgb(0.45, 0.32, 0.24)})
+    # dark hair keeps its darkness under a strong key: with sheen 0.5 and specular 0.3 the cap turned silver-grey in
+    # the path tracer's side light and read as a metal cap (2 December)
+    p = principled(nt, **{'Base Color': srgb(0.05, 0.032, 0.026), 'Roughness': 0.55, 'Specular IOR Level': 0.16,
+                          'Sheen Weight': 0.12, 'Sheen Tint': srgb(0.45, 0.32, 0.24)})
     b = nt.nodes.new('ShaderNodeBump')
     b.inputs['Strength'].default_value = 0.08 if comb else 0.35
     b.inputs['Distance'].default_value = 0.0004
@@ -1204,15 +1354,17 @@ def eye_material():
     r = nt.nodes.new('ShaderNodeValToRGB')
     el = r.color_ramp.elements
     el[0].position, el[0].color = 0.0, (0.004, 0.003, 0.003, 1)
-    el[1].position, el[1].color = 0.17, srgb(0.20, 0.11, 0.06)
-    e = el.new(0.43)
-    e.color = srgb(0.30, 0.17, 0.09)
-    e = el.new(0.445)                   # the limbal ring, the iris's dark edge
-    e.color = srgb(0.09, 0.055, 0.035)
-    e = el.new(0.47)                    # the white, softer than until 6 November (0.86, 0.83, 0.80), which glared
-    e.color = srgb(0.80, 0.76, 0.72)
+    # the iris is 29 degrees in half-angle, an eye's own 11.8 mm across, and a deep brown (2 December): at 26 degrees
+    # and amber it left white round a small pale disc, which read as a blank stare at her distance
+    el[1].position, el[1].color = 0.17, srgb(0.13, 0.07, 0.04)
+    e = el.new(0.485)
+    e.color = srgb(0.22, 0.12, 0.065)
+    e = el.new(0.50)                    # the limbal ring, the iris's dark edge
+    e.color = srgb(0.06, 0.04, 0.03)
+    e = el.new(0.525)                   # the white, softer than until 6 November (0.86, 0.83, 0.80), which glared
+    e.color = srgb(0.74, 0.70, 0.67)
     e = el.new(1.0)
-    e.color = srgb(0.72, 0.66, 0.62)
+    e.color = srgb(0.62, 0.56, 0.53)
     L.new(mp.outputs['Result'], r.inputs['Fac'])
     p = principled(nt, **{'Roughness': 0.05, 'Coat Weight': 1.0, 'Coat Roughness': 0.02, 'Specular IOR Level': 0.6})
     L.new(r.outputs['Color'], p.inputs['Base Color'])
@@ -1221,12 +1373,67 @@ def eye_material():
 
 
 # ----------------------------------------------------------------------------------------------- build entry
+def bind_dancer(body, followers, rig, names, leo):
+    """Skin the rest-posed body, and the meshes that ride on it, to the render armature: a linear armature with a
+    dual-quaternion share between the hips and the waist's top (volume at shoulders and hips), the leotard's thickness,
+    and a corrective smooth over the joints."""
+    # skinning: dual-quaternion armature (volume at shoulders and hips) and corrective smooth
+    Vr = mesh_coords(body)
+    dq = body.vertex_groups.new(name='dq_mix')
+    wdq = np.round(smoothstep(0.50, 0.66, Vr[:, 2]) * (1 - smoothstep(1.02, 1.14, Vr[:, 2])), 2)
+    for val in np.unique(wdq):
+        if val > 0:
+            dq.add(np.nonzero(wdq == val)[0].tolist(), float(val), 'REPLACE')
+    leo_vg = body.vertex_groups.new(name='leotard_vg')
+    lv = np.round(leo, 2)
+    for val in np.unique(lv):
+        if val > 0:
+            leo_vg.add(np.nonzero(lv == val)[0].tolist(), float(val), 'REPLACE')
+    disp = body.modifiers.new('leotard_thickness', 'DISPLACE')
+    disp.direction = 'NORMAL'
+    disp.strength = 0.0018
+    disp.mid_level = 0.0
+    disp.vertex_group = 'leotard_vg'
+    for o in [body] + followers:
+        m = o.modifiers.new('skin', 'ARMATURE')
+        m.object = rig
+        m.use_deform_preserve_volume = False
+        o.parent = rig
+        if o is not body:   # keep a follower's own modifiers after the armature
+            while o.modifiers[0].name != 'skin':
+                bpy.ops.object.select_all(action='DESELECT')
+                set_active(o)
+                bpy.ops.object.modifier_move_to_index(modifier='skin', index=0)
+    m2 = body.modifiers.new('skin_dq', 'ARMATURE')
+    m2.object = rig
+    m2.use_deform_preserve_volume = True
+    m2.use_multi_modifier = True
+    m2.vertex_group = 'dq_mix'
+    cs = body.modifiers.new('corrective', 'CORRECTIVE_SMOOTH')
+    cs.smooth_type = 'LENGTH_WEIGHTED'
+    cs.iterations = 8
+    cs.factor = 0.5
+    cs.rest_source = 'ORCO'
+    cs.use_pin_boundary = False
+    # joints-only mask for the corrective smooth: everything but the head, hands and feet
+    W = weights_matrix(body, names)
+    col = {n: j for j, n in enumerate(names)}
+    keep = W[:, col['head']] + sum(W[:, col[f'{s}_{p}']] for s in 'LR' for p in ('hand', 'toes'))
+    g = body.vertex_groups.new(name='corrective_mask')
+    vals = np.round(np.clip(1.0 - keep, 0, 1), 2)
+    for val in np.unique(vals):
+        if val > 0:
+            g.add(np.nonzero(vals == val)[0].tolist(), float(val), 'REPLACE')
+    cs.vertex_group = 'corrective_mask'
+
+
 def build(args):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     spec = body_spec()
     names = [s['name'] for s in spec['segments']]
     report_dir = Path(args.report_dir)
     body, eyes = import_body()
+    shape_hands(body)
     lm, notes = measure_landmarks(body)
     check = landmark_report(lm, notes, spec, report_dir)
     mh, mt = mesh_skeleton(lm, spec)
@@ -1271,60 +1478,18 @@ def build(args):
     cap, bun, strands = build_hair(body, names)
     for e in eyes:
         eye_iris_attribute(e)
-    # skinning: dual-quaternion armature (volume at shoulders and hips) and corrective smooth
-    Vr = mesh_coords(body)
-    dq = body.vertex_groups.new(name='dq_mix')
-    wdq = np.round(smoothstep(0.50, 0.66, Vr[:, 2]) * (1 - smoothstep(1.02, 1.14, Vr[:, 2])), 2)
-    for val in np.unique(wdq):
-        if val > 0:
-            dq.add(np.nonzero(wdq == val)[0].tolist(), float(val), 'REPLACE')
-    leo_vg = body.vertex_groups.new(name='leotard_vg')
-    lv = np.round(leo, 2)
-    for val in np.unique(lv):
-        if val > 0:
-            leo_vg.add(np.nonzero(lv == val)[0].tolist(), float(val), 'REPLACE')
-    disp = body.modifiers.new('leotard_thickness', 'DISPLACE')
-    disp.direction = 'NORMAL'
-    disp.strength = 0.0018
-    disp.mid_level = 0.0
-    disp.vertex_group = 'leotard_vg'
-    for o in [body] + eyes + [cap, bun]:
-        m = o.modifiers.new('skin', 'ARMATURE')
-        m.object = rig
-        m.use_deform_preserve_volume = False
-        o.parent = rig
-        if o is cap:   # keep the hair's own modifiers after the armature
-            while o.modifiers[0].name != 'skin':
-                bpy.ops.object.select_all(action='DESELECT')
-                set_active(o)
-                bpy.ops.object.modifier_move_to_index(modifier='skin', index=0)
-    m2 = body.modifiers.new('skin_dq', 'ARMATURE')
-    m2.object = rig
-    m2.use_deform_preserve_volume = True
-    m2.use_multi_modifier = True
-    m2.vertex_group = 'dq_mix'
-    cs = body.modifiers.new('corrective', 'CORRECTIVE_SMOOTH')
-    cs.smooth_type = 'LENGTH_WEIGHTED'
-    cs.iterations = 8
-    cs.factor = 0.5
-    cs.rest_source = 'ORCO'
-    cs.use_pin_boundary = False
-    # joints-only mask for the corrective smooth: everything but the head, hands and feet
-    W = weights_matrix(body, names)
-    col = {n: j for j, n in enumerate(names)}
-    keep = W[:, col['head']] + sum(W[:, col[f'{s}_{p}']] for s in 'LR' for p in ('hand', 'toes'))
-    g = body.vertex_groups.new(name='corrective_mask')
-    vals = np.round(np.clip(1.0 - keep, 0, 1), 2)
-    for val in np.unique(vals):
-        if val > 0:
-            g.add(np.nonzero(vals == val)[0].tolist(), float(val), 'REPLACE')
-    cs.vertex_group = 'corrective_mask'
+    bind_dancer(body, eyes + [cap, bun], rig, names, leo)
     for p in body.data.polygons:
         p.use_smooth = True
     body.data.materials.clear()
     body.data.materials.append(body_material())
     cap.data.materials.append(hair_material(comb=True))
     bun.data.materials.append(hair_material())
+    gm, gnt, gout = node_mat('hair_band')
+    gp = principled(gnt, **{'Base Color': srgb(0.70, 0.52, 0.25), 'Roughness': 0.3, 'Specular IOR Level': 0.6,
+                            'Anisotropic': 0.3})
+    gnt.links.new(gp.outputs['BSDF'], gout.inputs['Surface'])
+    bun.data.materials.append(gm)
     if strands is not None:   # rigid with the head: bone-parented, at rest where it was built
         sm_, snt, sout = node_mat('hair_strands')
         sp = principled(snt, **{'Base Color': srgb(0.032, 0.021, 0.016), 'Roughness': 0.55,
@@ -1931,7 +2096,7 @@ def follow_camera(com, t, az_deg=30.0, dist=5.5, height=1.1, aim_dz=0.06, sigma_
     sc.collection.objects.link(tgt)
     dt = t[1] - t[0] if len(t) > 1 else 1 / RENDER_FPS
     sm = gauss_smooth(com[:, :2], dt, sigma_s)
-    zs = gauss_smooth(com[:, 2], dt, 0.35)
+    zs = gauss_smooth(com[:, 2], dt, min(0.35, sigma_s))
     zref = float(np.median(com[:, 2]))
     az = math.radians(az_deg)
     dists = (fit_distance(seg_pos, zs, aim_dz, dist, dt, names) if seg_pos is not None
@@ -2009,6 +2174,82 @@ def set_leggings(body, names, rgb):
         if n.type == 'BSDF_PRINCIPLED' and all(abs(u - v) < 1e-3 for u, v in zip(n.inputs['Base Color'].default_value, pink)):
             n.inputs['Base Color'].default_value = srgb(*rgb)
     log('leggings: %d vertices join the leotard zone' % int(((zone > 0.5) & (leo < 0.5)).sum()))
+
+
+def slipper_shell(body, rgb, trim=(0.70, 0.52, 0.25)):
+    """Slippers as shells over the feet (with --leggings, 2 December): the slipper zone of the body's surface, which
+    only coloured the bare foot and left every toe showing, becomes a soft shoe: a surface cut from the body's mesh
+    over that zone and skinned as the foot is, smoothed until the gaps between the toes are spanned (never inside the
+    skin, at most 12 mm out) and lifted 2.5 mm, in matte satin of the given colour with its top edge bound 4 mm deep in
+    the trim's satin."""
+    import bmesh
+    V = mesh_coords(body)
+    zone = np.empty(len(V))
+    body.data.attributes['slipper'].data.foreach_get('value', zone)
+    shell = body.copy()
+    shell.data = body.data.copy()
+    shell.name = shell.data.name = 'slippers'
+    bpy.context.scene.collection.objects.link(shell)
+    bm = bmesh.new()
+    bm.from_mesh(shell.data)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.where(zone < 0.02)[0]], context='VERTS')
+    bm.verts.ensure_lookup_table()
+    boundary = np.array([v.is_boundary for v in bm.verts])
+    bm.to_mesh(shell.data)
+    bm.free()
+    shell.data.update()
+    V = mesh_coords(shell)
+    E = mesh_edges(shell)
+    N = np.empty(len(V) * 3)
+    shell.data.vertices.foreach_get('normal', N)
+    N = N.reshape(-1, 3)
+    S = V.copy()
+    for _ in range(80):
+        S = smooth_field(smooth_field(S, E, 1, mask=~boundary, lam=0.5), E, 1, mask=~boundary, lam=-0.53)
+    dn = np.clip(((S - V) * N).sum(1), 0.0, 0.012)
+    for _ in range(200):
+        X = V + N * dn[:, None]
+        rise = ((smooth_field(X, E, 1, mask=~boundary) - X) * N).sum(1)
+        dn = np.minimum(dn + np.maximum(rise, 0.0), 0.012)
+    shell.data.vertices.foreach_set('co', (V + smooth_field(N * (dn + 0.0025)[:, None], E, 8)).ravel())
+    shell.data.update()
+    with bpy.context.temp_override(object=shell, active_object=shell, selected_objects=[shell],
+                                   selected_editable_objects=[shell]):
+        bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    for m in list(shell.modifiers):
+        if m.type == 'DISPLACE':
+            shell.modifiers.remove(m)
+    sm = shell.modifiers.new('smooth', 'SUBSURF')
+    sm.levels = sm.render_levels = 1
+    mat, nt, out = node_mat('slippers')
+    edge = nt.nodes.new('ShaderNodeAttribute')
+    edge.attribute_name = 'slipper'
+    cut = nt.nodes.new('ShaderNodeMath')
+    cut.operation = 'GREATER_THAN'
+    cut.inputs[1].default_value = 0.5
+    bind = nt.nodes.new('ShaderNodeMath')
+    bind.operation = 'LESS_THAN'
+    bind.inputs[1].default_value = 0.72
+    nt.links.new(edge.outputs['Fac'], cut.inputs[0])
+    nt.links.new(edge.outputs['Fac'], bind.inputs[0])
+    shoe = principled(nt, **{'Base Color': srgb(*rgb), 'Roughness': 0.55, 'Sheen Weight': 0.2, 'Specular IOR Level': 0.25})
+    satin = principled(nt, **{'Base Color': srgb(*trim), 'Roughness': 0.35, 'Specular IOR Level': 0.5, 'Anisotropic': 0.3})
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(bind.outputs['Value'], mix.inputs['Fac'])
+    nt.links.new(shoe.outputs['BSDF'], mix.inputs[1])
+    nt.links.new(satin.outputs['BSDF'], mix.inputs[2])
+    for b in (shoe, satin):
+        nt.links.new(cut.outputs['Value'], b.inputs['Alpha'])
+    nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
+    mat.blend_method = 'CLIP'
+    mat.alpha_threshold = 0.5
+    mat.shadow_method = 'CLIP'
+    mat.use_backface_culling = False
+    shell.data.materials.clear()
+    shell.data.materials.append(mat)
+    log('slippers: %d vertices' % len(V))
+    return shell
 
 
 def set_yoke(body, rgba):
@@ -2628,13 +2869,21 @@ def render(args):
     t, pos, quat, com = sample_motion(mot, RENDER_FPS)
     rig = bpy.data.objects['dancer_rig']
     key_armature(rig, names, pos, quat)
+    # a palette's own bodice and yoke colours take the place of --bodice's and --yoke's, so that one file holds the
+    # gown's colours; --yoke keeps its strength
+    if PALETTE_NOTES.get('_bodice'):
+        args.bodice = ','.join(str(v) for v in PALETTE_NOTES['_bodice'])
+    if PALETTE_NOTES.get('_yoke') and args.yoke:
+        args.yoke = ','.join(str(v) for v in PALETTE_NOTES['_yoke']) + ',' + args.yoke.split(',')[3]
     if args.bodice:
         set_bodice(bpy.data.objects['dancer_body'], [float(v) for v in args.bodice.split(',')], args.bodice_look)
     if args.leggings:
         # the palette's own leggings colour, or the bodice's: under sheer skirts leggings as light as the bodice turned
         # the whole gown one shade, where bare legs had shown darker through the layers (2 December)
-        set_leggings(bpy.data.objects['dancer_body'], names, PALETTE_NOTES.get('_leggings') or (
-            [float(v) for v in args.bodice.split(',')] if args.bodice else [0.17, 0.016, 0.042]))
+        under = PALETTE_NOTES.get('_leggings') or ([float(v) for v in args.bodice.split(',')] if args.bodice
+                                                    else [0.17, 0.016, 0.042])
+        set_leggings(bpy.data.objects['dancer_body'], names, under)
+        slipper_shell(bpy.data.objects['dancer_body'], under, [float(v) for v in args.trim.split(',')])
     if args.yoke:
         rgba = [float(v) for v in args.yoke.split(',')]
         if len(rgba) != 4:
@@ -2658,7 +2907,13 @@ def render(args):
     centre = 0.5 * (path.min(0) + path.max(0))
     radius = 7.5 + 0.5 * float(np.linalg.norm(path.max(0) - path.min(0)))
     _f, _c, _l, light_rig = build_stage(az, tuple(centre), radius, args.light)
-    _cam, _sm, dists = follow_camera(com, t, az_deg=az, dist=dist, rig=light_rig, aim_dz=args.cam_aim,
+    # --cam-follow names a segment for the camera to follow in place of the centre of mass (the head for a portrait, a
+    # hand for a close view of it); the camera then stands level with it
+    focus = pos[:, names.index(args.cam_follow)] if args.cam_follow else com
+    if args.cam_follow:
+        args.cam_height = float(np.median(focus[:, 2])) + 0.06 - args.cam_aim
+    _cam, _sm, dists = follow_camera(focus, t, az_deg=az, dist=dist, height=args.cam_height, rig=light_rig, aim_dz=args.cam_aim,
+                                     sigma_s=0.04 if args.cam_follow else 0.8,          # a followed segment is held in frame
                                      fstop=args.cam_fstop, seg_pos=None if args.cam_dist else pos, names=names)
     log('camera bearing %.1f deg, distance %.1f-%.1f m; cyclorama centre (%.2f, %.2f), radius %.1f m'
         % (az, dists.min(), dists.max(), centre[0], centre[1], radius))
@@ -2719,6 +2974,8 @@ def main():
     ap.add_argument('--cam-az', type=float, default=None)
     ap.add_argument('--cam-dist', type=float, default=None)
     ap.add_argument('--cam-aim', type=float, default=0.06)
+    ap.add_argument('--cam-height', type=float, default=1.1)
+    ap.add_argument('--cam-follow', default='')
     ap.add_argument('--light', default='soft', choices=LIGHT_RIGS)
     ap.add_argument('--cam-fstop', type=float, default=2.8)
     ap.add_argument('--save-scene', default='')
