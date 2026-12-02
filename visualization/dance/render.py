@@ -2050,6 +2050,7 @@ def set_yoke(body, rgba):
 BODICE_STYLES = ('structured', 'ruched', 'pleated', 'soft')
 BODICE_NECKLINES = ('sweetheart', 'vee', 'straight')
 BODICE_BOTTOM = 1.0                    # m, rest height of the lower edge: under the sash, 2 cm below the natural waist
+WAIST_SEAM = 1.014                     # m, rest height of the bodice's lower edge at a waist seam: the tiers hang from 1.020
 BUST_APEX = (0.158, 0.076, 1.183)      # forward, to the side and up (m): the rest mesh's bust apex (measured 3 November)
 
 
@@ -2069,9 +2070,15 @@ def neckline_z(x, ay, kind):
 
 
 def bodice_shell(body, names, style='structured', neckline='sweetheart', rgb=(0.93, 0.90, 0.84),
-                 trim=(0.70, 0.52, 0.25)):
+                 trim=(0.70, 0.52, 0.25), waist_seam=False):
     """Build the bodice shell from the body (rest mesh, skinned by the body's own armature modifiers) and clear the
-    body's leotard zone above its neckline, so that the skin or the sheer yoke shows there."""
+    body's leotard zone above its neckline, so that the skin or the sheer yoke shows there.
+
+    waist_seam ends the bodice at the seam where the skirt's tiers are sewn to it (--waist-band seam): its material
+    cuts the lower edge at WAIST_SEAM, 6 mm below the line the tiers hang from, and pipes it 7.5 mm deep in the trim's
+    satin, and over its last 2.2 cm the shell turns out by 9 mm, since the three tiers' gathered tops stand 4 to 10 mm
+    off the waist: the piped edge lies over them and the tiers come out from under it. A band drawn there as a ring of
+    its own, 4 cm tall and 1.3 cm out with both edges piped, read as a heavy belt (2 December)."""
     import bmesh
     if style not in BODICE_STYLES or neckline not in BODICE_NECKLINES:
         raise SystemExit(f'bodice shell: style in {BODICE_STYLES}, neckline in {BODICE_NECKLINES}')
@@ -2123,6 +2130,8 @@ def bodice_shell(body, names, style='structured', neckline='sweetheart', rgb=(0.
     D = smooth_field(N * (dn + 0.003)[:, None], E, 8)
     if style == 'soft':
         D = D + N * soft_gathers(rest, neckline)[:, None]
+    if waist_seam:
+        D = D + N * (0.009 * (1.0 - smoothstep(WAIST_SEAM + 0.004, WAIST_SEAM + 0.022, rest[:, 2])))[:, None]
     shell.data.vertices.foreach_set('co', (V + D).ravel())
     shell.data.update()
     # the copy brings the body's custom split normals, which shade the shell as the body itself, its abdominal muscles
@@ -2142,7 +2151,7 @@ def bodice_shell(body, names, style='structured', neckline='sweetheart', rgb=(0.
     sm = shell.modifiers.new('smooth', 'SUBSURF')
     sm.levels = sm.render_levels = 1
     shell.data.materials.clear()
-    shell.data.materials.append(bodice_material(style, rgb, trim))
+    shell.data.materials.append(bodice_material(style, rgb, trim, waist_seam))
     log('bodice shell: %s, %s neckline, %d vertices; lift %.1f-%.1f mm' % (
         style, neckline, len(V), 1e3 * np.linalg.norm(D, axis=1).min(), 1e3 * np.linalg.norm(D, axis=1).max()))
     return shell
@@ -2166,7 +2175,7 @@ def soft_gathers(rest, neckline):
     return 0.0045 * crest * np.clip(0.6 + 0.5 * n2, 0.15, 1.2) * side * fade
 
 
-def bodice_material(style, rgb, trim):
+def bodice_material(style, rgb, trim, waist_seam=False):
     """Matte silk in rgb with an 8 mm piped edge in satin of the trim colour along the neckline (from the shell's
     below_neck field), cut at the neckline by alpha clipping, and the style's surface as a bump from the rest
     position: princess seams (structured), gathers running down to the centre front (ruched), or pleats radiating from
@@ -2245,6 +2254,9 @@ def bodice_material(style, rgb, trim):
         button = op('MULTIPLY', back, op('LESS_THAN', r2, 0.0035 ** 2))
         edge = op('MULTIPLY', back, op('LESS_THAN', op('ABSOLUTE', op('SUBTRACT', AY, 0.007)), 0.0006))
         piping = op('MAXIMUM', piping, op('MAXIMUM', button, edge))
+    if waist_seam:                                 # the lower edge cut at the seam and piped as the neckline is
+        alpha = op('MULTIPLY', alpha, op('GREATER_THAN', Z, WAIST_SEAM))
+        piping = op('MAXIMUM', piping, op('LESS_THAN', Z, WAIST_SEAM + 0.0075))
     silk = principled(nt, **{'Base Color': srgb(*rgb), 'Roughness': 0.5, 'Sheen Weight': 0.4, 'Sheen Roughness': 0.5,
                              'Specular IOR Level': 0.3})
     satin = principled(nt, **{'Base Color': srgb(*trim), 'Roughness': 0.35, 'Specular IOR Level': 0.5,
@@ -2266,10 +2278,7 @@ def bodice_material(style, rgb, trim):
 
 BAND_SPAN = (1.00, 1.13)    # m, rest heights of an obi-style band's edges: 2 cm below the natural waist to 11 cm above
 BAND_LIFT = 0.020           # m off the smoothed torso, clear of the bodice shell and the skirts' gathered waistbands
-# obi: the stiff band above. seam: the band of a one-piece gown, 4 cm tall at the natural waist, into which the three
-# skirt tiers are gathered and which is sewn to the bodice's lower edge; the sash ties over it. It takes the colour
-# given (the bodice's silk), piped at both edges, without a cord, and stands 1.3 cm out, over the tiers' gathered tops.
-BANDS = {'obi': (BAND_SPAN, BAND_LIFT, True), 'seam': ((1.000, 1.040), 0.013, False)}
+BANDS = {'obi': (BAND_SPAN, BAND_LIFT, True)}     # span, lift, cord; the waist seam is the bodice's own lower edge
 
 
 # The plane of the top ring of sleeves sewn over the shoulder (garments.yoke_sleeves: a ring of radius 6 cm slanting
@@ -2429,7 +2438,7 @@ def yoke_material(rgba, trim):
     return m
 
 
-def waist_band(body, names, style='obi', rgb=(0.70, 0.52, 0.25), piping=None):
+def waist_band(body, names, style='obi', rgb=(0.70, 0.52, 0.25)):
     """A stiff waist band drawn over the gown at render time (6 November), for runs dressed without a sash: an
     obi-style band 13 cm tall from just below the natural waist up the midriff, skinned as the body is. Built as the
     bodice shell is, from the body's rest mesh, but smoothed further (a stiff band spans the navel, the abdomen's
@@ -2489,13 +2498,13 @@ def waist_band(body, names, style='obi', rgb=(0.70, 0.52, 0.25), piping=None):
     sm = band.modifiers.new('smooth', 'SUBSURF')
     sm.levels = sm.render_levels = 1
     band.data.materials.clear()
-    band.data.materials.append(band_material(rgb, BAND_SPAN, cord, piping))
+    band.data.materials.append(band_material(rgb, BAND_SPAN, cord))
     log('waist band: %s, %d vertices, %.2f-%.2f m; lift %.1f-%.1f mm' % (
         style, len(V), *BAND_SPAN, 1e3 * np.linalg.norm(D, axis=1).min(), 1e3 * np.linalg.norm(D, axis=1).max()))
     return band
 
 
-def band_material(rgb, BAND_SPAN=(1.00, 1.13), with_cord=True, piping=None):
+def band_material(rgb, BAND_SPAN=(1.00, 1.13), with_cord=True):
     """Satin in rgb with a fine woven texture, its edges cut by alpha clipping at BAND_SPAN and piped 6 mm deep in a
     darker shade, and a round cord 7 mm wide at mid-height in a lighter one."""
     m, nt, out = node_mat('waist_band')
@@ -2536,7 +2545,7 @@ def band_material(rgb, BAND_SPAN=(1.00, 1.13), with_cord=True, piping=None):
     shade = lambda f: tuple(min(1.0, c * f) for c in rgb)
     base = principled(nt, **{'Base Color': srgb(*rgb), 'Roughness': 0.32, 'Specular IOR Level': 0.5,
                              'Anisotropic': 0.4})
-    pipe = principled(nt, **{'Base Color': srgb(*(piping or shade(0.7))), 'Roughness': 0.3, 'Specular IOR Level': 0.5})
+    pipe = principled(nt, **{'Base Color': srgb(*shade(0.7)), 'Roughness': 0.3, 'Specular IOR Level': 0.5})
     rope = principled(nt, **{'Base Color': srgb(*shade(1.15)), 'Roughness': 0.4, 'Specular IOR Level': 0.45})
     for b in (base, pipe, rope):
         L(bump.outputs['Normal'], b.inputs['Normal'])
@@ -2578,14 +2587,15 @@ def render(args):
         style, neckline = (args.bodice_shell.split(',') + ['sweetheart'])[:2]
         rgb = [float(v) for v in args.bodice.split(',')] if args.bodice else [0.93, 0.90, 0.84]
         bodice_shell(bpy.data.objects['dancer_body'], names, style, neckline, rgb,
-                     [float(v) for v in args.trim.split(',')])
+                     [float(v) for v in args.trim.split(',')], args.waist_band == 'seam')
+    elif args.waist_band == 'seam':
+        raise SystemExit('--waist-band seam is the lower edge of a bodice shell: give --bodice-shell too')
     if args.yoke and args.yoke_form == 'shell':
         yoke_shell(bpy.data.objects['dancer_body'], names, rgba, [float(v) for v in args.trim.split(',')],
                    (args.bodice_shell.split(',') + ['sweetheart'])[1] if args.bodice_shell else None, args.yoke_cap)
-    if args.waist_band:
+    if args.waist_band and args.waist_band != 'seam':
         waist_band(bpy.data.objects['dancer_body'], names, args.waist_band,
-                   [float(v) for v in args.waist_band_rgb.split(',')],
-                   [float(v) for v in args.trim.split(',')] if args.waist_band == 'seam' else None)
+                   [float(v) for v in args.waist_band_rgb.split(',')])
     az, dist, path = camera_plan(com, t, quat[:, names.index('pelvis')], args.cam_az, args.cam_dist)
     centre = 0.5 * (path.min(0) + path.max(0))
     radius = 7.5 + 0.5 * float(np.linalg.norm(path.max(0) - path.min(0)))
