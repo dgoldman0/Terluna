@@ -108,3 +108,30 @@ def test_a_ringlet_hangs_as_the_rod_energy_says_on_earth():
         h.step()
     assert -float(h.x[0, -1, 2]) == pytest.approx(0.254, rel=0.05)
     assert h.stretch_error() < 0.01
+
+
+def test_tied_back_hair_keeps_its_path_and_hangs_from_the_tie():
+    """A strand whose first points are held (hair taken back to a tie) keeps them where they are held as the head
+    moves, keeps its length, and falls from its last held point."""
+    P, l0, held = 40, 0.01, 8
+    k1, k2 = straight(3, P)
+    root = np.array([[0.0, 0.02 * i, 0.0] for i in range(3)])
+    t0 = np.tile([[1.0, 0, 0]], (3, 1))
+    u0 = np.tile([[0.0, 0, 1]], (3, 1))
+    path = root[:, None, :] + (np.arange(held) * l0)[None, :, None] * np.array([1.0, 0.0, 0.0])   # held level
+    x0 = root[:, None, :] + (np.arange(P) * l0)[None, :, None] * np.array([1.0, 0.0, 0.0])
+    n = np.array([held, held, 0])                                                                   # the third is loose
+    h = Hair(root, t0, u0, k1, k2, l0, MOON, device='cpu', settings=Settings(**SMALL), x0=x0, hold_rest=path, hold_n=n)
+    shift = np.array([0.3, 0.0, 0.1], np.float32)
+    pos, quat = np.zeros((1, 3), np.float32), np.array([[1.0, 0, 0, 0]], np.float32)
+    worst = 0.0
+    for k in range(2400):
+        u = min(k / 900.0, 1.0)
+        h.set_pose(pos + shift * (u * u * (3 - 2 * u)), quat, 0)          # the head eases 30 cm aside and stops
+        h.step()
+        worst = max(worst, h.stretch_error())
+    x = h.x.numpy()
+    assert np.allclose(x[:2, :held], path[:2] + shift, atol=1e-5)
+    assert worst < 0.01, worst
+    assert (x[:2, -1, 2] < x[:2, held - 1, 2] - 0.05).all()         # the free part droops from the tie
+    assert x[2, held - 1, 2] < x[0, held - 1, 2] - 0.002             # where the loose strand has already drooped

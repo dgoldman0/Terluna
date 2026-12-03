@@ -40,6 +40,8 @@ STYLES = {
                  note='waves 7.5 cm long with a curvature of 45 per metre (a swing of about 6 mm to each side)'),
     'curly': dict(l0=0.0075, dt=1 / 2400, curl=75.0, torsion=25.0,
                   note='ringlets: a helix 12 mm in radius with a 25 mm pitch'),
+    'curls': dict(l0=0.010, dt=1 / 2400, curl=30.0, torsion=15.0, bulk='wavy',
+                  note='loose curls: a helix 27 mm in radius with an 84 mm pitch'),
 }
 ROOT_ANGLE = math.radians(55.0)      # the hair leaves the skin this far from its normal
 
@@ -84,6 +86,70 @@ def natural_shape(style, root, P, rng):
     return kappa * ramp * np.cos(th), kappa * ramp * np.sin(th)
 
 
+def half_up(S, root, normal, l0, P, rng, tie_dir=(-0.72, 0.0, 0.69), lift=0.008, spread=0.014):
+    """Hair worn half up: the strands rooted on the top and front of the head are taken back over the scalp to a tie
+    at the back of the crown and held there; the rest hang loose. Returns hold_rest (G, H, 3) and hold_n (G,) for
+    strands.Hair, every strand's starting points in the head's rest frame, and the tie's rest position.
+
+    A strand is taken back if its root lies in the upper cap of the scalp or on the front above the temples. Its path
+    marches from the root toward its own place in the tie (within `spread` of the tie point, `lift` to twice `lift` off
+    the scalp, so the gathered hair has some body) in steps of one segment, each put back at its height above the
+    scalp, which is read from the head's distance grid. From its last held point the strand starts straight out from
+    the head, as the loose hair does, and is combed down with it."""
+    from scipy.ndimage import map_coordinates
+    arr, o, h = S['sdf_head'].astype(float), S['sdf_head_origin'].astype(float), float(S['sdf_head_h'])
+
+    def field(p):
+        c = ((p - o) / h).T
+        d = map_coordinates(arr[0], c, order=1, mode='nearest')
+        g = np.stack([map_coordinates(arr[k], c, order=1, mode='nearest') for k in (1, 2, 3)], 1)
+        return d, unit(g)
+
+    def at_height(p, height):
+        for _ in range(3):
+            d, g = field(p)
+            p = p - (d - height)[:, None] * g
+        return p
+
+    centre = S['scalp_centre'].astype(float)
+    n = unit(root - centre)
+    tied = (n[:, 2] > 0.45) | ((n[:, 0] > 0.25) & (n[:, 2] > 0.10))
+    tie = at_height((centre + 0.11 * unit(np.array(tie_dir, float)))[None], lift)[0]
+    _, n_tie = field(tie[None])
+    G = len(root)
+    e1 = unit(np.cross(n_tie[0], [0.0, 1.0, 0.0]))
+    e2 = np.cross(n_tie[0], e1)
+    rr, th = spread * np.sqrt(rng.uniform(size=G)), rng.uniform(0, 2 * math.pi, G)
+    height = lift * (1.0 + rng.uniform(size=G))
+    target = at_height(tie + (rr * np.cos(th))[:, None] * e1 + (rr * np.sin(th))[:, None] * e2, height)
+    H = int(math.ceil(0.30 / l0))
+    hold = np.zeros((G, H, 3))
+    hold[:, 0] = root
+    hold_n = np.zeros(G, np.int64)
+    going = tied.copy()
+    p = root.copy()
+    for i in range(1, H):
+        idx = np.where(going)[0]
+        if not len(idx):
+            break
+        q = p[idx] + l0 * unit(target[idx] - p[idx])
+        for _ in range(2):                                     # onto its height, then back to one segment's length
+            q = at_height(q, np.minimum(height[idx], 0.5 * i * l0))
+            q = p[idx] + l0 * unit(q - p[idx])
+        hold[idx, i] = q
+        p[idx] = q
+        hold_n[idx] = i + 1
+        going[idx[np.linalg.norm(target[idx] - q, axis=1) < 1.5 * l0]] = False
+    hold_n[tied & (hold_n < 2)] = 2
+    out = unit(n_tie[0] + np.array([-0.2, 0.0, 0.1]))
+    x = root[:, None, :] + (np.arange(P) * l0)[None, :, None] * normal[:, None, :]
+    for k in np.where(tied)[0]:
+        m = hold_n[k]
+        x[k, :m] = hold[k, :m]
+        x[k, m:] = hold[k, m - 1] + (np.arange(1, P - m + 1) * l0)[:, None] * out
+    return hold, hold_n, x, tie
+
+
 def qmul_np(a, b):
     aw, ax, ay, az = np.moveaxis(np.asarray(a, float), -1, 0)
     bw, bx, by, bz = np.moveaxis(np.asarray(b, float), -1, 0)
@@ -98,7 +164,7 @@ def qrot_np(q, v):
 
 
 def simulate(setup_path, motion_path, out_path, style='wavy', length=0.45, world='moon', guides=None, hairs=100000,
-             settle=3.0, record_fps=30.0, seed=3, device=None, t_end=None):
+             settle=3.0, record_fps=30.0, seed=3, device=None, t_end=None, tied=False):
     t_wall = time.time()
     S = np.load(setup_path, allow_pickle=True)
     M = np.load(motion_path, allow_pickle=True)
@@ -142,10 +208,14 @@ def simulate(setup_path, motion_path, out_path, style='wavy', length=0.45, world
     # the start: every strand straight out along its root's normal, clear of the body; it then falls into place
     x_rest = root[:, None, :] + (np.arange(P) * l0)[None, :, None] * normal[:, None, :]
     x_rest[:, 1] = root + l0 * t0
+    hold, hold_n, tie = None, None, None
+    if tied:
+        hold, hold_n, x_rest, tie = half_up(S, root, normal, l0, P, rng)
     x0 = p_still[head] + qrot_np(q_still[head].astype(float), x_rest - origin[head])
     cfgs = Settings(dt=cfg['dt'])
-    h = Hair(root, t0, u0, k1, k2, l0, w, bulk=BULK[style], hairs_per_guide=hairs / len(root), head_origin=origin[head],
-             colliders=colliders, segment_origins=origin, settings=cfgs, device=device, x0=x0)
+    bulk = BULK[cfg.get('bulk', style)]
+    h = Hair(root, t0, u0, k1, k2, l0, w, bulk=bulk, hairs_per_guide=hairs / len(root), head_origin=origin[head],
+             colliders=colliders, segment_origins=origin, settings=cfgs, device=device, x0=x0, hold_rest=hold, hold_n=hold_n)
     n_sub = int(round(1.0 / (fps * cfgs.dt)))
     dt = 1.0 / (fps * n_sub)
     h.set_pose(p_still, q_still, head)
@@ -190,9 +260,11 @@ def simulate(setup_path, motion_path, out_path, style='wavy', length=0.45, world
     meta = dict(schema='terluna.humanities.dance-hair/1', style=style, style_note=cfg['note'], length_m=length,
                 segment_m=l0, points=P, guides=len(root), hairs=hairs, world=dict(name=w.name, gravity=w.gravity,
                                                                                    air_density=w.air_density),
-                fibre=asdict(HAIR), bulk=asdict(BULK[style]), settings=asdict(cfgs), substeps_per_frame=n_sub,
+                fibre=asdict(HAIR), bulk=asdict(bulk), settings=asdict(cfgs), substeps_per_frame=n_sub,
                 settle_s=settle, elasto_gravity_length_m=elasto_gravity_length(w), motion=str(motion_path),
-                setup=str(setup_path), worst_stretch=worst, wall_s=time.time() - t_wall, device=str(h.dev),
+                setup=str(setup_path), worst_stretch=worst,
+                half_up=None if tie is None else dict(tie_rest=[float(v) for v in tie], strands_tied=int((hold_n > 0).sum()),
+                                                      held_points_mean=float(hold_n[hold_n > 0].mean())), wall_s=time.time() - t_wall, device=str(h.dev),
                 evidence='a simulation: measured fibre properties, a drag law for cylinders with a stated shielding '
                          'model, and estimated packing and hair-on-hair friction; not compared with filmed hair')
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
@@ -226,10 +298,12 @@ def main(argv=None):
     ap.add_argument('--record-fps', type=float, default=30.0)
     ap.add_argument('--t-end', type=float, default=None)
     ap.add_argument('--device', default=None)
+    ap.add_argument('--half-up', action='store_true',
+                    help='the top and front hair taken back over the scalp to a tie at the back of the crown')
     a = ap.parse_args(argv)
     meta = simulate(a.setup, a.motion, a.out, a.style, a.length, a.world, a.guides, a.hairs, a.settle, a.record_fps,
-                    device=a.device, t_end=a.t_end)
-    print(json.dumps({k: meta[k] for k in ('style', 'length_m', 'points', 'guides', 'worst_stretch', 'wall_s', 'device')}))
+                    device=a.device, t_end=a.t_end, tied=a.half_up)
+    print(json.dumps({k: meta[k] for k in ('style', 'length_m', 'points', 'guides', 'worst_stretch', 'wall_s', 'device', 'half_up')}))
 
 
 if __name__ == '__main__':

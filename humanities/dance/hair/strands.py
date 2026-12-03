@@ -138,9 +138,12 @@ def lay_strands(root, t0, u0, k1, k2, l0, droop=0.0, with_frames=False):
 class Hair:
     def __init__(self, root, t0, u0, k1, k2, l0, world: World = MOON, fibre: Fibre = HAIR, bulk: Bulk | None = None,
                  hairs_per_guide=1.0, head_origin=(0.0, 0.0, 0.0), colliders=(), segment_origins=None,
-                 settings: Settings | None = None, device=None, x0=None, pin_roots=True):
+                 settings: Settings | None = None, device=None, x0=None, pin_roots=True, hold_rest=None, hold_n=None):
         """root, t0, u0 in the head's rest frame (the dance's rest pose); colliders: (segment index, grid origin (3),
-        spacing, array (4, nx, ny, nz) of distance and its gradient in rest coordinates); segment_origins (S, 3)."""
+        spacing, array (4, nx, ny, nz) of distance and its gradient in rest coordinates); segment_origins (S, 3).
+        hold_rest (G, H, 3) and hold_n (G,): hair that is tied back. A strand's first hold_n points are held where
+        hold_rest puts them in the head's rest frame (a path over the scalp to the tie), and move with the head; the
+        strand is free from its last held point on."""
         self.dev = torch.device(device or ('cuda' if torch.cuda.is_available() else 'cpu'))
         f32 = dict(dtype=torch.float32, device=self.dev)
         self.set, self.world, self.fibre, self.bulk = settings or Settings(), world, fibre, bulk
@@ -170,6 +173,29 @@ class Hair:
         self.wq_seg = torch.full((self.G, self.P - 1, 1), self.wq, **f32)
         if pin_roots:
             self.wq_seg[:, 0] = 0.0
+        self.hold = None
+        if hold_rest is not None:
+            H = int(np.asarray(hold_rest).shape[1])
+            n = torch.as_tensor(np.asarray(hold_n), device=self.dev)
+            self.hold = torch.as_tensor(np.asarray(hold_rest), **f32)
+            self.hold_mask = (torch.arange(H, device=self.dev)[None] < n[:, None])[..., None]            # (G, H, 1)
+            self.hold_seg = (torch.arange(H - 1, device=self.dev)[None] < (n[:, None] - 1))[..., None]   # (G, H-1, 1)
+            self.w[:, :H] = torch.where(self.hold_mask, torch.zeros_like(self.w[:, :H]), self.w[:, :H])
+            self.wq_seg[:, :H - 1] = torch.where(self.hold_seg, torch.zeros_like(self.wq_seg[:, :H - 1]),
+                                                 self.wq_seg[:, :H - 1])
+            # a held segment's frame: its natural one turned by the least rotation onto the segment as it is held
+            qn = self.q_rest[:, :H - 1]
+            seg = unit(self.hold[:, 1:] - self.hold[:, :-1])
+            d3 = qrot(qn, torch.tensor([0.0, 0.0, 1.0], device=self.dev).expand(self.G, H - 1, 3))
+            r = torch.cat([1.0 + (d3 * seg).sum(-1, keepdim=True), torch.cross(d3, seg, dim=-1)], -1)
+            flip = r.norm(dim=-1, keepdim=True) < 1e-6
+            r = torch.where(flip, torch.tensor([0.0, 1.0, 0.0, 0.0], device=self.dev).expand_as(r), r)
+            self.q_hold = unit(qmul(unit(r), qn))
+            # each tied strand's last held point, and every later point's length of hair from it
+            self.hold_idx = (n - 1).clamp_min(0).reshape(self.G, 1, 1).expand(self.G, 1, 3)
+            self.hold_arc = ((torch.arange(self.P, device=self.dev)[None] - (n[:, None] - 1)).clamp_min(0)
+                             * self.l0).to(torch.float32)[..., None]
+            self.hold_arc = torch.where((n > 0).reshape(self.G, 1, 1), self.hold_arc, torch.full_like(self.hold_arc, 1e9))
         self.col = []
         for seg, origin, h, arr in colliders:
             g = torch.as_tensor(np.asarray(arr), **f32).permute(0, 3, 2, 1)[None]     # (1, 4, nz, ny, nx)
@@ -288,11 +314,18 @@ class Hair:
             y[:, 1] = r + self.l0 * t0
         else:
             t0, u0 = self.t0, self.u0
+        if self.hold is not None:
+            H = self.hold.shape[1]
+            held = self.head_pos + qrot(self.head_quat, self.hold - self.head_origin)
+            y[:, :H] = torch.where(self.hold_mask, held, y[:, :H])
         w = self.w
         # the rod: segment orientations to their segments, and neighbouring orientations to their natural relation
         q = self.q
         if self.pin:
             q = torch.cat([qmul(self.head_quat.expand(G, 1, 4), self.q_rest[:, :1]), q[:, 1:]], 1)
+        if self.hold is not None:
+            qh = qmul(self.head_quat.expand(G, H - 1, 4), self.q_hold)
+            q = torch.cat([torch.where(self.hold_seg, qh, q[:, :H - 1]), q[:, H - 1:]], 1)
         wq = self.wq_seg
         at = (self.alpha_bt / dt ** 2).reshape(1, 1, 3)
         lam = torch.zeros(G, P - 2, 3, device=self.dev)
@@ -332,6 +365,10 @@ class Hair:
             dr = y - y[:, :1]
             dist = dr.norm(dim=-1, keepdim=True).clamp_min(1e-9)
             y = torch.where((dist > self.arc[None, :, None]) & (w > 0), y[:, :1] + dr * (self.arc[None, :, None] / dist), y)
+        if self.hold is not None:                                          # nor, tied back, beyond it from the tie
+            dr = y - self.hold_last(y)
+            dist = dr.norm(dim=-1, keepdim=True).clamp_min(1e-9)
+            y = torch.where((dist > self.hold_arc) & (w > 0), y - dr * (1.0 - self.hold_arc / dist), y)
         self.v = (y - x) / dt
         self.x = y
         self.time += dt
@@ -388,6 +425,9 @@ class Hair:
                                  padding_mode='border', align_corners=True).reshape(4, -1).T
             best = torch.minimum(best, torch.where(inside, samp[:, :1], torch.ones_like(best)))
         return best.reshape(self.G, self.P)
+
+    def hold_last(self, y):
+        return torch.gather(y, 1, self.hold_idx)
 
     def stretch_error(self):
         dist = (self.x[:, 1:] - self.x[:, :-1]).norm(dim=-1)

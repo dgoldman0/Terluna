@@ -108,7 +108,7 @@ def main(argv=None) -> int:
                     help='draw a stiff waist band over the gown, for runs dressed without a sash: obi (13 cm, piped, '
                          'with a cord round its middle)')
     ap.add_argument('--waist-band-rgb', default='0.70,0.52,0.25', help='sRGB r,g,b of the waist band')
-    ap.add_argument('--light', choices=['stage', 'soft', 'form'], default='soft',
+    ap.add_argument('--light', choices=['stage', 'soft', 'form', 'dusk'], default='soft',
                     help='the lighting: soft (an even, stronger front light, the default) or stage (side light from coloured booms)')
     ap.add_argument('--engine', choices=['eevee', 'cycles'], default='eevee',
                     help='eevee (rasterised on the GPU, the default) or cycles (path traced; samples are then its own)')
@@ -129,6 +129,8 @@ def main(argv=None) -> int:
                     help="slim leggings and slippers in the bodice's colour under the skirts")
     ap.add_argument('--yoke-cap', action='store_true',
                     help="extend the yoke over the point of the shoulder to the seam of sleeves sewn there")
+    ap.add_argument('--costume', default='', choices=['', 'veil'],
+                    help="veil: the veil gown's net sleeves, straps, chain, waist cord and ornaments on the body")
     ap.add_argument('--haze', type=float, default=1.0, help="the stage haze's density as a multiple of the designed one")
     a = ap.parse_args(argv)
     if a.rebuild or not Path(a.dancer).exists():
@@ -172,6 +174,8 @@ def main(argv=None) -> int:
         args += ['--yoke-cap']
     if a.leggings:
         args += ['--leggings']
+    if a.costume:
+        args += ['--costume', a.costume]
     if a.exposure:
         args += ['--exposure', a.exposure]
     if a.cam_height != 1.1:
