@@ -52,14 +52,18 @@ def gpu_env():
     if Path('/proc/driver/nvidia/version').exists():
         env.setdefault('__NV_PRIME_RENDER_OFFLOAD', '1')
         env.setdefault('__GLX_VENDOR_LIBRARY_NAME', 'nvidia')
+    if env.get('TERLUNA_BLENDER_LIBS'):
+        env['LD_LIBRARY_PATH'] = env['TERLUNA_BLENDER_LIBS'] + os.pathsep + env.get('LD_LIBRARY_PATH', '')
     return env
 
 
 def blender(args, threads=None):
-    """Run Blender on render.py. Two settings come from the machine's environment: TERLUNA_BLENDER_THREADS, Blender's
-    CPU threads (3 by default, the laptop's share), and TERLUNA_RENDER_WRAP, a command put before Blender's own. A
-    headless machine needs the second for EEVEE, which draws through a display: on the GEEKOM `xwfb-run -c cage --`
-    gives it one on the Radeon."""
+    """Run Blender on render.py. Three settings come from the machine's environment: TERLUNA_BLENDER_THREADS, Blender's
+    CPU threads (3 by default, the laptop's share); TERLUNA_RENDER_WRAP, a command put before Blender's own; and
+    TERLUNA_BLENDER_LIBS, a library folder searched first by Blender alone. A headless machine needs the second for
+    EEVEE, which draws through a display: on the GEEKOM `xwfb-run -c cage --` gives it one on the Radeon. The third
+    is for libraries that only Blender should load: on the GEEKOM, the shim through which Blender 4.0's Cycles finds
+    the Radeon's HIP runtime, which a cloth or hair run in the same environment must not pick up."""
     threads = threads or int(os.environ.get('TERLUNA_BLENDER_THREADS', '3'))
     cmd = shlex.split(os.environ.get('TERLUNA_RENDER_WRAP', ''))
     cmd += [BLENDER, '-b', '--factory-startup', '--threads', str(threads), '--python', str(HERE / 'render.py'), '--']

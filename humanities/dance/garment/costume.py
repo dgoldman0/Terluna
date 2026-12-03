@@ -1,6 +1,7 @@
 """A costume described as data, and the one runner that dresses it on a motion and simulates it.
 
     python -m humanities.dance.garment.costume COSTUME.json MOTION.npz OUT_DIR [--t-end T] [--record-fps 30] [--preview]
+                                                [--world NAME]
 
 A costume file (schema terluna.humanities.dance-costume/1) holds:
 
@@ -280,13 +281,15 @@ def contact_groups(G, offs, parts, X):
 
 # ---------------------------------------------------------------------------------------------------------- the run
 def run_costume(costume_path, motion_path, out_dir, t_end=None, record_fps=30.0, device=None, log_fn=print,
-                preview=False):
+                preview=False, world=None):
+    """Run a costume on a motion and write its files. `world` (a name in worlds.json) takes the place of the costume
+    file's own, so that one costume can be run under another gravity and air."""
     import torch
     costume_path, motion_path, out_dir = Path(costume_path), Path(motion_path), Path(out_dir)
     costume = load(costume_path)
     if preview:
         costume = coarsened(costume)
-    world = world_of(costume.get('world', 'moon'))
+    world = world_of(world or costume.get('world', 'moon'))
     body, body_files = make_body(costume['body'], costume_path.parent)
     dr = costume.get('dressing', {})
     stage_s = [float(v) for v in dr.get('stages_s', [])]
@@ -407,10 +410,11 @@ def main(argv=None):
     ap.add_argument('--record-fps', type=float, default=30.0)
     ap.add_argument('--device', default=None)
     ap.add_argument('--preview', action='store_true', help='a coarse run to look at first: cells twice as large')
+    ap.add_argument('--world', default=None, help="a world in worlds.json, in place of the costume file's")
     a = ap.parse_args(argv)
     import torch
     torch.set_num_threads(3)
-    run_costume(a.costume, a.motion, a.out_dir, a.t_end, a.record_fps, a.device, preview=a.preview)
+    run_costume(a.costume, a.motion, a.out_dir, a.t_end, a.record_fps, a.device, preview=a.preview, world=a.world)
 
 
 if __name__ == '__main__':
