@@ -69,7 +69,7 @@ The composed phrase's turn passes the checks that gate a render: no node asks mo
 | exchange | 0.864 (19) | 0.2 N | 0.80 | 0 mm |
 | returning, the turn back | 3.2 (17) | pulls | 1.00 | 96 mm inside |
 
-"Marginal" in the first table means a few nodes ask up to 8% more friction than the floor gives and everything else holds; the foot would slip a little at those instants. The figure as composed is marginal here although the composed phrase is clean, so the excess comes with the solve (most of the whirl's windows stop at the engine's 200 iterations) and not with the arms. The wide figure's excess falls in the last third of a second of the turn. It is to be removed before the figure enters the phrase for good.
+"Marginal" in the first table means a few nodes ask up to 8% more friction than the floor gives and everything else holds; the foot would slip a little at those instants. The figure as composed is marginal here although the composed phrase is clean, so the excess comes with the solve (most of the whirl's windows stop at the engine's 200 iterations) and not with the arms. The wide figure's excess falls in the last third of a second of the turn. It is to be removed before the figure enters the phrase for good. A re-solve of the wide figure with 400 iterations a window (168 minutes on one core; `wide_it400` beside the other motions) brought the excess from 0.538 at six nodes to 0.504 at two, under 1% over the floor's friction, with everything else holding and the hands a little wider (0.61 m on average). So most of the excess comes from windows that stop at the iteration limit, and 19 of the 31 windows still stop at 400. The cloth runs here are on the first solve.
 
 Three things the engine could not do, found here and open:
 
