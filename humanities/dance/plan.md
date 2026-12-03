@@ -59,7 +59,19 @@ The dance's tools are being built toward a general lab for bodies, dress and mov
 | 5 | A performance layer: eyes that follow the leading hand, blinks, a small set of expressions, fingers that move with the arm | A fixed face and fixed hands in every close shot | Recorded |
 | 6 | Shots and motion blur: camera moves written as data, motion blur, steadier frames in video | Fast veils strobing at 30 frames a second | Recorded |
 
-**A gap that is research, not a tool: choreography that knows the veil.** The phrase was composed for a gown without veils, so the arms never work them, and through the whirl 3 m tails wound round the dancer. Arm vocabulary for veil work, and turns that unwind what they wind, belong to the dance study itself and are scoped as such when taken up.
+**A gap that is research, not a tool: choreography that knows the veil.** The phrase was composed for a gown without veils, so the arms never work them, and through the whirl 3 m tails wound round the dancer. Arm vocabulary for veil work, and turns that unwind what they wind, belong to the dance study itself and are scoped as such when taken up. A first study (3 December, [veil/README.md](veil/README.md)) tried seven kinds of arm work in the whirl, each solved with the body's dynamics: arms held wide and level keep the veils clearest (in full runs the worst winding falls from 1.22 turns to 0.80 and the cloth on her from 73% to 41% at the worst and from 35% to 28% on average). A 2 m tail spans half a turn of the circle a hand draws at arm's length, so a sustained turn keeps the veils as a ring round her and cannot stream them clear. Turns back and sweeps, which the long veils of the visual goal need, wait on the motion engine, which did not solve a whirl entered from standing still.
+
+**Toward the picture: design and figure tools (3 December, proposed).** The work is to keep moving toward the visual goal in design and fidelity as well as physics, with the physics first ([research/decisions.md](../../research/decisions.md)). Set beside the goal picture, the red gown still lacks: veils that hang from the whole arm, shoulder to wrist, and run on past the hand as ribbons (ours are leaf shapes gathered at a band and a cuff); a fitted net sleeve with a visible lattice under the veil; fuller skirt tiers with uneven, pointed hems over an opaque underskirt; a wide patterned lace band on every hem with points of light on its bound edge; and a satin bodice with straps, piping and a line of ornaments. These tools would close that, in the order proposed; none is built until chosen.
+
+| Tool | What it gives |
+|---|---|
+| A fitting | The costume draped on the standing figure, shown from four sides beside its flat pattern pieces, in minutes and with no dance; today a design change is seen only after a dance run |
+| More cuts | A panel sewn along a line on the body (the veil along the arm), pointed and uneven hems, an underskirt with overlays, a gathered edge sewn to another piece |
+| Trims as data | Lace bands of a chosen width and motif, beads and points of light along an edge, piping, front ornaments, net with a chosen lattice |
+| A swatch sheet | Each fabric and trim rendered small under the stage light, so looks are tuned without the dancer |
+| A pose tool | The dancer put in a named still pose, such as the picture's, with cloth and hair settled there: a like-for-like comparison with the picture |
+| The figure as data | Proportions, skin, hair style and jewellery in one file, which a second dancer needs |
+| Face and hands | Gaze, expression and finger poses (tool 5 above) |
 
 **Left for the lab after the move:** a general pattern program, a full facial animation system, and hair and cloth solved together in both directions. The construction tools' own gaps (a gathered edge sewn to another piece's edge in one call, darts, pleats pressed flat) are listed in the garment notes.
 

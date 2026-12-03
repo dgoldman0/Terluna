@@ -1,0 +1,418 @@
+{
+ "schema": "terluna.humanities.dance-veil-figures/1",
+ "tail_m": 2.0,
+ "cloth_unit": "look",
+ "figures": [
+  {
+   "figure": "as_composed",
+   "about": "the whirl as the phrase has it: arms open in second, rising to a high V through the turn",
+   "seconds": 14.13,
+   "revolutions": 3.33,
+   "net_revolutions": 3.2,
+   "hand_radius_turning_m": {
+    "mean": 0.5,
+    "least": 0.04
+   },
+   "path_winding_turning": {
+    "mean": 0.61,
+    "most": 1.04
+   },
+   "winding_turning": {
+    "mean": 0.82,
+    "most": 1.13
+   },
+   "winding_end": 0.51,
+   "over_half_a_turn_share": 0.96,
+   "close_turning": {
+    "mean": 0.359,
+    "most": 0.642
+   },
+   "close_end": 0.337,
+   "reach_turning_m": 0.41,
+   "at_head_most": 0.024,
+   "on_floor_most": 0.0288,
+   "lifted_most": 0.293,
+   "p99_stretch": 0.170820415019989,
+   "path_against_cloth": 0.88,
+   "cloth": {
+    "vertices": 16135,
+    "preview": true,
+    "review": "/media/projectspace/terluna-research/humanities/dance-runs/performances/veil_fig_as_composed/look/review.json"
+   },
+   "motion": {
+    "file": "/media/projectspace/terluna-research/humanities/dance-runs/veil_study/motion/as_composed_section.npz",
+    "sha256": "4ffac076a5fd43653d4d94e12708db12c9abde9a396758fae2da5a5a816935cf",
+    "dynamic_gap": 0.0,
+    "solve_s": 4810.2,
+    "turns": [
+     {
+      "nodes": 267,
+      "friction_most": 0.537,
+      "friction_nodes_over": 3,
+      "least_press_N": 0.1,
+      "strength_share_most": 0.793,
+      "spin_rev_s": 0.446,
+      "legs_apart_m": -0.0049,
+      "arm_head_apart_m": 0.0038,
+      "verdict": "marginal"
+     }
+    ],
+    "verdict": "marginal"
+   }
+  },
+  {
+   "figure": "wide",
+   "about": "arms straight out and level through the whole turn, lowered only after the braking step",
+   "seconds": 14.13,
+   "revolutions": 3.34,
+   "net_revolutions": 3.2,
+   "hand_radius_turning_m": {
+    "mean": 0.6,
+    "least": 0.43
+   },
+   "path_winding_turning": {
+    "mean": 0.51,
+    "most": 0.58
+   },
+   "winding_turning": {
+    "mean": 0.58,
+    "most": 0.65
+   },
+   "winding_end": 0.45,
+   "over_half_a_turn_share": 0.72,
+   "close_turning": {
+    "mean": 0.181,
+    "most": 0.265
+   },
+   "close_end": 0.25,
+   "reach_turning_m": 0.5,
+   "at_head_most": 0.0254,
+   "on_floor_most": 0.0314,
+   "lifted_most": 0.248,
+   "p99_stretch": 0.19891303777694702,
+   "path_against_cloth": 0.53,
+   "cloth": {
+    "vertices": 16135,
+    "preview": true,
+    "review": "/media/projectspace/terluna-research/humanities/dance-runs/performances/veil_fig_wide/look/review.json"
+   },
+   "motion": {
+    "file": "/media/projectspace/terluna-research/humanities/dance-runs/veil_study/motion/wide_section.npz",
+    "sha256": "defc25ccf82d5bbd8336b558a2b45f4eb3acb00a43b8b336005177b85dd09802",
+    "dynamic_gap": 0.0,
+    "solve_s": 4867.0,
+    "turns": [
+     {
+      "nodes": 267,
+      "friction_most": 0.538,
+      "friction_nodes_over": 6,
+      "least_press_N": 0.9,
+      "strength_share_most": 0.852,
+      "spin_rev_s": 0.447,
+      "legs_apart_m": 0.0024,
+      "arm_head_apart_m": 0.1457,
+      "verdict": "marginal"
+     }
+    ],
+    "verdict": "marginal"
+   }
+  },
+  {
+   "figure": "wide_high",
+   "about": "arms wide and raised, the hands above head height and still far from the axis",
+   "seconds": 14.13,
+   "revolutions": 3.33,
+   "net_revolutions": 3.2,
+   "hand_radius_turning_m": {
+    "mean": 0.51,
+    "least": 0.28
+   },
+   "path_winding_turning": {
+    "mean": 0.58,
+    "most": 0.73
+   },
+   "winding_turning": {
+    "mean": 0.62,
+    "most": 0.76
+   },
+   "winding_end": 0.38,
+   "over_half_a_turn_share": 0.79,
+   "close_turning": {
+    "mean": 0.296,
+    "most": 0.411
+   },
+   "close_end": 0.43,
+   "reach_turning_m": 0.44,
+   "at_head_most": 0.019,
+   "on_floor_most": 0.0246,
+   "lifted_most": 0.338,
+   "p99_stretch": 0.19679109752178192,
+   "path_against_cloth": 0.6,
+   "cloth": {
+    "vertices": 16135,
+    "preview": true,
+    "review": "/media/projectspace/terluna-research/humanities/dance-runs/performances/veil_fig_wide_high/look/review.json"
+   },
+   "motion": {
+    "file": "/media/projectspace/terluna-research/humanities/dance-runs/veil_study/motion/wide_high_section.npz",
+    "sha256": "ec5e2ad19df1023a46420ec41dc7813129d41c2aa104881dc97b9d318d20fb14",
+    "dynamic_gap": 0.0,
+    "solve_s": 5041.4,
+    "turns": [
+     {
+      "nodes": 267,
+      "friction_most": 0.51,
+      "friction_nodes_over": 3,
+      "least_press_N": 0.9,
+      "strength_share_most": 0.784,
+      "spin_rev_s": 0.446,
+      "legs_apart_m": 0.0021,
+      "arm_head_apart_m": 0.1408,
+      "verdict": "marginal"
+     }
+    ],
+    "verdict": "marginal"
+   }
+  },
+  {
+   "figure": "wide_low",
+   "about": "arms wide and lowered, the hands at hip height",
+   "seconds": 14.13,
+   "revolutions": 3.33,
+   "net_revolutions": 3.2,
+   "hand_radius_turning_m": {
+    "mean": 0.48,
+    "least": 0.34
+   },
+   "path_winding_turning": {
+    "mean": 0.61,
+    "most": 0.73
+   },
+   "winding_turning": {
+    "mean": 0.64,
+    "most": 0.75
+   },
+   "winding_end": 0.48,
+   "over_half_a_turn_share": 0.88,
+   "close_turning": {
+    "mean": 0.238,
+    "most": 0.381
+   },
+   "close_end": 0.28,
+   "reach_turning_m": 0.45,
+   "at_head_most": 0.0268,
+   "on_floor_most": 0.032,
+   "lifted_most": 0.308,
+   "p99_stretch": 0.21334856748580933,
+   "path_against_cloth": 0.51,
+   "cloth": {
+    "vertices": 16135,
+    "preview": true,
+    "review": "/media/projectspace/terluna-research/humanities/dance-runs/performances/veil_fig_wide_low/look/review.json"
+   },
+   "motion": {
+    "file": "/media/projectspace/terluna-research/humanities/dance-runs/veil_study/motion/wide_low_section.npz",
+    "sha256": "838dcf1acfded1375cb7c131a2bc8fdf90ed617920ae9541659c4e72058c9835",
+    "dynamic_gap": 0.0,
+    "solve_s": 4861.1,
+    "turns": [
+     {
+      "nodes": 267,
+      "friction_most": 0.503,
+      "friction_nodes_over": 1,
+      "least_press_N": 1.0,
+      "strength_share_most": 0.696,
+      "spin_rev_s": 0.446,
+      "legs_apart_m": 0.0024,
+      "arm_head_apart_m": 0.1581,
+      "verdict": "marginal"
+     }
+    ],
+    "verdict": "marginal"
+   }
+  },
+  {
+   "figure": "diagonal",
+   "about": "one line through both arms, held: the gesture arm wide and raised, the other wide and lowered",
+   "seconds": 14.13,
+   "revolutions": 3.32,
+   "net_revolutions": 3.2,
+   "hand_radius_turning_m": {
+    "mean": 0.46,
+    "least": 0.3
+   },
+   "path_winding_turning": {
+    "mean": 0.64,
+    "most": 0.78
+   },
+   "winding_turning": {
+    "mean": 0.67,
+    "most": 0.85
+   },
+   "winding_end": 0.47,
+   "over_half_a_turn_share": 0.81,
+   "close_turning": {
+    "mean": 0.332,
+    "most": 0.588
+   },
+   "close_end": 0.23,
+   "reach_turning_m": 0.41,
+   "at_head_most": 0.0262,
+   "on_floor_most": 0.0268,
+   "lifted_most": 0.308,
+   "p99_stretch": 0.20894062519073486,
+   "path_against_cloth": 0.78,
+   "cloth": {
+    "vertices": 16135,
+    "preview": true,
+    "review": "/media/projectspace/terluna-research/humanities/dance-runs/performances/veil_fig_diagonal/look/review.json"
+   },
+   "motion": {
+    "file": "/media/projectspace/terluna-research/humanities/dance-runs/veil_study/motion/diagonal_section.npz",
+    "sha256": "eb4126638904203dc6bd0bdfa215818b12a24481b914770e8feec089c1e98133",
+    "dynamic_gap": 0.0,
+    "solve_s": 4807.9,
+    "turns": [
+     {
+      "nodes": 267,
+      "friction_most": 0.5,
+      "friction_nodes_over": 0,
+      "least_press_N": 0.9,
+      "strength_share_most": 0.794,
+      "spin_rev_s": 0.445,
+      "legs_apart_m": 0.0024,
+      "arm_head_apart_m": 0.139,
+      "verdict": "passes"
+     }
+    ],
+    "verdict": "passes"
+   }
+  },
+  {
+   "figure": "exchange",
+   "about": "the diagonal tipped the other way and back about once a revolution, each hand rising and falling",
+   "seconds": 14.13,
+   "revolutions": 3.32,
+   "net_revolutions": 3.2,
+   "hand_radius_turning_m": {
+    "mean": 0.52,
+    "least": 0.34
+   },
+   "path_winding_turning": {
+    "mean": 0.53,
+    "most": 0.67
+   },
+   "winding_turning": {
+    "mean": 0.59,
+    "most": 0.7
+   },
+   "winding_end": 0.39,
+   "over_half_a_turn_share": 0.77,
+   "close_turning": {
+    "mean": 0.228,
+    "most": 0.398
+   },
+   "close_end": 0.183,
+   "reach_turning_m": 0.47,
+   "at_head_most": 0.0247,
+   "on_floor_most": 0.0328,
+   "lifted_most": 0.274,
+   "p99_stretch": 0.20482543110847473,
+   "path_against_cloth": 0.44,
+   "cloth": {
+    "vertices": 16135,
+    "preview": true,
+    "review": "/media/projectspace/terluna-research/humanities/dance-runs/performances/veil_fig_exchange/look/review.json"
+   },
+   "motion": {
+    "file": "/media/projectspace/terluna-research/humanities/dance-runs/veil_study/motion/exchange_section.npz",
+    "sha256": "4a715f7d7d13245a3dc2c73ec73418b0f8c201b83698c90130ec4532e291331f",
+    "dynamic_gap": 0.0,
+    "solve_s": 4681.7,
+    "turns": [
+     {
+      "nodes": 267,
+      "friction_most": 0.864,
+      "friction_nodes_over": 19,
+      "least_press_N": 0.2,
+      "strength_share_most": 0.797,
+      "spin_rev_s": 0.445,
+      "legs_apart_m": -0.0001,
+      "arm_head_apart_m": 0.146,
+      "verdict": "fails"
+     }
+    ],
+    "verdict": "fails"
+   }
+  },
+  {
+   "figure": "returning",
+   "about": "three revolutions with the arms wide, a braking step and a lift of the arms, then three revolutions back the other way: a turn that unwinds what it wound",
+   "seconds": 24.57,
+   "revolutions": 6.81,
+   "net_revolutions": 0.19,
+   "hand_radius_turning_m": {
+    "mean": 0.59,
+    "least": 0.18
+   },
+   "path_winding_turning": {
+    "mean": 0.47,
+    "most": 0.58
+   },
+   "winding_turning": {
+    "mean": 0.71,
+    "most": 1.42
+   },
+   "winding_end": 0.59,
+   "over_half_a_turn_share": 0.87,
+   "close_turning": {
+    "mean": 0.22,
+    "most": 0.509
+   },
+   "close_end": 0.335,
+   "reach_turning_m": 0.47,
+   "at_head_most": 0.0249,
+   "on_floor_most": 0.0307,
+   "lifted_most": 0.547,
+   "p99_stretch": 0.8168606758117676,
+   "path_against_cloth": 0.55,
+   "cloth": {
+    "vertices": 16135,
+    "preview": true,
+    "review": "/media/projectspace/terluna-research/humanities/dance-runs/performances/veil_fig_returning/look/review.json"
+   },
+   "motion": {
+    "file": "/media/projectspace/terluna-research/humanities/dance-runs/veil_study/motion/returning_section.npz",
+    "sha256": "79f9edc51eae8462d1c273ed202a4cd2eba3814b81d8f0eb9b16622b9abfdc83",
+    "dynamic_gap": 236.05327082316958,
+    "solve_s": 5282.1,
+    "turns": [
+     {
+      "nodes": 267,
+      "friction_most": 0.504,
+      "friction_nodes_over": 3,
+      "least_press_N": 0.9,
+      "strength_share_most": 0.852,
+      "spin_rev_s": 0.447,
+      "legs_apart_m": 0.0022,
+      "arm_head_apart_m": 0.1239,
+      "verdict": "marginal"
+     },
+     {
+      "nodes": 267,
+      "friction_most": 3.231,
+      "friction_nodes_over": 17,
+      "least_press_N": -1000000.0,
+      "strength_share_most": 1.0,
+      "spin_rev_s": 0.024,
+      "legs_apart_m": -0.0958,
+      "arm_head_apart_m": 0.1554,
+      "verdict": "fails"
+     }
+    ],
+    "verdict": "fails"
+   }
+  }
+ ],
+ "evidence": "Each figure is a phrase solved with whole-body dynamics at lunar gravity and a cloth run of the veil gown on it (XPBD, stated fabric values); the winding and the cloth near her are read from the cloth, the path winding from the motion alone. Simulations of one costume on one dancer; not compared with a filmed dancer."
+}

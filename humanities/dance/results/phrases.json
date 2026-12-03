@@ -3,10 +3,11 @@
  "producer": {
   "domain": "humanities",
   "files": {
-   "humanities/dance/grammar.py": "33a115ad079f49fb",
+   "humanities/dance/grammar.py": "b096fc1b76ee31a8",
    "humanities/dance/envelope.py": "660f3247df5da23d",
-   "humanities/dance/vocabulary/units.json": "a68c43c42e8ef28d",
+   "humanities/dance/vocabulary/units.json": "6e2c0891e0e984ee",
    "humanities/dance/vocabulary/poses.json": "f7d3de312b2dead3",
+   "humanities/dance/vocabulary/veil_poses.json": "5cd5a5188dbeb4ab",
    "humanities/dance/body/model.py": "2b553c5592ee07a5"
   },
   "inputs": {
@@ -756,7 +757,8 @@
      "params": {
       "revolutions": 3,
       "rev_per_s": 0.45,
-      "circle_m": 0.0
+      "circle_m": 0.0,
+      "arm_path": null
      },
      "support_in": "L",
      "support_out": "L",
@@ -3542,7 +3544,8 @@
      "params": {
       "revolutions": 3,
       "rev_per_s": 0.45,
-      "circle_m": 0.0
+      "circle_m": 0.0,
+      "arm_path": null
      },
      "support_in": "L",
      "support_out": "L",

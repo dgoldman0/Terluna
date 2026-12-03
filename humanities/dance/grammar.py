@@ -36,7 +36,8 @@ VOCAB = HERE / 'vocabulary'
 OUT = HERE / 'results' / 'phrases.json'
 SCHEMA = 'terluna.humanities.dance-phrases/1'
 PRODUCER_FILES = ('humanities/dance/grammar.py', 'humanities/dance/envelope.py', 'humanities/dance/vocabulary/units.json',
-                  'humanities/dance/vocabulary/poses.json', 'humanities/dance/body/model.py')
+                  'humanities/dance/vocabulary/poses.json', 'humanities/dance/vocabulary/veil_poses.json',
+                  'humanities/dance/body/model.py')
 
 G = env.G_M
 MU = env.FRICTION
@@ -160,8 +161,16 @@ def evaluate(expr, params):
 # --- vocabulary ------------------------------------------------------------------------------------------------------
 
 def load_vocabulary():
+    """The units and the shapes. Shapes come from poses.json and from the extension files beside it (veil_poses.json:
+    arm shapes for veil work), whose regions add to its own; a name may not be given twice."""
     units = json.loads((VOCAB / 'units.json').read_text())
     poses = json.loads((VOCAB / 'poses.json').read_text())
+    for extra in ('veil_poses.json',):
+        for region, shapes in json.loads((VOCAB / extra).read_text())['regions'].items():
+            again = set(shapes) & set(poses['regions'][region])
+            if again:
+                raise ValueError(f'{extra} names shapes poses.json already has: {sorted(again)}')
+            poses['regions'][region].update(shapes)
     return {u['id']: u for u in units['units']}, poses
 
 
@@ -249,6 +258,13 @@ def expand_phases(u, p, side):
                 # The arms pass through the path's positions at equal intervals of the phase.
                 path = p['path']
                 q['shapes'] = [{'at': k / max(len(path) - 1, 1), 'arms': a} for k, a in enumerate(path)]
+            if ph.get('arms_from') and p.get(ph['arms_from']):
+                # A phrase gives the phase its own arm work: the shapes named, in order, between a fifth and four
+                # fifths of the phase, each with whatever else the phase's first key shape asks (the head, the torso).
+                path = list(p[ph['arms_from']])
+                rest = {k: v for k, v in ph['shapes'][0].items() if k not in ('at', 'arms')}
+                q['shapes'] = [dict(rest, at=round(0.2 + 0.6 * k / max(len(path) - 1, 1), 4), arms=a)
+                               for k, a in enumerate(path)]
             out.append(q)
     return out
 
@@ -647,17 +663,24 @@ def best_generated(seeds=range(40), units=8):
 
 # --- the example phrases ---------------------------------------------------------------------------------------------------
 
-def first_phrase():
-    """Under the Canopy: the first lunar phrase, composed by hand. The sleeves go up, the dancer falls under them,
-    gathers speed on a curve, hangs a split in a long jeté, steers out of the landing, whirls until the skirt stands
-    out, and spirals down as the sleeves come home."""
-    return build('Under the Canopy', motif(
+def canopy_to_carve():
+    """Under the Canopy up to the landing its whirl is entered from: the sleeves go up, the dancer falls under them,
+    gathers speed on a curve, hangs a split in a long jeté and steers out of the landing."""
+    return motif(
         ('port_de_bras', 'R', {'seconds': 3.0, 'path': ['bras_bas', 'first', 'fifth']}),
         ('canopy', 'R', {'under_s': 3.0}),
         ('long_fall', 'R', {'to_deg': 35}),
         ('orbit_run', 'L', {'speed_m_s': 1.6, 'strides': 3, 'radius_m': 4.0}),
         ('grand_jete', 'R', {'rise_m': 1.2, 'speed_m_s': 1.6}),
         ('carve_landing', 'R', {'turn_deg': 45}),
+    )
+
+
+def first_phrase():
+    """Under the Canopy: the first lunar phrase, composed by hand. The sleeves go up, the dancer falls under them,
+    gathers speed on a curve, hangs a split in a long jeté, steers out of the landing, whirls until the skirt stands
+    out, and spirals down as the sleeves come home."""
+    return build('Under the Canopy', canopy_to_carve() + motif(
         ('whirl', 'R', {'revolutions': 3, 'rev_per_s': 0.45}),
         ('spiral_descent', 'R', {'revolutions': 1.0}),
     ))
@@ -691,13 +714,7 @@ def canopy_and_salto():
     motion engine realised first, as its ending. The sleeves go up and the dancer falls under them, gathers speed,
     hangs a split in the long jete and steers out of it, runs the speed down into the whirl, closes to both feet and
     turns over backward in a salto that hangs upside down, landing still."""
-    return build('Under the Canopy, with the hanging salto', motif(
-        ('port_de_bras', 'R', {'seconds': 3.0, 'path': ['bras_bas', 'first', 'fifth']}),
-        ('canopy', 'R', {'under_s': 3.0}),
-        ('long_fall', 'R', {'to_deg': 35}),
-        ('orbit_run', 'L', {'speed_m_s': 1.6, 'strides': 3, 'radius_m': 4.0}),
-        ('grand_jete', 'R', {'rise_m': 1.2, 'speed_m_s': 1.6}),
-        ('carve_landing', 'R', {'turn_deg': 45}),
+    return build('Under the Canopy, with the hanging salto', canopy_to_carve() + motif(
         ('whirl', 'R', {'revolutions': 3, 'rev_per_s': 0.45}),
         ('hanging_salto', 'R', {'rise_m': 1.6}),
     ))
