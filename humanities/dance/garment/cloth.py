@@ -77,8 +77,24 @@ class World:
     air_density: float      # kg/m^3
 
 
-MOON = World('moon', 1.6242, 1.40)
-EARTH = World('earth', 9.80665, 1.225)
+def world(description) -> World:
+    """A world from its description: a name in humanities/dance/worlds.json, or a dict of that file's form
+    ({'name': ..., 'gravity_m_s2': ..., 'air_density_kg_m3': ...})."""
+    if isinstance(description, World):
+        return description
+    if isinstance(description, str):
+        import json
+        from pathlib import Path
+        table = json.loads((Path(__file__).resolve().parents[1] / 'worlds.json').read_text())
+        if description not in table or description.startswith('_') or description == 'schema':
+            raise KeyError(f'no world named {description!r} in worlds.json')
+        description = dict(table[description], name=description)
+    return World(str(description.get('name', 'world')), float(description['gravity_m_s2']),
+                 float(description['air_density_kg_m3']))
+
+
+MOON = world('moon')
+EARTH = world('earth')
 
 
 @dataclass(frozen=True)

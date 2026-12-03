@@ -1,0 +1,29 @@
+{
+ "schema": "terluna.humanities.dance-costume/1",
+ "name": "veil_gown_cut1",
+ "_note": "The veil gown's first cut (2 December 2026), as design round 9's script on the research drive built it: plain tiers and each veil one long strip. Kept as the check that this runner assembles the same cloth as that script, and as the record of the cut whose veils read as rectangles.",
+ "world": "moon",
+ "body": {
+  "form": "repo:visualization/dance/cloth_body_mpfb/dress_form.json",
+  "add": ["repo:visualization/dance/cloth_body_mpfb/bodice_spheres.json"],
+  "replace": {"hand": "repo:visualization/dance/cloth_body_mpfb/hand_pieces.json"}
+ },
+ "dressing": {"stages_s": [3.0, 4.0], "raised_hold_s": 4.0, "lower_s": 1.5, "hold_s": 1.5, "contact_distance_stage": 1},
+ "pieces": [
+  {"name": "skirt_long", "kind": "circle_skirt", "fabric": "silk_georgette", "stage": 0,
+   "params": {"cut_deg": 360.0, "length": 0.83, "h": 0.015, "hem_weight_kg_m": 0.03, "band_clearance": 0.004},
+   "look": {"look": "sheer", "color": [0.26, 0.035, 0.09], "alpha": 0.7}},
+  {"name": "skirt_mid", "kind": "circle_skirt", "fabric": "nylon_tulle", "stage": 1,
+   "params": {"cut_deg": 270.0, "length": 0.70, "h": 0.015, "band_clearance": 0.007},
+   "look": {"look": "sheer", "color": [0.34, 0.05, 0.12], "alpha": 0.5}},
+  {"name": "skirt_top", "kind": "circle_skirt", "fabric": "nylon_tulle", "stage": 1,
+   "params": {"cut_deg": 360.0, "length": 0.50, "h": 0.015, "band_clearance": 0.010},
+   "look": {"look": "sheer", "color": [0.42, 0.07, 0.15], "alpha": 0.5}},
+  {"name": "bodice", "kind": "bodice_overlay", "fabric": "silk_georgette", "stage": 1,
+   "look": {"look": "matte", "color": [0.50, 0.09, 0.19]}},
+  {"name": "veils", "kind": "strip_veils", "fabric": "nylon_tulle", "stage": 2, "params": {"tail": 3.0},
+   "look": {"look": "sheer", "color": [0.62, 0.14, 0.24], "alpha": 0.4}},
+  {"name": "cord", "kind": "cord_ends", "fabric": "silk_satin_heavy", "stage": 2,
+   "look": {"look": "cord", "color": [0.83, 0.62, 0.22]}}
+ ]
+}

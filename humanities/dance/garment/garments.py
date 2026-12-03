@@ -1317,3 +1317,149 @@ def cord_ends(body: Body, pose0, knot_deg=55.0, lengths=(0.44, 0.36), width=0.01
                                             tassel_kg=tassel_kg, knot_rest=[float(v) for v in knot]))
     G.params['offsets'] = [int(o) for o in offs]
     return G
+
+
+# ------------------------------------------------------------------------------------ garments built with construct
+class SegmentAttachment:
+    """Pinned vertices that each follow one segment of their own: target = pos_s + R_s (p_rest - origin_s)."""
+
+    def __init__(self, body: Body, p_rest, segments):
+        self.body = body
+        self.p_rest = np.asarray(p_rest, float)
+        self.seg = np.array([body.index[s] for s in segments])
+        self.off = self.p_rest - body.origin[self.seg]
+
+    def targets(self, pos, quat):
+        return pos[self.seg] + qrot_np(quat[self.seg], self.off)
+
+
+def bind_free_edges(G: Garment, kg_m=0.0) -> Garment:
+    """Bind every free edge of the garment (its boundary less its pinned vertices): the triangles along it become
+    params['binding_tris'], for the binding's own fabric, and the edge carries kg_m per metre of its length."""
+    from .construct import edge_fields
+    pc = G.piece
+    free = np.setdiff1d(boundary_vertices(pc.F), G.pinned)
+    on = np.zeros(pc.n_vertices, bool)
+    on[free] = True
+    G.params['binding_tris'] = [int(t) for t in np.where(on[pc.F].any(1))[0]]
+    if kg_m > 0 and len(free):
+        _, _, run = edge_fields(pc, G.pinned)
+        # each run's length is shared by its vertices; a vertex's share is the run's length over its vertex count
+        extra = np.zeros(pc.n_vertices) if G.extra_mass is None else np.asarray(G.extra_mass, float).copy()
+        lengths, counts = np.unique(np.round(run[free], 9), return_counts=True)
+        per = dict(zip(lengths.tolist(), (lengths / counts).tolist()))
+        extra[free] += kg_m * np.array([per[v] for v in np.round(run[free], 9).tolist()])
+        G.extra_mass = extra
+    G.params['bound_edge_kg_m'] = kg_m
+    return G
+
+
+def with_flounce(G: Garment, ring, width, fullness, h, smooth_X0=None) -> Garment:
+    """The garment with a flounce sewn along a run of its edge (a ring of its piece, or a list of vertices): a strip
+    `width` wide whose free hem is `fullness` times the seam's length, so that it falls in ruffles (construct.flounce).
+    The strip starts out from the seam in the cloth's own plane, rippled. Pins, attachment and sewn-on mass stay the
+    host's; bind the edges afterwards (bind_free_edges), since the free hem is now the flounce's.
+
+    smooth_X0: the host's starting positions without its pleats, where it starts pleated (construct.gather). The
+    strip is then laid out from that smooth edge and takes each seam point's pleat with it; laid from the pleated
+    edge itself, whose direction turns at every fold, some of its triangles started stretched threefold."""
+    from .construct import along_chain, flounce, oriented, place_strip
+    host = G.piece
+    chain = oriented(host, host.rings[ring] if isinstance(ring, str) else ring)
+    piece, new, along, out = flounce(host, chain, width, fullness, h)
+    X = np.concatenate([G.X0 if smooth_X0 is None else smooth_X0, np.zeros((len(new), 3))])
+    X = place_strip(X, host, chain, new, along, out, fullness)
+    if smooth_X0 is not None:
+        X[new] += along_chain(G.X0[chain] - smooth_X0[chain], host, chain, along)
+        X[:host.n_vertices] = G.X0
+    extra = None if G.extra_mass is None else np.concatenate([G.extra_mass, np.zeros(len(new))])
+    params = dict(G.params, flounce=dict(width_m=width, fullness=fullness, vertices=int(len(new)),
+                                         seam_m=float(np.sum(np.linalg.norm(np.diff(host.vertex_uv[chain], axis=0), axis=1)))))
+    params.pop('binding_tris', None)
+    return Garment(G.name, piece, X, G.pinned, G.attachment, params, extra)
+
+
+def gathered_veils(body: Body, pose0, tail=2.0, depth=(0.50, 0.85, 0.22), band=(0.24, 0.06), cuff=(0.30, 0.06),
+                   ease=1.03, band_drop=0.10, band_r=0.060, wrist_r=0.044, flounce=(0.07, 1.8), tail_end_z=0.20,
+                   h=0.015, binding_kg_m=0.001) -> Garment:
+    """A veil on each arm, cut to an outline and gathered (construct): a leaf-shaped panel whose straight top edge is
+    gathered into two short seams along the back of the arm, band[0] of edge into a tab band[1] long on a band round
+    the upper arm (band_drop below the shoulder joint) and cuff[0] into cuff[1] at the wrist, and is free between
+    them, cut `ease` times the straight arm's length there, and beyond. Under the arm the veil deepens from depth[0]
+    at the band to depth[1] below the wrist along a curved lower edge; past the wrist a tail `tail` long narrows along
+    a curve to a rounded end depth[2] deep. A flounce (width, fullness) runs along the lower edge, round the end and
+    back along the tail's top edge to the cuff; every free edge is bound and carries binding_kg_m per metre. As with
+    the strip veils (veil_wings), no seam crosses the elbow.
+
+    Each veil starts in one level sheet behind the raised arm, folded as an accordion under its two seams as
+    gather() lays it, the tail sloping from the wrist to tail_end_z above the floor."""
+    from .construct import gather, outline_piece
+    sp = {s['name']: s for s in body.spec['segments']}
+    pos, quat = pose0
+    back, down = np.array([-1.0, 0.0, 0.0]), np.array([0.0, 0.0, -1.0])
+    (a_b, tab_b), (a_c, tab_c) = band, cuff
+    d0, d1, d2 = depth
+    gs = []
+    for side in ('L', 'R'):
+        ua, hand = sp[f'{side}_upper_arm'], sp[f'{side}_hand']
+        b_top = np.array(ua['origin'], float) + band_drop * down + band_r * back
+        c_bot = np.array(hand['origin'], float) - 0.015 * down + wrist_r * back
+        c_top = c_bot - tab_c * down
+        span = ease * float(np.linalg.norm(c_top - (b_top + tab_b * down)))    # the free edge between the two tabs
+        x_c0 = a_b + span
+        x_c = x_c0 + a_c
+        T = x_c + tail
+        # the outline, anticlockwise from the tail's end along the top edge (y = 0; the cloth lies below it)
+        nodes = [[T, 0.0], [0.0, 0.0], [0.0, -d0],
+                 dict(at=[x_c, -d1], via=[0.5 * x_c, -0.97 * d1]),
+                 dict(at=[T - 0.6 * d2, -d2], via=[x_c + 0.55 * tail, -0.97 * d1])]
+        nodes[0] = dict(at=[T, 0.0], via=[T, -d2])                             # the rounded end closes the outline
+        pc = outline_piece(nodes, h, edges=dict(top=[0, 1], inner=[1, 2], lower=[2, 0]))
+        uv = pc.vertex_uv
+        top = np.array(pc.rings['top'])
+        xt = uv[top, 0]
+        at_band = top[xt <= a_b + 1e-9]
+        at_cuff = top[(xt >= x_c0 - 1e-9) & (xt <= x_c + 1e-9)]
+        pinned = np.sort(np.r_[at_band, at_cuff])
+        is_band = np.isin(pinned, at_band)
+        xp = uv[pinned, 0]
+        rest = np.where(is_band[:, None], b_top + (xp * tab_b / a_b)[:, None] * down,
+                        c_top + ((xp - x_c0) * tab_c / a_c)[:, None] * down)
+        att = SegmentAttachment(body, rest, [f'{side}_upper_arm' if b else f'{side}_forearm' for b in is_band])
+        Pb = SegmentAttachment(body, b_top[None], [f'{side}_upper_arm']).targets(pos, quat)[0]
+        Pc = SegmentAttachment(body, c_bot[None], [f'{side}_forearm']).targets(pos, quat)[0]
+        e = (Pc - Pb) / np.linalg.norm(Pc - Pb)
+        eh = np.array([e[0], e[1], 0.0])
+        eh /= np.linalg.norm(eh)
+        sin_t = max((Pc[2] - tail_end_z) / tail, -e[2])
+        et = eh * math.sqrt(1.0 - sin_t ** 2) + np.array([0.0, 0.0, -sin_t])
+        bw = qrot_np(quat[body.index['thorax']], back)
+        dv = bw - (bw @ eh) * eh
+        dv[2] = 0.0
+        dv /= np.linalg.norm(dv)                                               # level, toward her back
+        seams = [(0.0, a_b, a_b / tab_b), (x_c0, a_c, a_c / tab_c)]
+        kappa = float(np.linalg.norm(Pc - Pb)) / (tab_b + span + tab_c)       # the ease taken up along the arm
+        x, dep = uv[:, 0], -uv[:, 1]
+        wing, lift = gather(np.minimum(x, x_c), dep, seams)
+        up = np.cross(dv, e)
+        up /= np.linalg.norm(up)
+        X0 = Pb + (kappa * wing)[:, None] * e + np.maximum(x - x_c, 0.0)[:, None] * et + dep[:, None] * dv \
+            + lift[:, None] * up
+        X0[pinned] = att.targets(pos, quat)
+        g = Garment(f'{side}_veil', pc, X0, pinned, att,
+                    dict(kind='gathered arm veil', top_edge_m=T, between_seams_m=span, vertices=pc.n_vertices))
+        if flounce:
+            chain = list(pc.rings['lower']) + [int(v) for v in top[1:] if uv[v, 0] > x_c + 0.5 * h]
+            g = with_flounce(g, chain, flounce[0], flounce[1], h, smooth_X0=X0 - lift[:, None] * up)
+            g.params['vertices'] = g.piece.n_vertices
+        gs.append(bind_free_edges(g, binding_kg_m))
+    G, offs = combine(gs, 'gathered_veils', dict(
+        kind='a pair of arm veils cut to an outline, gathered at an upper-arm band and a wrist cuff, with a flounce',
+        tail_m=tail, depth_m=list(depth), band=list(band), cuff=list(cuff), ease=ease, band_drop_m=band_drop,
+        flounce=list(flounce) if flounce else None, binding_kg_m=binding_kg_m))
+    n_tri = np.cumsum([0] + [len(g.piece.F) for g in gs])
+    G.params['binding_tris'] = [int(t) + int(o) for g, o in zip(gs, n_tri[:-1]) for t in g.params['binding_tris']]
+    for part in G.params['parts']:
+        part.pop('binding_tris', None)
+    G.params['offsets'] = [int(o) for o in offs]
+    return G
