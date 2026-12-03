@@ -826,12 +826,23 @@ class Problem:
         p[2] = 0.0
         return pin.SE3(rz(math.atan2(M.rotation[1, 0], M.rotation[0, 0])), p)
 
-    def _mid_stance(self, i, side):
-        m = (i + self.stay[i][side]) // 2
+    def _mid_stance(self, i, side, before_turn=False):
+        """The node midway through a foot's stay on the floor, and the point under the centre of mass there, a little
+        to the foot's own side. With before_turn, the stay counts only up to the turn it may pivot through: a foot
+        that lands and then turns is set down for the facing it lands with."""
+        last = self.stay[i][side]
+        if before_turn:
+            last = next((j - 1 for j in range(i + 1, last + 1) if self.nodes[j].phase == 'turn'), last)
+        m = (i + last) // 2
         n = self.nodes[m]
         lateral = (1 if side == 'L' else -1) * 0.06
         p = n.com + rz(n.yaw)[:2, :2] @ np.array([0.0, lateral])
         return n, np.array([p[0], p[1], 0.0])
+
+    def _turn_follows(self, i):
+        """Whether the phase after node i's is a turn on one foot."""
+        j = self.phase_last[self.nodes[i].phase_id] + 1
+        return j < len(self.nodes) and self.nodes[j].phase == 'turn' and len(self.nodes[j].contacts) == 1
 
     def _next_single(self, i):
         """The side a single-support phase stands on, if one follows the phase of node i."""
@@ -847,6 +858,26 @@ class Problem:
         before = self.nodes[i - 1].contacts if i > 0 else {}
         down = [s for s in n.contacts if s != side and s in before]           # already on the floor (a pivot may plant)
         together = [s for s in n.landing if s != side and s not in before]    # arriving from the air with this one
+        single = self._next_single(i)
+        if down and kind != 'knee' and n.phase != 'turn' and single is not None and self._turn_follows(i):
+            # A step into a turn's preparation with a foot already down (a whirl begun from standing, where the
+            # composed phrases land into it from the air): the two feet in fourth, the free foot behind and beside the
+            # turning foot's ball, and the centre of mass carried over that ball through the preparation, so that the
+            # turn begins balanced on its pivot. If the turning foot stands, the free foot steps back into fourth
+            # from it; if the free foot stands, the turning foot steps in ahead of it.
+            off = lambda sd: rz(n.yaw) @ np.array([FOURTH_M[0], (1 if sd == 'L' else -1) * FOURTH_M[1], 0.0])
+            if side != single and single in down:
+                ball = frame_at(single, 'pivot').translation.copy()
+                p = ball + off(side)
+            else:
+                free = down[0]
+                ball = frame_at(free, 'ball').translation - off(free)
+                p = ball.copy()
+            p[2] = ball[2] = 0.0
+            j = self.phase_last[n.phase_id] + 1
+            self.com_targets[n.phase_id] = (i, ball[:2] - (self.nodes[j].com - self.nodes[j - 1].com))
+            M = pin.SE3(rz(n.yaw), p)
+            return M * pin.SE3(np.eye(3), -self.toes_ahead[side]) if kind == 'flat' else M
         if kind == 'knee' or (down and n.family not in ('travel', 'flight') and n.phase != 'turn'):
             # A step or a kneel inside a shape: where the shape this phase ends in puts it, measured from the foot
             # already down; the centre of mass moves over the phase to where that shape carries it.
@@ -868,7 +899,6 @@ class Problem:
             p = pivot.translation + rz(n.yaw) @ off
             return pin.SE3(rz(n.yaw), np.array([p[0], p[1], 0.0]))
         if together:
-            single = self._next_single(i)
             if single is not None:
                 # Both feet land into a turn's preparation: the ball of the turning foot under the centre of mass
                 # while it turns, the other foot's ball behind and beside it in fourth.
@@ -884,8 +914,11 @@ class Problem:
             p = np.array([n.com[0] - math.sin(n.yaw) * lateral, n.com[1] + math.cos(n.yaw) * lateral, 0.0])
             return pin.SE3(rz(n.yaw), p)
         # One foot from the air: under the centre of mass at mid-stance, a little to its own side; a cartwheel's
-        # take-off foot lands to the side away from the turn, so the body leans past it into the cartwheel.
-        nm, p = self._mid_stance(i, side)
+        # take-off foot lands to the side away from the turn, so the body leans past it into the cartwheel. A foot
+        # that will pivot through a turn is set down for its stance before the turn (until 3 December the middle of
+        # its whole stay, which falls mid-turn, set it: a pas de bourree's last step before a whirl of two revolutions
+        # landed turned in by 97 degrees, and that whirl gave no solution).
+        nm, p = self._mid_stance(i, side, before_turn=True)
         j = self.phase_last[n.phase_id] + 1
         cart = self.nodes[j].air['cartwheel'] if j < len(self.nodes) and self.nodes[j].air else 0.0
         if cart:
@@ -935,6 +968,19 @@ class Problem:
                 # (A heel coming down from demi-pointe leaves the foot where it stands.)
             placed_at.append({(s, k): frame_at(s, k) for s, k in node.contacts.items()})
         self.placed_at = placed_at
+        # A turn begins over its pivot. Where no step set that up (the turning foot stood through the phase before,
+        # with no foot landing), the centre of mass is carried over the pivot's ball through that phase.
+        for k in range(1, len(self.nodes)):
+            node, before = self.nodes[k], self.nodes[k - 1]
+            if node.phase != 'turn' or before.phase == 'turn' or 'pivot' not in node.contacts.values():
+                continue
+            side = next(sd for sd, kind in node.contacts.items() if kind == 'pivot')
+            ball = placed_at[k][(side, 'pivot')].translation[:2]
+            if before.phase_id in self.com_targets or side not in before.contacts or \
+                    np.linalg.norm(node.com - ball) < 1e-3:
+                continue
+            first = next(j for j in range(k) if self.nodes[j].phase_id == before.phase_id)
+            self.com_targets[before.phase_id] = (first, ball - (node.com - before.com))    # a travelling turn's step
         # Where a step or kneel carries the centre of mass, its planned path moves there over the phase and stays
         # there until the next travelling unit.
         shift, k = np.zeros(2), 0

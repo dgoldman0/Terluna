@@ -151,7 +151,13 @@ friction at full lunar weight, a Coulomb law smoothed below 1 rad/s), so a whirl
 kneeling knee holds the floor at a point on the front of the shank. The footholds are planned for the whole phrase
 before any solving: a foot landing from the air goes under the centre of mass at mid-stance, a step or a kneel goes
 where its shape puts it measured from the foot already down (the centre of mass moving over with it), and a turn's
-preparation sets the turning foot under the centre of mass with the other behind it in fourth. Inverse kinematics
+preparation sets the turning foot under the centre of mass with the other behind it in fourth. Until 3 December that
+held only for a turn landed into from the air, as the composed phrases' whirl is; a turn begun from a foot already on
+the floor was planned with its centre of mass 19 to 34 cm from its pivot, the free foot across the standing leg and
+the turning foot facing where the dancer would face mid-turn, and gave no solution or a turn that failed its checks
+([veil/README.md](veil/README.md)). Now the free foot steps back into fourth from a standing turning foot (or the
+turning foot steps in ahead of a standing free foot), the centre of mass is carried over the pivot's ball through
+the phase before the turn, and a foot that lands and then pivots is set down for the facing it lands with. Inverse kinematics
 places the contacts and the centre of mass for the starting state and the warm start. Each node's model takes about
 12 MB, so a whole phrase is solved in overlapping 3.5 s windows built one at a time (about 1.8 GB), keeping only each
 node's state, torques, gains and contact forces. [replay.py](motion/replay.py) runs the optimised torques, with the

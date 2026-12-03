@@ -153,6 +153,89 @@ def test_footholds_are_planned_for_the_whole_phrase():
     assert np.linalg.norm(pivot[:2] - nodes[i].com) < 0.02
 
 
+def _planned(ph, finish_s=0.0):
+    nodes = rz.timeline(ph.placed, finish_s=finish_s)
+    prob = rz.Problem(nodes)
+    prob.plan()
+    return nodes, prob
+
+
+def _ball(prob, i, side):
+    """The planned place of a foot's ball at node i, whatever kind of contact holds it."""
+    kind = prob.nodes[i].contacts[side]
+    M = prob.placed_at[i][(side, kind)]
+    return (M * pin.SE3(np.eye(3), prob.toes_ahead[side]) if kind == 'flat' else M).translation[:2]
+
+
+def _facing(M):
+    return math.atan2(M.rotation[1, 0], M.rotation[0, 0])
+
+
+def _turned(angle):
+    """An angle's size with whole revolutions taken out."""
+    return abs((angle + math.pi) % (2 * math.pi) - math.pi)
+
+
+def test_a_turn_begun_from_a_foot_already_down_is_prepared_in_fourth_over_its_pivot():
+    """Until 3 December only a turn landed into from the air was prepared: begun from a foot on the floor, a whirl
+    was planned with its centre of mass 19 to 34 cm from its pivot, the free foot across the standing leg, and the
+    turning foot facing where the dancer would face mid-turn. Such whirls gave no solution or a turn that failed its
+    checks (humanities/dance/veil/README.md)."""
+    pdb = ('pas_de_bourree', 'L', {'step_s': 0.35})
+    whirl = lambda side, revs: ('whirl', side, dict(revolutions=revs, rev_per_s=0.45))
+    carry = ('port_de_bras', 'R', {'seconds': 2.0, 'path': ['second', 'first']})
+    cases = {'two revolutions from a pas de bourree': [pdb, whirl('R', 2)],
+             'three revolutions from a pas de bourree': [pdb, whirl('R', 3)],
+             'from standing on both feet': [whirl('R', 3)],
+             'a turn back': [pdb, whirl('R', 3), carry, whirl('L', 3)]}
+    for name, items in cases.items():
+        nodes, prob = _planned(gr.build(name, gr.motif(*items)))
+        starts = [k for k in range(1, len(nodes)) if nodes[k].phase == 'turn' and nodes[k - 1].phase != 'turn']
+        assert len(starts) == sum(1 for u, _, _ in items if u == 'whirl'), name
+        for k in starts:
+            side = next(sd for sd, kind in nodes[k].contacts.items() if kind == 'pivot')
+            free = gr.other(side)
+            # the turn begins with the centre of mass over its pivot
+            assert np.linalg.norm(nodes[k].com - prob.placed_at[k][(side, 'pivot')].translation[:2]) < 1e-3, name
+            prep = [j for j in range(k) if nodes[j].phase_id == nodes[k - 1].phase_id]
+            stepped = [j for j in prep if nodes[j].landing]
+            if stepped:
+                # a foot stepped into the preparation: the feet stand in fourth, the free foot's ball behind and
+                # beside the turning foot's, on the free foot's own side
+                j, yaw = stepped[0], nodes[stepped[0]].yaw
+                d = rz.rz(-yaw)[:2, :2] @ (_ball(prob, j, free) - _ball(prob, j, side))
+                assert np.allclose(d, [rz.FOURTH_M[0], (1 if free == 'L' else -1) * rz.FOURTH_M[1]], atol=1e-6), name
+                step = nodes[j].landing[0]
+                assert _turned(_facing(prob.placed_at[j][(step, nodes[j].contacts[step])]) - yaw) < 1e-6, name
+            # the turning foot, if it landed on its own before the turn, faces as the dancer faced then
+            landed = [j for j in range(k) if nodes[j].landing == [side] and len(nodes[j].contacts) == 1]
+            if landed:
+                j = landed[-1]
+                assert _turned(_facing(prob.placed_at[j][(side, nodes[j].contacts[side])]) - nodes[j].yaw) < 1e-6, name
+
+
+def test_the_composed_whirl_is_prepared_as_it_was_and_the_air_studys_last_landing_is_set_under_the_dancer():
+    # The composed phrase lands into its whirl from the air on both feet: that plan is the one its solved motion has.
+    nodes, prob = _planned(gr.canopy_and_salto(), finish_s=1.0)
+    k = next(i for i, n in enumerate(nodes) if n.unit == 'whirl')
+    feet = {sd: prob.placed_at[k][(sd, 'flat')] for sd in 'LR'}
+    assert np.allclose(feet['L'].translation[:2], [9.402, 5.163], atol=1e-3)
+    assert np.allclose(feet['R'].translation[:2], [9.615, 4.836], atol=1e-3)
+    assert round(math.degrees(_facing(feet['L']))) == round(math.degrees(_facing(feet['R']))) == 83
+    t = next(i for i, n in enumerate(nodes) if n.unit == 'whirl' and n.phase == 'turn')
+    assert np.allclose(prob.placed_at[t][('L', 'pivot')].translation[:2], [9.415, 5.275], atol=1e-3)
+    # The air study's flat spin lands on one foot that then pivots through the spiral descent. That foot was planned
+    # half a metre from her and facing backward (the middle of its stay falls mid-turn); it is set under her now.
+    nodes, prob = _planned(gr.air_study(), finish_s=1.0)
+    k = next(i for i, n in enumerate(nodes) if n.unit == 'spiral_descent' and n.phase == 'turn')
+    side = next(sd for sd, kind in nodes[k].contacts.items() if kind == 'pivot')
+    j = max(i for i in range(k) if side in nodes[i].landing)
+    M = prob.placed_at[j][(side, nodes[j].contacts[side])]
+    assert np.linalg.norm(M.translation[:2] - nodes[j].com) < 0.15
+    assert _turned(_facing(M) - nodes[j].yaw) < math.radians(1.0)
+    assert np.linalg.norm(nodes[k].com - prob.placed_at[k][(side, 'pivot')].translation[:2]) < 1e-3
+
+
 def test_pivot_friction_opposes_the_swivel_with_exact_velocity_derivatives():
     m, _ = build()
     state = crocoddyl.StateMultibody(m)
