@@ -61,6 +61,17 @@ def test_the_machines_environment_reaches_the_job_and_a_folder_comes_back_whole(
     assert [f for f in r['fetched'] if f.get('missing')] == [dict(path=str(ours / 'never_made'), missing=True)]
 
 
+def test_an_input_is_taken_there_before_the_job_starts(here):
+    theirs, ours = here
+    (ours / 'motions').mkdir()
+    (ours / 'motions' / 'sketch.npz').write_text('a motion made here')
+    code = 'import sys, pathlib; print(pathlib.Path(sys.argv[1]).read_text())'
+    r = J.run('read', ['python', '-c', code, 'drive:motions/sketch.npz'], sends=['drive:motions/sketch.npz'], do_sync=False)
+    assert r['rc'] == 0 and r['log_tail'] == ['a motion made here'] and r['sent'] == [f'{theirs}/motions/sketch.npz']
+    with pytest.raises(SystemExit, match='is not on this drive'):
+        J.run('read', ['python', '-c', code, 'drive:motions/none.npz'], sends=['drive:motions/none.npz'], do_sync=False)
+
+
 def test_a_job_that_fails_says_so_and_does_not_count_toward_the_expected_time(here):
     r = J.run('fail', ['python', '-c', 'import sys; print("it went wrong"); sys.exit(3)'], do_sync=False)
     assert r['state'] == 'done' and r['rc'] == 3 and r['log_tail'] == ['it went wrong']

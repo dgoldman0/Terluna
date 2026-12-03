@@ -2,8 +2,8 @@
 
     python visualization/dance/jobs.py machines
     python visualization/dance/jobs.py sync [--machine NAME]
-    python visualization/dance/jobs.py run LABEL [--machine NAME] [--card] [--out PATH ...] [--no-wait] [--no-sync]
-                                           [--env KEY=VALUE ...] -- COMMAND ...
+    python visualization/dance/jobs.py run LABEL [--machine NAME] [--card] [--send PATH ...] [--out PATH ...]
+                                           [--no-wait] [--no-sync] [--env KEY=VALUE ...] -- COMMAND ...
     python visualization/dance/jobs.py status [ID]
     python visualization/dance/jobs.py wait ID [--timeout SECONDS]
     python visualization/dance/jobs.py fetch ID
@@ -29,7 +29,8 @@ environment its jobs need and their priority. Nothing about a machine is written
 first, then writes the job under dance-runs/jobs/ID on the machine and starts it detached, so it outlives the call.
 In COMMAND the word `python` means the machine's Python and `drive:...` a path on its research drive. With --card
 the job takes the machine's one slot for the graphics card and waits its turn (performance.py, the queue). Each
---out is a file or folder on the machine's drive to bring back to the same place on this machine's drive; the job's
+--send is a file or folder of this machine's drive to take to the same place on the machine's drive before the job
+starts (a motion it reads), and each --out one to bring back the same way; the job's
 own record and log always come back. LABEL names the kind of job (`solve`, `cloth-preview`), and `times` gives what
 jobs of a label have taken; the expected time `run` prints is the median of those.
 
@@ -229,6 +230,23 @@ def fetch(m, record):
     return got
 
 
+def send(m, paths):
+    """Take files or folders of this machine's drive to the same places on the machine's drive (inputs a job reads)."""
+    sent = []
+    for path in paths:
+        dst = remote(m, path)
+        src = local(m, dst)
+        if not src.exists():
+            raise SystemExit(f'{src} is not on this drive, so it cannot be sent')
+        sh(m, f'mkdir -p {shlex.quote(str(Path(dst).parent))}')
+        slash = '/' if src.is_dir() else ''
+        r = subprocess.run(['rsync', '-a', str(src) + slash, target(m, dst + slash)], capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f'sending {src} to {m["name"]} failed: {r.stderr.strip()}')
+        sent.append(dst)
+    return sent
+
+
 def finish(m, record):
     """After a job has ended: fetch, and add its time to the history."""
     record['fetched'] = fetch(m, record)
@@ -240,11 +258,14 @@ def finish(m, record):
     return record
 
 
-def run(label, command, machine_name=None, card=False, outs=(), env=None, do_sync=True, do_wait=True, timeout=None):
+def run(label, command, machine_name=None, card=False, outs=(), env=None, do_sync=True, do_wait=True, timeout=None,
+        sends=()):
     m = machine(machine_name)
     out = dict(label=label, machine=m['name'])
     if do_sync:
         out['sync'] = sync(m)
+    if sends:
+        out['sent'] = send(m, sends)
     median, n = expected_s(label)
     out['expected_s'] = median
     out['expected_from'] = n
@@ -291,6 +312,7 @@ def main(argv=None):
             p.add_argument('label')
             p.add_argument('--card', action='store_true', help="take the machine's slot for the graphics card")
             p.add_argument('--out', action='append', default=[], help='a path on the drive to bring back (repeatable)')
+            p.add_argument('--send', action='append', default=[], help='a path on this drive to take there first (repeatable)')
             p.add_argument('--env', action='append', default=[], metavar='KEY=VALUE')
             p.add_argument('--no-wait', action='store_true')
             p.add_argument('--no-sync', action='store_true')
@@ -326,7 +348,7 @@ def main(argv=None):
             if not cmd:
                 raise SystemExit('give the command after --')
             env = dict(item.split('=', 1) for item in a.env)
-            r = run(a.label, cmd, a.machine, a.card, a.out, env, not a.no_sync, not a.no_wait, a.timeout)
+            r = run(a.label, cmd, a.machine, a.card, a.out, env, not a.no_sync, not a.no_wait, a.timeout, a.send)
             show(r)
             return 0 if a.no_wait or r.get('rc') == 0 else 1
         elif a.cmd == 'status':

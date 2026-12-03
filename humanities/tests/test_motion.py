@@ -236,6 +236,32 @@ def test_the_composed_whirl_is_prepared_as_it_was_and_the_air_studys_last_landin
     assert np.linalg.norm(nodes[k].com - prob.placed_at[k][(side, 'pivot')].translation[:2]) < 1e-3
 
 
+def test_a_sketch_carries_the_body_through_the_plan_without_solving(tmp_path):
+    import json
+    from humanities.dance.motion import sketch as sk
+    ph = gr.build('a sketch', gr.motif(('port_de_bras', 'R', {'seconds': 2.0, 'path': ['bras_bas', 'second']}),
+                                       ('whirl', 'R', dict(revolutions=3, rev_per_s=0.45))))
+    r = sk.sketch(ph, tmp_path / 'whole.npz', finish_s=1.0)
+    M = np.load(tmp_path / 'whole.npz', allow_pickle=True)
+    meta = json.loads(str(M['meta']))
+    assert meta['kind'] == 'sketch' and 'No dynamics' in meta['evidence'] and r['frames'] == len(M['time'])
+    assert M['time'][0] == 0.0 and M['time'][-1] == pytest.approx(ph.duration + 1.0, abs=0.05)
+    names = [str(n) for n in M['segments']]
+    w, x, y, z = M['seg_quat'][:, names.index('pelvis')].T
+    turned = np.unwrap(np.arctan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))) / (2 * math.pi)
+    assert abs(turned[-1] - turned[0]) == pytest.approx(3.0, abs=0.05)              # the plan's three revolutions
+    assert np.abs(np.diff(M['seg_pos'], axis=0)).max() < 0.12                      # no segment snaps between frames
+    nodes, prob = _planned(ph, finish_s=1.0)
+    k = next(i for i, n in enumerate(nodes) if n.phase == 'turn')
+    pivot = prob.placed_at[k][(next(iter(nodes[k].contacts)), 'pivot')].translation[:2]
+    turning = (M['time'] > nodes[k].t + 0.5) & (M['time'] < nodes[k].t + 5.0)
+    assert np.linalg.norm(M['com'][turning][:, :2] - pivot, axis=1).max() < 0.03   # she turns over her pivot
+    # cut with a run-in before a unit, the file's time starts at the cut
+    c = sk.sketch(ph, tmp_path / 'cut.npz', finish_s=1.0, cut=('whirl', 1.0))
+    start = next(p.t0 for p in ph.placed if p.unit == 'whirl') - 1.0
+    assert c['span_s'][0] == pytest.approx(start, abs=0.02) and c['seconds'] == pytest.approx(r['seconds'] - start, abs=0.05)
+
+
 def test_pivot_friction_opposes_the_swivel_with_exact_velocity_derivatives():
     m, _ = build()
     state = crocoddyl.StateMultibody(m)
