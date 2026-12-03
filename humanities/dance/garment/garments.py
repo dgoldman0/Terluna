@@ -19,7 +19,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .body import Attachment, Body, qrot_np
-from .patterns import Piece, annulus, develop, gore, grid, rectangle, sector, slit
+from .patterns import Piece, annulus, boundary_vertices, develop, gore, grid, rectangle, sector, slit
 
 WAIST_ABOVE_OMPHALION = 0.02       # m: the natural waist, just above the navel (placement)
 BAND_CLEARANCE = 0.006             # m: waistband radius beyond the abdomen capsule (or the dress form's waist)
@@ -1181,5 +1181,139 @@ def bodice_overlay(body: Body, pose0, fullness=1.4, clearance=0.007, h=0.008, hv
                                 'edge, the centre front, the sides and the centre back',
                            fullness=got, span_m=span, fold_m=fold, fold_depth_m=used, clearance_m=clearance,
                            waist_edge_height_rest_m=z_bot))
+    G.params['offsets'] = [int(o) for o in offs]
+    return G
+
+
+def _boundary_strip(pc: Piece, free_edge):
+    """Triangles with a vertex on the piece's edge where free_edge[vertex] is true: the strip a binding is sewn to."""
+    return np.where(free_edge[pc.F].any(1))[0]
+
+
+def veil_wings(body: Body, pose0, tail=3.0, depth=(0.70, 0.95, 0.60), band_drop=0.10, band_r=0.060, wrist_r=0.044,
+               patch=0.05, ease=1.03, tail_end_z=0.20, h=0.015, binding=True, binding_kg_m=0.001) -> Garment:
+    """A veil on each arm, as a dancer's arm veil is worn: one long panel of net whose top edge is sewn for `patch`
+    metres to a band round the upper arm (band_drop below the shoulder joint, at the back of the arm) and again to a
+    cuff at the back of the wrist, and is free between them and beyond. From the band to the wrist it hangs under the
+    arm as a wing, depth[0] deep at the band and depth[1] at the wrist; beyond the wrist it runs on as a tail `tail`
+    metres long that narrows to depth[2]. Between the two seams the top edge is cut `ease` times the straight arm's
+    length, so a straight arm does not strain it and a bent elbow lets it sag; nothing is sewn across the elbow, whose
+    bending would otherwise stretch or crush a seam. The warp runs down the panel's depth. With binding, the strip of
+    triangles along every free edge is a bound edge (params['binding_tris']) and carries binding_kg_m per metre.
+
+    Each veil starts flat, which its pattern is: the wing as a shelf behind the raised arm and the tail sloping down
+    from the wrist to tail_end_z above the floor, both level front to back, so that nothing crosses the skirts and the
+    cloth settles broadside in a few seconds of the dressing hold."""
+    sp = {s['name']: s for s in body.spec['segments']}
+    pos, quat = pose0
+    back = np.array([-1.0, 0.0, 0.0])
+    gs = []
+    for side in ('L', 'R'):
+        ua, hand = sp[f'{side}_upper_arm'], sp[f'{side}_hand']
+        b0 = np.array(ua['origin'], float) + [0.0, 0.0, -band_drop] + band_r * back
+        w0 = np.array(hand['origin'], float) + [0.0, 0.0, 0.015] + wrist_r * back
+        reach = float(np.linalg.norm(w0 - b0))
+        arm = ease * reach                                     # the top edge's cut length from band to wrist
+        total = arm + tail
+        wmax = max(depth)
+        pc = rectangle(total, wmax, h)
+
+        def deep(x):
+            x = np.asarray(x, float)
+            s = np.clip((x - arm) / tail, 0.0, 1.0)
+            return np.where(x <= arm, depth[0] + (depth[1] - depth[0]) * np.clip(x / arm, 0.0, 1.0),
+                            depth[1] + (depth[2] - depth[1]) * s * s * (3 - 2 * s))
+        pc.UV = pc.UV.copy()
+        pc.UV[..., 1] *= deep(pc.UV[..., 0]) / wmax
+        uv = pc.vertex_uv.copy()
+        uv[:, 1] *= deep(uv[:, 0]) / wmax
+        pc.vertex_uv = uv
+        top = np.array(pc.rings['start'])
+        xt = uv[top, 0]
+        at_band = top[xt <= patch + 1e-9]
+        at_wrist = top[np.abs(xt - arm) <= 0.5 * patch + 1e-9]
+        down = np.array([0.0, 0.0, -1.0])
+        rest_band = b0 + uv[at_band, 0][:, None] * down                 # sewn along the arm, at rest hanging down
+        rest_wrist = w0 + (uv[at_wrist, 0] - arm)[:, None] * down
+        att = CombinedAttachment([Attachment(body, rest_band, [f'{side}_upper_arm'], [1.0]),
+                                  Attachment(body, rest_wrist, [f'{side}_forearm'], [1.0])])
+        pinned = np.r_[at_band, at_wrist]
+        Pb = Attachment(body, b0[None], [f'{side}_upper_arm'], [1.0]).targets(pos, quat)[0]
+        Pw = Attachment(body, w0[None], [f'{side}_forearm'], [1.0]).targets(pos, quat)[0]
+        e = (Pw - Pb) / np.linalg.norm(Pw - Pb)
+        eh = np.array([e[0], e[1], 0.0])
+        eh /= np.linalg.norm(eh)
+        sin_t = max((Pw[2] - tail_end_z) / tail, -e[2])
+        et = eh * math.sqrt(1.0 - sin_t ** 2) + np.array([0.0, 0.0, -sin_t])
+        bw = qrot_np(quat[body.index['thorax']], back)
+        d = bw - (bw @ eh) * eh
+        d[2] = 0.0
+        d /= np.linalg.norm(d)                                          # level, toward her back, square to the arm
+        x, y = uv[:, 0], uv[:, 1]
+        X0 = np.where((x <= arm)[:, None], Pb + (x / ease)[:, None] * e, Pw + (x - arm)[:, None] * et) + y[:, None] * d
+        X0[pinned] = att.targets(pos, quat)
+        on_edge = np.zeros(pc.n_vertices, bool)
+        on_edge[boundary_vertices(pc.F)] = True
+        on_edge[pinned] = False
+        extra, bt = None, []
+        if binding:
+            bt = _boundary_strip(pc, on_edge)
+            extra = np.zeros(pc.n_vertices)
+            edge_len = 2 * total + depth[0] + depth[2]
+            extra[on_edge] = binding_kg_m * edge_len / max(int(on_edge.sum()), 1)
+        gs.append(Garment(f'{side}_veil', pc, X0, pinned, att,
+                          dict(kind='arm veil', vertices=pc.n_vertices, top_edge_m=total, arm_m=arm, reach_m=reach,
+                               binding_tris=[int(t) for t in bt]), extra))
+    G, offs = combine(gs, 'veil_wings', dict(kind='a pair of arm veils sewn at an upper-arm band and a wrist cuff',
+                                             tail_m=tail, depth_m=list(depth), band_drop_m=band_drop, patch_m=patch,
+                                             ease=ease, bound_edges=binding, binding_kg_m=binding_kg_m))
+    n_tri = np.cumsum([0] + [len(g.piece.F) for g in gs])
+    G.params['binding_tris'] = [int(t) + int(o) for g, o in zip(gs, n_tri[:-1]) for t in g.params['binding_tris']]
+    for part in G.params['parts']:
+        part.pop('binding_tris', None)
+    G.params['offsets'] = [int(o) for o in offs]
+    return G
+
+
+def cord_ends(body: Body, pose0, knot_deg=55.0, lengths=(0.44, 0.36), width=0.012, tassel=0.07, tassel_w=0.030,
+              clearance=0.022, h=0.006, cord_kg_m=0.015, tassel_kg=0.006) -> Garment:
+    """The two hanging ends of a cord tied round the waist, each ending in a tassel: narrow strips `width` wide and
+    lengths[k] long that widen to tassel_w over their last `tassel` metres, hung from the knot at knot_deg round the
+    waist from centre front toward her left, `clearance` outside the dress form's waist. A strip carries the cord's
+    mass (cord_kg_m per metre) and its tassel's (tassel_kg), which the air does not see. The cord's turns round the
+    waist are drawn by the renderer; only the ends move as cloth. They start level, pointing out from the knot, above
+    the skirts, and fall onto them."""
+    assert body.waist is not None, 'the cord hangs from a dress form\'s waist outline'
+    pos, quat = pose0
+    wst = body.waist
+    th = math.radians(knot_deg)
+    r = float(np.interp(th % (2 * np.pi), np.asarray(wst['theta']), np.asarray(wst['r']), period=2 * np.pi)) + clearance
+    out = np.array([math.cos(th), math.sin(th), 0.0])
+    tang = np.array([-math.sin(th), math.cos(th), 0.0])
+    knot = np.array([wst['axis_x'], 0.0, wst['z'] + 0.006]) + r * out
+    gs = []
+    for k, L in enumerate(lengths):
+        pc = rectangle(width, L, h)
+        s = np.clip((pc.UV[..., 1] - (L - tassel)) / tassel, 0.0, 1.0)
+        pc.UV = pc.UV.copy()
+        pc.UV[..., 0] = 0.5 * width + (pc.UV[..., 0] - 0.5 * width) * (1.0 + (tassel_w / width - 1.0) * s)
+        uv = pc.vertex_uv.copy()
+        sv = np.clip((uv[:, 1] - (L - tassel)) / tassel, 0.0, 1.0)
+        uv[:, 0] = 0.5 * width + (uv[:, 0] - 0.5 * width) * (1.0 + (tassel_w / width - 1.0) * sv)
+        pc.vertex_uv = uv
+        turn = math.radians(18.0) * (k - 0.5 * (len(lengths) - 1))      # the ends part a little at the knot
+        o_k = out * math.cos(turn) + tang * math.sin(turn)
+        t_k = -out * math.sin(turn) + tang * math.cos(turn)
+        rest = knot + uv[:, 1:2] * o_k + (uv[:, 0:1] - 0.5 * width) * t_k + np.array([0.0, 0.0, 0.004 * k])
+        topv = np.array(pc.rings['start'])
+        att = Attachment(body, rest[topv], ['pelvis', 'abdomen'], [0.5, 0.5])
+        X0 = Attachment(body, rest, ['pelvis', 'abdomen'], [0.5, 0.5]).targets(pos, quat)
+        extra = np.full(pc.n_vertices, cord_kg_m * L / pc.n_vertices)
+        extra[sv > 0] += tassel_kg / max(int((sv > 0).sum()), 1)
+        gs.append(Garment(f'cord_end{k}', pc, X0, topv, att,
+                          dict(kind='cord end with a tassel', length_m=L, vertices=pc.n_vertices), extra))
+    G, offs = combine(gs, 'cord_ends', dict(kind='the hanging ends of a waist cord', knot_deg=knot_deg, width_m=width,
+                                            tassel_m=tassel, tassel_width_m=tassel_w, cord_kg_m=cord_kg_m,
+                                            tassel_kg=tassel_kg, knot_rest=[float(v) for v in knot]))
     G.params['offsets'] = [int(o) for o in offs]
     return G
