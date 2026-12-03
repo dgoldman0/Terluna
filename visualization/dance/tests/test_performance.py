@@ -207,6 +207,20 @@ def test_adopt_checks_the_hair_run_against_the_description(tmp_path):
         P.Performance(path).adopt('hair', tmp_path / 'loose.npz')
 
 
+def test_a_setting_makes_a_variant_with_its_own_name_and_outputs(tmp_path):
+    path = describe(tmp_path)
+    base = P.Performance(path)
+    (tmp_path / 'other.npz').write_text('another motion')
+    v = P.Performance(path, settings=['name=variant', 'motion=other.npz', 'hair.length=0.45', 'out=out_variant',
+                                      'shots.clip.frames=[61, 424]'])
+    assert v.name == 'variant' and v.out == tmp_path / 'out_variant'
+    assert v.d['hair']['length'] == 0.45 and v.d['shots']['clip']['frames'] == [61, 424]
+    assert v.motion == tmp_path / 'other.npz'
+    for unit in ('preview', 'cloth', 'hair', 'shot:clip'):
+        assert v.units[unit].key != base.units[unit].key
+    assert json.loads(path.read_text())['name'] == 'piece'                 # the file itself is untouched
+
+
 def test_renderer_options_become_flags():
     base = Path('/somewhere')
     assert P.flags(dict(light='dusk', exposure=-0.8, leggings=True, yoke_cap=False, _note='x', bodice_shell='a,b'),

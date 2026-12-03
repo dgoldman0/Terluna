@@ -1,8 +1,8 @@
 """One description of a performance, and the runner that builds what it describes.
 
-    python visualization/dance/performance.py status PERF.json
+    python visualization/dance/performance.py status PERF.json [--set KEY=VALUE ...]
     python visualization/dance/performance.py run PERF.json [--to look|review] [--shots NAME,...|all] [--only UNIT,...]
-                                                           [--code] [--force] [--dry]
+                                                           [--code] [--force] [--dry] [--set KEY=VALUE ...]
     python visualization/dance/performance.py adopt PERF.json UNIT PATH
     python visualization/dance/performance.py queue
     python visualization/dance/performance.py slot NAME -- COMMAND ...
@@ -37,6 +37,9 @@ The queue. Units that use the graphics card take the machine's one slot before t
 order of arrival, so two runners, or a runner and a job started by hand through `slot`, never render or simulate on
 the card at once. `queue` shows who holds the slot and who waits. The slot's folder is TERLUNA_GPU_QUEUE, by default
 humanities/dance-runs/queue on the research drive.
+
+Variants. `--set name=veil_fig_wide --set motion=drive:.../wide.npz` runs the same description with those entries
+changed, under the new name and so in a folder of its own: one file serves a study of several motions or hair lengths.
 
 Paths in a performance file: `repo:` from the repository's root, `drive:` from the research drive's root
 (TERLUNA_RESEARCH, by default /media/projectspace/terluna-research), absolute, or beside the file. Outputs go to the
@@ -153,10 +156,27 @@ def shot_flags(s):
     return out + [str(x) for x in s.get('args', [])]
 
 
+def override(d, settings):
+    """Apply `key=value` settings to a description: dotted keys reach into it (hair.length=0.45), and a value is read
+    as JSON where it parses (numbers, true, lists) and as text where it does not (a path, a name)."""
+    for item in settings or []:
+        key, _, value = item.partition('=')
+        try:
+            value = json.loads(value)
+        except ValueError:
+            pass
+        at = d
+        *parents, last = key.split('.')
+        for k in parents:
+            at = at.setdefault(k, {})
+        at[last] = value
+    return d
+
+
 class Performance:
-    def __init__(self, path, out=None):
+    def __init__(self, path, out=None, settings=None):
         self.path = Path(path).resolve()
-        self.d = d = json.loads(self.path.read_text())
+        self.d = d = override(json.loads(self.path.read_text()), settings)
         if d.get('schema') != SCHEMA:
             raise ValueError(f'{path}: a performance file has schema {SCHEMA}')
         base = self.path.parent
@@ -550,6 +570,9 @@ def main(argv=None):
         p = sub.add_parser(name)
         p.add_argument('performance')
         p.add_argument('--out', default=None, help="the outputs' folder, in place of the file's")
+        p.add_argument('--set', action='append', default=[], metavar='KEY=VALUE',
+                       help='change an entry of the description for this call (repeatable): name=..., motion=..., '
+                            'hair.length=0.45; a variant made this way has its own name, and so its own outputs')
         if name == 'adopt':
             p.add_argument('unit')
             p.add_argument('path')
@@ -573,7 +596,7 @@ def main(argv=None):
         cmd = a.command[1:] if a.command[:1] == ['--'] else a.command
         with Slot(a.name):
             return subprocess.run(cmd).returncode
-    perf = Performance(a.performance, a.out)
+    perf = Performance(a.performance, a.out, a.set)
     if a.cmd == 'status':
         print(f'{perf.name}: outputs in {perf.out}')
         print(perf.table(a.code))

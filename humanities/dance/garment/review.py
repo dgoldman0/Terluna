@@ -10,6 +10,7 @@ runs of the veil gown showed only in stills, after the run was paid for:
                 pelvis, unwrapped along the line. A veil streaming behind her reads well under half a turn; the first
                 cut's 3 m tails read over a turn where the stills showed her wrapped.
     close       the share of each veil's cloth within 0.35 m of that vertical: cloth lying on her, not flying
+    reach       the mean distance of each veil's cloth from that vertical, m: how far out the veil stands
     at head     the share of all the cloth within 0.15 m of her head's centre: cloth over her face or head
     on floor    the share of the cloth within 2 cm of the floor
     lifted      the share of the skirts' cloth above the waist
@@ -131,12 +132,14 @@ def review(cloth_dir, motion_path, skin_path=None):
             continue
         for side, (a, n_host, b) in zip('LR', veil_sides(meta, v.shape[1])):
             bins = veil_lines(uv[a:b], n_host)
-            turns, close = [], []
+            turns, close, reach = [], [], []
             for f in range(len(times)):
                 line = np.array([v[f, a + idx].mean(0) for idx in bins])
                 turns.append(winding(line, pos[f, pel]))
-                close.append(float((np.hypot(*(v[f, a:b, :2] - pos[f, pel, :2]).T) < CLOSE_M).mean()))
-            veils[f'{name}_{side}'] = dict(winding_turns=turns, close=close)
+                far = np.hypot(*(v[f, a:b, :2] - pos[f, pel, :2]).T)
+                close.append(float((far < CLOSE_M).mean()))
+                reach.append(float(far.mean()))
+            veils[f'{name}_{side}'] = dict(winding_turns=turns, close=close, reach_m=reach)
     frames['veils'] = veils
     if skin is not None:
         share, deepest = [], []
