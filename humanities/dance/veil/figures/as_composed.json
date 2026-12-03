@@ -1,0 +1,34 @@
+{
+ "schema": "terluna.humanities.dance-design/1",
+ "kind": "choreography",
+ "name": "Veil figure: as_composed",
+ "about": "the whirl as the phrase has it: arms open in second, rising to a high V through the turn",
+ "operations": [
+  {
+   "op": "lead_in",
+   "phrase": "under_the_canopy",
+   "note": "entered as the composed phrase enters its whirl"
+  },
+  {
+   "op": "unit",
+   "id": "whirl",
+   "side": "R",
+   "values": {
+    "revolutions": 3,
+    "rev_per_s": 0.45
+   }
+  },
+  {
+   "op": "unit",
+   "id": "port_de_bras",
+   "side": "R",
+   "values": {
+    "seconds": 2.0,
+    "path": [
+     "second",
+     "bras_bas"
+    ]
+   }
+  }
+ ]
+}

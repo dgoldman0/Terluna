@@ -7,7 +7,8 @@
 
 The phrase's whirl was composed for a gown without veils: its arms open in second and rise to a high V, the hands
 coming in toward the turn's axis while she still turns, and the veil gown's tails wound round her. Each figure here is
-that whirl with other arm work, inside the phrase it belongs to: *Under the Canopy* as composed up to the landing the
+that whirl with other arm work, written as a choreography document (figures/NAME.json, an ordered list of
+operations; humanities/dance/design) and set inside the phrase it belongs to: *Under the Canopy* as composed up to the landing the
 whirl is entered from, the whirl, the braking step the grammar adds, and the arms carried down. The motion engine
 solves each whole phrase with the dancer's full dynamics (motion/realise.py), so the turn's spin, the pivot's friction
 and the pushes answer to where the arms are, and nothing is edited by hand afterward.
@@ -36,50 +37,29 @@ from pathlib import Path
 import numpy as np
 
 from humanities.dance import grammar as gr
+from humanities.dance.design import document as dd
+import humanities.dance.design  # noqa: F401  (registers the kinds of design and their operations)
 
 SCHEMA = 'terluna.humanities.dance-veil-figures/1'
-TURN = dict(revolutions=3, rev_per_s=0.45)          # the phrase's whirl
+FIGURES_DIR = Path(__file__).resolve().parent / 'figures'
 
 
-def _down(frm):
-    return ('port_de_bras', 'R', {'seconds': 2.0, 'path': [frm, 'bras_bas']})
+def documents():
+    """The figures: each a choreography document (humanities/dance/design), an ordered list of operations: the
+    composed phrase's opening to enter from, the whirl with its arm work, and the arms carried down."""
+    return {f.stem: dd.Document.load(f) for f in sorted(FIGURES_DIR.glob('*.json'))}
 
 
-FIGURES = {
-    'as_composed': dict(
-        about='the whirl as the phrase has it: arms open in second, rising to a high V through the turn',
-        items=[('whirl', 'R', dict(TURN)), _down('second')]),
-    'wide': dict(
-        about='arms straight out and level through the whole turn, lowered only after the braking step',
-        items=[('whirl', 'R', dict(TURN, arm_path=['veil_wide'])), _down('veil_wide')]),
-    'wide_high': dict(
-        about='arms wide and raised, the hands above head height and still far from the axis',
-        items=[('whirl', 'R', dict(TURN, arm_path=['veil_wide_high'])), _down('veil_wide')]),
-    'wide_low': dict(
-        about='arms wide and lowered, the hands at hip height',
-        items=[('whirl', 'R', dict(TURN, arm_path=['veil_wide_low'])), _down('veil_wide_low')]),
-    'diagonal': dict(
-        about='one line through both arms, held: the gesture arm wide and raised, the other wide and lowered',
-        items=[('whirl', 'R', dict(TURN, arm_path=['veil_diagonal'])), _down('veil_wide')]),
-    'exchange': dict(
-        about='the diagonal tipped the other way and back about once a revolution, each hand rising and falling',
-        items=[('whirl', 'R', dict(TURN, arm_path=['veil_diagonal', 'veil_diagonal_other', 'veil_diagonal',
-                                                    'veil_diagonal_other'])), _down('veil_wide')]),
-    'returning': dict(
-        about='three revolutions with the arms wide, a braking step and a lift of the arms, then three revolutions '
-              'back the other way: a turn that unwinds what it wound',
-        items=[('whirl', 'R', dict(TURN, arm_path=['veil_wide'])),
-               ('port_de_bras', 'R', {'seconds': 2.0, 'path': ['veil_wide_high', 'veil_wide']}),
-               ('whirl', 'L', dict(TURN, arm_path=['veil_wide'])), _down('veil_wide')]),
-}
-
+ORDER = ('as_composed', 'wide', 'wide_high', 'wide_low', 'diagonal', 'exchange', 'returning')
+FIGURES = {name: dict(about=doc.about, document=doc)
+           for name, doc in sorted(documents().items(), key=lambda kv: ORDER.index(kv[0]) if kv[0] in ORDER else 99)}
 
 RUN_IN_S = 2.7      # the section starts this long before the whirl, as the composed section does (18.97 s of 21.67 s)
 
 
 def phrase(name):
-    """A figure's phrase: Under the Canopy up to its carve, then the figure."""
-    return gr.build(f'Veil figure: {name}', gr.canopy_to_carve() + gr.motif(*FIGURES[name]['items']))
+    """A figure's phrase, placed by the grammar from its document: Under the Canopy up to its carve, then the figure."""
+    return FIGURES[name]['document'].build().phrase()
 
 
 def whirl_start(ph):
