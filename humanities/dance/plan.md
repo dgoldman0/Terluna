@@ -44,3 +44,22 @@ The whole phrase's 480p video (videos/phrase_r7r5.mp4 in dance-runs/costume_desi
 **The face and hands.** The softened face reads well with her head level and lifeless when it tilts back. The eyes are fixed in the head, so in the whirl they point at the sky, the lowered lids cover the irises, and at 480p each eye shows as a pale crescent. The next build gives her a gaze: a level eyeline held toward the audience or her leading hand within the eye's range, the upper lids following the eyes, a little more contrast in the iris and an occasional blink. The hands still splay; a dancer's soft hand needs the base mesh's fingers separated first.
 
 **The gown.** The salto's hang still closes the skirts over her torso and head (cloth within 12 cm of her head in 71 of the 98 upside-down frames when the salto was dressed alone); the open front frees her body's line there and leaves her face covered. The full sleeves keep a patch of 2% stretched past 30% at the salto's take-off, and a section dressed into a first pose with the arms overhead tears them before its motion starts, which the whole phrase avoids. The next version takes the billowy sash with gold-bound panels and the open front, judged against this video. Still open from earlier rounds: the fabric study's rerun (garment_study_2026-11-03b) and the bishop sleeves' armhole.
+
+## Tools toward the movement lab (2 December)
+
+The dance's tools are being built toward a general lab for bodies, dress and movement under any stated gravity and air, to move to world-crafting once the first complete piece exists ([research/decisions.md](../../research/decisions.md)). What separates the work from professional work is less the picture than how the work is done: a run cannot be seen cheaply before it is paid for, and several parts of a performance still ignore one another. These are the tools that close that, in the order they help this piece. The first two are agreed as the next work; the rest are recorded so that they are not lost, and each is taken up by its own decision.
+
+| # | Tool | What it fixes | Standing |
+|---|---|---|---|
+| 0 | Costume construction: pieces cut to outlines, sewn seams, flounces, gathered edges, and a costume as one data file read by one runner (`garment/construct.py`, `garment/costume.py`) | Veils that could only be plain strips; the cloth runs' scripts patched over one another on the research drive | Built 2 December, first version |
+| 1 | Preview and review: a coarse cloth run (twice the cell size) and, for every run, a sheet of moments from two angles, a draft clip, and numbers (cloth inside the skin, how far a veil has wound round the dancer, strain) | Faults found only after a 22-minute run and stills assembled by hand, where a studio looks at a rough playback first | Next |
+| 2 | One description of a performance: motion, costume, hair, look and camera shots in one file, with a runner that builds what is missing and knows what a change makes stale, and a queue that runs one graphics job at a time | Runs sequenced by hand; this file is also the lab's interface, so it exists before the move | Next |
+| 3 | Cloth on the dancer's real skin: the cloth collides with the distance grids of the rendered skin that the hair already uses, in place of capsules, fitted spheres and hand pieces | The lining showing through taut cloth; fitting a new body by hand for each dancer | Recorded |
+| 4 | Hair that feels the cloth: the hair run reads the finished cloth as an obstacle | Hair passing through veils and sleeves | Recorded |
+| 5 | A performance layer: eyes that follow the leading hand, blinks, a small set of expressions, fingers that move with the arm | A fixed face and fixed hands in every close shot | Recorded |
+| 6 | Shots and motion blur: camera moves written as data, motion blur, steadier frames in video | Fast veils strobing at 30 frames a second | Recorded |
+
+**A gap that is research, not a tool: choreography that knows the veil.** The phrase was composed for a gown without veils, so the arms never work them, and through the whirl 3 m tails wound round the dancer. Arm vocabulary for veil work, and turns that unwind what they wind, belong to the dance study itself and are scoped as such when taken up.
+
+**Left for the lab after the move:** a general pattern program, a full facial animation system, and hair and cloth solved together in both directions. The construction tools' own gaps (a gathered edge sewn to another piece's edge in one call, darts, pleats pressed flat) are listed in the garment notes.
+
