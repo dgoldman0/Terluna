@@ -1,4 +1,5 @@
 """Veil figures: the whirl takes its arm work from the phrase, and a motion's hands are measured as stated."""
+import json
 import math
 
 import numpy as np
@@ -103,8 +104,26 @@ def test_the_gate_reads_a_turns_friction_press_and_strength():
             dict(t=3.5, contacts=[], friction_used=9.0, least_press_N=-9.0, torque_share_max=9.0, spin_rev_s=0.0)]
     good = vf.gate(dict(nodes=rows), 1.5, 4.0)
     assert good == dict(nodes=2, friction_most=0.5, friction_nodes_over=0, least_press_N=1.0, strength_share_most=0.8,
-                        spin_rev_s=0.45, verdict='passes')
-    assert vf.gate(dict(nodes=rows), 0.5, 4.0)['verdict'] == 'fails'             # pulls on the floor, at full strength
+                        spin_rev_s=0.45, verdict='passes', failing=[], span_s=[1.5, 4.0])
+    bad = vf.gate(dict(nodes=rows), 0.5, 4.0)                                    # pulls on the floor, at full strength
+    assert bad['verdict'] == 'fails' and [f['check'] for f in bad['failing']] == ['friction', 'press', 'strength']
+    assert bad['failing'][0] == dict(check='friction', nodes=1, first_s=1.0, last_s=1.0, unit=None)
+    # The same checks stand on their own for any solve (motion/checks.py), with the legs' distance and the dynamic gap.
+    from humanities.dance.motion.checks import check
+    assert check(rows[1:3], legs_apart_m=0.002, dynamic_gap=0.0)['verdict'] == 'passes'
+    assert [f['check'] for f in check(rows[1:3], legs_apart_m=-0.057, dynamic_gap=0.0)['failing']] == ['apart']
+    assert check(rows[1:3], legs_apart_m=0.002, dynamic_gap=0.4)['verdict'] == 'fails'
+    assert check(rows[3:])['verdict'] == 'unchecked'
+    # A point that bears weight more than 1 cm from the floor fails: its push would be on air.
+    held = [dict(r, off_floor_m=z) for r, z in zip(rows[1:3], (0.004, 0.062))]
+    up = check(held, legs_apart_m=0.002, dynamic_gap=0.0)
+    assert up['verdict'] == 'fails' and up['off_floor_most_m'] == 0.062
+    assert up['failing'] == [dict(check='floor', nodes=1, first_s=3.0, last_s=3.0, unit=None)]
+    assert check([dict(r, off_floor_m=0.004) for r in rows[1:3]], legs_apart_m=0.002)['verdict'] == 'passes'
+    # A fresh solve's rows hold numpy's numbers; the result is plain and can be written as JSON.
+    fresh = [{k: (np.float64(v) if isinstance(v, float) else v) for k, v in r.items()} for r in held]
+    assert json.loads(json.dumps(check(fresh, legs_apart_m=np.float64(0.002), dynamic_gap=np.float64(0.0)))) == up | dict(
+        legs_apart_m=0.002, dynamic_gap=0.0)
     rows[1]['friction_used'] = 0.53
     over = vf.gate(dict(nodes=rows), 1.5, 4.0)
     assert over['verdict'] == 'marginal' and over['friction_nodes_over'] == 1

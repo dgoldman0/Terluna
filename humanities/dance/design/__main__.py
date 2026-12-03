@@ -9,6 +9,7 @@
     python -m humanities.dance.design remove FILE [INDEX]
     python -m humanities.dance.design show FILE
     python -m humanities.dance.design check FILE
+    python -m humanities.dance.design solve FILE OUT_DIR [--begin CHECKPOINT [--begin-at S]] [--maxiter N]
     python -m humanities.dance.design diff FILE_A FILE_B
 
 A VALUE is read as JSON where it parses (3, 0.45, true, ["veil_wide"], {"revolutions": 3}) and as text otherwise.
@@ -40,7 +41,7 @@ def values(items):
 
 def placed(phrase):
     return [dict(t=round(p.t0, 2), seconds=round(p.duration, 2), unit=p.unit, side=p.side, link=bool(p.connector),
-                 note=p.note) for p in phrase.placed]
+                 phases=[[q['kind'], round(q['duration'], 2)] for q in p.phases], note=p.note) for p in phrase.placed]
 
 
 def main(argv=None):
@@ -57,6 +58,9 @@ def main(argv=None):
     for name in ('show', 'check'):
         sub.add_parser(name).add_argument('file')
     p = sub.add_parser('diff'); p.add_argument('a'); p.add_argument('b')
+    p = sub.add_parser('solve'); p.add_argument('file'); p.add_argument('out_dir')
+    p.add_argument('--maxiter', type=int, default=200); p.add_argument('--begin', default=None)
+    p.add_argument('--begin-at', type=float, default=None)
     a = ap.parse_args(argv)
     show = lambda obj: print(json.dumps(obj, indent=1))
     try:
@@ -94,8 +98,12 @@ def main(argv=None):
             out = dict(document=doc.name, kind=doc.kind, operations=len(doc.ops), builds=True)
             if doc.kind == 'choreography':
                 ph = state.phrase()
-                out.update(seconds=round(ph.duration, 2), placed=placed(ph))
+                out.update(seconds=round(ph.duration, 2), placed=placed(ph),
+                           tracks=[dict(region=t['region'], keys=[[round(k[0], 2), k[1]] for k in t['keys']],
+                                        reach_s=t['reach_s'], release_s=t['release_s']) for t in ph.tracks])
             show(out)
+        elif a.cmd == 'solve':
+            show(motion.solve(a.file, a.out_dir, a.maxiter, a.begin, a.begin_at))
         elif a.cmd == 'diff':
             show(dd.diff(dd.Document.load(a.a), dd.Document.load(a.b)))
     except dd.DesignError as e:

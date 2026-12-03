@@ -24,7 +24,8 @@ def test_the_application_describes_what_can_be_designed():
     unit = dd.describe('choreography', 'unit')
     assert unit['values']['id']['required'] and 'whirl' in unit['values']['id']['choices']
     assert unit['values']['side'] == dict(type='choice', about='the gesture side', default='R', choices=['R', 'L'])
-    assert [o['operation'] for o in dd.describe('choreography')['operations']] == ['lead_in', 'shape', 'unit']
+    assert [o['operation'] for o in dd.describe('choreography')['operations']] == [
+        'lead_in', 'shape', 'unit', 'gesture', 'hand_path']
     with pytest.raises(dd.DesignError, match='no kind of design called gown'):
         dd.describe('gown')
 
@@ -120,3 +121,56 @@ def test_the_command_line_builds_a_document_step_by_step(tmp_path, capsys):
     assert cli.main(['remove', f]) == 0 and len(dd.Document.load(f).ops) == 1
     assert cli.main(['units', 'whirl']) == 0 and cli.main(['shapes', 'arms']) == 0 and cli.main(['describe']) == 0
     assert cli.main(['units', 'whril']) == 2
+
+
+def test_gestures_and_hand_paths_ride_over_the_footwork_timed_from_the_unit_before_them():
+    level = dict(elev=90, az=88)
+    doc = score(('unit', dict(id='weight_shift')), ('unit', dict(id='plie_rise', values=dict(depth_m=0.12))),
+                ('gesture', dict(keys=[[0.2, 'veil_wide'], [1.0, 'high_v']])),
+                ('hand_path', dict(keys=[[0.1, dict(left=level, right=dict(elev=150, az=30, bend=20))],
+                                         [0.9, dict(right=level)]], hold=True)),
+                ('gesture', dict(region='head', keys=[[1.0, 'lifted']], count_from='phrase', side='L')))
+    state = doc.build()
+    ph = state.phrase()
+    start = next(p.t0 for p in ph.placed if p.unit == 'plie_rise')
+    arms, path, head = ph.tracks
+    assert arms == dict(region='arms', side='R', keys=[(round(start + 0.2, 6), 'veil_wide'), (round(start + 1.0, 6), 'high_v')],
+                        reach_s=0.4, release_s=0.6)
+    assert [t for t, _ in path['keys']] == [round(start + 0.1, 6), round(start + 0.9, 6)] and path['release_s'] is None
+    assert head['keys'] == [(round(ph.placed[0].t0 + 1.0, 6), 'lifted')] and head['side'] == 'L'
+    # A hand path's keys are shapes of its own, the right arm the gesture side; an arm left out keeps its direction.
+    first, second = (gr.POSES['regions']['arms'][name]['joints'] for _, name in path['keys'])
+    assert first['G_shoulder'] == dict(elev=150.0, az=30.0, twist=0.0) and first['G_elbow'] == 20.0
+    assert first['S_shoulder'] == second['S_shoulder'] == second['G_shoulder'] == dict(elev=90.0, az=88.0, twist=0.0)
+    # Refusals say what is wrong.
+    for op, values, why in (
+            ('gesture', dict(keys=[[0.2, 'veil_wyde']]), 'no arms shape called veil_wyde'),
+            ('gesture', dict(keys=[[0.5, 'second'], [0.5, 'high_v']]), 'in order of time'),
+            ('gesture', dict(keys=[['soon', 'second']]), r'a key is \[seconds, shape name\]'),
+            ('hand_path', dict(keys=[[0.0, dict(left=level)]]), 'the first key gives both arms'),
+            ('hand_path', dict(keys=[[0.0, dict(left=level, right=dict(elev=200, az=0))]]), 'outside 0 to 180 degrees'),
+            ('hand_path', dict(keys=[[0.0, dict(left=level, right=dict(az=0))]]), 'elev is needed')):
+        bad = score(('unit', dict(id='weight_shift')), (op, values))
+        with pytest.raises(dd.DesignError, match=why):
+            bad.build()
+    with pytest.raises(dd.DesignError, match='no unit is placed yet'):
+        score(('gesture', dict(keys=[[0.2, 'second']]))).build()
+    late = score(('unit', dict(id='weight_shift')), ('gesture', dict(keys=[[60.0, 'second']])))
+    with pytest.raises(dd.DesignError, match="past the phrase's end"):
+        late.build().phrase()
+
+
+def test_the_scores_kept_with_the_dance_build_and_place():
+    from pathlib import Path
+    scores = sorted((Path(gr.__file__).parent / 'scores').glob('*.json'))
+    assert {p.stem for p in scores} >= {'veil_solo', 'whirl_once', 'whirl_and_back'}
+    for path in scores:
+        ph = dd.Document.load(path).build().phrase()
+        assert ph.placed and ph.duration > 5.0, path.name
+    solo = dd.Document.load(scores[[p.stem for p in scores].index('veil_solo')]).build().phrase()
+    (track,) = solo.tracks
+    waltz = [p for p in solo.placed if p.unit == 'waltz_balance']
+    whirl = next(p for p in solo.placed if p.unit == 'whirl')
+    # The sweeps run over the waltz steps and end, arms wide, as the first whirl is prepared.
+    assert track['keys'][0][0] == pytest.approx(waltz[0].t0, abs=1e-6)
+    assert track['keys'][-1][0] == pytest.approx(whirl.t0, abs=1e-6) and len(track['keys']) == 7

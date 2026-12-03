@@ -1,0 +1,176 @@
+{
+ "schema": "terluna.humanities.dance-design/1",
+ "kind": "choreography",
+ "name": "Veil solo",
+ "about": "Arm sweeps over waltz steps, each hand on its own side, then two revolutions with the arms wide and two back: the first milestone's proof for the motion toolkit",
+ "operations": [
+  {
+   "op": "unit",
+   "id": "weight_shift"
+  },
+  {
+   "op": "unit",
+   "id": "waltz_balance",
+   "side": "R"
+  },
+  {
+   "op": "hand_path",
+   "keys": [
+    [
+     0.0,
+     {
+      "left": {
+       "elev": 50,
+       "az": 100
+      },
+      "right": {
+       "elev": 50,
+       "az": 100
+      }
+     }
+    ],
+    [
+     1.2,
+     {
+      "right": {
+       "elev": 150,
+       "az": 40
+      },
+      "left": {
+       "elev": 50,
+       "az": 110
+      }
+     }
+    ],
+    [
+     2.4,
+     {
+      "right": {
+       "elev": 60,
+       "az": 100
+      },
+      "left": {
+       "elev": 150,
+       "az": 40
+      }
+     }
+    ],
+    [
+     3.6,
+     {
+      "right": {
+       "elev": 150,
+       "az": 40
+      },
+      "left": {
+       "elev": 60,
+       "az": 100
+      }
+     }
+    ],
+    [
+     4.8,
+     {
+      "right": {
+       "elev": 60,
+       "az": 100
+      },
+      "left": {
+       "elev": 150,
+       "az": 40
+      }
+     }
+    ],
+    [
+     6.0,
+     {
+      "right": {
+       "elev": 150,
+       "az": 40
+      },
+      "left": {
+       "elev": 60,
+       "az": 100
+      }
+     }
+    ],
+    [
+     7.2,
+     {
+      "right": {
+       "elev": 90,
+       "az": 88
+      },
+      "left": {
+       "elev": 90,
+       "az": 88
+      }
+     }
+    ]
+   ],
+   "release_s": 0.8,
+   "note": "alternating arcs: each arm from low at its side up to high in front and back, the two in antiphase, ending wide for the turn"
+  },
+  {
+   "op": "unit",
+   "id": "waltz_balance",
+   "side": "L"
+  },
+  {
+   "op": "unit",
+   "id": "waltz_balance",
+   "side": "R"
+  },
+  {
+   "op": "unit",
+   "id": "waltz_balance",
+   "side": "L"
+  },
+  {
+   "op": "unit",
+   "id": "whirl",
+   "side": "R",
+   "values": {
+    "revolutions": 2,
+    "rev_per_s": 0.45,
+    "arm_path": [
+     "veil_wide"
+    ]
+   }
+  },
+  {
+   "op": "unit",
+   "id": "port_de_bras",
+   "values": {
+    "seconds": 2.0,
+    "path": [
+     "veil_wide_high",
+     "veil_wide"
+    ]
+   }
+  },
+  {
+   "op": "unit",
+   "id": "whirl",
+   "side": "L",
+   "values": {
+    "revolutions": 2,
+    "rev_per_s": 0.45,
+    "arm_path": [
+     "veil_wide"
+    ]
+   }
+  },
+  {
+   "op": "unit",
+   "id": "port_de_bras",
+   "values": {
+    "seconds": 2.0,
+    "path": [
+     "veil_wide",
+     "bras_bas"
+    ]
+   }
+  }
+ ]
+}

@@ -62,6 +62,7 @@ import crocoddyl
 from humanities.dance import envelope as env
 from humanities.dance import grammar as gr
 from humanities.dance.motion.apart import apart_cost, scan as self_scan
+from humanities.dance.motion.checks import check
 from humanities.dance.motion.pinmodel import build, neutral
 from humanities.dance.motion_io import body_spec, save_motion
 
@@ -74,6 +75,10 @@ STANCE_WIDTH = 0.10
 SOLE_POINTS = ('heel_m', 'heel_l', 'ball_m', 'ball_l', 'toe')
 FLOOR_POINTS = SOLE_POINTS + ('kneecap',)
 FLOOR_MARGIN_M = 0.002
+ON_FLOOR_WEIGHT = 1e5        # on the height of every point that bears weight beyond ON_FLOOR_BAND_M of the floor, at
+ON_FLOOR_BAND_M = 0.005      # every node of its contact (m). A plain cost of the landing's weight, 1e4, with no band
+                             # brought a whirl's pushing foot from 6-8 cm up to 1.7 cm; the band leaves a standing
+                             # foot's few millimetres free and the weight then closes on what is outside it
 PALM_FLOOR_M = 0.03          # the palms kept this far above the floor (no unit rests on the hands)
 APART_WEIGHT = 1e5           # the barrier keeping the legs, the arms and each arm and the head out of each other, at
                              # each node and on the way from the node before (m); 1e4 left them 46-62 mm deep at
@@ -134,6 +139,8 @@ PIVOT_MOMENT_NM = env.SPIN_FRICTION * env.MASS_KG * gr.G * env.PIVOT_RADIUS_M   
 PIVOT_SLIP_RAD_S = 1.0
 PUSH_REV = 1.0 / 6           # a whirl's push lasts a sixth of a revolution
 FOURTH_M = (-0.30, 0.25)     # the free foot behind and beside the turning foot in a turn's preparation: 0.39 m apart
+START_SPREAD_MOST_M = 0.03   # the most each foot of a standing start is moved to its own side to bring the legs out of each other
+PUSH_RADIUS_M = 0.39         # a whirl's pushing foot from the pivot, the fourth's distance kept as the push's lever arm
 RELEVE = {'ankle': 45.0, 'mtp': 65.0}   # the foot on demi-pointe (poses.json, releve)
 PIVOT_SUPPORTS = ('ball_m', 'ball_l')   # a pivot's metatarsal heads: they press on the floor without friction
 SPEED_CHANGE_M_S2 = 0.5 * MU * gr.G     # how fast a unit without flights changes its travel: half the floor's grip
@@ -395,10 +402,11 @@ def aerial_spec(pl, ph):
                 flat=ph.get('body') == 'flat', duration=ph['duration'])
 
 
-def timeline(placed, dt=DT, finish_s=0.0):
+def timeline(placed, dt=DT, finish_s=0.0, tracks=None):
     """Nodes every dt from the placed units: contacts from each phase's support, shape targets interpolated between
     the phase's key shapes (held between phases), the centre of mass's planned path, yaw for turns. finish_s holds the
-    last shape at rest at the end, so the phrase closes still."""
+    last shape at rest at the end, so the phrase closes still. tracks are gestures of the upper body laid over the
+    footwork (lay_tracks)."""
     phases = [(pl, ph) for pl in placed for ph in pl.phases]
     t_end = placed[-1].exit.t
     times = np.arange(placed[0].t0, t_end - 1e-9, dt)
@@ -509,7 +517,65 @@ def timeline(placed, dt=DT, finish_s=0.0):
         nodes.append(Node(t=last.t + (i + 1) * dt, contacts=dict(last.contacts), targets=dict(last.targets),
                           yaw=last.yaw, com=last.com.copy(), com_vel=np.zeros(2), phase='hold', unit=last.unit,
                           family=last.family, side=last.side, phase_id=pid + 1))
+    lay_tracks(nodes, tracks)
     return nodes
+
+
+TRACK_REGIONS = ('arms', 'torso', 'head')
+
+
+def _smooth(w):
+    w = min(max(w, 0.0), 1.0)
+    return w * w * (3 - 2 * w)
+
+
+def _blend(a, b, w):
+    """Between two joint targets of one kind: a at w = 0, b at w = 1."""
+    if a[0] == 'hinge':
+        return ('hinge', (1 - w) * a[1] + w * b[1])
+    return ('ball', a[1].slerp(w, b[1]))
+
+
+def lay_tracks(nodes, tracks):
+    """Gestures laid over the footwork. A unit's phases give the whole body its shapes; a track carries one region of
+    the upper body (arms, torso or head) through key shapes at its own times, whatever units and phases those times
+    fall in, as a dancer's arms keep their own phrasing over her steps. Each track is {region, side, keys, reach_s,
+    release_s}: keys are (seconds of the phrase, shape name) in order; side is the gesture side its shapes are read
+    with. From reach_s before its first key the region leaves what the footwork asks of it; between keys it blends as
+    shapes blend within a phase; after its last key it returns to the footwork's own over release_s, or with
+    release_s None holds the last key to the phrase's end. Later tracks lie over earlier ones."""
+    for tr in tracks or []:
+        region, side = tr['region'], tr.get('side', 'R')
+        if region not in TRACK_REGIONS:
+            raise ValueError(f'a track carries the arms, the torso or the head, not {region}')
+        named = [shape_targets({region: name}, side) for _, name in tr['keys']]
+        # Every key holds every joint any key names: one a shape leaves out is as the carriage has it, or at rest.
+        rest = shape_targets({region: CARRIAGE[region]}, side)
+        for shape in named:
+            for j, (kind, _) in shape.items():
+                rest.setdefault(j, ('hinge', 0.0) if kind == 'hinge' else ('ball', pin.Quaternion.Identity()))
+        keys = [(float(t), {**rest, **shape}) for (t, _), shape in zip(tr['keys'], named)]
+        if not keys or any(b[0] <= a[0] for a, b in zip(keys, keys[1:])):
+            raise ValueError("a track's keys are in order of time, at least one")
+        reach, release = float(tr.get('reach_s', 0.4)), tr.get('release_s', 0.6)
+        first, last = keys[0][0], keys[-1][0]
+        for n in nodes:
+            if n.t < first - reach - 1e-9 or (release is not None and n.t > last + release + 1e-9):
+                continue
+            own = 0.0                                       # the share of the footwork's own shape
+            if n.t <= first:
+                at = keys[0][1]
+                own = _smooth((first - n.t) / reach) if reach > 0 else 0.0
+            elif n.t >= last:
+                at = keys[-1][1]
+                own = 0.0 if release is None else (_smooth((n.t - last) / release) if release > 0 else 1.0)
+            else:
+                k = max(i for i, (t, _) in enumerate(keys) if t <= n.t)
+                w = _smooth((n.t - keys[k][0]) / (keys[k + 1][0] - keys[k][0]))
+                at = {j: _blend(keys[k][1][j], keys[k + 1][1][j], w) for j in keys[k][1]}
+            for j, target in at.items():
+                mine = n.targets.get(j)
+                n.targets[j] = target if own <= 0.0 or mine is None or mine[0] != target[0] else _blend(target, mine, own)
 
 
 # --- the optimal control problem -----------------------------------------------------------------------------------------
@@ -743,9 +809,19 @@ class Problem:
             kind = node.contacts.get(side)
             resting = CONTACTS[kind][2] if kind else ()
             for pt in FLOOR_POINTS:
-                if pt in resting:
-                    continue
                 fid = self.model.getFrameId(f'{side}_{pt}')
+                if pt in resting:
+                    # A point that bears weight is on the floor. The contact holds a foot where it lands and nothing
+                    # else said where that was but the landing's cost at one node; until 3 December a whirl's pushing
+                    # foot, out of the straight leg's reach beside a pivot on demi-pointe, was held 5 to 7 cm in the
+                    # air and its push counted as the floor's (humanities/dance/veil/README.md).
+                    if ON_FLOOR_WEIGHT > 0:
+                        on = crocoddyl.ActivationBounds(np.array([-1e6, -1e6, -ON_FLOOR_BAND_M]),
+                                                        np.array([1e6, 1e6, ON_FLOOR_BAND_M]))
+                        cm.addCost(f'{side}_{pt}_on_floor', crocoddyl.CostModelResidual(
+                            self.state, crocoddyl.ActivationModelQuadraticBarrier(on),
+                            crocoddyl.ResidualModelFrameTranslation(self.state, fid, np.zeros(3), self.nu)), ON_FLOOR_WEIGHT)
+                    continue
                 floor = crocoddyl.ActivationBounds(np.array([-1e6, -1e6, FLOOR_MARGIN_M]), np.array([1e6, 1e6, 1e6]))
                 cm.addCost(f'{side}_{pt}_floor', crocoddyl.CostModelResidual(
                     self.state, crocoddyl.ActivationModelQuadraticBarrier(floor),
@@ -893,10 +969,13 @@ class Problem:
             self.com_targets[n.phase_id] = (i, A[:2] + (com_ref[:2] - A_ref[:2]))
             return pin.SE3(M.rotation, np.array([p[0], p[1], 0.0]))
         if down and n.phase == 'turn':
-            # A whirl's push: the free foot beside and behind the pivot.
+            # A whirl's push: the free foot beside the pivot on its own side as the body faces at the middle of the
+            # push. The foot stays where it is planted while the body turns over it, so it passes from ahead of the
+            # pivot to behind it (or the reverse) on its own side and never crosses the standing leg.
             pivot = next(frame_at(s, k) for s, k in n.contacts.items() if s in down)
-            off = np.array([FOURTH_M[0], (1 if side == 'L' else -1) * FOURTH_M[1], 0.0])
-            p = pivot.translation + rz(n.yaw) @ off
+            mid = self.nodes[(i + self.stay[i][side]) // 2]
+            off = np.array([0.0, (1 if side == 'L' else -1) * PUSH_RADIUS_M, 0.0])
+            p = pivot.translation + rz(mid.yaw) @ off
             return pin.SE3(rz(n.yaw), np.array([p[0], p[1], 0.0]))
         if together:
             if single is not None:
@@ -950,16 +1029,37 @@ class Problem:
             else:
                 foot[side] = M if kind == 'flat' else M * pin.SE3(np.eye(3), -self.toes_ahead[side])
 
+        def first_footholds(spread):
+            """Where the starting shape puts the feet, laid flat on the floor, each `spread` further to its own side."""
+            out = {}
+            for side, kind in self.nodes[0].contacts.items():
+                M = data.oMf[self.fid[(side, kind)]]
+                p = M.translation + rz(self.nodes[0].yaw) @ np.array([0.0, (1 if side == 'L' else -1) * spread, 0.0])
+                p[2] = 0.0
+                out[side] = pin.SE3(rz(math.atan2(M.rotation[1, 0], M.rotation[0, 0])), p)
+            return out
+
+        # A start whose shape puts the legs inside each other is opened until they touch and no more: the carriage's
+        # turned-out stance has the thighs' capsules 6 mm deep, which the first frame of every phrase begun from
+        # standing then carried, past the 5 mm the checks allow.
+        first, spread = first_footholds(0.0), 0.0
+        if len(first) == 2 and all(k != 'knee' for k in self.nodes[0].contacts.values()):
+            def legs_apart(feet):
+                tg = {self.fid[(sd, k)]: (feet[sd] if CONTACTS[k][1] == 6 else feet[sd].translation)
+                      for sd, k in self.nodes[0].contacts.items()}
+                return self_scan(self.model, np.array([place_feet(self.model, self.model.createData(), q, tg)]))['legs'][0]
+            while legs_apart(first) < 0.0 and spread < START_SPREAD_MOST_M:
+                spread += 0.002
+                first = first_footholds(spread)
+        self.start_spread_m = spread
+
         placed_at = []
         for i, node in enumerate(self.nodes):
             prev = self.nodes[i - 1].contacts if i > 0 else {}
             for side, kind in node.contacts.items():
                 if i == 0:
-                    # The first footholds stay where the starting shape puts the feet, laid flat on the floor.
-                    M = data.oMf[self.fid[(side, kind)]]
-                    p = M.translation.copy()
-                    p[2] = 0.0
-                    set_frame(side, kind, pin.SE3(rz(math.atan2(M.rotation[1, 0], M.rotation[0, 0])), p))
+                    # The first footholds stay where the starting shape puts the feet (opened as above).
+                    set_frame(side, kind, first[side])
                 elif side in node.landing and side in prev and prev[side] == 'pivot' and kind == 'ball':
                     # A pivot plants: the foot keeps its point and takes the dancer's present facing.
                     set_frame(side, 'ball', pin.SE3(rz(node.yaw), frame_at(side, 'pivot').translation))
@@ -1304,18 +1404,99 @@ def release_memory():
         pass
 
 
-def window_key(prob, window_s, step_s, maxiter):
-    """What a windowed solve depends on: this module's code, the phrase's schedule and the settings of its costs."""
+def code_digest():
+    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+
+
+def window_key(prob, window_s, step_s, maxiter, begun=None):
+    """What a windowed solve depends on: this module's code, the phrase's schedule, the settings of its costs and,
+    for a solve begun from an earlier one, which and where."""
     h = hashlib.sha256(Path(__file__).read_bytes())
     schedule = [(round(n.t, 6), n.unit, n.phase, sorted(n.contacts.items()), n.landing) for n in prob.nodes]
     settings = dict(window_s=window_s, step_s=step_s, maxiter=maxiter, gravity=float(prob.model.gravity.linear[2]),
                     rk4=list(RK4_ON), rk_order=RK_ORDER, impulse=IMPULSE_COM_WEIGHT, landing=LANDING_FORCE_WEIGHT,
                     foot=MAX_FOOT_FORCE_N)
-    h.update(json.dumps([schedule, settings]).encode())
+    if begun:
+        settings['begun'] = [begun['sha256'], begun['node']]
+    h.update(json.dumps([schedule, settings, node_digests(prob)]).encode())      # shapes, tracks and footholds too
     return h.hexdigest()
 
 
-def solve_windows(prob, window_s=3.5, step_s=1.0, maxiter=150, verbose=False, log=None, checkpoint=None):
+def node_digests(prob):
+    """One digest per node of what the plan asks of the solve there: the node's schedule, shape, facing and centre of
+    mass, and the footholds its contacts hold. Two plans whose digests agree up to a node ask the same up to it."""
+    def plain(v):
+        if isinstance(v, pin.SE3):
+            return np.round(v.homogeneous, 9).tolist()
+        if isinstance(v, np.ndarray):
+            return np.round(v, 9).tolist()
+        if isinstance(v, dict):
+            return {str(k): plain(x) for k, x in sorted(v.items(), key=lambda kv: str(kv[0]))}
+        if isinstance(v, (list, tuple)):
+            return [plain(x) for x in v]
+        return round(v, 9) if isinstance(v, float) else v
+    prob.plan()
+    return [hashlib.sha256(json.dumps([plain(vars(n)), plain(tg)], sort_keys=True, default=str).encode()).hexdigest()[:16]
+            for n, tg in zip(prob.nodes, prob.node_targets)]
+
+
+def begin_from(prob, earlier, at_s=None, window_s=3.5, step_s=1.0):
+    """What a windowed solve of this plan takes from an earlier solve of a phrase that begins the same way: the
+    earlier solve's records up to a node, the state there, and a warm start. A variant of a solved phrase (another
+    arm path in its last unit, another ending) then costs the solve of what follows the node and not of the whole.
+
+    `earlier` is the earlier solve's checkpoint. The node is the last window start of the earlier solve whose window
+    saw nothing that the two plans ask differently: a window's length less its kept step before the first node on
+    which the plans' digests differ. Begun there with the earlier window's own warm start, the solve is the one a
+    solve of the whole variant would make. `at_s` instead names the time to begin at or before, for a checkpoint
+    that does not record its plan or a re-solve under other settings; the motion before it is then the earlier
+    solve's as it stands, and the record says so. The solve never begins in the air, on a landing, or inside an
+    aerial figure."""
+    earlier = Path(earlier)
+    with open(earlier, 'rb') as f:
+        kept = pickle.load(f)
+    W, S = int(round(window_s / DT)), int(round(step_s / DT))
+    digests, first = node_digests(prob), None
+    if 'plan' in kept:
+        both = min(len(kept['plan']), len(digests))
+        first = next((i for i in range(both) if kept['plan'][i] != digests[i]), both)
+    if at_s is not None:
+        limit = next((i for i, n in enumerate(prob.nodes) if n.t >= at_s - 1e-9), len(prob.nodes))
+        if first is not None and limit > first:
+            raise ValueError(f'the plans differ from {prob.nodes[first].t:.3f} s, before the {at_s:g} s asked for')
+    elif first is None:
+        raise ValueError(f'{earlier.name} does not record its plan: say where to begin (at_s)')
+    else:
+        limit = first - (W - S)
+    limit = min(limit, kept['a'], len(prob.nodes) - 1)
+    starts = kept.get('starts')
+    blocks = getattr(prob, 'air_blocks', [])
+
+    def can_begin(a):
+        n = prob.nodes[a]
+        return (n.contacts and prob.nodes[a - 1].contacts and not n.landing
+                and not any(s0 - 1 <= a <= e0 + 10 for s0, e0 in blocks)
+                and (a in starts if starts else a % S == 0))
+    a = next((i for i in range(limit, 0, -1) if can_begin(i)), 0)
+    if a == 0:
+        raise ValueError('nothing of the earlier solve can be kept: the plans part too early')
+    recs = kept['records']
+    cut = next(k for k, r in enumerate(recs) if r['node'] >= a)
+    tail = (kept.get('tails') or {}).get(a)
+    exact = tail is not None and at_s is None and kept.get('code') == code_digest()
+    if tail is None and first is not None:
+        # The earlier solution over the nodes the two plans share, as the first window's warm start.
+        rest = [r for r in recs[cut:] if r['node'] < first]
+        after = recs[cut + len(rest)]['x'] if cut + len(rest) < len(recs) else kept['x']
+        tail = ([r['x'] for r in rest] + [after], [r['u'] for r in rest])
+    source = dict(file=str(earlier), sha256=hashlib.sha256(earlier.read_bytes()).hexdigest(), node=a,
+                  t=round(prob.nodes[a].t, 3), plans_differ_from_s=None if first is None or first >= len(digests)
+                  else round(prob.nodes[first].t, 3), same_code=kept.get('code') == code_digest(),
+                  as_a_whole_solve_would=exact)
+    return dict(a=a, x=np.array(recs[cut]['x']), records=list(recs[:cut]), tail=tail, source=source)
+
+
+def solve_windows(prob, window_s=3.5, step_s=1.0, maxiter=150, verbose=False, log=None, checkpoint=None, begin=None):
     """Solve the phrase window by window: each window of `window_s` starts from the state the previous one reached
     after `step_s`, so every window is short enough to converge and long enough to see a whole flight from its
     push to its landing. An aerial figure is never cut: a window that reaches into one is lengthened to hold it to
@@ -1323,20 +1504,28 @@ def solve_windows(prob, window_s=3.5, step_s=1.0, maxiter=150, verbose=False, lo
     pieces join into one trajectory that satisfies the dynamics throughout. `log`, a callable, hears each window's
     result as it finishes. With `checkpoint`, a path, each window's kept records, the state reached and the next
     window's warm start are written there (atomically) before the window is reported, and a solve that finds a
-    checkpoint of the same code, phrase and settings resumes from it."""
+    checkpoint of the same code, phrase and settings resumes from it. `begin`, what begin_from returns, starts the
+    solve at a node of an earlier solve of a phrase that begins the same way, keeping the earlier records before it;
+    the cost, iterations and seconds reported are then those of the windows solved here."""
     x = prob.plan()
     N = len(prob.nodes)
     W, S = int(round(window_s / DT)), int(round(step_s / DT))
     records, tail = [], None
     a, total_cost, iters, worst_gap = 0, 0.0, 0, 0.0
     t0, before = time.time(), 0.0
-    key = window_key(prob, window_s, step_s, maxiter) if checkpoint else None
+    starts, tails = [], {}
+    if begin:
+        records, tail, a, x = list(begin['records']), begin['tail'], begin['a'], begin['x']
+        prob.begun_from = begin['source']
+    key = window_key(prob, window_s, step_s, maxiter, begin and begin['source']) if checkpoint else None
+    plan, code = (node_digests(prob), code_digest()) if checkpoint else (None, None)
     if checkpoint and Path(checkpoint).is_file():
         with open(checkpoint, 'rb') as f:
             kept = pickle.load(f)
         if kept['key'] == key:
             records, tail, a, x = kept['records'], kept['tail'], kept['a'], kept['x']
             total_cost, iters, worst_gap, before = kept['cost'], kept['iters'], kept['gap'], kept['seconds']
+            starts, tails = kept.get('starts', []), kept.get('tails', {})
     blocks = getattr(prob, 'air_blocks', [])
     while a < N:
         b = min(N, a + W)
@@ -1366,16 +1555,22 @@ def solve_windows(prob, window_s=3.5, step_s=1.0, maxiter=150, verbose=False, lo
         keep = sum(1 for i, _ in ms if i < a + keep_nodes)
         part = Solution(prob, ms, sub, solver, keep, solver.cost, solver.iter, solver.ffeas)
         records.extend(part.records)
-        tail = (list(solver.xs)[keep:], list(solver.us)[keep:])
+        # Copies: the solver's own arrays would keep the window's models alive for as long as a warm start is held.
+        tail = ([np.array(v) for v in list(solver.xs)[keep:]], [np.array(v) for v in list(solver.us)[keep:]])
         total_cost += solver.cost
         iters += solver.iter
         worst_gap = max(worst_gap, solver.ffeas)
         x = part.x_end
         if checkpoint:
+            # Each window's start and the warm start it leaves are kept, so that a variant of this phrase can begin
+            # at any of them as a solve of the whole variant would (begin_from).
+            starts.append(a + keep_nodes)
+            tails[a + keep_nodes] = tail
             tmp = Path(f'{checkpoint}.tmp')
             with open(tmp, 'wb') as f:
                 pickle.dump(dict(key=key, records=records, tail=tail, a=a + keep_nodes, x=x, cost=total_cost,
-                                 iters=iters, gap=worst_gap, seconds=before + time.time() - t0), f, protocol=4)
+                                 iters=iters, gap=worst_gap, seconds=before + time.time() - t0, plan=plan, code=code,
+                                 starts=starts, tails=tails), f, protocol=4)
             os.replace(tmp, checkpoint)
         if log:
             log(dict(nodes=[a, b], t=[round(prob.nodes[a].t, 2), round(prob.nodes[b - 1].t + DT, 2)], kept=keep_nodes,
@@ -1451,11 +1646,11 @@ def lowest_sole(prob, qs):
 
 
 def contact_report(prob, sol):
-    """Forces at each node: friction used (tangential over normal), the share of joint torque bounds used, and the
-    spin (revolutions a second about the vertical)."""
+    """Forces at each node: friction used (tangential over normal), the share of joint torque bounds used, the
+    spin (revolutions a second about the vertical), and how far from the floor its weight-bearing points are."""
     rows = []
     bound = np.maximum(np.abs(prob.bounds['effort_lower'][6:]), prob.bounds['effort_upper'][6:])
-    nq = prob.model.nq
+    nq, data = prob.model.nq, prob.model.createData()
     for r in sol.records:
         if r['impulse']:
             continue
@@ -1472,17 +1667,25 @@ def contact_report(prob, sol):
         row['torque_share_max'] = round(float(np.max(np.abs(u) / bound)), 3)
         R = pin.Quaternion(x[6], x[3], x[4], x[5]).toRotationMatrix()
         row['spin_rev_s'] = round(float((R @ x[nq + 3:nq + 6])[2]) / (2 * math.pi), 3)
+        # How far from the floor the points that bear weight are: the farthest, with its sign (above is positive).
+        pin.framesForwardKinematics(prob.model, data, x[:nq])
+        z = [float(data.oMf[prob.model.getFrameId(f'{s}_{pt}')].translation[2])
+             for s, k in node.contacts.items() for pt in CONTACTS[k][2]]
+        row['off_floor_m'] = round(max(z, key=abs), 4) if z else 0.0
         rows.append(row)
     return rows
 
 
 def realise(phrase, units=None, out_dir=RUNS, maxiter=200, tag=None, verbose=False, windows=False, span=None,
-            finish_s=0.0, window_log=None, window_s=3.5, step_s=1.0, init=None, checkpoint=None):
+            finish_s=0.0, window_log=None, window_s=3.5, step_s=1.0, init=None, checkpoint=None, begin=None,
+            begin_at=None):
     """Realise the phrase (or units[i:j] of it, or the nodes in span=(t0, t1) seconds) and write its motion file and
     report. finish_s holds the last shape at rest at the end. init, a Solution of the same phrase solved whole, warm-starts
-    the solve (a staged solve). checkpoint, a path, lets a windowed solve resume after a stop (solve_windows)."""
+    the solve (a staged solve). checkpoint, a path, lets a windowed solve resume after a stop (solve_windows). begin,
+    the checkpoint of an earlier windowed solve of a phrase that begins as this one does, starts this solve where the
+    two part (begin_from), or at or before begin_at seconds."""
     placed = phrase.placed if units is None else phrase.placed[units[0]:units[1]]
-    nodes = timeline(placed, finish_s=finish_s)
+    nodes = timeline(placed, finish_s=finish_s, tracks=getattr(phrase, 'tracks', None))
     prob = Problem(nodes, gravity=gr.G)          # the grammar's gravity, which timed the phrase
     prob.init = init
     if span is not None:
@@ -1491,8 +1694,9 @@ def realise(phrase, units=None, out_dir=RUNS, maxiter=200, tag=None, verbose=Fal
         solver = solve_span(prob, a, b, maxiter=maxiter, verbose=verbose)
         nodes = nodes[a:b]
     elif windows:
+        start = begin_from(prob, begin, begin_at, window_s, step_s) if begin else None
         solver = solve_windows(prob, window_s=window_s, step_s=step_s, maxiter=maxiter, verbose=verbose, log=window_log,
-                               checkpoint=checkpoint)
+                               checkpoint=checkpoint, begin=start)
     else:
         solver = prob.solve(maxiter=maxiter, verbose=verbose)
     times, P, Q, C, QS = segment_frames(prob, solver)
@@ -1509,12 +1713,17 @@ def realise(phrase, units=None, out_dir=RUNS, maxiter=200, tag=None, verbose=Fal
                          'contacts for pivots (with the floor\'s turning friction) and knees, wrench and friction-cone '
                          'costs, landing impulses and torque bounds; air drag left out.',
                 producer='humanities/dance/motion/realise.py')
+    if getattr(prob, 'begun_from', None):
+        # The motion before this node is an earlier solve's; the iterations, cost and seconds above are this solve's.
+        meta['begun_from'] = prob.begun_from
     on, force = contact_record(prob, solver, times)
     meta['floor'] = dict(lowest_sole_point_m=round(float(lowest_sole(prob, QS)), 4))
     meta['self_distance'] = {g: dict(least_m=round(d, 4), t=round(float(times[k]), 3))
                              for g, (d, k) in sorted(self_scan(prob.model, QS).items())}
     if prob.air_plans:
         meta['aerial'] = prob.air_plans
+    # The checks a motion passes before it is dressed or drawn, kept with the motion (checks.py).
+    meta['checks'] = check(report, legs_apart_m=meta['self_distance']['legs']['least_m'], dynamic_gap=float(solver.ffeas))
     save_motion(out_dir / f'{tag}.npz', times, P, Q, C, QS, meta, contact_on=on, contact_force=force)
     (out_dir / f'{tag}_report.json').write_text(json.dumps(dict(meta=meta, nodes=report), indent=1))
     return prob, solver, report

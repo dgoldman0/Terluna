@@ -1,0 +1,35 @@
+{
+ "schema": "terluna.humanities.dance-design/1",
+ "kind": "choreography",
+ "name": "Whirl once",
+ "about": "The shortest phrase with a whirl in it: a weight shift, two revolutions with the arms wide, the braking step and the arms carried down. A quick trial of the whirl's pushes",
+ "operations": [
+  {
+   "op": "unit",
+   "id": "weight_shift"
+  },
+  {
+   "op": "unit",
+   "id": "whirl",
+   "side": "R",
+   "values": {
+    "revolutions": 2,
+    "rev_per_s": 0.45,
+    "arm_path": [
+     "veil_wide"
+    ]
+   }
+  },
+  {
+   "op": "unit",
+   "id": "port_de_bras",
+   "values": {
+    "seconds": 2.0,
+    "path": [
+     "veil_wide",
+     "bras_bas"
+    ]
+   }
+  }
+ ]
+}

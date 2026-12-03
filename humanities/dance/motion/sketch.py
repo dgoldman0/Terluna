@@ -76,7 +76,7 @@ def smoothed(model, qs, dt, sigma_s=SMOOTH_S):
 def sketch(phrase, out_path, finish_s=1.0, fps=60, sigma_s=SMOOTH_S, cut=None):
     """Write the phrase's sketch as a motion file. `cut` (unit name, run-in seconds) keeps only from that long before
     the unit's first placement. Returns the file's meta."""
-    nodes = rl.timeline(phrase.placed, finish_s=finish_s)
+    nodes = rl.timeline(phrase.placed, finish_s=finish_s, tracks=getattr(phrase, 'tracks', None))
     prob = rl.Problem(nodes, gravity=gr.G)
     prob.plan()
     model, data = prob.model, prob.model.createData()

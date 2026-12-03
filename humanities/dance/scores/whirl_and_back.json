@@ -1,0 +1,58 @@
+{
+ "schema": "terluna.humanities.dance-design/1",
+ "kind": "choreography",
+ "name": "Whirl and back",
+ "about": "Two revolutions with the arms wide, a braking step and a lift of the arms, then two revolutions back: the shortest phrase with a turn and its return",
+ "operations": [
+  {
+   "op": "unit",
+   "id": "weight_shift"
+  },
+  {
+   "op": "unit",
+   "id": "whirl",
+   "side": "R",
+   "values": {
+    "revolutions": 2,
+    "rev_per_s": 0.45,
+    "arm_path": [
+     "veil_wide"
+    ]
+   }
+  },
+  {
+   "op": "unit",
+   "id": "port_de_bras",
+   "values": {
+    "seconds": 2.0,
+    "path": [
+     "veil_wide_high",
+     "veil_wide"
+    ]
+   }
+  },
+  {
+   "op": "unit",
+   "id": "whirl",
+   "side": "L",
+   "values": {
+    "revolutions": 2,
+    "rev_per_s": 0.45,
+    "arm_path": [
+     "veil_wide"
+    ]
+   }
+  },
+  {
+   "op": "unit",
+   "id": "port_de_bras",
+   "values": {
+    "seconds": 2.0,
+    "path": [
+     "veil_wide",
+     "bras_bas"
+    ]
+   }
+  }
+ ]
+}

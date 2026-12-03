@@ -572,3 +572,115 @@ def test_a_windowed_solve_stopped_and_resumed_from_its_checkpoint_matches_one_ne
         assert rz.window_key(prob, 0.75, 0.5, 1) != pickle.loads(path.read_bytes())['key']
     finally:
         rz.LANDING_FORCE_WEIGHT = old
+
+
+def test_a_variant_begun_from_an_earlier_solve_is_the_solve_of_the_whole_variant(tmp_path):
+    def phrase(depth):
+        return gr.build('t', gr.motif(('plie_rise', 'R', {'depth_m': 0.12}), ('plie_rise', 'R', {'depth_m': depth})))
+
+    def solve(ph, log=None, checkpoint=None, begin=None, at_s=None):
+        prob = rz.Problem(rz.timeline(ph.placed))
+        start = rz.begin_from(prob, begin, at_s, 0.75, 0.5) if begin else None
+        return prob, rz.solve_windows(prob, window_s=0.75, step_s=0.5, maxiter=1, log=log, checkpoint=checkpoint,
+                                      begin=start)
+
+    first = tmp_path / 'first.pkl'
+    earlier = solve(phrase(0.12), checkpoint=first)[1]
+    seen = []
+    prob, begun = solve(phrase(0.08), log=seen.append, begin=first)
+    whole = solve(phrase(0.08))[1]
+    source = prob.begun_from
+    # It begins on a window start of the earlier solve, a window's overlap before the two plans part, and solves
+    # only what follows.
+    assert source['node'] > 0 and source['same_code'] and source['as_a_whole_solve_would']
+    assert source['plans_differ_from_s'] - source['t'] >= 0.25 - 1e-9
+    assert seen[0]['nodes'][0] == source['node'] and len(seen) < len(pickle.loads(first.read_bytes())['starts'])
+    # What it keeps is the earlier solve's, and the whole is the solve a whole solve of the variant makes.
+    kept = [r for r in begun.records if r['node'] < source['node']]
+    assert kept and all(p['x'] is q['x'] or np.array_equal(p['x'], q['x']) for p, q in zip(earlier.records, kept))
+    assert len(begun.records) == len(whole.records)
+    for p, q in zip(whole.records, begun.records):
+        assert p['node'] == q['node'] and np.allclose(p['x'], q['x'], rtol=1e-9, atol=1e-12)
+        assert np.allclose(p['u'], q['u'], rtol=1e-9, atol=1e-9)
+    # A checkpoint that does not record its plan (those written before 3 December) needs the time to begin at; the
+    # record then does not claim a whole solve's result. A time after the plans part is refused.
+    old = pickle.loads(first.read_bytes())
+    for k in ('plan', 'starts', 'tails'):
+        old.pop(k)
+    bare = tmp_path / 'bare.pkl'
+    bare.write_bytes(pickle.dumps(old))
+    with pytest.raises(ValueError, match='does not record its plan'):
+        solve(phrase(0.08), begin=bare)
+    prob, begun = solve(phrase(0.08), begin=bare, at_s=source['t'])
+    assert prob.begun_from['node'] == source['node'] and not prob.begun_from['as_a_whole_solve_would']
+    assert [r['node'] for r in begun.records] == [r['node'] for r in whole.records]
+    with pytest.raises(ValueError, match='the plans differ from'):
+        solve(phrase(0.08), begin=first, at_s=source['plans_differ_from_s'] + 0.5)
+
+
+def test_a_track_carries_the_arms_through_its_keys_over_the_footwork_and_leaves_the_legs_alone():
+    ph = gr.build('t', gr.motif(('weight_shift', 'R', {}), ('plie_rise', 'R', {'depth_m': 0.12})))
+    plain = rz.timeline(ph.placed, finish_s=0.5)
+    t0 = min((n.t for n in plain), key=lambda t: abs(t - ph.placed[-1].t0))          # keys set on nodes' own times
+    track = dict(region='arms', side='R', keys=[(t0 + 0.5, 'veil_wide'), (t0 + 1.2, 'high_v')], reach_s=0.4, release_s=0.5)
+    laid = rz.timeline(ph.placed, finish_s=0.5, tracks=[track])
+    wide, high = (rz.shape_targets({'arms': name}, 'R') for name in ('veil_wide', 'high_v'))
+
+    def same(a, b):
+        return a[0] == b[0] and (abs(a[1] - b[1]) < 1e-9 if a[0] == 'hinge' else a[1].angularDistance(b[1]) < 1e-9)
+
+    at = lambda nodes, t: min(nodes, key=lambda n: abs(n.t - t))
+    arms = set(wide) | set(high)
+    # On a key the arms are the key's shape; between keys they are on the way; the legs are the footwork's throughout.
+    assert all(same(at(laid, t0 + 0.5).targets[j], wide[j]) for j in wide)
+    assert all(same(at(laid, t0 + 1.2).targets[j], high[j]) for j in high)
+    assert same(at(laid, t0 + 1.2).targets['R_pronation'], ('hinge', 0.0))     # a joint high_v leaves at rest
+    mid = at(laid, t0 + 0.85).targets['R_shoulder'][1]
+    assert 0.2 < mid.angularDistance(wide['R_shoulder'][1]) / wide['R_shoulder'][1].angularDistance(high['R_shoulder'][1]) < 0.8
+    for a, b in zip(plain, laid):
+        assert all(same(a.targets[j], b.targets[j]) for j in a.targets if j not in arms)
+        # Before the reach and after the release the arms are the footwork's own.
+        if a.t < t0 + 0.5 - 0.4 - 1e-6 or a.t > t0 + 1.2 + 0.5 + 1e-6:
+            assert all(same(a.targets[j], b.targets[j]) for j in a.targets)
+    # A held track keeps its last key to the phrase's end, through the closing hold.
+    held = rz.timeline(ph.placed, finish_s=0.5, tracks=[dict(track, release_s=None)])
+    assert all(same(held[-1].targets[j], high[j]) for j in high)
+    with pytest.raises(ValueError, match='not legs'):
+        rz.timeline(ph.placed, tracks=[dict(track, region='legs')])
+
+
+def test_a_standing_start_is_opened_until_the_legs_are_out_of_each_other():
+    ph = gr.build('t', gr.motif(('weight_shift', 'R', {}), ('plie_rise', 'R', {'depth_m': 0.12})))
+    prob = rz.Problem(rz.timeline(ph.placed))
+    x0 = prob.plan()
+    # The carriage's turned-out stance has the thighs' capsules 6 mm deep; each foot goes a little to its own side.
+    assert 0.0 < prob.start_spread_m <= rz.START_SPREAD_MOST_M
+    assert rz.self_scan(prob.model, np.array([x0[:prob.model.nq]]))['legs'][0] >= 0.0
+    feet = {s: prob.placed_at[0][(s, k)].translation for s, k in prob.nodes[0].contacts.items()}
+    assert feet['L'][2] == feet['R'][2] == 0.0 and np.linalg.norm(feet['L'] - feet['R']) < 0.35
+
+
+def test_a_whirls_push_is_set_down_beside_the_pivot_and_the_plans_pose_keeps_the_legs_apart():
+    ph = gr.build('t', gr.motif(('weight_shift', 'R', {}), ('whirl', 'R', {'revolutions': 2, 'rev_per_s': 0.45})))
+    prob = rz.Problem(rz.timeline(ph.placed))
+    prob.plan()
+    data = prob.model.createData()
+    pushes = [i for i, n in enumerate(prob.nodes) if n.phase == 'turn' and len(n.contacts) == 2]
+    assert pushes
+    first = [i for i in pushes if i - 1 not in pushes]
+    for a in first:
+        stretch = [i for i in pushes if a <= i and all(j in pushes for j in range(a, i + 1))]
+        n, mid = prob.nodes[a], prob.nodes[(a + stretch[-1]) // 2]
+        pivot_side = next(s for s, k in n.contacts.items() if k == 'pivot')
+        free = 'L' if pivot_side == 'R' else 'R'
+        d = prob.placed_at[a][(free, 'ball')].translation - prob.placed_at[a][(pivot_side, 'pivot')].translation
+        # A fourth's distance from the pivot, straight to the free foot's own side as she faces mid-push.
+        assert np.linalg.norm(d[:2]) == pytest.approx(rz.PUSH_RADIUS_M, abs=1e-6)
+        own = rz.rz(mid.yaw) @ np.array([0.0, 1.0 if free == 'L' else -1.0, 0.0])
+        assert float(d[:2] @ own[:2]) == pytest.approx(rz.PUSH_RADIUS_M, abs=1e-6)
+        # Through the push the plan's own pose has the legs apart (set down behind the pivot they were 4 cm inside).
+        for i in stretch[::3]:
+            q = prob.reference_q(prob.nodes[i])
+            q[2] = prob.q0[2]
+            q = rz.place_feet(prob.model, data, q, prob.node_targets[i], com=prob.nodes[i].com)
+            assert rz.self_scan(prob.model, np.array([q]))['legs'][0] > 0.0

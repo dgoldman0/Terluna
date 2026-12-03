@@ -38,6 +38,7 @@ import numpy as np
 
 from humanities.dance import grammar as gr
 from humanities.dance.design import document as dd
+from humanities.dance.motion.checks import check
 import humanities.dance.design  # noqa: F401  (registers the kinds of design and their operations)
 
 SCHEMA = 'terluna.humanities.dance-veil-figures/1'
@@ -66,10 +67,12 @@ def whirl_start(ph):
     return next(p.t0 for p in ph.placed if p.unit == 'whirl')
 
 
-def solve(name, out_dir, smoke=False, maxiter=200):
+def solve(name, out_dir, smoke=False, maxiter=200, begin=None, begin_at=None):
     """Solve a figure's whole phrase in windows. With smoke, solve only the 3 s in which the whirl is prepared and
     first pushed, on their own, and say whether the engine closed the dynamics there. A `maxiter` other than the
-    engine's 200 iterations a window writes NAME_itN files beside the ordinary ones."""
+    engine's 200 iterations a window writes NAME_itN files beside the ordinary ones. `begin`, the checkpoint of an
+    earlier solve of a figure, starts this solve where the two phrases part (or at or before `begin_at` seconds) and
+    keeps the earlier motion before it: every figure here shares the phrase up to its whirl."""
     from humanities.dance.motion import realise as rl
     ph = phrase(name)
     out_dir = Path(out_dir)
@@ -89,9 +92,10 @@ def solve(name, out_dir, smoke=False, maxiter=200):
         with open(log, 'a') as f:
             f.write(json.dumps(r) + '\n')
     prob, solver, _ = rl.realise(ph, out_dir=out_dir, tag=tag, windows=True, finish_s=1.0, window_log=hear,
-                                 maxiter=maxiter, checkpoint=out_dir / f'{tag}_checkpoint.pkl')
+                                 maxiter=maxiter, checkpoint=out_dir / f'{tag}_checkpoint.pkl', begin=begin,
+                                 begin_at=begin_at)
     return dict(name=tag, nodes=len(prob.nodes), iterations=int(solver.iter), gap=float(solver.ffeas),
-                seconds=round(prob.seconds, 1))
+                seconds=round(prob.seconds, 1), begun_from=getattr(prob, 'begun_from', None))
 
 
 def section(name, out_dir, run_in=RUN_IN_S):
@@ -104,6 +108,22 @@ def section(name, out_dir, run_in=RUN_IN_S):
     i0 = int(np.argmin(np.abs(t - start)))
     keep = {k: (z[k][i0:] if z[k].ndim >= 1 and z[k].shape[0] == len(t) else z[k]) for k in z.files}
     keep['time'] = keep['time'] - keep['time'][0]
+    # The section carries the checks of its own span, read from the phrase's report: what is dressed is the section.
+    report = out_dir / f'{name}_report.json'
+    if report.exists():
+        meta = json.loads(str(z['meta']))
+        whole = json.loads(report.read_text())
+        legs = None
+        try:
+            from humanities.dance.motion import realise as rl
+            from humanities.dance.motion.pinmodel import build
+            legs = float(rl.self_scan(build(gr.G)[0], z['q'][i0:])['legs'][0])
+        except ImportError:
+            pass
+        meta['checks'] = check(whole['nodes'], legs_apart_m=legs, dynamic_gap=whole['meta'].get('dynamic_gap'),
+                               span=(float(t[i0]), float(t[-1])))
+        meta['section_of'] = dict(phrase=meta.get('phrase'), from_s=round(float(t[i0]), 3))
+        keep['meta'] = np.array(json.dumps(meta))
     np.savez_compressed(out_dir / f'{name}_section.npz', **keep)
     return dict(name=name, cut_from_s=round(float(t[i0]), 3), seconds=round(float(keep['time'][-1]), 3),
                 whirl_at_s=round(float(run_in), 3), frames=int(len(keep['time'])))
@@ -111,30 +131,35 @@ def section(name, out_dir, run_in=RUN_IN_S):
 
 def gate(report, t0, t1, motion=None):
     """The checks a solved turn must pass before it is dressed, between t0 and t1 of the phrase, as the composed
-    phrase's turn passes them: the share of the floor's friction asked (the floor gives 0.5) and the nodes that ask
-    more; the least press of any contact (the floor cannot pull); the largest share of a joint's strength (below 1);
-    and, with the motion and the dance environment, the least distance between the legs' surfaces. The verdict:
-    `passes` when no node asks more than 0.5 of friction and the rest hold (5 mm of leg overlap allowed); `marginal`
-    when some nodes ask more than 0.5 and none more than 0.55; `fails` otherwise."""
+    phrase's turn passes them (motion/checks.py): the share of the floor's friction asked and the nodes that ask more
+    than it gives; the least press of any contact; the largest share of a joint's strength; and, with the motion and
+    the dance environment, the least distance between the legs' surfaces. Also the turn's mean spin."""
+    legs = arm_head = None
     rows = [r for r in report['nodes'] if r['contacts'] and t0 <= r['t'] <= t1]
-    out = dict(nodes=len(rows), friction_most=round(max(r['friction_used'] for r in rows), 3),
-               friction_nodes_over=sum(r['friction_used'] > 0.5 + 1e-3 for r in rows),
-               least_press_N=round(max(min(r['least_press_N'] for r in rows), -1e6), 1),
-               strength_share_most=round(max(r['torque_share_max'] for r in rows), 3),
-               spin_rev_s=round(float(np.mean([abs(r['spin_rev_s']) for r in rows if r.get('spin_rev_s') is not None])), 3))
     if motion is not None:
         try:
+            import pinocchio as pin
             from humanities.dance.motion import realise as rl
             from humanities.dance.motion.pinmodel import build
+            model = build(gr.G)[0]
             t = motion['time']
-            sd = rl.self_scan(build(gr.G)[0], motion['q'][(t >= t0) & (t <= t1)])
-            out.update(legs_apart_m=round(float(sd['legs'][0]), 4), arm_head_apart_m=round(float(sd['arm-head'][0]), 4))
+            sd = rl.self_scan(model, motion['q'][(t >= t0) & (t <= t1)])
+            legs, arm_head = float(sd['legs'][0]), float(sd['arm-head'][0])
+            if not all('off_floor_m' in r for r in rows):
+                # A report from before 3 December: the heights of the weight-bearing points, from the motion itself.
+                data = model.createData()
+                rows = [dict(r) for r in rows]
+                for r in rows:
+                    pin.framesForwardKinematics(model, data, motion['q'][int(np.argmin(np.abs(t - r['t'])))])
+                    z = [float(data.oMf[model.getFrameId(f'{sd_}_{pt}')].translation[2])
+                         for sd_, kind in r['contacts'].items() for pt in rl.CONTACTS[kind][2]]
+                    r['off_floor_m'] = round(max(z, key=abs), 4)
         except ImportError:
             pass
-    rest = (out['least_press_N'] >= -1e-6 and out['strength_share_most'] < 1.0 - 1e-6
-            and out.get('legs_apart_m', 0.0) >= -0.005)
-    out['verdict'] = ('passes' if rest and out['friction_nodes_over'] == 0 else
-                      'marginal' if rest and out['friction_most'] <= 0.55 else 'fails')
+    out = check(rows, legs_apart_m=legs, span=(t0, t1))
+    out['spin_rev_s'] = round(float(np.mean([abs(r['spin_rev_s']) for r in rows if r.get('spin_rev_s') is not None])), 3)
+    if arm_head is not None:
+        out['arm_head_apart_m'] = round(arm_head, 4)
     return out
 
 
@@ -258,6 +283,8 @@ def main(argv=None):
     p.add_argument('out_dir')
     p.add_argument('--smoke', action='store_true')
     p.add_argument('--maxiter', type=int, default=200, help="iterations a window may take (the engine's 200)")
+    p.add_argument('--begin', default=None, help="an earlier solve's checkpoint to begin from where the phrases part")
+    p.add_argument('--begin-at', type=float, default=None, help='begin at or before this time of the phrase, s')
     p = sub.add_parser('section')
     p.add_argument('name', choices=sorted(FIGURES))
     p.add_argument('out_dir')
@@ -274,7 +301,7 @@ def main(argv=None):
             print(f'             whirl at {whirl_start(ph):.2f} s: ' + ', '.join(
                 f'{p.unit} {p.side}' + (' (link)' if p.connector else '') for p in after))
     elif a.cmd == 'solve':
-        print(json.dumps(solve(a.name, a.out_dir, a.smoke, a.maxiter)))
+        print(json.dumps(solve(a.name, a.out_dir, a.smoke, a.maxiter, a.begin, a.begin_at)))
     elif a.cmd == 'section':
         print(json.dumps(section(a.name, a.out_dir)))
     else:

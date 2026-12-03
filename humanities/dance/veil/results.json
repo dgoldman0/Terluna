@@ -51,13 +51,34 @@
       "friction_nodes_over": 3,
       "least_press_N": 0.1,
       "strength_share_most": 0.793,
-      "spin_rev_s": 0.446,
+      "span_s": [
+       22.536,
+       29.203
+      ],
+      "off_floor_most_m": 0.082,
       "legs_apart_m": -0.0049,
-      "arm_head_apart_m": 0.0038,
-      "verdict": "marginal"
+      "verdict": "fails",
+      "failing": [
+       {
+        "check": "friction",
+        "nodes": 3,
+        "first_s": 24.025,
+        "last_s": 25.875,
+        "unit": "whirl"
+       },
+       {
+        "check": "floor",
+        "nodes": 69,
+        "first_s": 22.55,
+        "last_s": 28.45,
+        "unit": "whirl"
+       }
+      ],
+      "spin_rev_s": 0.446,
+      "arm_head_apart_m": 0.0038
      }
     ],
-    "verdict": "marginal"
+    "verdict": "fails"
    }
   },
   {
@@ -108,13 +129,34 @@
       "friction_nodes_over": 6,
       "least_press_N": 0.9,
       "strength_share_most": 0.852,
-      "spin_rev_s": 0.447,
+      "span_s": [
+       22.536,
+       29.203
+      ],
+      "off_floor_most_m": 0.0821,
       "legs_apart_m": 0.0024,
-      "arm_head_apart_m": 0.1457,
-      "verdict": "marginal"
+      "verdict": "fails",
+      "failing": [
+       {
+        "check": "friction",
+        "nodes": 6,
+        "first_s": 22.725,
+        "last_s": 28.825,
+        "unit": "whirl"
+       },
+       {
+        "check": "floor",
+        "nodes": 89,
+        "first_s": 22.55,
+        "last_s": 28.45,
+        "unit": "whirl"
+       }
+      ],
+      "spin_rev_s": 0.447,
+      "arm_head_apart_m": 0.1457
      }
     ],
-    "verdict": "marginal"
+    "verdict": "fails"
    }
   },
   {
@@ -165,13 +207,34 @@
       "friction_nodes_over": 3,
       "least_press_N": 0.9,
       "strength_share_most": 0.784,
-      "spin_rev_s": 0.446,
+      "span_s": [
+       22.536,
+       29.203
+      ],
+      "off_floor_most_m": 0.0826,
       "legs_apart_m": 0.0021,
-      "arm_head_apart_m": 0.1408,
-      "verdict": "marginal"
+      "verdict": "fails",
+      "failing": [
+       {
+        "check": "friction",
+        "nodes": 3,
+        "first_s": 28.8,
+        "last_s": 28.85,
+        "unit": "whirl"
+       },
+       {
+        "check": "floor",
+        "nodes": 194,
+        "first_s": 22.55,
+        "last_s": 28.45,
+        "unit": "whirl"
+       }
+      ],
+      "spin_rev_s": 0.446,
+      "arm_head_apart_m": 0.1408
      }
     ],
-    "verdict": "marginal"
+    "verdict": "fails"
    }
   },
   {
@@ -222,13 +285,34 @@
       "friction_nodes_over": 1,
       "least_press_N": 1.0,
       "strength_share_most": 0.696,
-      "spin_rev_s": 0.446,
+      "span_s": [
+       22.536,
+       29.203
+      ],
+      "off_floor_most_m": 0.098,
       "legs_apart_m": 0.0024,
-      "arm_head_apart_m": 0.1581,
-      "verdict": "marginal"
+      "verdict": "fails",
+      "failing": [
+       {
+        "check": "friction",
+        "nodes": 1,
+        "first_s": 28.5,
+        "last_s": 28.5,
+        "unit": "whirl"
+       },
+       {
+        "check": "floor",
+        "nodes": 267,
+        "first_s": 22.55,
+        "last_s": 29.2,
+        "unit": "whirl"
+       }
+      ],
+      "spin_rev_s": 0.446,
+      "arm_head_apart_m": 0.1581
      }
     ],
-    "verdict": "marginal"
+    "verdict": "fails"
    }
   },
   {
@@ -279,13 +363,27 @@
       "friction_nodes_over": 0,
       "least_press_N": 0.9,
       "strength_share_most": 0.794,
-      "spin_rev_s": 0.445,
+      "span_s": [
+       22.536,
+       29.203
+      ],
+      "off_floor_most_m": 0.081,
       "legs_apart_m": 0.0024,
-      "arm_head_apart_m": 0.139,
-      "verdict": "passes"
+      "verdict": "fails",
+      "failing": [
+       {
+        "check": "floor",
+        "nodes": 212,
+        "first_s": 22.55,
+        "last_s": 28.45,
+        "unit": "whirl"
+       }
+      ],
+      "spin_rev_s": 0.445,
+      "arm_head_apart_m": 0.139
      }
     ],
-    "verdict": "passes"
+    "verdict": "fails"
    }
   },
   {
@@ -336,10 +434,31 @@
       "friction_nodes_over": 19,
       "least_press_N": 0.2,
       "strength_share_most": 0.797,
-      "spin_rev_s": 0.445,
+      "span_s": [
+       22.536,
+       29.203
+      ],
+      "off_floor_most_m": 0.083,
       "legs_apart_m": -0.0001,
-      "arm_head_apart_m": 0.146,
-      "verdict": "fails"
+      "verdict": "fails",
+      "failing": [
+       {
+        "check": "friction",
+        "nodes": 19,
+        "first_s": 27.95,
+        "last_s": 28.975,
+        "unit": "whirl"
+       },
+       {
+        "check": "floor",
+        "nodes": 267,
+        "first_s": 22.55,
+        "last_s": 29.2,
+        "unit": "whirl"
+       }
+      ],
+      "spin_rev_s": 0.445,
+      "arm_head_apart_m": 0.146
      }
     ],
     "verdict": "fails"
@@ -349,33 +468,33 @@
    "figure": "returning",
    "about": "three revolutions with the arms wide, a braking step and a lift of the arms, then three revolutions back the other way: a turn that unwinds what it wound",
    "seconds": 24.57,
-   "revolutions": 6.81,
+   "revolutions": 6.4,
    "net_revolutions": 0.19,
    "hand_radius_turning_m": {
-    "mean": 0.59,
-    "least": 0.18
+    "mean": 0.6,
+    "least": 0.44
    },
    "path_winding_turning": {
-    "mean": 0.47,
+    "mean": 0.5,
     "most": 0.58
    },
    "winding_turning": {
-    "mean": 0.71,
-    "most": 1.42
+    "mean": 0.65,
+    "most": 1.01
    },
-   "winding_end": 0.59,
-   "over_half_a_turn_share": 0.87,
+   "winding_end": 0.46,
+   "over_half_a_turn_share": 0.85,
    "close_turning": {
-    "mean": 0.22,
-    "most": 0.509
+    "mean": 0.245,
+    "most": 0.405
    },
-   "close_end": 0.335,
-   "reach_turning_m": 0.47,
-   "at_head_most": 0.0249,
-   "on_floor_most": 0.0307,
-   "lifted_most": 0.547,
-   "p99_stretch": 0.8168606758117676,
-   "path_against_cloth": 0.55,
+   "close_end": 0.3,
+   "reach_turning_m": 0.46,
+   "at_head_most": 0.0205,
+   "on_floor_most": 0.0244,
+   "lifted_most": 0.301,
+   "p99_stretch": 0.17341183125972748,
+   "path_against_cloth": 0.58,
    "cloth": {
     "vertices": 16135,
     "preview": true,
@@ -383,31 +502,77 @@
    },
    "motion": {
     "file": "/media/projectspace/terluna-research/humanities/dance-runs/veil_study/motion/returning_section.npz",
-    "sha256": "79f9edc51eae8462d1c273ed202a4cd2eba3814b81d8f0eb9b16622b9abfdc83",
-    "dynamic_gap": 236.05327082316958,
-    "solve_s": 5282.1,
+    "sha256": "9d5f05c77f6f47f1f589ed6760b010dd1c82587eed38fae84570309a4fd5a8f5",
+    "dynamic_gap": 0.0,
+    "solve_s": 6949.7,
     "turns": [
      {
       "nodes": 267,
-      "friction_most": 0.504,
-      "friction_nodes_over": 3,
-      "least_press_N": 0.9,
+      "friction_most": 0.505,
+      "friction_nodes_over": 4,
+      "least_press_N": 1.0,
       "strength_share_most": 0.852,
+      "span_s": [
+       22.536,
+       29.203
+      ],
+      "off_floor_most_m": 0.0821,
+      "legs_apart_m": 0.0025,
+      "verdict": "fails",
+      "failing": [
+       {
+        "check": "friction",
+        "nodes": 4,
+        "first_s": 22.725,
+        "last_s": 28.8,
+        "unit": "whirl"
+       },
+       {
+        "check": "floor",
+        "nodes": 89,
+        "first_s": 22.55,
+        "last_s": 28.45,
+        "unit": "whirl"
+       }
+      ],
       "spin_rev_s": 0.447,
-      "legs_apart_m": 0.0022,
-      "arm_head_apart_m": 0.1239,
-      "verdict": "marginal"
+      "arm_head_apart_m": 0.1471
      },
      {
       "nodes": 267,
-      "friction_most": 3.231,
-      "friction_nodes_over": 17,
-      "least_press_N": -1000000.0,
+      "friction_most": 0.501,
+      "friction_nodes_over": 0,
+      "least_press_N": 0.9,
       "strength_share_most": 1.0,
-      "spin_rev_s": 0.024,
-      "legs_apart_m": -0.0958,
-      "arm_head_apart_m": 0.1554,
-      "verdict": "fails"
+      "span_s": [
+       32.972,
+       39.638
+      ],
+      "off_floor_most_m": 0.1205,
+      "legs_apart_m": -0.0568,
+      "verdict": "fails",
+      "failing": [
+       {
+        "check": "strength",
+        "nodes": 1,
+        "first_s": 34.475,
+        "last_s": 34.475,
+        "unit": "whirl"
+       },
+       {
+        "check": "floor",
+        "nodes": 173,
+        "first_s": 32.975,
+        "last_s": 39.625,
+        "unit": "whirl"
+       },
+       {
+        "check": "apart",
+        "legs_apart_m": -0.0568
+       }
+      ],
+      "spin_rev_s": 0.433,
+      "arm_head_apart_m": 0.1555
      }
     ],
     "verdict": "fails"
