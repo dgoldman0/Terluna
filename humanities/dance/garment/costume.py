@@ -1,6 +1,6 @@
 """A costume described as data, and the one runner that dresses it on a motion and simulates it.
 
-    python -m humanities.dance.garment.costume COSTUME.json MOTION.npz OUT_DIR [--t-end T] [--record-fps 30]
+    python -m humanities.dance.garment.costume COSTUME.json MOTION.npz OUT_DIR [--t-end T] [--record-fps 30] [--preview]
 
 A costume file (schema terluna.humanities.dance-costume/1) holds:
 
@@ -23,6 +23,11 @@ most k, earlier pieces from where the stage before left them. The runner then ca
 motion and writes one file per piece and one for each piece's bound edges (schema terluna.humanities.dance-garment/1,
 as drive.py writes), with what the renderer draws trims from: each face corner's pattern coordinates, and each vertex's
 distance from the nearest free edge, its place along that edge and the edge's length (construct.edge_fields).
+
+--preview runs the same costume coarsely, to be looked at before the full run is paid for: every piece is cut with
+cells twice as large (a quarter of the vertices) and the solver takes half as many substeps a frame. Large motions
+show as they will in the full run (how the cloth trails, lifts, winds and lands); folds finer than two of its cells
+do not form, so a preview says nothing about gathers or ruffles. Its files carry 'preview' in their names and meta.
 
 This runner takes the place of the design rounds' scripts on the research drive, each of which patched the one before
 (costume_design/round6 to round9); costumes/veil_gown_cut1.json describes round 9's cloth, and the same pieces,
@@ -147,6 +152,21 @@ def _gathered_veils(body, p0, spec):
 
 KINDS = dict(circle_skirt=_skirt, bodice_overlay=_bodice, cord_ends=_cord, strip_veils=_strip_veils,
              gathered_veils=_gathered_veils)
+# each kind's cell sizes: the names of its measurements that set them and their sizes when a costume leaves them out
+CELLS = dict(circle_skirt=dict(h=0.015), bodice_overlay=dict(h=0.008, hv=0.005), cord_ends={},
+             strip_veils=dict(h=0.015), gathered_veils=dict(h=0.015))
+
+
+def coarsened(costume, factor=2.0):
+    """The costume with every piece cut `factor` times as coarsely, for a preview run."""
+    out = json.loads(json.dumps(costume))
+    for spec in out['pieces']:
+        p = spec.setdefault('params', {})
+        for key, size in CELLS.get(spec['kind'], {}).items():
+            p[key] = factor * p.get(key, size)
+    out['name'] = costume['name'] + '_preview'
+    out['substeps_per_frame'] = max(16, int(costume.get('substeps_per_frame', 40) / factor))
+    return out
 
 
 # -------------------------------------------------------------------------------------------------------- assembly
@@ -259,10 +279,13 @@ def contact_groups(G, offs, parts, X):
 
 
 # ---------------------------------------------------------------------------------------------------------- the run
-def run_costume(costume_path, motion_path, out_dir, t_end=None, record_fps=30.0, device=None, log_fn=print):
+def run_costume(costume_path, motion_path, out_dir, t_end=None, record_fps=30.0, device=None, log_fn=print,
+                preview=False):
     import torch
     costume_path, motion_path, out_dir = Path(costume_path), Path(motion_path), Path(out_dir)
     costume = load(costume_path)
+    if preview:
+        costume = coarsened(costume)
     world = world_of(costume.get('world', 'moon'))
     body, body_files = make_body(costume['body'], costume_path.parent)
     dr = costume.get('dressing', {})
@@ -328,7 +351,7 @@ def run_costume(costume_path, motion_path, out_dir, t_end=None, record_fps=30.0,
     out_dir.mkdir(parents=True, exist_ok=True)
     written = write_parts(out_dir, f'{motion_path.stem}__{costume["name"]}', [parts[k] for k in idx], offs, G.piece.F,
                           frames, times, record_fps, dict(
-                              costume=dict(name=costume['name'], file=str(costume_path),
+                              costume=dict(name=costume['name'], file=str(costume_path), preview=bool(preview),
                                            sha256=hashlib.sha256(costume_path.read_bytes()).hexdigest()),
                               world=dict(name=world.name, gravity=world.gravity, air_density=world.air_density),
                               body_files=body_files, motion=str(motion_path), log=log,
@@ -354,7 +377,7 @@ def write_parts(out_dir, stem, parts, offs, F, frames, times, record_fps, meta_c
         corner = g.piece.UV.astype(np.float32)
         assert len(faces) == len(corner)
         dist, place, length = edge_fields(g.piece, g.pinned)
-        params = {key: v for key, v in g.params.items() if key not in ('offsets', 'binding_tris', 'parts')}
+        params = {key: v for key, v in g.params.items() if key not in ('offsets', 'binding_tris')}
         bt = np.asarray(g.params.get('binding_tris', []), np.int64)
         main = np.ones(len(faces), bool)
         main[bt] = False
@@ -383,10 +406,11 @@ def main(argv=None):
     ap.add_argument('--t-end', type=float, default=None, help='stop the motion after this many seconds (0: dressing only)')
     ap.add_argument('--record-fps', type=float, default=30.0)
     ap.add_argument('--device', default=None)
+    ap.add_argument('--preview', action='store_true', help='a coarse run to look at first: cells twice as large')
     a = ap.parse_args(argv)
     import torch
     torch.set_num_threads(3)
-    run_costume(a.costume, a.motion, a.out_dir, a.t_end, a.record_fps, a.device)
+    run_costume(a.costume, a.motion, a.out_dir, a.t_end, a.record_fps, a.device, preview=a.preview)
 
 
 if __name__ == '__main__':

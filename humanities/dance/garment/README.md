@@ -15,6 +15,10 @@ numbers and the plain list of shortcomings are in
     python -m humanities.dance.garment.screen          # the fabric and cut study's screen: results/garments.json
     python -m humanities.dance.garment.trials OUTDIR [--only drape,satin,turn,stream] [--fast]
     python -m humanities.dance.garment.figures OUTDIR
+    python -m humanities.dance.garment.costume COSTUME.json MOTION.npz OUT_DIR     # a whole costume from its file
+    python -m humanities.dance.garment.costume COSTUME.json MOTION.npz OUT_DIR --preview   # the same, coarsely, to look at first
+    python -m humanities.dance.garment.review CLOTH_DIR MOTION.npz [--skin SETUP.npz]     # a run's numbers
+    python -m humanities.dance.garment.fit_body FORM.json SKIN.npz OUT_DIR         # the cloth's body for a dancer
     python -m pytest humanities/tests/test_garment.py humanities/tests/test_garment_study.py
 
 Use the dance venv from the worktree root. A sequence writes `faces` (F, 3) int32, `verts` (N, V, 3) float32 at the
@@ -24,6 +28,16 @@ settings, the dressing sequence, timing and peak GPU memory, and the evidence st
 `terluna.humanities.dance-garment/1`).
 
 **Two GPU back ends.** The solver runs on an NVIDIA GPU through CUDA and on an AMD GPU through ROCm's HIP (PyTorch 2.12.1 built for ROCm 7.2, on the GEEKOM's Radeon 8060S). HIP differs in two ways, and the solver allows for both there while its CUDA path stays as it was. HIP refuses a sparse product inside a captured graph, so there the bending operator is held as padded rows and multiplied by a gather and a sum (`_padded_rows`, checked against the sparse product in test_garment.py). HIP also crashes when many graph replays wait unfinished (a 32-vertex strip crashed between its 64th and 128th replay), so there the solver lets the device catch up every 16 replays. The two back ends round differently in float32, so the cloth of one comparison comes from one machine. The whole phrase in round 7's gown (40,239 vertices, 36.7 s of dance) took 1,052 s on the Radeon on 1 December, beside a one-core motion solve, and 1,164 s on the laptop's RTX 3080 on 6 November; the longest tier's worst stretched share is 0.32% at 7.5 s in both.
+
+## Costumes as data
+
+The dance's tools are being built toward a general lab for bodies, dress and movement under any stated gravity and air ([research/decisions.md](../../../research/decisions.md), 2 December 2026), so a costume is described as data and built by general machinery. A costume file (`costumes/*.json`, schema `terluna.humanities.dance-costume/1`) names its world (`../worlds.json`, by name or inline: gravity and air density), the cloth's body (a dress form and the fitted pieces `fit_body.py` writes) and its pieces inside out, each with a kind, that kind's measurements, a fabric, an optional flounce along its hem, the dressing stage it joins at and its look. `costume.py` builds every piece, dresses them in stages (cloth must start clear of other cloth: a full-circle tier falls before the next lies over it, veils start once the skirts hang), carries the cloth through the motion and writes one sequence per piece, with each face corner's pattern coordinates and each vertex's distance from the free edge and place along it.
+
+Two costumes are described so far. `veil_gown_cut1.json` is the veil gown's first cut exactly as design round 9's script on the research drive built it; the runner assembles from it the same cloth as that script, array for array at every stage (pieces, starting positions, pins, sewn-on mass, tethers, fabrics per triangle, contact groups), which is the check that the port from the patched scripts changed nothing. `veil_gown.json` is the gown recut with `construct.py`: flounced tiers and gathered, flounced veils ([costume.md](costume.md), "The veil gown").
+
+A run can be looked at before it is paid for. `--preview` runs the same costume with cells twice as large and half the substeps, a quarter of the vertices (16,100 against 60,800 for the veil gown), which shows the cloth's large motions and none of its gathers or ruffles. `review.py` then reads any run into numbers per frame; on the veil gown's two cuts it gives the winding the stills showed (the first cut's 3 m tails 0.8 to 1.2 turns round her from 6 s, the recut's 2 m tails over half a turn from 6 s and 1.2 at most) and takes under a minute.
+
+What the construction tools cover and what they do not yet: any outline, a flounce along any run of an edge (open, or closed as a hem is), gathering onto short seams on the body, and sewing two pieces whose seam edges have the same number of vertices (an outline's segments can be given a vertex count for that). They do not yet sew a gathered edge to another piece's edge at different vertex spacings within one call, cut darts, or fold pleats pressed flat; the skirts' waists and the bodice keep their own builders.
 
 ## What is in here
 
@@ -35,6 +49,10 @@ settings, the dressing sequence, timing and peak GPU memory, and the evidence st
 | `body.py` | Capsules and attachment frames from `body.json`, posed per frame and interpolated per substep; the dressing sequence; the steady-turn pose |
 | `materials.py`, `sources.json` | Thirteen fabrics (nine silks, a wool, a cotton, a nylon tulle, a viscose jersey) and every outside number with its basis and standing; each fabric's bending is marked measured, inferred (from a measured drape), bracket or chosen |
 | `drive.py` | Dress a garment on a motion and write its sequence |
+| `construct.py` | Costume construction on the same pattern pieces: a piece cut to any closed outline of straight and curved segments, two pieces sewn along an edge (their vertices welded, the turn between their patterns recorded at the seam), a flounce (a strip cut from a ring, fuller than the edge it is sewn to), a long edge gathered into a short seam, and every vertex's distance from the nearest free edge and place along it, from which the renderer draws trims |
+| `costume.py`, `costumes/` | A costume as one data file (its world, the cloth's body, the dressing stages, the pieces with their fabrics, flounces and looks) and the one runner that dresses and simulates it; see "Costumes as data" below |
+| `fit_body.py` | The cloth's body where a dancer's dress form is not close enough: spheres over the bodice, pieces for the hands, slim clavicles |
+| `review.py` | Numbers to read a cloth run by before its pictures: how far each veil has wound round the dancer, the share of its cloth lying on her, cloth at her head, on the floor, lifted above the waist, inside the rendered skin, and the solver's strain log |
 | `validate.py` | Terminal speed, Peirce bending length, steady-turn flare and convergence, with plots |
 | `screen.py` | The fabric and cut study's closed-form screen of every fabric on the Moon and on Earth: `results/garments.json` |
 | `trials.py` | The study's trial runs: Cusick's drape test, circle skirts in steady turns (weighted hems tethered to the waistband), a panel trailing in travel; findings in the dance README, "Fabrics and cuts on the Moon" |

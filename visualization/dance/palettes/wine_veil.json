@@ -1,5 +1,5 @@
 {
- "_note": "The veil gown's colours (2 December 2026): the wine palette carried to the gown built toward the visual goal. Keys are parts of garment file names (run_render.py --palette); a key without .npz also names the part's bound edge. The skirt's tiers keep the wine palette's reds, darkest at the longest hems; the longest is a plain sheer weave (pitch 0), the two upper tiers and the veils are a fine diamond net, 3 mm across, which reads as sheer cloth except close up (a first net 12 to 14 mm across with thick threads read as netting). Every free edge carries a gold lace band and a light-bearing thread (glow is its emission strength). _net is the fitted sleeves' net, _gold the bands, chain, cord and ornaments, _slippers the slippers.",
+ "_note": "The veil gown's colours (2 December 2026): the wine palette carried to the gown built toward the visual goal. A costume file gives each piece its look (humanities/dance/garment/costumes); this palette holds what lies on the body and what the renderer adds to every piece: _bodice the lining's colour, _leggings the footed leggings', _slippers the slippers', _net the fitted sleeves' net, _gold the bands, chain, cord and ornaments. A key naming a piece overrides that piece's look from its file.",
  "_bodice": [
   0.48,
   0.08,
@@ -24,68 +24,5 @@
   0.83,
   0.62,
   0.22
- ],
- "00_skirt": {
-  "look": "net",
-  "color": [
-   0.26,
-   0.035,
-   0.09
-  ],
-  "alpha": 0.7,
-  "pitch": 0.0,
-  "glow": 8.0
- },
- "01_skirt": {
-  "look": "net",
-  "color": [
-   0.34,
-   0.05,
-   0.12
-  ],
-  "alpha": 0.3,
-  "pitch": 0.003,
-  "glow": 8.0,
-  "thread": 0.12
- },
- "02_skirt": {
-  "look": "net",
-  "color": [
-   0.42,
-   0.07,
-   0.15
-  ],
-  "alpha": 0.28,
-  "pitch": 0.003,
-  "glow": 8.0,
-  "thread": 0.12
- },
- "bodice_overlay": {
-  "look": "matte",
-  "color": [
-   0.5,
-   0.09,
-   0.19
-  ]
- },
- "veil_wings": {
-  "look": "net",
-  "color": [
-   0.62,
-   0.14,
-   0.24
-  ],
-  "alpha": 0.18,
-  "pitch": 0.003,
-  "glow": 10.0,
-  "thread": 0.12
- },
- "cord_ends": {
-  "look": "cord",
-  "color": [
-   0.83,
-   0.62,
-   0.22
-  ]
- }
+ ]
 }

@@ -1744,6 +1744,9 @@ def add_garment(npz_path, motion_fps, t_render, pc2_dir: Path, index, sheer='has
         own = garment_render(z)
         guv = z['uv'].astype(np.float32) if 'uv' in z.files else None
         gedge = z['edge'].astype(np.float32) if 'edge' in z.files else None
+        gcorner = z['uv_corner'].astype(np.float32) if 'uv_corner' in z.files else None
+        gplace = z['edge_place'].astype(np.float32) if 'edge_place' in z.files else None
+        grun = z['edge_length'].astype(np.float32) if 'edge_length' in z.files else None
     # a palette recolours a garment at render time: the longest key that is part of the file's name gives its sRGB
     # colour, or a dict with color and alpha; the file's own look and whatever the palette leaves out stay
     for key in sorted(PALETTE, key=len, reverse=True):
@@ -1765,14 +1768,29 @@ def add_garment(npz_path, motion_fps, t_render, pc2_dir: Path, index, sheer='has
     me.update()
     for p in me.polygons:
         p.use_smooth = True
-    if guv is not None and len(guv) == len(me.vertices):
+    li = np.empty(len(me.loops), np.int32)
+    me.loops.foreach_get('vertex_index', li)
+    if gcorner is not None and gcorner.shape[0] * 3 == len(me.loops):
+        # each face corner's own pattern coordinates (metres): a sewn piece's patterns do not share one plane, so a
+        # vertex on a seam has one position in each
+        me.uv_layers.new(name='pattern').data.foreach_set('uv', gcorner.reshape(-1, 2).ravel())
+    elif guv is not None and len(guv) == len(me.vertices):
         # the flat pattern's coordinates (metres) as a UV map, and each vertex's distance from the part's free edge:
         # the net look draws its weave, its lace band and its light-bearing thread from them
-        li = np.empty(len(me.loops), np.int32)
-        me.loops.foreach_get('vertex_index', li)
         me.uv_layers.new(name='pattern').data.foreach_set('uv', guv[li].ravel())
     if gedge is not None and len(gedge) == len(me.vertices):
         me.attributes.new('edge_dist', 'FLOAT', 'POINT').data.foreach_set('value', gedge)
+    if gplace is not None and grun is not None and gedge is not None:
+        # a trim's own coordinates: u counts the trim's repeats along the free edge, a whole number of them round a
+        # closed edge, and v is the distance in from the edge (metres). A face across the point where a closed edge's
+        # count starts again takes the count on one side of it.
+        tile = float(own.get('trim_tile', 0.06))
+        count = np.maximum(np.round(grun / tile), 1.0)
+        u = gplace * count / np.maximum(grun, 1e-6)
+        ul, nl = u[li].reshape(-1, 3), count[li].reshape(-1, 3)
+        wrap = (ul.max(1) - ul.min(1)) > 0.5 * nl.max(1)
+        ul = np.where(wrap[:, None] & (ul < 0.5 * nl), ul + nl, ul)
+        me.uv_layers.new(name='trim').data.foreach_set('uv', np.stack([ul, gedge[li].reshape(-1, 3)], -1).ravel())
     ob = bpy.data.objects.new(f'garment_{index}', me)
     bpy.context.scene.collection.objects.link(ob)
     mc = ob.modifiers.new('cloth_cache', 'MESH_CACHE')
@@ -1790,7 +1808,7 @@ def add_garment(npz_path, motion_fps, t_render, pc2_dir: Path, index, sheer='has
     sm.use_limit_surface = False
     look = own.get('look') or FABRIC_LOOK.get(fabric, 'sheer')
     if look in ('net', 'thread'):
-        ob.data.materials.append(net_material(own))
+        ob.data.materials.append(net_material(own, 'trim' in me.uv_layers))
         return ob
     if look == 'cord':
         # a strip of cloth drawn as a round cord: given the cord's thickness, then rounded
@@ -1808,6 +1826,51 @@ def add_garment(npz_path, motion_fps, t_render, pc2_dir: Path, index, sheer='has
     sleeves = 'sleeve' in Path(npz_path).stem
     ob.data.materials.append(garment_material(look, own, sleeves, sheer))
     return ob
+
+
+LACE_TILE = []
+
+
+def lace_tile(n=384):
+    """One repeat of a lace border as an image the net look reads (red: the lace's threads; green: where there is
+    cloth at all; blue: the thread along the cloth's edge). u runs along the edge, one repeat a tile; v runs in from
+    the edge to the band's inner limit. The cloth ends in a scallop a repeat wide; inside it a fan of five petals
+    stands on a row of eyelets under a closing line, over a fine diamond ground. Drawn here, at twice the size and
+    averaged down, so the border needs no outside picture."""
+    if LACE_TILE:
+        return LACE_TILE[0]
+    m = 2 * n
+    v, u = np.meshgrid((np.arange(m) + 0.5) / m, (np.arange(m) + 0.5) / m, indexing='ij')
+    edge = 0.24 * (1.0 - np.sqrt(np.clip(1.0 - (2.0 * u - 1.0) ** 2, 0.0, 1.0)))       # the scallop's line
+    cloth = v >= edge
+    thread = cloth & (v - edge < 0.055)
+    lace = (np.abs(v - edge - 0.13) < 0.022) | (v > 0.93) | (np.abs(v - 0.84) < 0.012)
+    for a in np.radians([-64.0, -32.0, 0.0, 32.0, 64.0]):                              # petals fanning toward the edge
+        du, dv = np.sin(a), -np.cos(a)
+        cu, cv = 0.5 + 0.19 * du, 0.62 + 0.19 * dv
+        al = (u - cu) * du + (v - cv) * dv
+        ac = -(u - cu) * dv + (v - cv) * du
+        q = (al / 0.16) ** 2 + (ac / 0.062) ** 2
+        lace |= (q < 1.0) & (q > 0.52)
+    lace |= np.hypot(u - 0.5, v - 0.62) < 0.035
+    for k in range(4):                                                                  # a row of eyelets
+        q = np.hypot(u - (k + 0.5) / 4.0, v - 0.885)
+        lace |= (q < 0.036) & (q > 0.018)
+    fa = np.abs(np.mod((u + v) / 0.085, 1.0) - 0.5)
+    fb = np.abs(np.mod((u - v) / 0.085, 1.0) - 0.5)
+    lace |= np.maximum(fa, fb) > 0.5 - 0.085                                            # the diamond ground
+    px = np.zeros((m, m, 4), np.float32)
+    px[..., 0] = lace & cloth
+    px[..., 1] = cloth
+    px[..., 2] = thread
+    px[..., 3] = 1.0
+    px = px.reshape(n, 2, n, 2, 4).mean((1, 3))
+    im = bpy.data.images.new('lace_tile', n, n, alpha=False, float_buffer=True)
+    im.colorspace_settings.name = 'Non-Color'
+    im.pixels.foreach_set(px.ravel())
+    im.update()
+    LACE_TILE.append(im)
+    return im
 
 
 def math_nodes(nt):
@@ -1847,7 +1910,7 @@ def gold_material(rgb, name='gold', rough=0.32):
     return m
 
 
-def net_material(own):
+def net_material(own, has_trim=False):
     """Sheer net with a lace band and a light-bearing thread along its free edges (the visual goal, 2 December). In
     the garment's pattern coordinates it draws a diamond net `pitch` across (0: a plain sheer weave) over a finer
     ground that passes `alpha` of the light; within `lace` of a free edge a denser net in the trim's colour, closed by
@@ -1860,7 +1923,8 @@ def net_material(own):
     lace_w = float(own.get('lace', 0.045))
     trim = tuple(own.get('trim') or (0.83, 0.62, 0.22))
     thread_w = float(own.get('thread', 0.2))          # a net thread's width as a share of the pitch
-    key = ('net', tint, ground, pitch, glow, lace_w, trim, thread_w)
+    drawn = bool(own.get('lace_tile', True)) and has_trim
+    key = ('net', tint, ground, pitch, glow, lace_w, trim, thread_w, drawn)
     if key in GARMENT_MATERIALS:
         return GARMENT_MATERIALS[key]
     m, nt, out = node_mat(f'net_{len(GARMENT_MATERIALS)}')
@@ -1878,7 +1942,30 @@ def net_material(own):
     cover = op('MAXIMUM', op('MULTIPLY', net_lines(op, U, V, pitch, thread_w), 0.9), ground) if pitch > 0 else ground
     thread = op('LESS_THAN', D, 0.006)
     gold = thread
-    if lace_w > 0:
+    cut = None
+    if lace_w > 0 and drawn:
+        # the border drawn from the lace tile (lace_tile): its threads, the scalloped line where the cloth ends, and
+        # the thread of light along that line, laid along the free edge by the mesh's trim map
+        tuv = nt.nodes.new('ShaderNodeUVMap')
+        tuv.uv_map = 'trim'
+        tsep = nt.nodes.new('ShaderNodeSeparateXYZ')
+        L(tuv.outputs['UV'], tsep.inputs[0])
+        vec = nt.nodes.new('ShaderNodeCombineXYZ')
+        L(tsep.outputs[0], vec.inputs[0])
+        L(op('DIVIDE', tsep.outputs[1], lace_w), vec.inputs[1])
+        img = nt.nodes.new('ShaderNodeTexImage')
+        img.image = lace_tile()
+        img.interpolation = 'Linear'
+        img.extension = 'REPEAT'
+        L(vec.outputs['Vector'], img.inputs['Vector'])
+        rgb = nt.nodes.new('ShaderNodeSeparateColor')
+        L(img.outputs['Color'], rgb.inputs['Color'])
+        inside = op('LESS_THAN', D, lace_w)
+        band = op('MULTIPLY', inside, op('GREATER_THAN', rgb.outputs['Red'], 0.5))
+        thread = op('MULTIPLY', inside, op('GREATER_THAN', rgb.outputs['Blue'], 0.5))
+        cut = op('MAXIMUM', op('SUBTRACT', 1.0, inside), op('GREATER_THAN', rgb.outputs['Green'], 0.5))
+        gold = op('MAXIMUM', thread, band)
+    elif lace_w > 0:
         band = op('MULTIPLY', op('LESS_THAN', D, lace_w), net_lines(op, U, V, 0.0045, 0.36))
         closing = op('LESS_THAN', op('ABSOLUTE', op('SUBTRACT', D, lace_w)), 0.0016)
         gold = op('MAXIMUM', thread, op('MAXIMUM', band, closing))
@@ -1887,6 +1974,8 @@ def net_material(own):
     L(uv.outputs['UV'], vor.inputs['Vector'])
     bead = op('MULTIPLY', op('LESS_THAN', vor.outputs['Distance'], 0.16), op('LESS_THAN', D, 0.014))
     alpha = op('MAXIMUM', op('MAXIMUM', cover, op('MULTIPLY', gold, 0.95)), bead)
+    if cut is not None:
+        alpha = op('MULTIPLY', alpha, cut)             # beyond the scalloped line there is no cloth
     col = nt.nodes.new('ShaderNodeMixRGB')
     col.inputs['Color1'].default_value = srgb(*tint)
     col.inputs['Color2'].default_value = srgb(*trim)
@@ -3313,7 +3402,7 @@ def gold_drop(name, centre, radii, rgb):
 
 
 def veil_costume(body, rig, names, net_rgb, strap_rgb, gold, neckline='sweetheart', band_z=1.20, cuff_z=0.805,
-                 strap_y=0.078, lift=0.002, pitch=0.010):
+                 strap_y=0.078, lift=0.002, pitch=0.006):
     """The veil gown's parts that lie on the body (the visual goal, 2 December), as one shell cut from the body's rest
     mesh, lifted `lift` and skinned as the body is: fitted sleeves of diamond net from a gold band on each upper arm
     (band_z at rest, where the veils are sewn) to a gold cuff at the wrist; a strap over each shoulder from the
@@ -3388,7 +3477,7 @@ def veil_costume(body, rig, names, net_rgb, strap_rgb, gold, neckline='sweethear
     pl = ph[li]
     span = np.repeat((np.maximum.reduceat(pl, ls) - np.minimum.reduceat(pl, ls)) > np.pi, lt)
     pl = np.where(span & (pl < 0), pl + 2 * np.pi, pl)
-    circ = 19 * pitch * math.sqrt(2.0)
+    circ = 31 * pitch * math.sqrt(2.0)
     me.uv_layers.new(name='acc').data.foreach_set('uv', np.c_[pl / (2 * np.pi) * circ, zr[li]].astype(np.float32).ravel())
     mat, nt, out = node_mat('veil_costume')
     L = nt.links.new
@@ -3404,7 +3493,7 @@ def veil_costume(body, rig, names, net_rgb, strap_rgb, gold, neckline='sweethear
     sep = nt.nodes.new('ShaderNodeSeparateXYZ')
     L(uv.outputs['UV'], sep.inputs[0])
     sleeve = op('MULTIPLY', op('GREATER_THAN', AZ, cuff_z), op('LESS_THAN', AZ, band_z))
-    net = op('MULTIPLY', sleeve, net_lines(op, sep.outputs[0], sep.outputs[1], pitch, 0.22))
+    net = op('MULTIPLY', sleeve, net_lines(op, sep.outputs[0], sep.outputs[1], pitch, 0.18))
     bands = op('MAXIMUM', op('LESS_THAN', op('ABSOLUTE', op('SUBTRACT', AZ, band_z)), 0.008),
                op('LESS_THAN', op('ABSOLUTE', op('SUBTRACT', AZ, cuff_z)), 0.007))
     strap = op('LESS_THAN', SD, 0.0065)
