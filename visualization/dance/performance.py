@@ -371,8 +371,28 @@ class Performance:
             add(n)
         return [n for n in self.units if n in need]
 
+    def motion_checks(self):
+        """What the motion file says of itself: its kind and the verdict of the checks its solve recorded
+        (humanities/dance/motion/checks.py). A sketch answers to no forces and a file from before the checks were
+        recorded has none; both are `unchecked`."""
+        import numpy as np
+        try:
+            meta = json.loads(str(np.load(self.motion, allow_pickle=False)["meta"]))
+        except (OSError, KeyError, ValueError):
+            return dict(kind=None, verdict='unchecked', failing=[])
+        c = meta.get('checks') or {}
+        return dict(kind=meta.get('kind'), verdict=c.get('verdict', 'unchecked'), failing=c.get('failing', []))
+
     def run(self, to='look', shots='', only='', code=False, force=False, dry=False, log=print):
         names = self.wanted(to, shots, only)
+        # A motion that fails its checks is not dressed: cloth on it would be evidence of nothing. A performance
+        # that sets allow_failed_motion says the run is a study of the failure itself.
+        mc = self.motion_checks()
+        log(f'motion: {mc["kind"] or "unrecorded kind"}, checks {mc["verdict"]}')
+        if mc['verdict'] == 'fails' and not self.d.get('allow_failed_motion'):
+            what = '; '.join(', '.join(f'{k} {v}' for k, v in f.items()) for f in mc['failing'])
+            raise SystemExit(f'{self.motion.name} fails its checks ({what}). Mend the motion, or set '
+                             f'allow_failed_motion=true to dress it as a study of the failure.')
         forced = set(n.strip() for n in only.split(',')) if (force and only) else (set(names) if force else set())
         built = []
         for name in names:
@@ -516,6 +536,9 @@ def waiting(folder):
     return sorted(out, key=lambda w: w['ticket'])
 
 
+HELD = 'TERLUNA_CARD_HELD'    # set for a command run inside the slot, whose own requests for the slot then pass
+
+
 class Slot:
     """The machine's one slot for work on the graphics card. Entering waits for the slot in order of arrival: each
     waiter leaves a numbered ticket, and takes the lock only when no live waiter holds an earlier one."""
@@ -524,6 +547,10 @@ class Slot:
         self.name, self.folder, self.poll, self.waited = name, Path(folder or queue_dir()), poll, 0.0
 
     def __enter__(self):
+        if os.environ.get(HELD):
+            # Started by a job that already holds the slot (the `slot` command): queueing again would wait on itself.
+            self.fh = None
+            return self
         self.folder.mkdir(parents=True, exist_ok=True)
         me = dict(name=self.name, pid=os.getpid(), ticket=time.time_ns(), since=time.strftime('%Y-%m-%d %H:%M:%S'))
         ticket = self.folder / f'waiting_{os.getpid()}_{me["ticket"]}.json'
@@ -544,6 +571,8 @@ class Slot:
         return self
 
     def __exit__(self, *exc):
+        if self.fh is None:
+            return
         (self.folder / 'holder.json').unlink(missing_ok=True)
         fcntl.flock(self.fh, fcntl.LOCK_UN)
         self.fh.close()
@@ -595,7 +624,7 @@ def main(argv=None):
     if a.cmd == 'slot':
         cmd = a.command[1:] if a.command[:1] == ['--'] else a.command
         with Slot(a.name):
-            return subprocess.run(cmd).returncode
+            return subprocess.run(cmd, env=dict(os.environ, **{HELD: a.name})).returncode
     perf = Performance(a.performance, a.out, a.set)
     if a.cmd == 'status':
         print(f'{perf.name}: outputs in {perf.out}')

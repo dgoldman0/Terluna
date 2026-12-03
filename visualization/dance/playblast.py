@@ -10,6 +10,8 @@ with (the costume's dress form, so what is drawn is what the cloth felt), the si
 floor grid, from two bearings side by side. It writes
 
     OUT_STEM_sheet.png   moments of the run (every second by default), one row for each view
+    OUT_STEM_pageN.png   the same moments from the first view, cut to the dancer, twelve to a page of 1,600 pixels:
+                         pictures an agent can read whole
     OUT_STEM.mp4         the whole run at the cloth's frame rate, with the time and, given the run's review
                          (humanities/dance/garment/review.py), each frame's numbers written on it
 
@@ -372,10 +374,15 @@ def _frame(f):
     return _SCENE.frame(f)
 
 
+PAGE_WIDTH = 1600            # pixels across a page of moments
+PAGE_KEEP = 0.62             # the share of a view's width a page keeps, centred on the dancer
+
+
 def playblast(cloth_dir, motion_path, out_stem, hair_path=None, review_path=None, costume_path=None,
               views=((30.0, 5.5), (120.0, 5.5)), aim=0.06, moments=None, t0=None, t1=None, tile=(640, 360), workers=4,
-              clip=True):
-    """Draw a run's sheet of moments and its clip. Returns the files written."""
+              clip=True, pages=(6, 2)):
+    """Draw a run's sheet of moments, its pages (columns by rows of moments each) and its clip. Returns the files
+    written."""
     global _SCENE
     _SCENE = sc = Scene(cloth_dir, motion_path, hair_path, costume_path, views, aim, tile=tile)
     t = sc.times
@@ -412,6 +419,22 @@ def playblast(cloth_dir, motion_path, out_stem, hair_path=None, review_path=None
                 sheet[r * h2:(r + 1) * h2, c * w2:(c + 1) * w2] = label(np.asarray(part), text)
         Image.fromarray(sheet).save(f'{out_stem}_sheet.png')
         written.append(Path(f'{out_stem}_sheet.png'))
+        # pages: the same moments from the first view, cut to the dancer and set in rows, each page small enough to
+        # be read whole by an agent (the sheet of a long run is several thousand pixels wide)
+        cols, rows = pages
+        cut = int(tile[0] * (1 - PAGE_KEEP) / 2)
+        cw = min(PAGE_WIDTH // cols, tile[0] - 2 * cut)
+        ch = int(round(tile[1] * cw / (tile[0] - 2 * cut)))
+        for n in range(0, len(picks), cols * rows):
+            page = np.zeros((ch * rows, cw * cols, 3), np.uint8)
+            for k, (f, img) in enumerate(zip(picks[n:n + cols * rows], tiles[n:n + cols * rows])):
+                part = Image.fromarray(img[:, cut:tile[0] - cut]).resize((cw, ch), Image.LANCZOS)
+                text = [f't {t[f]:.1f} s'] + ([lines[f].split('   ')[0]] if lines else [])
+                r, c = divmod(k, cols)
+                page[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw] = label(np.asarray(part), text)
+            path = Path(f'{out_stem}_page{n // (cols * rows) + 1}.png')
+            Image.fromarray(page).save(path)
+            written.append(path)
         if clip:
             fps = 1.0 / float(np.median(np.diff(t))) if len(t) > 1 else 30.0
             w, h = tile[0] * len(sc.views), tile[1]
@@ -443,11 +466,13 @@ def main(argv=None):
     ap.add_argument('--tile', default='640x360', help="one view's size in pixels")
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--no-clip', action='store_true')
+    ap.add_argument('--pages', default='6x2', help="columns by rows of moments on each page")
     a = ap.parse_args(argv)
     views = [tuple(float(x) for x in v.split(':')) for v in a.views.split(',')]
     moments = [float(x) for x in a.moments.split(',')] if a.moments else None
     for f in playblast(a.cloth_dir, a.motion, a.out_stem, a.hair, a.review, a.costume, views, a.aim, moments, a.t0,
-                       a.t1, tuple(int(x) for x in a.tile.split('x')), a.workers, not a.no_clip):
+                       a.t1, tuple(int(x) for x in a.tile.split('x')), a.workers, not a.no_clip,
+                       tuple(int(x) for x in a.pages.split('x'))):
         print('wrote', f)
 
 

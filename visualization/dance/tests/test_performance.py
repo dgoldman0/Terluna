@@ -5,6 +5,8 @@
 No unit's real command runs here: the commands are replaced by one that writes the unit's outputs.
 """
 import hashlib
+import subprocess
+import sys
 import json
 import threading
 import time
@@ -272,3 +274,47 @@ def test_the_gowns_performance_file_plans(tmp_path):
     assert perf.wanted('look') == ['preview', 'look']
     assert perf.wanted(shots='wide2') == ['preview', 'look', 'hair', 'cloth', 'review', 'shot:wide2']
     assert perf.wanted(only='shot:clip') == ['hair', 'cloth', 'shot:clip']
+
+
+def test_a_motion_that_fails_its_checks_is_not_dressed_unless_the_failure_is_the_study(tmp_path, monkeypatch):
+    monkeypatch.setenv('TERLUNA_GPU_QUEUE', str(tmp_path / 'queue'))
+    calls = []
+
+    def build(self, u):
+        calls.append(u.name)
+        if u.clear is not None:
+            u.clear.mkdir(parents=True, exist_ok=True)
+            (u.clear / 'a.npz').write_text('')
+        for p in u.outputs():
+            Path(p).parent.mkdir(parents=True, exist_ok=True)
+            Path(p).touch()
+    monkeypatch.setattr(P.Performance, 'build', build)
+    path = describe(tmp_path)
+
+    def motion(**meta):
+        np.savez(tmp_path / 'motion.npz', time=np.zeros(2), meta=np.array(json.dumps(meta)))
+
+    said = []
+    motion(kind='dynamic', checks=dict(verdict='fails', failing=[dict(check='apart', legs_apart_m=-0.057)]))
+    assert P.Performance(path).motion_checks()['verdict'] == 'fails'
+    with pytest.raises(SystemExit, match=r'motion.npz fails its checks \(check apart, legs_apart_m -0.057\)'):
+        P.Performance(path).run(log=said.append)
+    assert calls == []
+    assert P.Performance(path, settings=['allow_failed_motion=true']).run(log=said.append) == ['preview', 'look']
+    # A marginal motion and a sketch are dressed, and the log says what they are.
+    for meta, line in ((dict(kind='dynamic', checks=dict(verdict='marginal', failing=[])), 'motion: dynamic, checks marginal'),
+                       (dict(kind='sketch'), 'motion: sketch, checks unchecked')):
+        motion(**meta)
+        said.clear()
+        P.Performance(path).run(log=said.append)
+        assert said[0] == line
+
+
+def test_a_command_run_inside_the_slot_does_not_queue_for_it_again(tmp_path, monkeypatch):
+    monkeypatch.setenv('TERLUNA_GPU_QUEUE', str(tmp_path / 'queue'))
+    inner = ('import sys; sys.path.insert(0, sys.argv[1]); from visualization.dance import performance as P\n'
+             'with P.Slot("inside") as s: print("held by", __import__("os").environ[P.HELD], "waited", s.waited)')
+    out = subprocess.run([sys.executable, P.__file__, 'slot', 'a job', '--', sys.executable, '-c', inner,
+                          str(Path(P.__file__).parents[2])], capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0 and out.stdout.strip() == 'held by a job waited 0.0', out.stderr
+    assert not list((tmp_path / 'queue').glob('waiting_*')) and not (tmp_path / 'queue' / 'holder.json').exists()

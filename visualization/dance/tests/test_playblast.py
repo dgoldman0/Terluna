@@ -110,9 +110,15 @@ def test_the_sheet_of_moments_and_the_clip_are_written(tmp_path):
         except ImportError:
             pass
     out = B.playblast(cloth, motion, tmp_path / 'draw' / 'run', review_path=tmp_path / 'review.json',
-                      views=((0.0, 4.0), (90.0, 4.0)), moments=[0.0, 0.1], tile=(160, 90), workers=1, clip=have_video)
+                      views=((0.0, 4.0), (90.0, 4.0)), moments=[0.0, 0.1, 0.2], tile=(160, 90), workers=1,
+                      clip=have_video, pages=(2, 1))
     from PIL import Image
     sheet = Image.open(out[0])
-    assert sheet.size == (2 * 80, 2 * 44) or sheet.size == (2 * 80, 2 * 45)
+    assert sheet.size == (3 * 80, 2 * 44) or sheet.size == (3 * 80, 2 * 45)
+    # The moments again as pages an agent can read whole: the first view cut to the dancer, two to a page here.
+    assert [f.name for f in out[1:3]] == ['run_page1.png', 'run_page2.png']
+    first, second = Image.open(out[1]), Image.open(out[2])
+    assert first.size == second.size and first.size[0] <= B.PAGE_WIDTH and first.size[0] == 2 * (160 - 2 * int(160 * (1 - B.PAGE_KEEP) / 2))
+    assert np.asarray(second)[:, first.size[0] // 2:].max() == 0          # the last page's empty place is left dark
     if have_video:
-        assert out[1].name == 'run.mp4' and out[1].stat().st_size > 1000
+        assert out[-1].name == 'run.mp4' and out[-1].stat().st_size > 1000
