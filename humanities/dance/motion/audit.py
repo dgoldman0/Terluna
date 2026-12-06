@@ -1,6 +1,7 @@
 """Which units of the vocabulary the motion engine can solve: each unit alone, solved and checked.
 
     python -m humanities.dance.motion.audit OUT_DIR [--workers 12] [--units whirl,saute] [--maxiter 200]
+    python -m humanities.dance.motion.audit --plan OUT.json [--units ...]      # the plans only, in seconds
     # needs the dance environment; about 2.3 minutes of one core for each second of dance
 
 The composed phrases use 20 of the vocabulary's 35 units, and every unit first solved outside them in December (a
@@ -59,6 +60,73 @@ def one(job):
     return row
 
 
+def plan_row(unit):
+    """What the plan itself asks of a unit placed alone, with no solve (seconds): the least distance between the
+    legs in the plan's own pose at every node (on the floor, the node's shape with its contacts at their footholds
+    and the centre of mass over the planned point; in the air, the shape as it is), where that is, and the lowest
+    a point of a foot that bears no weight goes under the floor. A plan whose own pose has the legs inside each
+    other asks the solve for what its barrier forbids, and the solves that failed in December each began so."""
+    import numpy as np
+    import pinocchio as pin
+    from humanities.dance import grammar as gr
+    from humanities.dance.motion import realise as rl
+    row = dict(unit=unit, family=gr.UNITS[unit]['family'])
+    try:
+        ph = place(unit)
+        prob = rl.Problem(rl.timeline(ph.placed, finish_s=1.0), gravity=gr.G)
+        prob.plan()
+        model, data = prob.model, prob.model.createData()
+        worst, low = (9.0, None), (9.0, None)
+        for i, n in enumerate(prob.nodes):
+            q = prob.reference_q(n)
+            q[2] = prob.q0[2]
+            if prob.node_targets[i]:
+                q = rl.place_feet(model, data, q, prob.node_targets[i], com=n.com)
+            d = float(rl.self_scan(model, np.array([q]))['legs'][0])
+            if d < worst[0]:
+                worst = (d, i)
+            if n.contacts:
+                pin.framesForwardKinematics(model, data, q)
+                free = [(s, pt) for s in 'LR' for pt in rl.SOLE_POINTS
+                        if pt not in (rl.CONTACTS[n.contacts[s]][2] if s in n.contacts else ())]
+                z = min((float(data.oMf[model.getFrameId(f'{s}_{pt}')].translation[2]) for s, pt in free), default=9.0)
+                if z < low[0]:
+                    low = (z, i)
+        at = lambda i: dict(t=round(prob.nodes[i].t, 3), unit=prob.nodes[i].unit, phase=prob.nodes[i].phase,
+                            contacts=dict(prob.nodes[i].contacts))
+        row.update(placed=[p.unit + (' (link)' if p.connector else '') for p in ph.placed],
+                   legs_apart_m=round(worst[0], 4), legs_at=at(worst[1]),
+                   free_foot_lowest_m=None if low[1] is None else round(low[0], 4),
+                   free_foot_at=None if low[1] is None else at(low[1]),
+                   verdict='clear' if worst[0] >= 0.0 else 'legs cross')
+    except Exception as e:
+        row.update(verdict='error', error=f'{type(e).__name__}: {e}')
+    return row
+
+
+def plan_audit(units=None, workers=4):
+    from humanities.dance import grammar as gr
+    names = [u for u in (units or gr.UNITS) if gr.UNITS[u]['family'] != 'partner']
+    with get_context('spawn').Pool(workers) as pool:
+        rows = pool.map(plan_row, names)
+    return dict(schema=SCHEMA + '-plan', units=sorted(rows, key=lambda r: r['unit']))
+
+
+def plan_table(result):
+    lines = ['unit                  plan      legs apart  where                                   free foot  where']
+    for r in result['units']:
+        if 'error' in r:
+            lines.append('%-21s %s' % (r['unit'], r['error'][:100]))
+            continue
+        a, b = r['legs_at'], r.get('free_foot_at')
+        lines.append('%-21s %-9s %+.3f      %-39s %-10s %s' % (
+            r['unit'], 'clear' if r['verdict'] == 'clear' else 'CROSS', r['legs_apart_m'],
+            f"{a['t']:.2f} s {a['unit']} {a['phase']} {''.join(a['contacts']) or 'air'}",
+            '' if r['free_foot_lowest_m'] is None else '%+.3f' % r['free_foot_lowest_m'],
+            '' if b is None else f"{b['t']:.2f} s {b['unit']} {b['phase']}"))
+    return '\n'.join(lines)
+
+
 def audit(out_dir, units=None, workers=12, maxiter=200):
     from humanities.dance import grammar as gr
     names = [u for u in (units or gr.UNITS) if gr.UNITS[u]['family'] != 'partner']
@@ -94,12 +162,20 @@ def table(result):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('out_dir')
+    ap.add_argument('out_dir', help="where the solves go; with --plan, the table's JSON file ('-' for none)")
     ap.add_argument('--workers', type=int, default=12)
     ap.add_argument('--units', default='')
     ap.add_argument('--maxiter', type=int, default=200)
+    ap.add_argument('--plan', action='store_true', help="check each unit's plan only, with no solve (seconds)")
     a = ap.parse_args(argv)
-    r = audit(a.out_dir, [u for u in a.units.split(',') if u] or None, a.workers, a.maxiter)
+    units = [u for u in a.units.split(',') if u] or None
+    if a.plan:
+        r = plan_audit(units, min(a.workers, 4))
+        if a.out_dir != '-':
+            Path(a.out_dir).write_text(json.dumps(r, indent=1) + '\n')
+        print(plan_table(r))
+        return 0
+    r = audit(a.out_dir, units, a.workers, a.maxiter)
     print(table(r))
     return 0
 

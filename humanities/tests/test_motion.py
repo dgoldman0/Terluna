@@ -711,14 +711,24 @@ def test_a_steps_free_leg_stands_clear_of_the_standing_leg_and_of_the_floor():
         (old, was), = prob.nodes[i - 1].contacts.items()
         d = rz.rz(prob.nodes[i].yaw).T @ (prob.placed_at[i][(side, kind)].translation - prob.placed_at[i - 1][(old, was)].translation)
         assert abs(d[1]) == pytest.approx(2 * rz.STEP_HALF_WIDTH_M, abs=0.03)
-    # A turn keeps its own legs: the whirl's plan is not touched by the free leg's pose.
-    whirl = gr.build('t', gr.motif(('weight_shift', 'R', {}), ('whirl', 'R', {'revolutions': 2, 'rev_per_s': 0.45})))
-    old = rz.FREE_LEG
-    try:
-        with_pose = [n.targets for n in rz.timeline(whirl.placed) if n.phase == 'turn']
-        rz.FREE_LEG = None
-        without = [n.targets for n in rz.timeline(whirl.placed) if n.phase == 'turn']
-    finally:
-        rz.FREE_LEG = old
-    assert all(a.keys() == b.keys() and all(a[j][0] == b[j][0] and (a[j][1] == b[j][1] if a[j][0] == 'hinge'
-               else a[j][1].angularDistance(b[j][1]) < 1e-12) for j in a) for a, b in zip(with_pose, without))
+    # In the air a shape for planted feet folds each hip by half its knee's bend toward its own side, so the legs
+    # hang apart (read as written, the two shanks crossed 9.6 cm inside each other through every jump's flight).
+    for unit in ('saute', 'orbit_run'):
+        jump = gr.build('t', gr.motif((unit, 'R', {})))
+        prob = rz.Problem(rz.timeline(jump.placed))
+        prob.plan()
+        air = [n for n in prob.nodes if not n.contacts]
+        assert len(air) > 20
+        assert min(rz.self_scan(prob.model, np.array([prob.reference_q(n)]))['legs'][0] for n in air[::3]) > 0.0
+    # A whirl's free leg takes the same place between its pushes, and a whirl is entered from one foot: from both
+    # feet the grammar gives the change of weight its time before the preparation.
+    whirl = gr.build('t', gr.motif(('whirl', 'R', {'revolutions': 2, 'rev_per_s': 0.45})))
+    assert [p.unit for p in whirl.placed][:2] == ['weight_shift', 'whirl'] and whirl.placed[0].connector
+    prob = rz.Problem(rz.timeline(whirl.placed))
+    prob.plan()
+    data = prob.model.createData()
+    for i in [i for i, n in enumerate(prob.nodes) if n.phase == 'turn' and len(n.contacts) == 1][::8]:
+        q = prob.reference_q(prob.nodes[i])
+        q[2] = prob.q0[2]
+        q = rz.place_feet(prob.model, data, q, prob.node_targets[i], com=prob.nodes[i].com)
+        assert rz.self_scan(prob.model, np.array([q]))['legs'][0] > 0.0

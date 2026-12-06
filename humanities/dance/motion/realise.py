@@ -142,6 +142,8 @@ FOURTH_M = (-0.30, 0.25)     # the free foot behind and beside the turning foot 
 FREE_LEG = {'elev': 22.0, 'az': 60.0, 'twist': 30.0, 'lift': 0.3}   # a free leg beside the standing one: the thigh
                              # lifted this far (degrees) toward this bearing from straight ahead (90 is its own
                              # side), and `lift` more for each degree the standing knee bends
+AIR_LEGS = {'open': 5.0, 'az': 60.0, 'twist': 30.0}   # legs in the air under a shape for planted feet: each thigh
+                             # opened this far toward this bearing, and half its knee's bend more
 STEP_HALF_WIDTH_M = 0.10     # a stepping foot from the line of the centre of mass, to its own side (a landing from the air: 0.06)
 START_SPREAD_MOST_M = 0.03   # the most each foot of a standing start is moved to its own side to bring the legs out of each other
 PUSH_RADIUS_M = 0.39         # a whirl's pushing foot from the pivot, the fourth's distance kept as the push's lever arm
@@ -214,6 +216,7 @@ CARRIAGE = {   # the dancer's carriage between shapes: lifted, arms low and roun
     'legs': 'turned_out', 'arms': 'bras_bas', 'torso': 'upright', 'head': 'forward'}
 TWO_FOOT_LEGS = {'parallel', 'turned_out', 'turned_out_flat', 'demi_plie', 'grand_plie_prep', 'grand_plie_demi_pointe',
                  'demi_pointe_low', 'landing_prep', 'releve', 'lunge_forward', 'kneel_one'}
+PLANTED_LEGS = TWO_FOOT_LEGS - {'lunge_forward', 'kneel_one'}     # those that leave the hip to the planted foot
 
 
 def place_feet(model, data, q, targets, iters=80, damping=1e-6, com=None):
@@ -406,6 +409,47 @@ def aerial_spec(pl, ph):
                 flat=ph.get('body') == 'flat', duration=ph['duration'])
 
 
+def off_floor_legs(tg, legs, contacts, gesture=None):
+    """A leg that is off the floor is not posed by a shape written for planted feet. Those shapes (PLANTED_LEGS: a
+    bend, a rise, the stances) give a turnout and a knee and leave the hip where the planted foot puts it; read as
+    they are written on a free leg, a bent knee swings the shank back and inward, across the other leg (the two
+    shanks 9.6 cm inside each other in the air) and, beside a bent standing leg, through the floor. Here the joint
+    targets `tg` of such a shape are completed for the legs that are off the floor:
+
+    - on one foot, the free leg takes a place beside the standing one (FREE_LEG): the thigh lifted a little to its
+      own side and forward, more as the standing knee bends, the knee folded twice the lift and the ankle taking it
+      back, so the foot hangs level and clear of the floor;
+    - in the air, each leg folds at the hip by half its knee's bend, toward its own side (AIR_LEGS), so its foot
+      stays under its hip and the two legs hang apart.
+
+    A kneeling contact and the shapes that place each leg themselves (a lunge, a kneel, a split) are left as they
+    are; `gesture` is the side the shape lifts."""
+    if not FREE_LEG or len(contacts) > 1 or 'knee' in contacts.values():
+        return tg
+    if legs not in PLANTED_LEGS:
+        # A shape that lifts one leg and leaves the other to stand (a coupe, a passe): when the foot on the floor is
+        # the lifted leg's, as when a run lands on the leg its flight carried in front, the leg left to stand is the
+        # free one and the shape says nothing of it.
+        unposed = 'S_hip' not in gr.POSES['regions']['legs'].get(legs, {}).get('joints', {'S_hip': 0})
+        if not (contacts and unposed and next(iter(contacts)) == gesture):
+            return tg
+    if contacts:
+        stand = next(iter(contacts))
+        free = gr.other(stand)
+        elev = FREE_LEG['elev'] + FREE_LEG['lift'] * math.degrees(tg.get(f'{stand}_knee', ('hinge', 0.0))[1])
+        tg[f'{free}_hip'] = ('ball', ball_target(dict(elev=elev, az=FREE_LEG['az'], twist=FREE_LEG['twist']),
+                                                 1 if free == 'L' else -1))
+        tg[f'{free}_knee'] = ('hinge', math.radians(2 * elev))
+        tg[f'{free}_ankle'] = ('hinge', math.radians(-elev))
+        tg[f'{free}_mtp'] = ('hinge', 0.0)
+    else:
+        for side in ('L', 'R'):
+            bend = math.degrees(tg.get(f'{side}_knee', ('hinge', 0.0))[1])
+            hip = dict(elev=AIR_LEGS['open'] + 0.5 * bend, az=AIR_LEGS['az'], twist=AIR_LEGS['twist'])
+            tg[f'{side}_hip'] = ('ball', ball_target(hip, 1 if side == 'L' else -1))
+    return tg
+
+
 def timeline(placed, dt=DT, finish_s=0.0, tracks=None):
     """Nodes every dt from the placed units: contacts from each phase's support, shape targets interpolated between
     the phase's key shapes (held between phases), the centre of mass's planned path, yaw for turns. finish_s holds the
@@ -415,7 +459,7 @@ def timeline(placed, dt=DT, finish_s=0.0, tracks=None):
     t_end = placed[-1].exit.t
     times = np.arange(placed[0].t0, t_end - 1e-9, dt)
     pos = np.array([placed[0].entry.x, placed[0].entry.y], float)
-    nodes, last_shape, prev, from_floor = [], {}, None, True     # a phrase begins standing on the floor
+    nodes, last_shape, prev = [], {}, None
     yaw_turn, turn_sign = 0.0, 1.0
     k, cur, pid = 0, -1, -1
     L = gr._com_height()
@@ -489,11 +533,14 @@ def timeline(placed, dt=DT, finish_s=0.0, tracks=None):
                 target = s
         nxt = next((s for s in shapes if s['at'] > frac + 1e-9), None)
         tg = shape_targets({**CARRIAGE, **{k2: v for k2, v in target.items() if k2 != 'at'}}, pl.side)
+        gesture_of = lambda shape: gr.other(pl.side) if shape.get('mirror') else pl.side
+        tg = off_floor_legs(tg, target.get('legs', CARRIAGE['legs']), contacts, gesture_of(target))
         if nxt is not None:
             prev_at = max([s['at'] for s in shapes if s['at'] <= frac + 1e-9], default=0.0)
             w = (frac - prev_at) / max(nxt['at'] - prev_at, 1e-9)
             w = w * w * (3 - 2 * w)
             tn = shape_targets({**CARRIAGE, **{k2: v for k2, v in nxt.items() if k2 != 'at'}}, pl.side)
+            tn = off_floor_legs(tn, nxt.get('legs', CARRIAGE['legs']), contacts, gesture_of(nxt))
             for j, (kind, val) in tn.items():
                 if j in tg and kind == 'hinge':
                     tg[j] = ('hinge', (1 - w) * tg[j][1] + w * val)
@@ -501,27 +548,6 @@ def timeline(placed, dt=DT, finish_s=0.0, tracks=None):
                     tg[j] = ('ball', tg[j][1].slerp(w, val))
                 else:
                     tg[j] = (kind, val)
-        # One foot down, reached from the floor (a step that takes the weight from the other foot, or a foot lifted
-        # from standing): where the phase's shape is one for two feet, the free leg takes a free leg's place beside
-        # the standing one (FREE_LEG), drawn up as the standing knee bends so that its foot stays off the floor. A
-        # shape for two feet poses the free leg as it poses the standing one, which with the body over the standing
-        # foot puts it inside that leg and, in a bend, through the floor. Turns keep their own (a whirl's free foot
-        # comes down to push), and a landing from the air keeps its landing shape.
-        if prev is not None and contacts != prev:
-            from_floor = len(contacts) == 1 and bool(prev)
-        if (from_floor and len(contacts) == 1 and ph['kind'] != 'turn' and FREE_LEG
-                and target.get('legs', CARRIAGE['legs']) in TWO_FOOT_LEGS):
-            stand = next(iter(contacts))
-            free = gr.other(stand)
-            bend = math.degrees(tg.get(f'{stand}_knee', ('hinge', 0.0))[1])
-            elev = FREE_LEG['elev'] + FREE_LEG['lift'] * bend
-            tg[f'{free}_hip'] = ('ball', ball_target(dict(elev=elev, az=FREE_LEG['az'], twist=FREE_LEG['twist']),
-                                                     1 if free == 'L' else -1))
-            # The knee folds twice the thigh's lift and the ankle takes the lift back, so the foot hangs level
-            # under the knee line and clears the floor by the fold alone.
-            tg[f'{free}_knee'] = ('hinge', math.radians(2 * elev))
-            tg[f'{free}_ankle'] = ('hinge', math.radians(-elev))
-            tg[f'{free}_mtp'] = ('hinge', 0.0)
         for s, kind in contacts.items():
             if kind == 'pivot':                            # the turning foot stays on demi-pointe
                 for j, deg in RELEVE.items():
