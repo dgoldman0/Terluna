@@ -1,0 +1,1066 @@
+{
+ "schema": "terluna.humanities.dance-motion-audit/1",
+ "maxiter": 200,
+ "units": [
+  {
+   "unit": "canopy",
+   "family": "fabric",
+   "placed": [
+    "canopy"
+   ],
+   "seconds_of_dance": 7.1,
+   "solve_s": 38.1,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 284,
+    "friction_most": 0.354,
+    "friction_nodes_over": 0,
+    "least_press_N": 14.7,
+    "strength_share_most": 0.145,
+    "off_floor_most_m": -0.0003,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "carve_landing",
+   "family": "flight",
+   "placed": [
+    "carve_landing"
+   ],
+   "seconds_of_dance": 1.4,
+   "solve_s": 54.8,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 56,
+    "friction_most": 0.475,
+    "friction_nodes_over": 0,
+    "least_press_N": 12.5,
+    "strength_share_most": 0.49,
+    "off_floor_most_m": -0.0059,
+    "legs_apart_m": 0.0338,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "contraction_release",
+   "family": "upper",
+   "placed": [
+    "contraction_release"
+   ],
+   "seconds_of_dance": 3.0,
+   "solve_s": 8.3,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 120,
+    "friction_most": 0.285,
+    "friction_nodes_over": 0,
+    "least_press_N": 41.8,
+    "strength_share_most": 0.133,
+    "off_floor_most_m": -0.0002,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "corkscrew",
+   "family": "flight",
+   "placed": [
+    "corkscrew"
+   ],
+   "seconds_of_dance": 5.13,
+   "solve_s": 484.4,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "friction",
+     "nodes": 1,
+     "first_s": 0.55,
+     "last_s": 0.55,
+     "unit": "corkscrew"
+    },
+    {
+     "check": "strength",
+     "nodes": 4,
+     "first_s": 3.775,
+     "last_s": 3.85,
+     "unit": "corkscrew"
+    },
+    {
+     "check": "floor",
+     "nodes": 1,
+     "first_s": 3.775,
+     "last_s": 3.775,
+     "unit": "corkscrew"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.0884
+    }
+   ],
+   "measures": {
+    "nodes": 101,
+    "friction_most": 0.504,
+    "friction_nodes_over": 1,
+    "least_press_N": 2.7,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": 0.0154,
+    "legs_apart_m": -0.0884,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "developpe",
+   "family": "level",
+   "placed": [
+    "developpe"
+   ],
+   "seconds_of_dance": 3.0,
+   "solve_s": 75.7,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 2,
+     "first_s": 0.775,
+     "last_s": 0.8,
+     "unit": "developpe"
+    }
+   ],
+   "measures": {
+    "nodes": 120,
+    "friction_most": 0.433,
+    "friction_nodes_over": 0,
+    "least_press_N": 16.4,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": -0.0017,
+    "legs_apart_m": 0.0029,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "fall_recovery",
+   "family": "level",
+   "placed": [
+    "fall_recovery"
+   ],
+   "seconds_of_dance": 4.04,
+   "solve_s": 31.8,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 162,
+    "friction_most": 0.354,
+    "friction_nodes_over": 0,
+    "least_press_N": 32.3,
+    "strength_share_most": 0.245,
+    "off_floor_most_m": 0.0025,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "flat_spin",
+   "family": "flight",
+   "placed": [
+    "orbit_run (link)",
+    "flat_spin"
+   ],
+   "seconds_of_dance": 6.9,
+   "solve_s": 853.8,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "friction",
+     "nodes": 1,
+     "first_s": 6.6,
+     "last_s": 6.6,
+     "unit": "flat_spin"
+    },
+    {
+     "check": "strength",
+     "nodes": 4,
+     "first_s": 6.05,
+     "last_s": 6.125,
+     "unit": "flat_spin"
+    },
+    {
+     "check": "floor",
+     "nodes": 15,
+     "first_s": 0.975,
+     "last_s": 5.6,
+     "unit": "orbit_run"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.0923
+    },
+    {
+     "check": "dynamics",
+     "gap": 2.418655920279222
+    }
+   ],
+   "measures": {
+    "nodes": 97,
+    "friction_most": 0.507,
+    "friction_nodes_over": 1,
+    "least_press_N": 1.0,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": -0.068,
+    "legs_apart_m": -0.0923,
+    "dynamic_gap": 2.418655920279222
+   }
+  },
+  {
+   "unit": "flight_phrase",
+   "family": "flight",
+   "placed": [
+    "weight_shift (link)",
+    "flight_phrase"
+   ],
+   "seconds_of_dance": 6.21,
+   "solve_s": 996.7,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 6,
+     "first_s": 2.075,
+     "last_s": 4.9,
+     "unit": "flight_phrase"
+    },
+    {
+     "check": "floor",
+     "nodes": 1,
+     "first_s": 4.85,
+     "last_s": 4.85,
+     "unit": "flight_phrase"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.0817
+    }
+   ],
+   "measures": {
+    "nodes": 141,
+    "friction_most": 0.382,
+    "friction_nodes_over": 0,
+    "least_press_N": 5.3,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": 0.0144,
+    "legs_apart_m": -0.0817,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "glide_step",
+   "family": "travel",
+   "placed": [
+    "glide_step"
+   ],
+   "seconds_of_dance": 2.08,
+   "solve_s": 84.4,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 3,
+     "first_s": 0.75,
+     "last_s": 0.825,
+     "unit": "glide_step"
+    }
+   ],
+   "measures": {
+    "nodes": 84,
+    "friction_most": 0.5,
+    "friction_nodes_over": 0,
+    "least_press_N": 32.3,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": -0.0019,
+    "legs_apart_m": 0.0028,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "grand_jete",
+   "family": "flight",
+   "placed": [
+    "orbit_run (link)",
+    "grand_jete"
+   ],
+   "seconds_of_dance": 5.94,
+   "solve_s": 1443.4,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 1,
+     "first_s": 4.575,
+     "last_s": 4.575,
+     "unit": "grand_jete"
+    },
+    {
+     "check": "floor",
+     "nodes": 1,
+     "first_s": 4.575,
+     "last_s": 4.575,
+     "unit": "grand_jete"
+    }
+   ],
+   "measures": {
+    "nodes": 99,
+    "friction_most": 0.5,
+    "friction_nodes_over": 0,
+    "least_press_N": 36.4,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": 0.016,
+    "legs_apart_m": 0.0018,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "hanging_salto",
+   "family": "flight",
+   "placed": [
+    "hanging_salto"
+   ],
+   "seconds_of_dance": 6.73,
+   "solve_s": 602.6,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 1,
+     "first_s": 3.775,
+     "last_s": 3.775,
+     "unit": "hanging_salto"
+    },
+    {
+     "check": "floor",
+     "nodes": 2,
+     "first_s": 3.775,
+     "last_s": 3.8,
+     "unit": "hanging_salto"
+    }
+   ],
+   "measures": {
+    "nodes": 165,
+    "friction_most": 0.5,
+    "friction_nodes_over": 0,
+    "least_press_N": 5.3,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": 0.0233,
+    "legs_apart_m": 0.0026,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "kneel_rise",
+   "family": "floor",
+   "placed": [
+    "kneel_rise"
+   ],
+   "seconds_of_dance": 4.16,
+   "solve_s": 169.3,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "apart",
+     "legs_apart_m": -0.0325
+    }
+   ],
+   "measures": {
+    "nodes": 167,
+    "friction_most": 0.501,
+    "friction_nodes_over": 0,
+    "least_press_N": 1.0,
+    "strength_share_most": 0.716,
+    "off_floor_most_m": -0.0058,
+    "legs_apart_m": -0.0325,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "long_fall",
+   "family": "level",
+   "placed": [
+    "weight_shift (link)",
+    "long_fall"
+   ],
+   "seconds_of_dance": 6.22,
+   "solve_s": 331.7,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 249,
+    "friction_most": 0.355,
+    "friction_nodes_over": 0,
+    "least_press_N": 17.8,
+    "strength_share_most": 0.334,
+    "off_floor_most_m": 0.0075,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "long_penche",
+   "family": "level",
+   "placed": [
+    "weight_shift (link)",
+    "long_penche"
+   ],
+   "seconds_of_dance": 7.93,
+   "solve_s": 54.4,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 318,
+    "friction_most": 0.354,
+    "friction_nodes_over": 0,
+    "least_press_N": 25.6,
+    "strength_share_most": 0.153,
+    "off_floor_most_m": -0.0006,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "orbit_run",
+   "family": "travel",
+   "placed": [
+    "orbit_run"
+   ],
+   "seconds_of_dance": 4.86,
+   "solve_s": 1029.8,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 1,
+     "first_s": 0.325,
+     "last_s": 0.325,
+     "unit": "orbit_run"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.0866
+    }
+   ],
+   "measures": {
+    "nodes": 55,
+    "friction_most": 0.368,
+    "friction_nodes_over": 0,
+    "least_press_N": 56.4,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": 0.0081,
+    "legs_apart_m": -0.0866,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "pas_de_bourree",
+   "family": "travel",
+   "placed": [
+    "weight_shift (link)",
+    "pas_de_bourree"
+   ],
+   "seconds_of_dance": 3.78,
+   "solve_s": 73.4,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 152,
+    "friction_most": 0.413,
+    "friction_nodes_over": 0,
+    "least_press_N": 5.0,
+    "strength_share_most": 0.341,
+    "off_floor_most_m": 0.01,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "pirouette",
+   "family": "turn",
+   "placed": [
+    "pirouette"
+   ],
+   "seconds_of_dance": 4.81,
+   "solve_s": 141.6,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "friction",
+     "nodes": 5,
+     "first_s": 1.9,
+     "last_s": 3.875,
+     "unit": "pirouette"
+    },
+    {
+     "check": "press",
+     "nodes": 51,
+     "first_s": 0.6,
+     "last_s": 1.975,
+     "unit": "pirouette"
+    },
+    {
+     "check": "strength",
+     "nodes": 1,
+     "first_s": 3.4,
+     "last_s": 3.4,
+     "unit": "pirouette"
+    },
+    {
+     "check": "floor",
+     "nodes": 173,
+     "first_s": 0.375,
+     "last_s": 4.8,
+     "unit": "pirouette"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.0849
+    },
+    {
+     "check": "dynamics",
+     "gap": 1.8845158064760923
+    }
+   ],
+   "measures": {
+    "nodes": 193,
+    "friction_most": 2.893,
+    "friction_nodes_over": 5,
+    "least_press_N": -85.7,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": -0.0451,
+    "legs_apart_m": -0.0849,
+    "dynamic_gap": 1.8845158064760923
+   }
+  },
+  {
+   "unit": "plie_rise",
+   "family": "level",
+   "placed": [
+    "plie_rise"
+   ],
+   "seconds_of_dance": 2.3,
+   "solve_s": 24.0,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 92,
+    "friction_most": 0.354,
+    "friction_nodes_over": 0,
+    "least_press_N": 8.7,
+    "strength_share_most": 0.397,
+    "off_floor_most_m": 0.0075,
+    "legs_apart_m": 0.0028,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "port_de_bras",
+   "family": "upper",
+   "placed": [
+    "port_de_bras"
+   ],
+   "seconds_of_dance": 5.0,
+   "solve_s": 28.0,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 200,
+    "friction_most": 0.3,
+    "friction_nodes_over": 0,
+    "least_press_N": 41.5,
+    "strength_share_most": 0.145,
+    "off_floor_most_m": -0.0002,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "rise_from_floor",
+   "family": "floor",
+   "placed": [
+    "rise_from_floor"
+   ],
+   "seconds_of_dance": 1.9,
+   "solve_s": 20.5,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "friction",
+     "nodes": 37,
+     "first_s": 0.025,
+     "last_s": 1.875,
+     "unit": "rise_from_floor"
+    },
+    {
+     "check": "floor",
+     "nodes": 55,
+     "first_s": 0.525,
+     "last_s": 1.875,
+     "unit": "rise_from_floor"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.0325
+    }
+   ],
+   "measures": {
+    "nodes": 76,
+    "friction_most": 0.984,
+    "friction_nodes_over": 37,
+    "least_press_N": 0.1,
+    "strength_share_most": 0.523,
+    "off_floor_most_m": -0.03,
+    "legs_apart_m": -0.0325,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "saute",
+   "family": "flight",
+   "placed": [
+    "saute"
+   ],
+   "seconds_of_dance": 4.09,
+   "solve_s": 492.7,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "apart",
+     "legs_apart_m": -0.0819
+    }
+   ],
+   "measures": {
+    "nodes": 102,
+    "friction_most": 0.5,
+    "friction_nodes_over": 0,
+    "least_press_N": 6.2,
+    "strength_share_most": 0.828,
+    "off_floor_most_m": 0.009,
+    "legs_apart_m": -0.0819,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "skim",
+   "family": "flight",
+   "placed": [
+    "orbit_run (link)",
+    "skim"
+   ],
+   "seconds_of_dance": 9.91,
+   "solve_s": 1943.9,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 1,
+     "first_s": 8.4,
+     "last_s": 8.4,
+     "unit": "skim"
+    },
+    {
+     "check": "floor",
+     "nodes": 28,
+     "first_s": 1.95,
+     "last_s": 8.4,
+     "unit": "skim"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.033
+    }
+   ],
+   "measures": {
+    "nodes": 187,
+    "friction_most": 0.476,
+    "friction_nodes_over": 0,
+    "least_press_N": 35.0,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": 0.0177,
+    "legs_apart_m": -0.033,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "sleeve_cast",
+   "family": "fabric",
+   "placed": [
+    "sleeve_cast"
+   ],
+   "seconds_of_dance": 1.85,
+   "solve_s": 5.3,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 74,
+    "friction_most": 0.319,
+    "friction_nodes_over": 0,
+    "least_press_N": 20.9,
+    "strength_share_most": 0.138,
+    "off_floor_most_m": -0.0002,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "sleeve_flight",
+   "family": "flight",
+   "placed": [
+    "weight_shift (link)",
+    "sleeve_flight"
+   ],
+   "seconds_of_dance": 6.23,
+   "solve_s": 1346.4,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 9,
+     "first_s": 4.875,
+     "last_s": 5.1,
+     "unit": "sleeve_flight"
+    },
+    {
+     "check": "floor",
+     "nodes": 10,
+     "first_s": 4.875,
+     "last_s": 5.55,
+     "unit": "sleeve_flight"
+    }
+   ],
+   "measures": {
+    "nodes": 145,
+    "friction_most": 0.501,
+    "friction_nodes_over": 0,
+    "least_press_N": 1.9,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": -0.0176,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "sleeve_recover",
+   "family": "fabric",
+   "placed": [
+    "sleeve_recover"
+   ],
+   "seconds_of_dance": 2.2,
+   "solve_s": 4.5,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 88,
+    "friction_most": 0.294,
+    "friction_nodes_over": 0,
+    "least_press_N": 43.2,
+    "strength_share_most": 0.144,
+    "off_floor_most_m": -0.0002,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "slow_salto",
+   "family": "flight",
+   "placed": [
+    "slow_salto"
+   ],
+   "seconds_of_dance": 5.2,
+   "solve_s": 135.6,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "friction",
+     "nodes": 6,
+     "first_s": 0.0,
+     "last_s": 4.65,
+     "unit": "slow_salto"
+    },
+    {
+     "check": "press",
+     "nodes": 15,
+     "first_s": 3.875,
+     "last_s": 4.625,
+     "unit": "slow_salto"
+    },
+    {
+     "check": "strength",
+     "nodes": 4,
+     "first_s": 4.5,
+     "last_s": 4.6,
+     "unit": "slow_salto"
+    },
+    {
+     "check": "floor",
+     "nodes": 55,
+     "first_s": 3.85,
+     "last_s": 5.2,
+     "unit": "slow_salto"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.1251
+    },
+    {
+     "check": "dynamics",
+     "gap": 1.0996411764629093
+    }
+   ],
+   "measures": {
+    "nodes": 100,
+    "friction_most": 0.932,
+    "friction_nodes_over": 6,
+    "least_press_N": -10.7,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": -0.7115,
+    "legs_apart_m": -0.1251,
+    "dynamic_gap": 1.0996411764629093
+   }
+  },
+  {
+   "unit": "spiral_descent",
+   "family": "turn",
+   "placed": [
+    "weight_shift (link)",
+    "spiral_descent"
+   ],
+   "seconds_of_dance": 6.88,
+   "solve_s": 700.0,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 1,
+     "first_s": 4.775,
+     "last_s": 4.775,
+     "unit": "spiral_descent"
+    },
+    {
+     "check": "floor",
+     "nodes": 13,
+     "first_s": 4.45,
+     "last_s": 4.75,
+     "unit": "spiral_descent"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.0625
+    }
+   ],
+   "measures": {
+    "nodes": 276,
+    "friction_most": 0.5,
+    "friction_nodes_over": 0,
+    "least_press_N": 0.9,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": 0.0192,
+    "legs_apart_m": -0.0625,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "star_wheel",
+   "family": "flight",
+   "placed": [
+    "orbit_run (link)",
+    "star_wheel"
+   ],
+   "seconds_of_dance": 6.28,
+   "solve_s": 1024.9,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 19,
+     "first_s": 2.05,
+     "last_s": 5.725,
+     "unit": "star_wheel"
+    },
+    {
+     "check": "floor",
+     "nodes": 1,
+     "first_s": 4.975,
+     "last_s": 4.975,
+     "unit": "star_wheel"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.08
+    }
+   ],
+   "measures": {
+    "nodes": 97,
+    "friction_most": 0.5,
+    "friction_nodes_over": 0,
+    "least_press_N": 1.7,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": 0.0112,
+    "legs_apart_m": -0.08,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "tombe",
+   "family": "travel",
+   "placed": [
+    "weight_shift (link)",
+    "tombe"
+   ],
+   "seconds_of_dance": 5.79,
+   "solve_s": 469.0,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 232,
+    "friction_most": 0.451,
+    "friction_nodes_over": 0,
+    "least_press_N": 15.9,
+    "strength_share_most": 0.353,
+    "off_floor_most_m": 0.0069,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "unfolding_turn",
+   "family": "flight",
+   "placed": [
+    "unfolding_turn"
+   ],
+   "seconds_of_dance": 4.24,
+   "solve_s": 713.6,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "strength",
+     "nodes": 3,
+     "first_s": 2.9,
+     "last_s": 2.95,
+     "unit": "unfolding_turn"
+    },
+    {
+     "check": "floor",
+     "nodes": 1,
+     "first_s": 2.9,
+     "last_s": 2.9,
+     "unit": "unfolding_turn"
+    }
+   ],
+   "measures": {
+    "nodes": 73,
+    "friction_most": 0.5,
+    "friction_nodes_over": 0,
+    "least_press_N": 1.0,
+    "strength_share_most": 1.0,
+    "off_floor_most_m": 0.0119,
+    "legs_apart_m": 0.0029,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "waltz_balance",
+   "family": "travel",
+   "placed": [
+    "waltz_balance"
+   ],
+   "seconds_of_dance": 3.4,
+   "solve_s": 135.0,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 136,
+    "friction_most": 0.5,
+    "friction_nodes_over": 0,
+    "least_press_N": 12.9,
+    "strength_share_most": 0.689,
+    "off_floor_most_m": 0.0078,
+    "legs_apart_m": 0.0225,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "weight_shift",
+   "family": "level",
+   "placed": [
+    "weight_shift"
+   ],
+   "seconds_of_dance": 2.73,
+   "solve_s": 21.8,
+   "verdict": "passes",
+   "failing": [],
+   "measures": {
+    "nodes": 110,
+    "friction_most": 0.355,
+    "friction_nodes_over": 0,
+    "least_press_N": 14.7,
+    "strength_share_most": 0.158,
+    "off_floor_most_m": -0.0004,
+    "legs_apart_m": 0.0007,
+    "dynamic_gap": 0.0
+   }
+  },
+  {
+   "unit": "whirl",
+   "family": "turn",
+   "placed": [
+    "whirl"
+   ],
+   "seconds_of_dance": 16.82,
+   "solve_s": 1820.6,
+   "verdict": "fails",
+   "failing": [
+    {
+     "check": "friction",
+     "nodes": 30,
+     "first_s": 1.8,
+     "last_s": 14.475,
+     "unit": "whirl"
+    },
+    {
+     "check": "press",
+     "nodes": 59,
+     "first_s": 1.0,
+     "last_s": 2.975,
+     "unit": "whirl"
+    },
+    {
+     "check": "floor",
+     "nodes": 83,
+     "first_s": 2.075,
+     "last_s": 16.8,
+     "unit": "whirl"
+    },
+    {
+     "check": "apart",
+     "legs_apart_m": -0.0325
+    },
+    {
+     "check": "dynamics",
+     "gap": 1.7644129280783238
+    }
+   ],
+   "measures": {
+    "nodes": 673,
+    "friction_most": 0.703,
+    "friction_nodes_over": 30,
+    "least_press_N": -3.4,
+    "strength_share_most": 0.363,
+    "off_floor_most_m": 0.0183,
+    "legs_apart_m": -0.0325,
+    "dynamic_gap": 1.7644129280783238
+   }
+  }
+ ],
+ "evidence": "Each unit placed alone by the grammar and solved with whole-body dynamics at lunar gravity; the verdict is of the checks in humanities/dance/motion/checks.py over the whole short phrase, linking steps included.",
+ "code": "humanities/dance/motion/realise.py at commit 5d77a4f3",
+ "date": "2026-12-06"
+}
