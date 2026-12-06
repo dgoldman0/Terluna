@@ -49,6 +49,8 @@ def check(rows, legs_apart_m=None, dynamic_gap=None, span=None):
         if at:
             failing.append(dict(check=what, nodes=len(at), first_s=round(float(at[0]['t']), 3),
                                 last_s=round(float(at[-1]['t']), 3), unit=at[0].get('unit')))
+            if what == 'strength' and any(r.get('torque_joint') for r in at):
+                failing[-1]['joints'] = sorted({r['torque_joint'] for r in at if r.get('torque_joint')})
     rest = (out['least_press_N'] >= -1e-6 and out['strength_share_most'] < 1.0 - 1e-6
             and abs(out.get('off_floor_most_m', 0.0)) <= OFF_FLOOR_ALLOWED_M)
     if legs_apart_m is not None:

@@ -1707,6 +1707,7 @@ def contact_report(prob, sol):
     rows = []
     bound = np.maximum(np.abs(prob.bounds['effort_lower'][6:]), prob.bounds['effort_upper'][6:])
     nq, data = prob.model.nq, prob.model.createData()
+    joints = [prob.model.names[j] for j in range(2, prob.model.njoints) for _ in range(prob.model.nvs[j])]
     for r in sol.records:
         if r['impulse']:
             continue
@@ -1720,7 +1721,9 @@ def contact_report(prob, sol):
         row['normal_N'] = round(fn, 1)
         row['least_press_N'] = round(min((f[2] for f in r['forces'].values()), default=0.0), 1)
         row['friction_used'] = round(fr, 3)
-        row['torque_share_max'] = round(float(np.max(np.abs(u) / bound)), 3)
+        share = np.abs(u) / bound
+        row['torque_share_max'] = round(float(np.max(share)), 3)
+        row['torque_joint'] = joints[int(np.argmax(share))]         # the joint that uses most of its strength
         R = pin.Quaternion(x[6], x[3], x[4], x[5]).toRotationMatrix()
         row['spin_rev_s'] = round(float((R @ x[nq + 3:nq + 6])[2]) / (2 * math.pi), 3)
         # How far from the floor the points that bear weight are: the farthest, with its sign (above is positive).
