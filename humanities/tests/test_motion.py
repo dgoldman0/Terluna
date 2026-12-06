@@ -684,3 +684,41 @@ def test_a_whirls_push_is_set_down_beside_the_pivot_and_the_plans_pose_keeps_the
             q[2] = prob.q0[2]
             q = rz.place_feet(prob.model, data, q, prob.node_targets[i], com=prob.nodes[i].com)
             assert rz.self_scan(prob.model, np.array([q]))['legs'][0] > 0.0
+
+
+def test_a_steps_free_leg_stands_clear_of_the_standing_leg_and_of_the_floor():
+    ph = gr.build('t', gr.motif(('waltz_balance', 'R', {}), ('waltz_balance', 'L', {})))       # from both feet
+    prob = rz.Problem(rz.timeline(ph.placed))
+    prob.plan()
+    data = prob.model.createData()
+    one = [i for i, n in enumerate(prob.nodes) if n.unit == 'waltz_balance' and len(n.contacts) == 1]
+    assert len(one) > 100
+    for i in one[::6]:
+        n = prob.nodes[i]
+        free = gr.other(next(iter(n.contacts)))
+        q = prob.reference_q(n)
+        q[2] = prob.q0[2]
+        q = rz.place_feet(prob.model, data, q, prob.node_targets[i], com=n.com)
+        # In the plan's own pose the legs are apart and the free foot is off the floor (with the two-foot shapes the
+        # waltz names, the free leg was 9 cm inside the standing one and its foot 6 cm under the floor).
+        assert rz.self_scan(prob.model, np.array([q]))['legs'][0] > 0.01
+        pin.framesForwardKinematics(prob.model, data, q)
+        assert min(data.oMf[prob.model.getFrameId(f'{free}_{pt}')].translation[2] for pt in ('heel_m', 'ball_m', 'toe')) > 0.02
+    # A step takes the weight a stance's width from the other foot; a foot landing from the air keeps its 6 cm.
+    steps = [i for i in one if prob.nodes[i - 1].contacts and not set(prob.nodes[i].contacts) & set(prob.nodes[i - 1].contacts)]
+    for i in steps:
+        (side, kind), = prob.nodes[i].contacts.items()
+        (old, was), = prob.nodes[i - 1].contacts.items()
+        d = rz.rz(prob.nodes[i].yaw).T @ (prob.placed_at[i][(side, kind)].translation - prob.placed_at[i - 1][(old, was)].translation)
+        assert abs(d[1]) == pytest.approx(2 * rz.STEP_HALF_WIDTH_M, abs=0.03)
+    # A turn keeps its own legs: the whirl's plan is not touched by the free leg's pose.
+    whirl = gr.build('t', gr.motif(('weight_shift', 'R', {}), ('whirl', 'R', {'revolutions': 2, 'rev_per_s': 0.45})))
+    old = rz.FREE_LEG
+    try:
+        with_pose = [n.targets for n in rz.timeline(whirl.placed) if n.phase == 'turn']
+        rz.FREE_LEG = None
+        without = [n.targets for n in rz.timeline(whirl.placed) if n.phase == 'turn']
+    finally:
+        rz.FREE_LEG = old
+    assert all(a.keys() == b.keys() and all(a[j][0] == b[j][0] and (a[j][1] == b[j][1] if a[j][0] == 'hinge'
+               else a[j][1].angularDistance(b[j][1]) < 1e-12) for j in a) for a, b in zip(with_pose, without))

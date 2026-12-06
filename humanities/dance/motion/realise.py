@@ -139,6 +139,10 @@ PIVOT_MOMENT_NM = env.SPIN_FRICTION * env.MASS_KG * gr.G * env.PIVOT_RADIUS_M   
 PIVOT_SLIP_RAD_S = 1.0
 PUSH_REV = 1.0 / 6           # a whirl's push lasts a sixth of a revolution
 FOURTH_M = (-0.30, 0.25)     # the free foot behind and beside the turning foot in a turn's preparation: 0.39 m apart
+FREE_LEG = {'elev': 22.0, 'az': 60.0, 'twist': 30.0, 'lift': 0.3}   # a free leg beside the standing one: the thigh
+                             # lifted this far (degrees) toward this bearing from straight ahead (90 is its own
+                             # side), and `lift` more for each degree the standing knee bends
+STEP_HALF_WIDTH_M = 0.10     # a stepping foot from the line of the centre of mass, to its own side (a landing from the air: 0.06)
 START_SPREAD_MOST_M = 0.03   # the most each foot of a standing start is moved to its own side to bring the legs out of each other
 PUSH_RADIUS_M = 0.39         # a whirl's pushing foot from the pivot, the fourth's distance kept as the push's lever arm
 RELEVE = {'ankle': 45.0, 'mtp': 65.0}   # the foot on demi-pointe (poses.json, releve)
@@ -411,7 +415,7 @@ def timeline(placed, dt=DT, finish_s=0.0, tracks=None):
     t_end = placed[-1].exit.t
     times = np.arange(placed[0].t0, t_end - 1e-9, dt)
     pos = np.array([placed[0].entry.x, placed[0].entry.y], float)
-    nodes, last_shape, prev = [], {}, None
+    nodes, last_shape, prev, from_floor = [], {}, None, True     # a phrase begins standing on the floor
     yaw_turn, turn_sign = 0.0, 1.0
     k, cur, pid = 0, -1, -1
     L = gr._com_height()
@@ -497,6 +501,27 @@ def timeline(placed, dt=DT, finish_s=0.0, tracks=None):
                     tg[j] = ('ball', tg[j][1].slerp(w, val))
                 else:
                     tg[j] = (kind, val)
+        # One foot down, reached from the floor (a step that takes the weight from the other foot, or a foot lifted
+        # from standing): where the phase's shape is one for two feet, the free leg takes a free leg's place beside
+        # the standing one (FREE_LEG), drawn up as the standing knee bends so that its foot stays off the floor. A
+        # shape for two feet poses the free leg as it poses the standing one, which with the body over the standing
+        # foot puts it inside that leg and, in a bend, through the floor. Turns keep their own (a whirl's free foot
+        # comes down to push), and a landing from the air keeps its landing shape.
+        if prev is not None and contacts != prev:
+            from_floor = len(contacts) == 1 and bool(prev)
+        if (from_floor and len(contacts) == 1 and ph['kind'] != 'turn' and FREE_LEG
+                and target.get('legs', CARRIAGE['legs']) in TWO_FOOT_LEGS):
+            stand = next(iter(contacts))
+            free = gr.other(stand)
+            bend = math.degrees(tg.get(f'{stand}_knee', ('hinge', 0.0))[1])
+            elev = FREE_LEG['elev'] + FREE_LEG['lift'] * bend
+            tg[f'{free}_hip'] = ('ball', ball_target(dict(elev=elev, az=FREE_LEG['az'], twist=FREE_LEG['twist']),
+                                                     1 if free == 'L' else -1))
+            # The knee folds twice the thigh's lift and the ankle takes the lift back, so the foot hangs level
+            # under the knee line and clears the floor by the fold alone.
+            tg[f'{free}_knee'] = ('hinge', math.radians(2 * elev))
+            tg[f'{free}_ankle'] = ('hinge', math.radians(-elev))
+            tg[f'{free}_mtp'] = ('hinge', 0.0)
         for s, kind in contacts.items():
             if kind == 'pivot':                            # the turning foot stays on demi-pointe
                 for j, deg in RELEVE.items():
@@ -902,16 +927,17 @@ class Problem:
         p[2] = 0.0
         return pin.SE3(rz(math.atan2(M.rotation[1, 0], M.rotation[0, 0])), p)
 
-    def _mid_stance(self, i, side, before_turn=False):
+    def _mid_stance(self, i, side, before_turn=False, step=False):
         """The node midway through a foot's stay on the floor, and the point under the centre of mass there, a little
         to the foot's own side. With before_turn, the stay counts only up to the turn it may pivot through: a foot
-        that lands and then turns is set down for the facing it lands with."""
+        that lands and then turns is set down for the facing it lands with. With step, the foot takes the weight
+        from the other foot on the floor and is set wider (STEP_HALF_WIDTH_M)."""
         last = self.stay[i][side]
         if before_turn:
             last = next((j - 1 for j in range(i + 1, last + 1) if self.nodes[j].phase == 'turn'), last)
         m = (i + last) // 2
         n = self.nodes[m]
-        lateral = (1 if side == 'L' else -1) * 0.06
+        lateral = (1 if side == 'L' else -1) * (STEP_HALF_WIDTH_M if step else 0.06)
         p = n.com + rz(n.yaw)[:2, :2] @ np.array([0.0, lateral])
         return n, np.array([p[0], p[1], 0.0])
 
@@ -997,7 +1023,11 @@ class Problem:
         # that will pivot through a turn is set down for its stance before the turn (until 3 December the middle of
         # its whole stay, which falls mid-turn, set it: a pas de bourree's last step before a whirl of two revolutions
         # landed turned in by 97 degrees, and that whirl gave no solution).
-        nm, p = self._mid_stance(i, side, before_turn=True)
+        # A foot that takes the weight from the other foot with no flight between (a waltz's steps, a pas de bourree's)
+        # stands beside it as the weight changes, so it is set down a stance's width from it: at the 12 cm a foot
+        # landing from the air is given, the two legs side by side are inside each other (5 to 9 cm in the plan's own
+        # pose), and the first waltz steps solved held a hip at the whole of its strength against the barrier.
+        nm, p = self._mid_stance(i, side, before_turn=True, step=bool(before))
         j = self.phase_last[n.phase_id] + 1
         cart = self.nodes[j].air['cartwheel'] if j < len(self.nodes) and self.nodes[j].air else 0.0
         if cart:

@@ -6,10 +6,6 @@
  "operations": [
   {
    "op": "unit",
-   "id": "weight_shift"
-  },
-  {
-   "op": "unit",
    "id": "waltz_balance",
    "side": "R"
   },
