@@ -231,7 +231,10 @@ to shed most of the force in the severe gust case.
 An alternative [ring of fins](studies/sky_reef_fins/README.md) could correct a reef's drift by rowing. In a trial
 with 156 active blades on the advancing half of the rim, a 20 s cycle gives 2.8–8.1 km per Earth day relative
 to the air across the two earlier drag cases. Each blade must open on its return. Staggering the strokes spreads
-the load. The force, energy cost and effect of neighbours' wakes need testing on moving blades.
+the load. A [mechanical trial](studies/sky_reef_fins/movement.md) shows how easily a wet shutter could stick
+open. A [control trial](studies/sky_reef_fins/coordination.md) finds that three local rhythm sources can space
+their strokes while different modules start independently. The force, energy cost and effect of neighbours'
+wakes need testing on moving blades.
 
 The [sky-ecology study](studies/sky_ecology/README.md) gives a sky of aerophytes its food web, tenant habitat and
 phosphorus as screen values, with sudden loads timed against a 25-minute buoyancy period. Its [guards and symbioses

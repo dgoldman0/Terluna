@@ -50,7 +50,9 @@ from [run.py](run.py) unless marked *derived*:
   a reef with 314 square fins sideways by 91–226 m per Earth day under the old mean profile. Spreading a blade
   on the backward stroke and opening it on return gives 2.8–8.1 km per day relative to the air with 156 forward
   fins and a 20 s cycle in the shared flow calculation. The drag of the reef and the sustained output of the wet
-  blades are open.
+  blades are open. A [guided wet shutter](../sky_reef_fins/movement.md) meets the prescribed mean pull with an
+  18.52 s cycle in the low-drag trial. [Groups of three](../sky_reef_fins/coordination.md) can spread the pull
+  over the cycle while the colony signals changes of direction more slowly.
 - **The canopy nursery.** Megaforest crowns can raise juveniles to 50–60 m, the smallest round bodies that float with
   their reserve, in one to seven years from fermented host sugar and their own light, with water and phosphorus drawn
   from the host's sap as mistletoes draw theirs. Beyond that the gas outgrows any host (a 200-m body's trimmed gas is
@@ -200,10 +202,10 @@ north and south between the rain and the twilight. [Navigation](navigation.md), 
 
 1. **Steering organs.** For edge fins, measure the drag of a porous raft and the net thrust and work of wet blades
    opening on their return among neighbours. The low-drag trial needs 6.06 N per active site to sustain 0.1 m/s.
-   [Fin comparison](../sky_reef_fins/README.md). For a locally controlled living sail, test load transfer through
+   Test release from wet contact, work exchange among three drives and the delay between a rhythm source and
+   its blades. [Fin comparison](../sky_reef_fins/README.md). For a living sail, test load transfer through
    a wet joint during fibre renewal. Specify the actuator and sensory delay on a supported panel. Test whether it
-   can generate a steering moment, remain stable
-   and shed load passively before it fails. Then account for service, growth and renewal and connect multiple sails
+   can generate a steering moment, remain stable and shed load passively before it fails. Then account for service, growth and renewal and connect multiple sails
    to the reef. [Biological requirements](sail_biology.md).
 2. **A joint wet membrane test.** Hydrogen, oxygen and nitrogen permeation, sustained-load strength and creep at the
    renewal interval, seams and joints, tear arrest and healing time, on one assembled living-compatible film, with and

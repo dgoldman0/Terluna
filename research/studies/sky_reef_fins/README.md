@@ -4,6 +4,12 @@ A sky reef two kilometres across could plausibly **correct its drift by rowing**
 
 There are two targets. At 0.1 m/s the colony could shift its track by 8.64 km per Earth day while the wind carries it along. At 0.4 m/s it would match the approximate sideways speed of the [suspended wing](../aerophytes/sailing.md#sailing-between-two-layers) in the 5–10 km comparison. The second target costs 64 times as much power at a fixed stroke length when the beat speeds up in proportion to travel. These are steady air-relative speeds. A current across the desired track can overwhelm either one.
 
+## The blade and the colony
+
+The [movement study](movement.md) replaces ideal translation with a wet shutter hanging from parallel arms. At 0.1 m/s in the low-drag case the guided blade needs an 18.52 s period. A free shutter can approach the same thrust, but very little force is available to release a leaf stuck open. The [coordination study](coordination.md) tests groups of three drives with independent local rhythms. It follows a cue to turn along the rim and tests how much of a failed group’s work two neighbours can take over.
+
+These calculations leave the original comparison below intact. The [organ calculation](run_organs.py) takes the original target loads and through-flow from the [saved fin comparison](results/fin_motion.json). The [input record](organ_scenarios.json) and [results](results/fin_organs.json) distinguish the mechanical and signalling assumptions. Run `python3 -m research.studies.sky_reef_fins.run_organs` from the repository root to reproduce the second calculation under `research/runs/sky_reef_fins/`.
+
 ## Which fins work on which part of the reef?
 
 Give the [60 m gas modules](../aerophytes/structure.md#colonies-and-flat-bodies-escape-the-head) a ring of 314 sites, one every 20 m around the perimeter. Each site can lower a square blade 10 m on a side clear of the underside. A blade moves 6 m backwards with its surface spread, then opens slots between its ribs and moves 6 m forwards. The full cycle takes 20 seconds in the first comparison. This trial prescribes translation along the desired course, with the blade vertical. It leaves the moving supports, return valve and their supply tissues to be designed.
