@@ -1,0 +1,3100 @@
+{
+  "schema": "terluna.research.reef-circulation/1",
+  "producer": {
+    "directory": "research/studies/sky_reef_fins",
+    "inputs_sha256": {
+      "organ_scenarios.json": "1093079c0d263029fce10a56e2a830427e9577bf76fdc5ba0e747e20973c185a",
+      "results/fin_motion.json": "428e5e8e29e8abe5d5ec4cecc8770f7717dc80f0bafc8c9538e518092a21d27d",
+      "fin_scenarios.json": "52170f0da0451a7642edbeff08332b72045f9ced3d7f23f795c8cb403f72e2ee",
+      "../aerophytes/sail_biology_sources.json": "ecef12b6ae1ec67f008fdabba2edc953462ddabb74b1e188c350927bb74ee876",
+      "run_organs.py": "be5c2a25a9d3fb947995012569949516a89eb07f4738f4e080b68bcaa30264fa",
+      "stroke.py": "a8514364aa39dfaad8dec50ea33efa9433b96e40b332ca3aa77005db96c5564f",
+      "coordination.py": "8c73cdc2717d6ca22c9902a92c93a7356b1e0ce08f77806800d5790bacf57d81",
+      "colony_scenarios.json": "06b5345346b4ce37ff720fdf5e09a6f3077518ff3a07d09b1431cea43da30408",
+      "results/fin_organs.json": "98d0713dc14d86a081b3f5d99f53bea7f2270cadf4e44d23777c90e9860261cc",
+      "choice.py": "bd2af10245736cd1d2510d0e84d8db8437a1918e83251e5b87c659aaccb5ef79",
+      "renewal.py": "268a49df50499e188672746aaaf119a618ab808a8292146f6320e5b42e02c68e",
+      "run_colony.py": "b2f18f5ecd8f1bec603b20862b572fd93571cfaababf45c86c08835e607f7faa",
+      "circulation_scenarios.json": "5c8cff59eef80df7179134eff2970ab0f9feb14f6ebb8242a3b0844c4c0ac87b",
+      "results/colony.json": "1a97f6e93d92496158acb429a9db8836c5aef7c7dc17d79d64c23cc24d1ac895",
+      "../aerophytes/results/aerophytes.json": "3721a734cfc100c2d2070db9f7b56de94b03e227631cb56ac6a7b08801f096ca",
+      "../sky_ecology/results/sky_ecology.json": "16c6e70e051728833ac47fbb3ab3df61364dd0a1bedfbc371f095705124058af",
+      "circulation.py": "fcedaffa749fd1864a5cd83e95aad44927ef5c06b83ab4b0759c5b3ce25a2a95",
+      "run_circulation.py": "ea33eeb1331f7e9d396e5617536bad2a3305c91e90ede28a5f66ddece5bb1d78"
+    },
+    "day_s": 86400.0,
+    "year_days": 365.25
+  },
+  "evidence": "Synthetic resource supply for the previous 104 groups. Transport, accessible stores and sensory rule are hypotheses. Probes change neither intake nor location. No measurements of sap, weather or survival on Terluna.",
+  "reading_rule": "Stocks, flux totals and balance residuals are per group in units of full capacity. Probe commands are fractions of the earlier moment. Stage times are hours from the start. Separate settled probes from continuous histories.",
+  "budget": {
+    "capacity_per_m2": [
+      43.6286898,
+      4.4295885,
+      1
+    ],
+    "daily_cost_per_m2": [
+      140.322584,
+      3.05294064,
+      0.380126915
+    ],
+    "units": [
+      "g water",
+      "g C",
+      "mg P"
+    ],
+    "reference_gross_c_g_m2_day": 5.47570157,
+    "reference_water_g_m2_day": 251.680162,
+    "inventory_hours": [
+      7.46201019,
+      34.8222047,
+      63.1368079
+    ]
+  },
+  "spacing_m": 60.4152433,
+  "speeds_m_h": [
+    0.559400401,
+    6.04152433,
+    60.4152433,
+    604.152433
+  ],
+  "signal_m_s": 30,
+  "comparisons": {
+    "patches": [
+      {
+        "hop_h": 108,
+        "patch_groups": 1,
+        "after_exposure": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.190973789,
+          "local_moment": 0.28846929,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.72100991e-14
+        },
+        "after_rest": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.186918053,
+          "local_moment": 0.28234303,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.18810286e-14
+        }
+      },
+      {
+        "hop_h": 108,
+        "patch_groups": 4,
+        "after_exposure": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.190973789,
+          "local_moment": 0.300412316,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.71417777e-14
+        },
+        "after_rest": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.186918053,
+          "local_moment": 0.29403242,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.18810286e-14
+        }
+      },
+      {
+        "hop_h": 108,
+        "patch_groups": 13,
+        "after_exposure": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.190973789,
+          "local_moment": 0.110803607,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.71417777e-14
+        },
+        "after_rest": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.186918053,
+          "local_moment": 0.108450456,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.17443857e-14
+        }
+      },
+      {
+        "hop_h": 108,
+        "patch_groups": 52,
+        "after_exposure": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.190973789,
+          "local_moment": 0.0,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.69368134e-14
+        },
+        "after_rest": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.186918053,
+          "local_moment": 0.0,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.06512431e-14
+        }
+      },
+      {
+        "hop_h": 10,
+        "patch_groups": 1,
+        "after_exposure": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.181305737,
+          "local_moment": 0.273865527,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 1.43474975e-14
+        },
+        "after_rest": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 52,
+          "mean_margin": 0.197369672,
+          "local_moment": 0.304088281,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 1.59872116e-14
+        }
+      },
+      {
+        "hop_h": 10,
+        "patch_groups": 4,
+        "after_exposure": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.181305737,
+          "local_moment": 0.285203937,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 1.43474975e-14
+        },
+        "after_rest": {
+          "water": 78,
+          "light": 26,
+          "water_above_margin": 52,
+          "mean_margin": 0.176617235,
+          "local_moment": 0.277790106,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        }
+      },
+      {
+        "hop_h": 10,
+        "patch_groups": 13,
+        "after_exposure": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.181305737,
+          "local_moment": 0.105194173,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 1.4415819e-14
+        },
+        "after_rest": {
+          "water": 60,
+          "light": 44,
+          "water_above_margin": 52,
+          "mean_margin": 0.170621611,
+          "local_moment": 0.10447874,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 1.3117712e-14
+        }
+      },
+      {
+        "hop_h": 10,
+        "patch_groups": 52,
+        "after_exposure": {
+          "water": 52,
+          "light": 52,
+          "water_above_margin": 52,
+          "mean_margin": 0.181305737,
+          "local_moment": 0.0,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 1.48940689e-14
+        },
+        "after_rest": {
+          "water": 54,
+          "light": 50,
+          "water_above_margin": 52,
+          "mean_margin": 0.16862307,
+          "local_moment": 7.64149559e-06,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 1.46891046e-14
+        }
+      },
+      {
+        "hop_h": 1,
+        "patch_groups": 1,
+        "after_exposure": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 104,
+          "mean_margin": 0.20610536,
+          "local_moment": 0.320216853,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        },
+        "after_rest": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 104,
+          "mean_margin": 0.207649791,
+          "local_moment": 0.326143982,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        }
+      },
+      {
+        "hop_h": 1,
+        "patch_groups": 4,
+        "after_exposure": {
+          "water": 78,
+          "light": 26,
+          "water_above_margin": 52,
+          "mean_margin": 0.185488426,
+          "local_moment": 0.291710799,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        },
+        "after_rest": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 104,
+          "mean_margin": 0.204549158,
+          "local_moment": 0.321410943,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        }
+      },
+      {
+        "hop_h": 1,
+        "patch_groups": 13,
+        "after_exposure": {
+          "water": 60,
+          "light": 44,
+          "water_above_margin": 52,
+          "mean_margin": 0.174247577,
+          "local_moment": 0.112291138,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        },
+        "after_rest": {
+          "water": 76,
+          "light": 28,
+          "water_above_margin": 60,
+          "mean_margin": 0.18140517,
+          "local_moment": 0.144448296,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        }
+      },
+      {
+        "hop_h": 1,
+        "patch_groups": 52,
+        "after_exposure": {
+          "water": 54,
+          "light": 50,
+          "water_above_margin": 52,
+          "mean_margin": 0.170492413,
+          "local_moment": 1.58204774e-05,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        },
+        "after_rest": {
+          "water": 58,
+          "light": 46,
+          "water_above_margin": 54,
+          "mean_margin": 0.171244765,
+          "local_moment": 0.000224281473,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        }
+      },
+      {
+        "hop_h": 0.1,
+        "patch_groups": 1,
+        "after_exposure": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 104,
+          "mean_margin": 0.207920966,
+          "local_moment": 0.326219077,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        },
+        "after_rest": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 104,
+          "mean_margin": 0.207649791,
+          "local_moment": 0.326143988,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        }
+      },
+      {
+        "hop_h": 0.1,
+        "patch_groups": 4,
+        "after_exposure": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 104,
+          "mean_margin": 0.206486344,
+          "local_moment": 0.324410909,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        },
+        "after_rest": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 104,
+          "mean_margin": 0.207649791,
+          "local_moment": 0.326143992,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        }
+      },
+      {
+        "hop_h": 0.1,
+        "patch_groups": 13,
+        "after_exposure": {
+          "water": 92,
+          "light": 12,
+          "water_above_margin": 68,
+          "mean_margin": 0.187008898,
+          "local_moment": 0.160621176,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        },
+        "after_rest": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 104,
+          "mean_margin": 0.204551873,
+          "local_moment": 0.27141152,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        }
+      },
+      {
+        "hop_h": 0.1,
+        "patch_groups": 52,
+        "after_exposure": {
+          "water": 62,
+          "light": 42,
+          "water_above_margin": 56,
+          "mean_margin": 0.172808108,
+          "local_moment": 0.000537546119,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        },
+        "after_rest": {
+          "water": 74,
+          "light": 30,
+          "water_above_margin": 60,
+          "mean_margin": 0.178874142,
+          "local_moment": 0.00625447455,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 0.0
+        }
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          108
+        ],
+        "patch_groups": 1,
+        "after_exposure": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 52,
+          "mean_margin": 0.19862226,
+          "local_moment": 0.305014678,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.72100991e-14
+        },
+        "after_rest": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 104,
+          "mean_margin": 0.206834936,
+          "local_moment": 0.322187872,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.18810286e-14
+        }
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          108
+        ],
+        "patch_groups": 4,
+        "after_exposure": {
+          "water": 78,
+          "light": 26,
+          "water_above_margin": 52,
+          "mean_margin": 0.17809009,
+          "local_moment": 0.280113411,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.71417777e-14
+        },
+        "after_rest": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 78,
+          "mean_margin": 0.197140584,
+          "local_moment": 0.309912304,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.18810286e-14
+        }
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          108
+        ],
+        "patch_groups": 13,
+        "after_exposure": {
+          "water": 60,
+          "light": 44,
+          "water_above_margin": 52,
+          "mean_margin": 0.170677123,
+          "local_moment": 0.103488943,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.71417777e-14
+        },
+        "after_rest": {
+          "water": 68,
+          "light": 36,
+          "water_above_margin": 60,
+          "mean_margin": 0.175981396,
+          "local_moment": 0.123946354,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.17443857e-14
+        }
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          108
+        ],
+        "patch_groups": 52,
+        "after_exposure": {
+          "water": 54,
+          "light": 50,
+          "water_above_margin": 52,
+          "mean_margin": 0.16820592,
+          "local_moment": 5.97374756e-06,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.69368134e-14
+        },
+        "after_rest": {
+          "water": 56,
+          "light": 48,
+          "water_above_margin": 54,
+          "mean_margin": 0.168246251,
+          "local_moment": 7.00350015e-05,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 4.06512431e-14
+        }
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          1.5
+        ],
+        "patch_groups": 1,
+        "after_exposure": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 52,
+          "mean_margin": 0.203098316,
+          "local_moment": 0.311545825,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 2.93782093e-14
+        },
+        "after_rest": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 104,
+          "mean_margin": 0.210470746,
+          "local_moment": 0.327060047,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 2.47323529e-14
+        }
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          1.5
+        ],
+        "patch_groups": 4,
+        "after_exposure": {
+          "water": 78,
+          "light": 26,
+          "water_above_margin": 52,
+          "mean_margin": 0.181240292,
+          "local_moment": 0.285068909,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 2.94465307e-14
+        },
+        "after_rest": {
+          "water": 104,
+          "light": 0,
+          "water_above_margin": 78,
+          "mean_margin": 0.201245135,
+          "local_moment": 0.316377943,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 2.46640315e-14
+        }
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          1.5
+        ],
+        "patch_groups": 13,
+        "after_exposure": {
+          "water": 60,
+          "light": 44,
+          "water_above_margin": 52,
+          "mean_margin": 0.173165585,
+          "local_moment": 0.104847532,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 2.95148521e-14
+        },
+        "after_rest": {
+          "water": 68,
+          "light": 36,
+          "water_above_margin": 60,
+          "mean_margin": 0.178680945,
+          "local_moment": 0.124605241,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 2.46640315e-14
+        }
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          1.5
+        ],
+        "patch_groups": 52,
+        "after_exposure": {
+          "water": 54,
+          "light": 50,
+          "water_above_margin": 52,
+          "mean_margin": 0.170473753,
+          "local_moment": 5.77565131e-06,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 3.11545661e-14
+        },
+        "after_rest": {
+          "water": 56,
+          "light": 48,
+          "water_above_margin": 54,
+          "mean_margin": 0.170354554,
+          "local_moment": 6.72494525e-05,
+          "relay_linear": 0.0,
+          "relay_quadratic": 1.0,
+          "balance_error": 2.54155671e-14
+        }
+      }
+    ],
+    "channels": {
+      "local": {
+        "first_two": [
+          [
+            0.249719189,
+            0.745947694,
+            0.636645514
+          ],
+          [
+            0.678558057,
+            0.654052306,
+            0.763354486
+          ]
+        ],
+        "balance": {
+          "colony_fill": [
+            0.464138623,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0928277246,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.98043013,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "positive": 52,
+          "negative": 52,
+          "least_preference": -0.0271070769,
+          "greatest_preference": 0.362822989,
+          "mean_preference": 0.167857956,
+          "low_signal": 0.0745510064,
+          "high_signal": 0.0765090338,
+          "local_moment": 0.253552416,
+          "relay_moment": 0.0
+        }
+      },
+      "all": {
+        "first_two": [
+          [
+            0.464138509,
+            0.700000024,
+            0.699999966
+          ],
+          [
+            0.464138737,
+            0.699999976,
+            0.700000034
+          ]
+        ],
+        "balance": {
+          "colony_fill": [
+            0.464138623,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0928277246,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.98043013,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "positive": 104,
+          "negative": 0,
+          "least_preference": 0.207649691,
+          "greatest_preference": 0.20764989,
+          "mean_preference": 0.207649791,
+          "low_signal": 0.0922576322,
+          "high_signal": 0.0937979989,
+          "local_moment": 0.326143982,
+          "relay_moment": 0.0
+        }
+      },
+      "water": {
+        "first_two": [
+          [
+            0.464138509,
+            0.745947694,
+            0.636645514
+          ],
+          [
+            0.464138737,
+            0.654052306,
+            0.763354486
+          ]
+        ],
+        "balance": {
+          "colony_fill": [
+            0.464138623,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0928277246,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.98043013,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "positive": 104,
+          "negative": 0,
+          "least_preference": 0.1698,
+          "greatest_preference": 0.244357006,
+          "mean_preference": 0.207078503,
+          "low_signal": 0.0919985852,
+          "high_signal": 0.0936710132,
+          "local_moment": 0.323005264,
+          "relay_moment": 0.0
+        }
+      },
+      "carbon": {
+        "first_two": [
+          [
+            0.249719189,
+            0.700000024,
+            0.636645514
+          ],
+          [
+            0.678558057,
+            0.699999976,
+            0.763354486
+          ]
+        ],
+        "balance": {
+          "colony_fill": [
+            0.464138623,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0928277246,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.98043013,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "positive": 104,
+          "negative": 0,
+          "least_preference": 0.0249880337,
+          "greatest_preference": 0.318526882,
+          "mean_preference": 0.171757458,
+          "low_signal": 0.0762902909,
+          "high_signal": 0.0781010301,
+          "local_moment": 0.260945131,
+          "relay_moment": 0.0
+        }
+      },
+      "phosphorus": {
+        "first_two": [
+          [
+            0.249719189,
+            0.745947694,
+            0.699999966
+          ],
+          [
+            0.678558057,
+            0.654052306,
+            0.700000034
+          ]
+        ],
+        "balance": {
+          "colony_fill": [
+            0.464138623,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0928277246,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.98043013,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "positive": 52,
+          "negative": 52,
+          "least_preference": -0.0253318315,
+          "greatest_preference": 0.380446134,
+          "mean_preference": 0.177557151,
+          "low_signal": 0.078859193,
+          "high_signal": 0.0809181419,
+          "local_moment": 0.268203222,
+          "relay_moment": 0.0
+        }
+      },
+      "water_carbon": {
+        "first_two": [
+          [
+            0.464138509,
+            0.700000024,
+            0.636645514
+          ],
+          [
+            0.464138737,
+            0.699999976,
+            0.763354486
+          ]
+        ],
+        "balance": {
+          "colony_fill": [
+            0.464138623,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0928277246,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.98043013,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "positive": 104,
+          "negative": 0,
+          "least_preference": 0.196679768,
+          "greatest_preference": 0.219915844,
+          "mean_preference": 0.208297806,
+          "low_signal": 0.0925439128,
+          "high_signal": 0.0941315646,
+          "local_moment": 0.327860344,
+          "relay_moment": 0.0
+        }
+      }
+    },
+    "random": {
+      "trials": 64,
+      "unanimous": 53,
+      "fewest": 99,
+      "median": 104.0,
+      "most": 104
+    },
+    "carrying_fraction": [
+      {
+        "hop_h": 108,
+        "in_transit": 0.02,
+        "minimum_margin": -0.0275540388,
+        "water_above_margin": 52
+      },
+      {
+        "hop_h": 108,
+        "in_transit": 0.05,
+        "minimum_margin": -0.0282520169,
+        "water_above_margin": 52
+      },
+      {
+        "hop_h": 108,
+        "in_transit": 0.1,
+        "minimum_margin": -0.0294947487,
+        "water_above_margin": 52
+      },
+      {
+        "hop_h": 108,
+        "in_transit": 0.2,
+        "minimum_margin": -0.0323252326,
+        "water_above_margin": 52
+      },
+      {
+        "hop_h": 10,
+        "in_transit": 0.02,
+        "minimum_margin": -0.0152354257,
+        "water_above_margin": 52
+      },
+      {
+        "hop_h": 10,
+        "in_transit": 0.05,
+        "minimum_margin": 0.00294341194,
+        "water_above_margin": 52
+      },
+      {
+        "hop_h": 10,
+        "in_transit": 0.1,
+        "minimum_margin": 0.0341412862,
+        "water_above_margin": 52
+      },
+      {
+        "hop_h": 10,
+        "in_transit": 0.2,
+        "minimum_margin": 0.0990889862,
+        "water_above_margin": 52
+      },
+      {
+        "hop_h": 1,
+        "in_transit": 0.02,
+        "minimum_margin": 0.113901344,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": 1,
+        "in_transit": 0.05,
+        "minimum_margin": 0.183887719,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": 1,
+        "in_transit": 0.1,
+        "minimum_margin": 0.205926746,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": 1,
+        "in_transit": 0.2,
+        "minimum_margin": 0.207649691,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": 0.1,
+        "in_transit": 0.02,
+        "minimum_margin": 0.20758317,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": 0.1,
+        "in_transit": 0.05,
+        "minimum_margin": 0.20764979,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": 0.1,
+        "in_transit": 0.1,
+        "minimum_margin": 0.207649791,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": 0.1,
+        "in_transit": 0.2,
+        "minimum_margin": 0.207649791,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          108
+        ],
+        "in_transit": 0.02,
+        "minimum_margin": 0.0612485328,
+        "water_above_margin": 52
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          108
+        ],
+        "in_transit": 0.05,
+        "minimum_margin": 0.125108808,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          108
+        ],
+        "in_transit": 0.1,
+        "minimum_margin": 0.158873302,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          108
+        ],
+        "in_transit": 0.2,
+        "minimum_margin": 0.162324455,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          1.5
+        ],
+        "in_transit": 0.02,
+        "minimum_margin": 0.0596556475,
+        "water_above_margin": 52
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          1.5
+        ],
+        "in_transit": 0.05,
+        "minimum_margin": 0.119509629,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          1.5
+        ],
+        "in_transit": 0.1,
+        "minimum_margin": 0.149932085,
+        "water_above_margin": 104
+      },
+      {
+        "hop_h": [
+          1.5,
+          108,
+          1.5
+        ],
+        "in_transit": 0.2,
+        "minimum_margin": 0.152016571,
+        "water_above_margin": 104
+      }
+    ],
+    "collection": [
+      {
+        "ratio": 0.72,
+        "local": {
+          "water": 104,
+          "low": 0.0960687567,
+          "high": 0.0983136005,
+          "moment": 0.0,
+          "water_shortfall": 0.0
+        },
+        "all": {
+          "water": 104,
+          "low": 0.111125568,
+          "high": 0.11298096,
+          "moment": 1.0,
+          "water_shortfall": 0.0
+        }
+      },
+      {
+        "ratio": 0.75,
+        "local": {
+          "water": 104,
+          "low": 0.0856433372,
+          "high": 0.0877487979,
+          "moment": 0.0,
+          "water_shortfall": 0.0
+        },
+        "all": {
+          "water": 104,
+          "low": 0.101951375,
+          "high": 0.103653592,
+          "moment": 1.0,
+          "water_shortfall": 0.0
+        }
+      },
+      {
+        "ratio": 0.78,
+        "local": {
+          "water": 52,
+          "low": 0.0745510064,
+          "high": 0.0765090338,
+          "moment": 0.0,
+          "water_shortfall": 0.0
+        },
+        "all": {
+          "water": 104,
+          "low": 0.0922576322,
+          "high": 0.0937979989,
+          "moment": 0.0,
+          "water_shortfall": 0.0
+        }
+      },
+      {
+        "ratio": 0.8,
+        "local": {
+          "water": 52,
+          "low": 0.0667473154,
+          "high": 0.0686072229,
+          "moment": 0.0,
+          "water_shortfall": 0.0
+        },
+        "all": {
+          "water": 104,
+          "low": 0.0854842832,
+          "high": 0.0869115597,
+          "moment": 0.0,
+          "water_shortfall": 0.0
+        }
+      },
+      {
+        "ratio": 0.85,
+        "local": {
+          "water": 52,
+          "low": 0.0455990856,
+          "high": 0.0472518701,
+          "moment": 0.0,
+          "water_shortfall": 0.0
+        },
+        "all": {
+          "water": 104,
+          "low": 0.0673529678,
+          "high": 0.0684775173,
+          "moment": 0.0,
+          "water_shortfall": 0.0
+        }
+      },
+      {
+        "ratio": 1,
+        "local": {
+          "water": 52,
+          "low": -0.0371424787,
+          "high": -0.0349635552,
+          "moment": 0.0,
+          "water_shortfall": 0.0
+        },
+        "all": {
+          "water": 52,
+          "low": -5.42138838e-10,
+          "high": 5.42119832e-10,
+          "moment": 0.0,
+          "water_shortfall": 0.0
+        }
+      }
+    ]
+  },
+  "histories": {
+    "local": {
+      "mosaic": {
+        "hour": 8.0,
+        "accounts": {
+          "colony_fill": [
+            0.464138623,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.095304269,
+            0.14,
+            0.14
+          ],
+          "received": [
+            0.836235792,
+            0.229738469,
+            0.126708972
+          ],
+          "expended": [
+            1.07209717,
+            0.229738469,
+            0.126708972
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "balanced": {
+        "hour": 24.0,
+        "accounts": {
+          "colony_fill": [
+            0.464138623,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0928277246,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.98043013,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "cloud": {
+        "hour": 32.0,
+        "accounts": {
+          "colony_fill": [
+            0.892883887,
+            0.562156919,
+            0.7
+          ],
+          "in_transit": [
+            0.175762522,
+            0.113878736,
+            0.14
+          ],
+          "received": [
+            3.94531758,
+            0.781110794,
+            0.506835887
+          ],
+          "expended": [
+            3.64513037,
+            0.918953876,
+            0.506835887
+          ],
+          "overflow": [
+            0.10730332,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.25460676e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 29.8,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 28.55,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 30.25,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 0,
+          "negative": 104,
+          "moment": 0.0
+        }
+      },
+      "poor_deposition": {
+        "hour": 56.0,
+        "accounts": {
+          "colony_fill": [
+            0.892883887,
+            0.7,
+            0.319873085
+          ],
+          "in_transit": [
+            0.178576777,
+            0.139517549,
+            0.0653050612
+          ],
+          "received": [
+            7.80486739,
+            1.60816928,
+            0.506835887
+          ],
+          "expended": [
+            7.50468018,
+            1.60816928,
+            0.886962802
+          ],
+          "overflow": [
+            0.10730332,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 1.78660505e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 32.05,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": 43.35,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": 49.65,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        }
+      }
+    },
+    "connected": {
+      "mosaic": {
+        "hour": 8.0,
+        "accounts": {
+          "colony_fill": [
+            0.464138623,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.095304269,
+            0.14,
+            0.14
+          ],
+          "received": [
+            0.836235792,
+            0.229738469,
+            0.126708972
+          ],
+          "expended": [
+            1.07209717,
+            0.229738469,
+            0.126708972
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 1.85,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "balanced": {
+        "hour": 24.0,
+        "accounts": {
+          "colony_fill": [
+            0.464138623,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0928277246,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.98043013,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 8.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "cloud": {
+        "hour": 32.0,
+        "accounts": {
+          "colony_fill": [
+            0.994364984,
+            0.562156919,
+            0.7
+          ],
+          "in_transit": [
+            0.194364984,
+            0.113878736,
+            0.14
+          ],
+          "received": [
+            3.94531758,
+            0.781110794,
+            0.506835887
+          ],
+          "expended": [
+            3.64513037,
+            0.918953876,
+            0.506835887
+          ],
+          "overflow": [
+            0.00582222372,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.52106028e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 24.05,
+          "first_unanimous_negative_h": 26.7,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 29.35,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 24.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 0,
+          "negative": 104,
+          "moment": 0.0
+        }
+      },
+      "poor_deposition": {
+        "hour": 56.0,
+        "accounts": {
+          "colony_fill": [
+            0.994364984,
+            0.7,
+            0.319873085
+          ],
+          "in_transit": [
+            0.198872997,
+            0.139517549,
+            0.0653050612
+          ],
+          "received": [
+            7.80486739,
+            1.60816928,
+            0.506835887
+          ],
+          "expended": [
+            7.50468018,
+            1.60816928,
+            0.886962802
+          ],
+          "overflow": [
+            0.00582222372,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.23069426e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 32.05,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": 38.3,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": 48.0,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        }
+      }
+    },
+    "drier_local": {
+      "mosaic": {
+        "hour": 8.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0892093966,
+            0.14,
+            0.14
+          ],
+          "received": [
+            0.804072877,
+            0.229738469,
+            0.126708972
+          ],
+          "expended": [
+            1.07209717,
+            0.229738469,
+            0.126708972
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 0.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "balanced": {
+        "hour": 24.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0863951416,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.94826721,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 8.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "cloud": {
+        "hour": 32.0,
+        "accounts": {
+          "colony_fill": [
+            0.876802429,
+            0.562156919,
+            0.7
+          ],
+          "in_transit": [
+            0.172546231,
+            0.113878736,
+            0.14
+          ],
+          "received": [
+            3.91315467,
+            0.781110794,
+            0.506835887
+          ],
+          "expended": [
+            3.64513037,
+            0.918953876,
+            0.506835887
+          ],
+          "overflow": [
+            0.091221863,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.25460676e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 24.05,
+          "first_unanimous_negative_h": 30.2,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 28.95,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 30.25,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 0,
+          "negative": 104,
+          "moment": 0.0
+        }
+      },
+      "poor_deposition": {
+        "hour": 56.0,
+        "accounts": {
+          "colony_fill": [
+            0.876802429,
+            0.7,
+            0.319873085
+          ],
+          "in_transit": [
+            0.175360486,
+            0.139517549,
+            0.0653050612
+          ],
+          "received": [
+            7.77270447,
+            1.60816928,
+            0.506835887
+          ],
+          "expended": [
+            7.50468018,
+            1.60816928,
+            0.886962802
+          ],
+          "overflow": [
+            0.091221863,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 1.78660505e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 32.05,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": 43.35,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": 49.9,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        }
+      }
+    },
+    "drier_connected": {
+      "mosaic": {
+        "hour": 8.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0892093966,
+            0.14,
+            0.14
+          ],
+          "received": [
+            0.804072877,
+            0.229738469,
+            0.126708972
+          ],
+          "expended": [
+            1.07209717,
+            0.229738469,
+            0.126708972
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 0.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 0.175268042
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "balanced": {
+        "hour": 24.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0863951416,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.94826721,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 8.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": 8.15,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "cloud": {
+        "hour": 32.0,
+        "accounts": {
+          "colony_fill": [
+            0.968024292,
+            0.562156919,
+            0.7
+          ],
+          "in_transit": [
+            0.187976348,
+            0.113878736,
+            0.14
+          ],
+          "received": [
+            3.91315467,
+            0.781110794,
+            0.506835887
+          ],
+          "expended": [
+            3.64513037,
+            0.918953876,
+            0.506835887
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.52106028e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 24.05,
+          "first_unanimous_negative_h": 27.1,
+          "first_positive_turn_h": 24.05,
+          "first_negative_turn_h": 29.75,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 24.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 0,
+          "negative": 104,
+          "moment": 0.0
+        }
+      },
+      "poor_deposition": {
+        "hour": 56.0,
+        "accounts": {
+          "colony_fill": [
+            0.968024292,
+            0.7,
+            0.319873085
+          ],
+          "in_transit": [
+            0.193604858,
+            0.139517549,
+            0.0653050612
+          ],
+          "received": [
+            7.77270447,
+            1.60816928,
+            0.506835887
+          ],
+          "expended": [
+            7.50468018,
+            1.60816928,
+            0.886962802
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.23069426e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 32.05,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": 38.3,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": 48.3,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        }
+      }
+    },
+    "water_fast": {
+      "mosaic": {
+        "hour": 8.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0905495183,
+            0.14,
+            0.14
+          ],
+          "received": [
+            0.804072877,
+            0.229738469,
+            0.126708972
+          ],
+          "expended": [
+            1.07209717,
+            0.229738469,
+            0.126708972
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 4.72100991e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 0.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "balanced": {
+        "hour": 24.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0863951416,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.94826721,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 4.18810286e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 8.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": 9.8,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "cloud": {
+        "hour": 32.0,
+        "accounts": {
+          "colony_fill": [
+            0.968024292,
+            0.562156919,
+            0.7
+          ],
+          "in_transit": [
+            0.185296105,
+            0.138739349,
+            0.14
+          ],
+          "received": [
+            3.91315467,
+            0.781110794,
+            0.506835887
+          ],
+          "expended": [
+            3.64513037,
+            0.918953876,
+            0.506835887
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 4.14027786e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 24.05,
+          "first_unanimous_negative_h": 27.55,
+          "first_positive_turn_h": 24.05,
+          "first_negative_turn_h": 29.55,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 30.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 0,
+          "negative": 104,
+          "moment": 0.0
+        }
+      },
+      "poor_deposition": {
+        "hour": 56.0,
+        "accounts": {
+          "colony_fill": [
+            0.968024292,
+            0.7,
+            0.319873085
+          ],
+          "in_transit": [
+            0.193604858,
+            0.135109441,
+            0.129654583
+          ],
+          "received": [
+            7.77270447,
+            1.60816928,
+            0.506835887
+          ],
+          "expended": [
+            7.50468018,
+            1.60816928,
+            0.886962802
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 3.62786724e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 32.05,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": 42.95,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": 46.9,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        }
+      }
+    },
+    "water_fast_local": {
+      "mosaic": {
+        "hour": 8.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0905495183,
+            0.14,
+            0.14
+          ],
+          "received": [
+            0.804072877,
+            0.229738469,
+            0.126708972
+          ],
+          "expended": [
+            1.07209717,
+            0.229738469,
+            0.126708972
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 4.72100991e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 0.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "balanced": {
+        "hour": 24.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0863951416,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.94826721,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 4.18810286e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "cloud": {
+        "hour": 32.0,
+        "accounts": {
+          "colony_fill": [
+            0.876802429,
+            0.562156919,
+            0.7
+          ],
+          "in_transit": [
+            0.171206109,
+            0.138739349,
+            0.14
+          ],
+          "received": [
+            3.91315467,
+            0.781110794,
+            0.506835887
+          ],
+          "expended": [
+            3.64513037,
+            0.918953876,
+            0.506835887
+          ],
+          "overflow": [
+            0.091221863,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 4.14027786e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 30.0,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 28.75,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 30.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 0,
+          "negative": 104,
+          "moment": 0.0
+        }
+      },
+      "poor_deposition": {
+        "hour": 56.0,
+        "accounts": {
+          "colony_fill": [
+            0.876802429,
+            0.7,
+            0.319873085
+          ],
+          "in_transit": [
+            0.175360486,
+            0.135109441,
+            0.129654583
+          ],
+          "received": [
+            7.77270447,
+            1.60816928,
+            0.506835887
+          ],
+          "expended": [
+            7.50468018,
+            1.60816928,
+            0.886962802
+          ],
+          "overflow": [
+            0.091221863,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 3.62786724e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 32.05,
+          "positive": 52,
+          "negative": 52,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": 42.95,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": 48.15,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        }
+      }
+    },
+    "water_phosphorus_fast": {
+      "mosaic": {
+        "hour": 8.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0905495183,
+            0.14,
+            0.14
+          ],
+          "received": [
+            0.804072877,
+            0.229738469,
+            0.126708972
+          ],
+          "expended": [
+            1.07209717,
+            0.229738469,
+            0.126708972
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.93782093e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 0.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "balanced": {
+        "hour": 24.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0863951416,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.94826721,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.47323529e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 8.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": 8.4,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "cloud": {
+        "hour": 32.0,
+        "accounts": {
+          "colony_fill": [
+            0.968024292,
+            0.562156919,
+            0.7
+          ],
+          "in_transit": [
+            0.185296105,
+            0.138739349,
+            0.14
+          ],
+          "received": [
+            3.91315467,
+            0.781110794,
+            0.506835887
+          ],
+          "expended": [
+            3.64513037,
+            0.918953876,
+            0.506835887
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 24.05,
+          "first_unanimous_negative_h": 27.55,
+          "first_positive_turn_h": 24.05,
+          "first_negative_turn_h": 29.6,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 26.55,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 0,
+          "negative": 104,
+          "moment": 0.0
+        }
+      },
+      "poor_deposition": {
+        "hour": 56.0,
+        "accounts": {
+          "colony_fill": [
+            0.968024292,
+            0.7,
+            0.319873085
+          ],
+          "in_transit": [
+            0.193604858,
+            0.135109441,
+            0.0659386061
+          ],
+          "received": [
+            7.77270447,
+            1.60816928,
+            0.506835887
+          ],
+          "expended": [
+            7.50468018,
+            1.60816928,
+            0.886962802
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.19994962e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 32.05,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": 41.5,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": 48.45,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        }
+      }
+    },
+    "water_phosphorus_fast_local": {
+      "mosaic": {
+        "hour": 8.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0905495183,
+            0.14,
+            0.14
+          ],
+          "received": [
+            0.804072877,
+            0.229738469,
+            0.126708972
+          ],
+          "expended": [
+            1.07209717,
+            0.229738469,
+            0.126708972
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.93782093e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": 0.05,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "balanced": {
+        "hour": 24.0,
+        "accounts": {
+          "colony_fill": [
+            0.431975708,
+            0.7,
+            0.7
+          ],
+          "in_transit": [
+            0.0863951416,
+            0.14,
+            0.14
+          ],
+          "received": [
+            2.94826721,
+            0.689215407,
+            0.380126915
+          ],
+          "expended": [
+            3.21629151,
+            0.689215407,
+            0.380126915
+          ],
+          "overflow": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.47323529e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": null,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 52,
+          "negative": 52,
+          "moment": 0.0
+        }
+      },
+      "cloud": {
+        "hour": 32.0,
+        "accounts": {
+          "colony_fill": [
+            0.876802429,
+            0.562156919,
+            0.7
+          ],
+          "in_transit": [
+            0.171206109,
+            0.138739349,
+            0.14
+          ],
+          "received": [
+            3.91315467,
+            0.781110794,
+            0.506835887
+          ],
+          "expended": [
+            3.64513037,
+            0.918953876,
+            0.506835887
+          ],
+          "overflow": [
+            0.091221863,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 0.0
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 30.0,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 28.8,
+          "positive": 0,
+          "negative": 104,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 29.5,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": null,
+          "positive": 0,
+          "negative": 104,
+          "moment": 0.0
+        }
+      },
+      "poor_deposition": {
+        "hour": 56.0,
+        "accounts": {
+          "colony_fill": [
+            0.876802429,
+            0.7,
+            0.319873085
+          ],
+          "in_transit": [
+            0.175360486,
+            0.135109441,
+            0.0659386061
+          ],
+          "received": [
+            7.77270447,
+            1.60816928,
+            0.506835887
+          ],
+          "expended": [
+            7.50468018,
+            1.60816928,
+            0.886962802
+          ],
+          "overflow": [
+            0.091221863,
+            0.0,
+            0.0
+          ],
+          "shortfall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "balance_error": 2.16578892e-14
+        },
+        "water_light": {
+          "first_unanimous_positive_h": null,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": null,
+          "first_negative_turn_h": 32.05,
+          "positive": 52,
+          "negative": 52,
+          "moment": -1.0
+        },
+        "phosphorus_light": {
+          "first_unanimous_positive_h": 44.2,
+          "first_unanimous_negative_h": 32.05,
+          "first_positive_turn_h": 50.1,
+          "first_negative_turn_h": null,
+          "positive": 104,
+          "negative": 0,
+          "moment": 1.0
+        }
+      }
+    }
+  },
+  "phosphorus": [
+    {
+      "pool_mg_m2": 0.25,
+      "phosphorus_vs_light": {
+        "first_unanimous_positive_h": 33.9,
+        "first_unanimous_negative_h": 32.05,
+        "first_positive_turn_h": 37.65,
+        "first_negative_turn_h": null,
+        "positive": 104,
+        "negative": 0,
+        "moment": 1.0
+      },
+      "unmet_mg_m2": 0.205126915
+    },
+    {
+      "pool_mg_m2": 1,
+      "phosphorus_vs_light": {
+        "first_unanimous_positive_h": 38.3,
+        "first_unanimous_negative_h": 32.05,
+        "first_positive_turn_h": 48.0,
+        "first_negative_turn_h": null,
+        "positive": 104,
+        "negative": 0,
+        "moment": 1.0
+      },
+      "unmet_mg_m2": 0.0
+    },
+    {
+      "pool_mg_m2": 5,
+      "phosphorus_vs_light": {
+        "first_unanimous_positive_h": 47.4,
+        "first_unanimous_negative_h": 32.05,
+        "first_positive_turn_h": null,
+        "first_negative_turn_h": null,
+        "positive": 104,
+        "negative": 0,
+        "moment": 0.0
+      },
+      "unmet_mg_m2": 0.0
+    }
+  ]
+}

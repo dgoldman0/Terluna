@@ -1,0 +1,159 @@
+{
+  "schema": "terluna.research.reef-circulation-input/1",
+  "parents": {
+    "results/colony.json": "1a97f6e93d92496158acb429a9db8836c5aef7c7dc17d79d64c23cc24d1ac895",
+    "../aerophytes/results/aerophytes.json": "3721a734cfc100c2d2070db9f7b56de94b03e227631cb56ac6a7b08801f096ca",
+    "../sky_ecology/results/sky_ecology.json": "16c6e70e051728833ac47fbb3ab3df61364dd0a1bedfbc371f095705124058af"
+  },
+  "evidence": "Synthetic resource supply for the previous 104 groups. Transport, accessible stores and sensory rule are hypotheses. Probes change neither intake nor location. No measurements of sap, weather or survival on Terluna.",
+  "reference": {
+    "water_case": "concentrating_cool_leaves",
+    "phosphorus_edge": "high",
+    "p_pool_mg_m2": 1
+  },
+  "circulation": {
+    "dt_h": 0.05,
+    "start_full": 0.7,
+    "in_transit": 0.2,
+    "hop_h": [
+      108,
+      10,
+      1,
+      0.1
+    ],
+    "block_groups": [
+      1,
+      4,
+      13,
+      52
+    ],
+    "exposure_h": 8,
+    "rest_h": 16,
+    "uniform": [
+      1,
+      1,
+      1
+    ],
+    "supply_ratios": [
+      [
+        0.78,
+        1.2,
+        0.5
+      ],
+      [
+        0.78,
+        0.8,
+        1.5
+      ]
+    ],
+    "water_light": [
+      1,
+      -1,
+      0
+    ],
+    "phosphorus_light": [
+      0,
+      -1,
+      1
+    ],
+    "stages": [
+      {
+        "name": "cloud",
+        "hours": 8,
+        "ratios": [
+          0.9,
+          0.4,
+          1
+        ]
+      },
+      {
+        "name": "poor_deposition",
+        "hours": 24,
+        "ratios": [
+          1.2,
+          1.2,
+          0
+        ]
+      }
+    ],
+    "in_transit_trials": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "catch_trials": [
+      0.72,
+      0.75,
+      0.78,
+      0.8,
+      0.85,
+      1
+    ],
+    "trace_hop_h": 1,
+    "min_preference": 0.1,
+    "exchange_trials": {
+      "water": [
+        true,
+        false,
+        false
+      ],
+      "carbon": [
+        false,
+        true,
+        false
+      ],
+      "phosphorus": [
+        false,
+        false,
+        true
+      ],
+      "water_carbon": [
+        true,
+        true,
+        false
+      ]
+    },
+    "pool_trials_mg_m2": [
+      0.25,
+      1,
+      5
+    ],
+    "dry_trial_catch": 0.75,
+    "seed": 11871,
+    "shuffled_trials": 64,
+    "reading_rule": "The three supply ratios multiply collection of water, fixation of carbon and deposition of available P at break-even. Cue order is water, light, phosphorus. Powers apply identically to all fractional deficits. Hold the same offer across the four stages, independently of external supply. The two mixed-speed histories and their local controls use the drier collection rate. All patch comparisons use original supply. The transit times are in water, carbon, phosphorus order.",
+    "linear_and_quadratic": "The two settled response laws have exponents one and two. The dynamic trace uses exponent one.",
+    "mixed_hop_h": {
+      "water_fast": [
+        1.5,
+        108,
+        108
+      ],
+      "water_phosphorus_fast": [
+        1.5,
+        108,
+        1.5
+      ]
+    }
+  },
+  "sources": {
+    "sap": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25787331/",
+      "read": "Indexed abstract of Slower phloem transport in gymnosperm trees can be attributed to higher sieve element resistance. Mean speeds for carbohydrate transport in trees are 0.56 m/h for angiosperms and 0.22 m/h for gymnosperms. Only the slowest comparison uses the angiosperm order. Other speeds and extension to other solutes are trials."
+    },
+    "routing": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33863130/",
+      "read": "Indexed abstract of Influence of xylem vascular architecture on the translocation of phosphorus from nodal roots in a genotype of Trifolium repens during undisturbed growth. Phosphorus transfer in white clover depended on vascular connections. No rate transferred."
+    },
+    "octocoral": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20972256/",
+      "read": "Indexed abstract of Circulation of fluids in the gastrovascular system of a stoloniferan octocoral. Simultaneous opposing flows of 100–200 micrometres per second on average in stolons roughly 300 micrometres wide. Extrapolation to the reef is untested."
+    },
+    "oak": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14969974/",
+      "text": "https://www.emsbrno.cz/r.axd/pdf_v_Cermak.et.al_u_._t_.1992._t_.Radial.velocity.profiles.of.water.flow.in.trunks.of.Norway.spruce.and.oak.and.the.response.of.spruce.to.severing_u_pdf.jpg?ver=#page=9",
+      "read": "Čermák et al. (1992), Radial velocity profiles of water flow in trunks of Norway spruce and oak and the response of spruce to severing. Indexed text of p. 375 reports a peak near 40 m/h in the latest oak growth ring. The 1.5 h hop is an optimistic sustained trial. Neither average velocity nor available flow rate follows from this peak."
+    }
+  }
+}
