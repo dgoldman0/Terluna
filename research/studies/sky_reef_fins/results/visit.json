@@ -1,0 +1,1267 @@
+{
+  "schema": "terluna.research.reef-water-visit/1",
+  "producer": {
+    "directory": "research/studies/sky_reef_fins",
+    "inputs_sha256": {
+      "visit_scenarios.json": "dcff8b0e4c4f9078076494feb37e41bb78d14036280b5c4f1de2963df54165ba",
+      "results/perfusion.json": "f42e4b9b20e0e93fa1c672be6d3a5b829e3e6d2b0f2fdd0c01dfac0d44a9fa6e",
+      "../south_sea_ocean/results/south_sea_ocean.json": "9df7b08d9efdad085d6625f6347b871dd4493fd9bf8cf09ccb4ba43ddac5721e",
+      "../../../climate/waves/results/nearside.json": "974bc0e29c7ef563b5a72b0ffc0003fbd8d3a5d732269cc817277eac48dffe2b",
+      "results/fin_motion.json": "428e5e8e29e8abe5d5ec4cecc8770f7717dc80f0bafc8c9538e518092a21d27d",
+      "results/fin_organs.json": "98d0713dc14d86a081b3f5d99f53bea7f2270cadf4e44d23777c90e9860261cc",
+      "organ_scenarios.json": "1093079c0d263029fce10a56e2a830427e9577bf76fdc5ba0e747e20973c185a",
+      "../aerophytes/results/aerophytes.json": "3721a734cfc100c2d2070db9f7b56de94b03e227631cb56ac6a7b08801f096ca",
+      "results/circulation.json": "3532f2ae716e1f1f47f8d7b13d213d0ba47da2337213a2a8229accc4408d5319",
+      "visit.py": "6fe95a5e10e9ecf7d4354304438c833a7426e44f9407eb5d10bcb353a4dacc64",
+      "contact.py": "8c512f53ea5b9332a494595f62727758ebd33308183fce3ef6e189579b075edd",
+      "drinking.py": "0e7b3962f76954aa425100d40fd2fb37c97536dc2a1ab398c365fa397195a4bd"
+    },
+    "day_s": 86400.0,
+    "gravity_m_s2": 1.62421888,
+    "atmosphere_pa": 101325.0
+  },
+  "evidence": "Calm descent, first contact and feed-rate trials on the earlier two-kilometre reef. Hypothetical pressure regulation, intake and float geometries. No weather availability, flotation integrity, biological pump performance or survival inferred.",
+  "reading_rule": "Compare full contact and intake-only service separately. Pressure control assumes matched water intake during travel. Each sensitivity varies one quantity about the reference. No wave exceedance is a landing probability.",
+  "cell": {
+    "area_m2": 3117.69145,
+    "count": 1007.66631,
+    "g": 1.62421888
+  },
+  "payload_kg_m2": {
+    "base": 24.4992061,
+    "channels": 0.00550014323,
+    "drive": 0.0295385304,
+    "intake": 0.000277385344,
+    "pad_shell": 0.016122661
+  },
+  "flight": {
+    "lift_kg_m2": 24.5743705,
+    "hydrogen_kg_m2": 1.83345395,
+    "fill_fraction_at_height": 0.616965417,
+    "down_s": 63459.9966,
+    "up_s": 51814.8702,
+    "contact_m_s": 0.152108583,
+    "bottom_sea_pa": 79.239481,
+    "bottom_top_pa": 77.3017437,
+    "min_pressure_margin_pa": 21.8899046,
+    "sea_neutral_pa": 55.7442261,
+    "sea_air_per_pa_kg_m2": 0.000425617855,
+    "max_extra_at_sea_kg_m2": 0.0152133809,
+    "cooling_loss_kg_m2_k": 0.0918022383,
+    "ascent_cooling_tolerance_k": 0.165719062,
+    "air_m3_m2": 5.57474706,
+    "pump_j_m2": 2466.88544,
+    "pressure_feasible": true,
+    "within_fill_reserve": true
+  },
+  "travel": {
+    "vertical_trip_h": 32.0207963,
+    "nominal_water_used_kg_m2": 0.18721837,
+    "air_pump_j": 7749949190.0,
+    "air_pump_surplus_h": 0.610927494,
+    "horizontal_drift_km_per_m_s": 115.274867,
+    "water_use_over_trim_band": 4.29117562
+  },
+  "south_sea": {
+    "density_kg_m3": 1021.8984,
+    "salinity_g_kg": 35.165
+  },
+  "separate_fresh_seas": {
+    "statistics": {
+      "mean_hs_m": 1.39151252,
+      "fraction_above_half_m": 0.943172928
+    },
+    "smythii_marginis": {
+      "mean_hs_m": 0.880173468,
+      "fraction_above_half_m": 0.814692347
+    }
+  },
+  "contact": {
+    "inertia_kg_m2": 50.9414861,
+    "belly": {
+      "draft_m": 0.0180060784,
+      "static_head_pa": 29.8451879,
+      "pressure_limits": [
+        {
+          "bottom_pa": 20,
+          "immersion_m": 0.0120663194,
+          "static_load_kg_m2": 0.00449096865,
+          "from_rest_within_limit": false,
+          "max_relative_m_s": 0.0
+        },
+        {
+          "bottom_pa": 79.239481,
+          "immersion_m": 0.0478064442,
+          "static_load_kg_m2": 0.0704678069,
+          "from_rest_within_limit": true,
+          "max_relative_m_s": 0.00641341188
+        }
+      ],
+      "meniscus_m": 0.0133173106,
+      "contact_radius_m": 0.893790404,
+      "cap_pressure_kg_m2": 0.00546956938,
+      "line_kg_m2": 8.15015967e-05
+    },
+    "pads": {
+      "draft_m": 0.00243115496,
+      "area_fraction": 0.00403066525,
+      "line_kg_m2": 0.000364745902,
+      "static_capacity_kg_m2": 4.11327132,
+      "max_relative_m_s": 0.361261547
+    },
+    "entry": [
+      {
+        "water_rise_m_s": 0,
+        "relative_m_s": 0.152108583,
+        "energy_j_m2": 0.589317118,
+        "belly_m": 0.329279491,
+        "belly_head_pa": 545.782821,
+        "belly_within_pressure": false,
+        "unlimited_pad_m": 0.422461672,
+        "pads_within_stroke": true,
+        "gap_remaining_if_supported_m": 1.57753833,
+        "pad_head_pa_at_used_stroke": 700.232871,
+        "force_n_each_at_used_stroke": 2199.84644,
+        "excess_j_m2": 0.0
+      },
+      {
+        "water_rise_m_s": 0.15,
+        "relative_m_s": 0.302108583,
+        "energy_j_m2": 2.32470443,
+        "belly_m": 0.519618694,
+        "belly_head_pa": 861.271244,
+        "belly_within_pressure": false,
+        "unlimited_pad_m": 0.836659146,
+        "pads_within_stroke": true,
+        "gap_remaining_if_supported_m": 1.16334085,
+        "pad_head_pa_at_used_stroke": 1386.76778,
+        "force_n_each_at_used_stroke": 4356.65947,
+        "excess_j_m2": 0.0
+      },
+      {
+        "water_rise_m_s": 0.35,
+        "relative_m_s": 0.502108583,
+        "energy_j_m2": 6.42150619,
+        "belly_m": 0.729072285,
+        "belly_head_pa": 1208.44188,
+        "belly_within_pressure": false,
+        "unlimited_pad_m": 1.38892569,
+        "pads_within_stroke": false,
+        "gap_remaining_if_supported_m": null,
+        "pad_head_pa_at_used_stroke": 1657.50627,
+        "force_n_each_at_used_stroke": 5207.20952,
+        "excess_j_m2": 3.09732191
+      },
+      {
+        "water_rise_m_s": 0.75,
+        "relative_m_s": 0.902108583,
+        "energy_j_m2": 20.7280881,
+        "belly_m": 1.07817997,
+        "belly_head_pa": 1787.09006,
+        "belly_within_pressure": false,
+        "unlimited_pad_m": 2.49346066,
+        "pads_within_stroke": false,
+        "gap_remaining_if_supported_m": null,
+        "pad_head_pa_at_used_stroke": 1657.50627,
+        "force_n_each_at_used_stroke": 5207.20952,
+        "excess_j_m2": 17.4039038
+      }
+    ],
+    "release": [
+      {
+        "film_mm": 0,
+        "seal_pa": 0,
+        "belly_kg_m2": 0.00555107098,
+        "belly_drain_kg_m2": 0.015551071,
+        "pad_kg_m2": 0.000364745902,
+        "pad_drain_kg_m2": 0.0103647459,
+        "unassisted_margin_kg_m2": 0.014848635
+      },
+      {
+        "film_mm": 0,
+        "seal_pa": 1,
+        "belly_kg_m2": 0.00555107098,
+        "belly_drain_kg_m2": 0.015551071,
+        "pad_kg_m2": 0.00284634817,
+        "pad_drain_kg_m2": 0.0128463482,
+        "unassisted_margin_kg_m2": 0.0123670327
+      },
+      {
+        "film_mm": 0,
+        "seal_pa": 10,
+        "belly_kg_m2": 0.00555107098,
+        "belly_drain_kg_m2": 0.015551071,
+        "pad_kg_m2": 0.0251807686,
+        "pad_drain_kg_m2": 0.0351807686,
+        "unassisted_margin_kg_m2": -0.00996738776
+      },
+      {
+        "film_mm": 0,
+        "seal_pa": 100,
+        "belly_kg_m2": 0.00555107098,
+        "belly_drain_kg_m2": 0.015551071,
+        "pad_kg_m2": 0.248524973,
+        "pad_drain_kg_m2": 0.258524973,
+        "unassisted_margin_kg_m2": -0.233311592
+      },
+      {
+        "film_mm": 0.1,
+        "seal_pa": 0,
+        "belly_kg_m2": 0.00750052824,
+        "belly_drain_kg_m2": 0.0175005282,
+        "pad_kg_m2": 0.000758867029,
+        "pad_drain_kg_m2": 0.010758867,
+        "unassisted_margin_kg_m2": 0.0144545138
+      },
+      {
+        "film_mm": 0.1,
+        "seal_pa": 1,
+        "belly_kg_m2": 0.00750052824,
+        "belly_drain_kg_m2": 0.0175005282,
+        "pad_kg_m2": 0.00319388807,
+        "pad_drain_kg_m2": 0.0131938881,
+        "unassisted_margin_kg_m2": 0.0120194928
+      },
+      {
+        "film_mm": 0.1,
+        "seal_pa": 10,
+        "belly_kg_m2": 0.00750052824,
+        "belly_drain_kg_m2": 0.0175005282,
+        "pad_kg_m2": 0.0255283085,
+        "pad_drain_kg_m2": 0.0355283085,
+        "unassisted_margin_kg_m2": -0.0103149277
+      },
+      {
+        "film_mm": 0.1,
+        "seal_pa": 100,
+        "belly_kg_m2": 0.00750052824,
+        "belly_drain_kg_m2": 0.0175005282,
+        "pad_kg_m2": 0.248872513,
+        "pad_drain_kg_m2": 0.258872513,
+        "unassisted_margin_kg_m2": -0.233659132
+      },
+      {
+        "film_mm": 1,
+        "seal_pa": 0,
+        "belly_kg_m2": 0.0250456436,
+        "belly_drain_kg_m2": 0.0350456436,
+        "pad_kg_m2": 0.00758867029,
+        "pad_drain_kg_m2": 0.0175886703,
+        "unassisted_margin_kg_m2": 0.00762471057
+      },
+      {
+        "film_mm": 1,
+        "seal_pa": 1,
+        "belly_kg_m2": 0.0250456436,
+        "belly_drain_kg_m2": 0.0350456436,
+        "pad_kg_m2": 0.00758867029,
+        "pad_drain_kg_m2": 0.0175886703,
+        "unassisted_margin_kg_m2": 0.00762471057
+      },
+      {
+        "film_mm": 1,
+        "seal_pa": 10,
+        "belly_kg_m2": 0.0250456436,
+        "belly_drain_kg_m2": 0.0350456436,
+        "pad_kg_m2": 0.0286561676,
+        "pad_drain_kg_m2": 0.0386561676,
+        "unassisted_margin_kg_m2": -0.0134427867
+      },
+      {
+        "film_mm": 1,
+        "seal_pa": 100,
+        "belly_kg_m2": 0.0250456436,
+        "belly_drain_kg_m2": 0.0350456436,
+        "pad_kg_m2": 0.252000372,
+        "pad_drain_kg_m2": 0.262000372,
+        "unassisted_margin_kg_m2": -0.236786991
+      }
+    ]
+  },
+  "recovery": {
+    "available_water_kg_m2": 3.97931389,
+    "contact_cost_kg_m2": 0.0286561676,
+    "isothermal_loss_limit": 0.161382408,
+    "cases": [
+      {
+        "gas_lost": 0,
+        "cooling_k": 0,
+        "shed_to_neutral_kg_m2": 0.0134427867,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 0.0
+      },
+      {
+        "gas_lost": 0,
+        "cooling_k": 0.25,
+        "shed_to_neutral_kg_m2": 0.0363933463,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 0.0
+      },
+      {
+        "gas_lost": 0,
+        "cooling_k": 1,
+        "shed_to_neutral_kg_m2": 0.105245025,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 0.0
+      },
+      {
+        "gas_lost": 0.01,
+        "cooling_k": 0,
+        "shed_to_neutral_kg_m2": 0.259186492,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 12.7323191
+      },
+      {
+        "gas_lost": 0.01,
+        "cooling_k": 0.25,
+        "shed_to_neutral_kg_m2": 0.281907546,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 12.7323191
+      },
+      {
+        "gas_lost": 0.01,
+        "cooling_k": 1,
+        "shed_to_neutral_kg_m2": 0.350070708,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 12.7323191
+      },
+      {
+        "gas_lost": 0.05,
+        "cooling_k": 0,
+        "shed_to_neutral_kg_m2": 1.24216131,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 63.6615954
+      },
+      {
+        "gas_lost": 0.05,
+        "cooling_k": 0.25,
+        "shed_to_neutral_kg_m2": 1.26396434,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 63.6615954
+      },
+      {
+        "gas_lost": 0.05,
+        "cooling_k": 1,
+        "shed_to_neutral_kg_m2": 1.32937344,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 63.6615954
+      },
+      {
+        "gas_lost": 0.1,
+        "cooling_k": 0,
+        "shed_to_neutral_kg_m2": 2.47087984,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 127.323191
+      },
+      {
+        "gas_lost": 0.1,
+        "cooling_k": 0.25,
+        "shed_to_neutral_kg_m2": 2.49153534,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 127.323191
+      },
+      {
+        "gas_lost": 0.1,
+        "cooling_k": 1,
+        "shed_to_neutral_kg_m2": 2.55350185,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 127.323191
+      },
+      {
+        "gas_lost": 0.15,
+        "cooling_k": 0,
+        "shed_to_neutral_kg_m2": 3.69959837,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 190.984786
+      },
+      {
+        "gas_lost": 0.15,
+        "cooling_k": 0.25,
+        "shed_to_neutral_kg_m2": 3.71910634,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 190.984786
+      },
+      {
+        "gas_lost": 0.15,
+        "cooling_k": 1,
+        "shed_to_neutral_kg_m2": 3.77763027,
+        "positive_after_draining": true,
+        "ideal_replacement_days": 190.984786
+      },
+      {
+        "gas_lost": 0.2,
+        "cooling_k": 0,
+        "shed_to_neutral_kg_m2": 4.92831689,
+        "positive_after_draining": false,
+        "ideal_replacement_days": 254.646381
+      },
+      {
+        "gas_lost": 0.2,
+        "cooling_k": 0.25,
+        "shed_to_neutral_kg_m2": 4.94667734,
+        "positive_after_draining": false,
+        "ideal_replacement_days": 254.646381
+      },
+      {
+        "gas_lost": 0.2,
+        "cooling_k": 1,
+        "shed_to_neutral_kg_m2": 5.00175868,
+        "positive_after_draining": false,
+        "ideal_replacement_days": 254.646381
+      }
+    ]
+  },
+  "intake": {
+    "low": {
+      "reference": {
+        "height_m": 15,
+        "bore_mm": 10,
+        "immersed_m": 0.25,
+        "hours": 4,
+        "wind_water_m_s": 3.5,
+        "length_m": 22.75,
+        "passive": [
+          {
+            "face_m2": 0,
+            "wet_length_m": 0.0206991794
+          },
+          {
+            "face_m2": 0.0005,
+            "wet_length_m": 0.0
+          },
+          {
+            "face_m2": 0.002,
+            "wet_length_m": 0.0
+          }
+        ],
+        "vane": {
+          "area_m2": 0.00666354382,
+          "speed_m_s": 3.03803033,
+          "free_reach_m": 2.02682905,
+          "tip_down_n": 18.8546487,
+          "top_n": 32.8870205,
+          "added_kg_m2": 0.00428852099,
+          "remaining_kg_m2": 0.010711479,
+          "path_km": 43.7476368,
+          "entry_area_m2": 0.00688956341,
+          "entry_load_n": 43.415439,
+          "entry_added_kg_m2": 0.00567461981
+        },
+        "flow_l_min": 1.82832882,
+        "tube_wall_kg_m2": 0.000277385344,
+        "water_in_air_kg_m2": 0.000565111864,
+        "hydraulics": {
+          "speed_m_s": 0.387983426,
+          "reynolds": 3868.19476,
+          "friction_factor": 0.05,
+          "lift_pa": 24290.1933,
+          "loss_pa": 8760.89349,
+          "input_w": 5.03568788
+        },
+        "drift_m_s": 3.09736032,
+        "drag_n": 17.7408075,
+        "line_air_drag_n": 0.036873576,
+        "free_reach_m": 2.65259482,
+        "tip_down_n": 13.8384423,
+        "top_n": 25.3627109,
+        "nominal_axial_pa": 733927.421,
+        "nominal_hoop_pa": 165255.434,
+        "extra_suspended_kg_m2": 0.00329792238,
+        "remaining_kg_m2": 0.0117020776,
+        "can_balance_when_full": true,
+        "net_if_day_collected_kg_m2": 0.116935487,
+        "required_path_km": 44.6019887
+      },
+      "sensitivity": [
+        {
+          "changed": "height_m",
+          "value": 5,
+          "force_n": 24.3011282,
+          "vane": {
+            "area_m2": 0.00733996737,
+            "speed_m_s": 3.03259846,
+            "free_reach_m": 0.221911773,
+            "tip_down_n": 20.6944041,
+            "top_n": 32.576622,
+            "added_kg_m2": 0.00427509397,
+            "remaining_kg_m2": 0.010724906,
+            "path_km": 43.6694179,
+            "entry_area_m2": 0.00741500639,
+            "entry_load_n": 43.3053406,
+            "entry_added_kg_m2": 0.00568756292
+          },
+          "bare_wet_length_m": 0.00645290374,
+          "required_tip_n": 15.1774082,
+          "remaining_kg_m2": 0.0118144004,
+          "input_w_each": 1.71095645,
+          "pressure_pa": 11229.6416
+        },
+        {
+          "changed": "height_m",
+          "value": 30,
+          "force_n": 27.1096753,
+          "vane": {
+            "area_m2": 0.00569912288,
+            "speed_m_s": 3.04593959,
+            "free_reach_m": 8.16536421,
+            "tip_down_n": 16.2098713,
+            "top_n": 33.524902,
+            "added_kg_m2": 0.00433134318,
+            "remaining_kg_m2": 0.0106686568,
+            "path_km": 43.8615301,
+            "entry_area_m2": 0.00612563984,
+            "entry_load_n": 43.7171409,
+            "entry_added_kg_m2": 0.00567318292
+          },
+          "bare_wet_length_m": 0.0430027792,
+          "required_tip_n": 11.9330535,
+          "remaining_kg_m2": 0.0115132412,
+          "input_w_each": 10.022785,
+          "pressure_pa": 65783.2545
+        },
+        {
+          "changed": "height_m",
+          "value": 60,
+          "force_n": 31.1287419,
+          "vane": {
+            "area_m2": 0.00395733594,
+            "speed_m_s": 3.06075167,
+            "free_reach_m": 31.5297671,
+            "tip_down_n": 11.3654879,
+            "top_n": 35.468422,
+            "added_kg_m2": 0.00450489985,
+            "remaining_kg_m2": 0.0104951002,
+            "path_km": 44.074824,
+            "entry_area_m2": 0.00469293128,
+            "entry_load_n": 44.8564807,
+            "entry_added_kg_m2": 0.00574086679
+          },
+          "bare_wet_length_m": 0.0899518217,
+          "required_tip_n": 8.47236782,
+          "remaining_kg_m2": 0.0110664324,
+          "input_w_each": 19.9969793,
+          "pressure_pa": 131247.59
+        },
+        {
+          "changed": "bore_mm",
+          "value": 6,
+          "force_n": 17.2854373,
+          "vane": {
+            "area_m2": 0.0046947948,
+            "speed_m_s": 3.11051064,
+            "free_reach_m": 1.29115364,
+            "tip_down_n": 13.9254415,
+            "top_n": 22.961895,
+            "added_kg_m2": 0.00295343136,
+            "remaining_kg_m2": 0.0120465686,
+            "path_km": 44.7913532,
+            "entry_area_m2": 0.00477454087,
+            "entry_load_n": 28.9697478,
+            "entry_added_kg_m2": 0.00374438374
+          },
+          "bare_wet_length_m": 0.0126564249,
+          "required_tip_n": 10.1411363,
+          "remaining_kg_m2": 0.0127938918,
+          "input_w_each": 20.6902806,
+          "pressure_pa": 135797.983
+        },
+        {
+          "changed": "bore_mm",
+          "value": 20,
+          "force_n": 45.6734195,
+          "vane": {
+            "area_m2": 0.0104476959,
+            "speed_m_s": 2.91262976,
+            "free_reach_m": 4.04958752,
+            "tip_down_n": 27.1719035,
+            "top_n": 56.0313147,
+            "added_kg_m2": 0.00762634502,
+            "remaining_kg_m2": 0.00737365498,
+            "path_km": 41.9418685,
+            "entry_area_m2": 0.0114635441,
+            "entry_load_n": 79.8500676,
+            "entry_added_kg_m2": 0.0107621574
+          },
+          "bare_wet_length_m": 0.0413730598,
+          "required_tip_n": 20.26664,
+          "remaining_kg_m2": 0.00873730389,
+          "input_w_each": 3.72991204,
+          "pressure_pa": 24480.7957
+        },
+        {
+          "changed": "immersed_m",
+          "value": 1,
+          "force_n": 77.9477785,
+          "vane": {
+            "area_m2": 0.0293522927,
+            "speed_m_s": 2.6762215,
+            "free_reach_m": 0.64210759,
+            "tip_down_n": 64.4488412,
+            "top_n": 101.278309,
+            "added_kg_m2": 0.0132924454,
+            "remaining_kg_m2": 0.00170755455,
+            "path_km": 38.5375895,
+            "entry_area_m2": 0.0298179737,
+            "entry_load_n": 172.576102,
+            "entry_added_kg_m2": 0.0226790202
+          },
+          "bare_wet_length_m": 0.0233993733,
+          "required_tip_n": 48.895154,
+          "remaining_kg_m2": 0.00477909102,
+          "input_w_each": 5.07856207,
+          "pressure_pa": 33332.4859
+        },
+        {
+          "changed": "hours",
+          "value": 24,
+          "force_n": 25.2697428,
+          "vane": {
+            "area_m2": 0.00662954144,
+            "speed_m_s": 3.03896739,
+            "free_reach_m": 2.034943,
+            "tip_down_n": 18.7700118,
+            "top_n": 32.7600652,
+            "added_kg_m2": 0.00427180692,
+            "remaining_kg_m2": 0.0107281931,
+            "path_km": 262.566783,
+            "entry_area_m2": 0.0068595497,
+            "entry_load_n": 43.2463654,
+            "entry_added_kg_m2": 0.00565236074
+          },
+          "bare_wet_length_m": 0.0217164431,
+          "required_tip_n": 13.7764635,
+          "remaining_kg_m2": 0.0117143172,
+          "input_w_each": 0.628924796,
+          "pressure_pa": 24767.1998
+        },
+        {
+          "changed": "wind_water_m_s",
+          "value": 1,
+          "force_n": 4.49724621,
+          "vane": {
+            "area_m2": 0.0,
+            "speed_m_s": 0.884287121,
+            "free_reach_m": 16.0326989,
+            "tip_down_n": 0.0,
+            "top_n": 4.49724621,
+            "added_kg_m2": 0.000565111864,
+            "remaining_kg_m2": 0.0144348881,
+            "path_km": 12.7337345,
+            "entry_area_m2": 0.000281219477,
+            "entry_load_n": 4.73436752,
+            "entry_added_kg_m2": 0.000582137239
+          },
+          "bare_wet_length_m": 0.307241992,
+          "required_tip_n": 0.0,
+          "remaining_kg_m2": 0.0144348881,
+          "input_w_each": 5.03568788,
+          "pressure_pa": 33051.0868
+        },
+        {
+          "changed": "wind_water_m_s",
+          "value": 7,
+          "force_n": 96.6217137,
+          "vane": {
+            "area_m2": 0.0074224531,
+            "speed_m_s": 6.06466424,
+            "free_reach_m": 0.498235276,
+            "tip_down_n": 83.693159,
+            "top_n": 130.144786,
+            "added_kg_m2": 0.0170928063,
+            "remaining_kg_m2": -0.00209280629,
+            "path_km": 87.3311651,
+            "entry_area_m2": 0.00746351307,
+            "entry_load_n": 172.779341,
+            "entry_added_kg_m2": 0.0227057771
+          },
+          "bare_wet_length_m": 0.00468893969,
+          "required_tip_n": 61.3444441,
+          "remaining_kg_m2": 0.00232060975,
+          "input_w_each": 5.03568788,
+          "pressure_pa": 33051.0868
+        }
+      ],
+      "visits": [
+        {
+          "drinks_day": 1,
+          "minutes": 240.0,
+          "conservative_margin_kg_m2": -0.107610106,
+          "additional_priming_fraction": 0.00407198092,
+          "priming_trial_w_each": 5.06713029,
+          "peak_gain_kg_m2": 0.116935487,
+          "margin_kg_m2": -0.106224008,
+          "stays_aloft": false,
+          "required_bottom_pa": -229.07467,
+          "air_pump_upper_j_m2_day": 28.3824023,
+          "cooling_room_k": -1.1547717,
+          "fresh_daily_fraction": 0.00184192465,
+          "salt_daily_fraction": [
+            0.00738397194,
+            0.0227553107
+          ],
+          "fresh_primed_daily_fraction": 0.00184342321,
+          "salt_primed_daily_fraction": [
+            0.00740803761,
+            0.0228419681
+          ]
+        },
+        {
+          "drinks_day": 4,
+          "minutes": 60.0,
+          "conservative_margin_kg_m2": -0.0199084915,
+          "additional_priming_fraction": 0.0162879237,
+          "priming_trial_w_each": 5.16225969,
+          "peak_gain_kg_m2": 0.0292338717,
+          "margin_kg_m2": -0.0185223927,
+          "stays_aloft": false,
+          "required_bottom_pa": -23.0174899,
+          "air_pump_upper_j_m2_day": 31.3946405,
+          "cooling_room_k": -0.19943971,
+          "fresh_daily_fraction": 0.00187300735,
+          "salt_daily_fraction": [
+            0.00741505464,
+            0.0227863934
+          ],
+          "fresh_primed_daily_fraction": 0.00187903982,
+          "salt_primed_daily_fraction": [
+            0.00751135556,
+            0.0231330615
+          ]
+        },
+        {
+          "drinks_day": 8,
+          "minutes": 30.0,
+          "conservative_margin_kg_m2": -0.00529155564,
+          "additional_priming_fraction": 0.0325758474,
+          "priming_trial_w_each": 5.29099083,
+          "peak_gain_kg_m2": 0.0146169358,
+          "margin_kg_m2": -0.00390545682,
+          "stays_aloft": false,
+          "required_bottom_pa": 11.3253734,
+          "air_pump_upper_j_m2_day": 35.4109581,
+          "cooling_room_k": -0.0402177118,
+          "fresh_daily_fraction": 0.00191445095,
+          "salt_daily_fraction": [
+            0.00745649824,
+            0.022827837
+          ],
+          "fresh_primed_daily_fraction": 0.00192661882,
+          "salt_primed_daily_fraction": [
+            0.007649203,
+            0.0235212761
+          ]
+        },
+        {
+          "drinks_day": 12,
+          "minutes": 20.0,
+          "conservative_margin_kg_m2": -0.000419243696,
+          "additional_priming_fraction": 0.0488637711,
+          "priming_trial_w_each": 5.42191592,
+          "peak_gain_kg_m2": 0.00974462389,
+          "margin_kg_m2": 0.000966855126,
+          "stays_aloft": true,
+          "required_bottom_pa": 22.7729945,
+          "air_pump_upper_j_m2_day": 39.4272756,
+          "cooling_room_k": 0.0128562876,
+          "fresh_daily_fraction": 0.00195589455,
+          "salt_daily_fraction": [
+            0.00749794184,
+            0.0228692806
+          ],
+          "fresh_primed_daily_fraction": 0.00197430238,
+          "salt_primed_daily_fraction": [
+            0.00778715501,
+            0.0239095953
+          ]
+        },
+        {
+          "drinks_day": 24,
+          "minutes": 10.0,
+          "conservative_margin_kg_m2": 0.00445306825,
+          "additional_priming_fraction": 0.0977275422,
+          "priming_trial_w_each": 5.82820094,
+          "peak_gain_kg_m2": 0.00487231194,
+          "margin_kg_m2": 0.00583916707,
+          "stays_aloft": true,
+          "required_bottom_pa": 34.2206156,
+          "air_pump_upper_j_m2_day": 51.4762283,
+          "cooling_room_k": 0.065930287,
+          "fresh_daily_fraction": 0.00208022536,
+          "salt_daily_fraction": [
+            0.00762227265,
+            0.0229936114
+          ],
+          "fresh_primed_daily_fraction": 0.00211799694,
+          "salt_primed_daily_fraction": [
+            0.0082016549,
+            0.0250751968
+          ]
+        }
+      ],
+      "ideal_weight_kg_each": 17.4216257,
+      "weight_variant_added_kg_m2": -0.00229006668
+    },
+    "high": {
+      "reference": {
+        "height_m": 15,
+        "bore_mm": 10,
+        "immersed_m": 0.25,
+        "hours": 4,
+        "wind_water_m_s": 3.5,
+        "length_m": 22.75,
+        "passive": [
+          {
+            "face_m2": 0,
+            "wet_length_m": 0.0196811083
+          },
+          {
+            "face_m2": 0.0005,
+            "wet_length_m": 0.0
+          },
+          {
+            "face_m2": 0.002,
+            "wet_length_m": 0.0
+          }
+        ],
+        "vane": {
+          "area_m2": 0.0068144446,
+          "speed_m_s": 3.33416068,
+          "free_reach_m": 1.6805667,
+          "tip_down_n": 23.2237577,
+          "top_n": 39.440684,
+          "added_kg_m2": 0.00515133103,
+          "remaining_kg_m2": 0.00984866897,
+          "path_km": 48.0119138,
+          "entry_area_m2": 0.00688956341,
+          "entry_load_n": 43.415439,
+          "entry_added_kg_m2": 0.00567461981
+        },
+        "flow_l_min": 1.82832882,
+        "tube_wall_kg_m2": 0.000277385344,
+        "water_in_air_kg_m2": 0.000565111864,
+        "hydraulics": {
+          "speed_m_s": 0.387983426,
+          "reynolds": 3868.19476,
+          "friction_factor": 0.05,
+          "lift_pa": 24290.1933,
+          "loss_pa": 8760.89349,
+          "input_w": 5.03568788
+        },
+        "drift_m_s": 3.35766586,
+        "drag_n": 20.8394499,
+        "line_air_drag_n": 0.00460787056,
+        "free_reach_m": 2.27088753,
+        "tip_down_n": 16.5718528,
+        "top_n": 29.4628268,
+        "nominal_axial_pa": 852573.549,
+        "nominal_hoop_pa": 165255.434,
+        "extra_suspended_kg_m2": 0.0038377153,
+        "remaining_kg_m2": 0.0111622847,
+        "can_balance_when_full": true,
+        "net_if_day_collected_kg_m2": 0.116935487,
+        "required_path_km": 48.3503884
+      },
+      "sensitivity": [
+        {
+          "changed": "height_m",
+          "value": 5,
+          "force_n": 28.4424033,
+          "vane": {
+            "area_m2": 0.00739021605,
+            "speed_m_s": 3.33234569,
+            "free_reach_m": 0.183650445,
+            "tip_down_n": 25.1585846,
+            "top_n": 39.2728928,
+            "added_kg_m2": 0.00515667871,
+            "remaining_kg_m2": 0.00984332129,
+            "path_km": 47.9857779,
+            "entry_area_m2": 0.00741500639,
+            "entry_load_n": 43.3053406,
+            "entry_added_kg_m2": 0.00568756292
+          },
+          "bare_wet_length_m": 0.00624755371,
+          "required_tip_n": 17.9382583,
+          "remaining_kg_m2": 0.0112691887,
+          "input_w_each": 1.71095645,
+          "pressure_pa": 11229.6416
+        },
+        {
+          "changed": "height_m",
+          "value": 30,
+          "force_n": 31.1264497,
+          "vane": {
+            "area_m2": 0.00598245528,
+            "speed_m_s": 3.33682441,
+            "free_reach_m": 6.82056907,
+            "tip_down_n": 20.4209124,
+            "top_n": 39.8414637,
+            "added_kg_m2": 0.00516293804,
+            "remaining_kg_m2": 0.00983706196,
+            "path_km": 48.0502715,
+            "entry_area_m2": 0.00612563984,
+            "entry_load_n": 43.7171409,
+            "entry_added_kg_m2": 0.00567318292
+          },
+          "bare_wet_length_m": 0.0401310528,
+          "required_tip_n": 14.6109031,
+          "remaining_kg_m2": 0.0109844205,
+          "input_w_each": 10.022785,
+          "pressure_pa": 65783.2545
+        },
+        {
+          "changed": "height_m",
+          "value": 60,
+          "force_n": 34.9144572,
+          "vane": {
+            "area_m2": 0.00444073985,
+            "speed_m_s": 3.34189684,
+            "free_reach_m": 27.0461664,
+            "tip_down_n": 15.2044385,
+            "top_n": 41.2268478,
+            "added_kg_m2": 0.0052630144,
+            "remaining_kg_m2": 0.0097369856,
+            "path_km": 48.1233145,
+            "entry_area_m2": 0.00469293128,
+            "entry_load_n": 44.8564807,
+            "entry_added_kg_m2": 0.00574086679
+          },
+          "bare_wet_length_m": 0.081753783,
+          "required_tip_n": 10.9961781,
+          "remaining_kg_m2": 0.0105680313,
+          "input_w_each": 19.9969793,
+          "pressure_pa": 131247.59
+        },
+        {
+          "changed": "bore_mm",
+          "value": 6,
+          "force_n": 19.6294688,
+          "vane": {
+            "area_m2": 0.00474747992,
+            "speed_m_s": 3.36248555,
+            "free_reach_m": 1.10424919,
+            "tip_down_n": 16.4555712,
+            "top_n": 26.7570897,
+            "added_kg_m2": 0.00345308046,
+            "remaining_kg_m2": 0.0115469195,
+            "path_km": 48.4197919,
+            "entry_area_m2": 0.00477454087,
+            "entry_load_n": 28.9697478,
+            "entry_added_kg_m2": 0.00374438374
+          },
+          "bare_wet_length_m": 0.0122214343,
+          "required_tip_n": 11.703824,
+          "remaining_kg_m2": 0.0124852929,
+          "input_w_each": 20.6902806,
+          "pressure_pa": 135797.983
+        },
+        {
+          "changed": "bore_mm",
+          "value": 20,
+          "force_n": 54.9274588,
+          "vane": {
+            "area_m2": 0.0111324758,
+            "speed_m_s": 3.28243441,
+            "free_reach_m": 3.1906631,
+            "tip_down_n": 36.7716272,
+            "top_n": 70.4309003,
+            "added_kg_m2": 0.00952209495,
+            "remaining_kg_m2": 0.00547790505,
+            "path_km": 47.2670556,
+            "entry_area_m2": 0.0114635441,
+            "entry_load_n": 79.8500676,
+            "entry_added_kg_m2": 0.0107621574
+          },
+          "bare_wet_length_m": 0.0377586493,
+          "required_tip_n": 26.4359995,
+          "remaining_kg_m2": 0.00751898103,
+          "input_w_each": 3.72991204,
+          "pressure_pa": 24480.7957
+        },
+        {
+          "changed": "immersed_m",
+          "value": 1,
+          "force_n": 104.383191,
+          "vane": {
+            "area_m2": 0.0296624259,
+            "speed_m_s": 3.18024978,
+            "free_reach_m": 0.454424265,
+            "tip_down_n": 91.9725235,
+            "top_n": 142.563833,
+            "added_kg_m2": 0.0187278122,
+            "remaining_kg_m2": -0.00372781216,
+            "path_km": 45.7955968,
+            "entry_area_m2": 0.0298179737,
+            "entry_load_n": 172.576102,
+            "entry_added_kg_m2": 0.0226790202
+          },
+          "bare_wet_length_m": 0.0221851008,
+          "required_tip_n": 66.5187624,
+          "remaining_kg_m2": 0.00129878728,
+          "input_w_each": 5.07856207,
+          "pressure_pa": 33332.4859
+        },
+        {
+          "changed": "hours",
+          "value": 24,
+          "force_n": 29.3536923,
+          "vane": {
+            "area_m2": 0.00678311221,
+            "speed_m_s": 3.33449615,
+            "free_reach_m": 1.68731024,
+            "tip_down_n": 23.1216283,
+            "top_n": 39.28749,
+            "added_kg_m2": 0.00513116256,
+            "remaining_kg_m2": 0.00986883744,
+            "path_km": 288.100467,
+            "entry_area_m2": 0.0068595497,
+            "entry_load_n": 43.2463654,
+            "entry_added_kg_m2": 0.00565236074
+          },
+          "bare_wet_length_m": 0.0206729803,
+          "required_tip_n": 16.4990965,
+          "remaining_kg_m2": 0.0111766526,
+          "input_w_each": 0.628924796,
+          "pressure_pa": 24767.1998
+        },
+        {
+          "changed": "wind_water_m_s",
+          "value": 1,
+          "force_n": 4.58618375,
+          "vane": {
+            "area_m2": 0.0,
+            "speed_m_s": 0.959095096,
+            "free_reach_m": 15.1629073,
+            "tip_down_n": 0.0,
+            "top_n": 4.58618375,
+            "added_kg_m2": 0.000565111864,
+            "remaining_kg_m2": 0.0144348881,
+            "path_km": 13.8109694,
+            "entry_area_m2": 0.000281219477,
+            "entry_load_n": 4.73436752,
+            "entry_added_kg_m2": 0.000582137239
+          },
+          "bare_wet_length_m": 0.257329817,
+          "required_tip_n": 0.0,
+          "remaining_kg_m2": 0.0144348881,
+          "input_w_each": 5.03568788,
+          "pressure_pa": 33051.0868
+        },
+        {
+          "changed": "wind_water_m_s",
+          "value": 7,
+          "force_n": 113.035451,
+          "vane": {
+            "area_m2": 0.007446197,
+            "speed_m_s": 6.66462013,
+            "free_reach_m": 0.413085575,
+            "tip_down_n": 101.394477,
+            "top_n": 156.696763,
+            "added_kg_m2": 0.020588456,
+            "remaining_kg_m2": -0.00558845603,
+            "path_km": 95.9705299,
+            "entry_area_m2": 0.00746351307,
+            "entry_load_n": 172.779341,
+            "entry_added_kg_m2": 0.0227057771
+          },
+          "bare_wet_length_m": 0.00457438239,
+          "required_tip_n": 72.2869355,
+          "remaining_kg_m2": 0.000159690549,
+          "input_w_each": 5.03568788,
+          "pressure_pa": 33051.0868
+        }
+      ],
+      "visits": [
+        {
+          "drinks_day": 1,
+          "minutes": 240.0,
+          "conservative_margin_kg_m2": -0.107610106,
+          "additional_priming_fraction": 0.00407198092,
+          "priming_trial_w_each": 5.06713029,
+          "peak_gain_kg_m2": 0.116935487,
+          "margin_kg_m2": -0.107086818,
+          "stays_aloft": false,
+          "required_bottom_pa": -231.101864,
+          "air_pump_upper_j_m2_day": 28.5844136,
+          "cooling_room_k": -1.16417027,
+          "fresh_daily_fraction": 0.00184400916,
+          "salt_daily_fraction": [
+            0.00738605646,
+            0.0227573952
+          ],
+          "fresh_primed_daily_fraction": 0.00184550772,
+          "salt_primed_daily_fraction": [
+            0.00741012213,
+            0.0228440527
+          ]
+        },
+        {
+          "drinks_day": 4,
+          "minutes": 60.0,
+          "conservative_margin_kg_m2": -0.0199084915,
+          "additional_priming_fraction": 0.0162879237,
+          "priming_trial_w_each": 5.16225969,
+          "peak_gain_kg_m2": 0.0292338717,
+          "margin_kg_m2": -0.0193852027,
+          "stays_aloft": false,
+          "required_bottom_pa": -25.0446841,
+          "air_pump_upper_j_m2_day": 32.2026858,
+          "cooling_room_k": -0.208838283,
+          "fresh_daily_fraction": 0.00188134541,
+          "salt_daily_fraction": [
+            0.0074233927,
+            0.0227947314
+          ],
+          "fresh_primed_daily_fraction": 0.00188737789,
+          "salt_primed_daily_fraction": [
+            0.00751969363,
+            0.0231413995
+          ]
+        },
+        {
+          "drinks_day": 8,
+          "minutes": 30.0,
+          "conservative_margin_kg_m2": -0.00529155564,
+          "additional_priming_fraction": 0.0325758474,
+          "priming_trial_w_each": 5.29099083,
+          "peak_gain_kg_m2": 0.0146169358,
+          "margin_kg_m2": -0.00476826687,
+          "stays_aloft": false,
+          "required_bottom_pa": 9.29817921,
+          "air_pump_upper_j_m2_day": 37.0270486,
+          "cooling_room_k": -0.0496162849,
+          "fresh_daily_fraction": 0.00193112707,
+          "salt_daily_fraction": [
+            0.00747317437,
+            0.0228445131
+          ],
+          "fresh_primed_daily_fraction": 0.00194329495,
+          "salt_primed_daily_fraction": [
+            0.00766587913,
+            0.0235379522
+          ]
+        },
+        {
+          "drinks_day": 12,
+          "minutes": 20.0,
+          "conservative_margin_kg_m2": -0.000419243696,
+          "additional_priming_fraction": 0.0488637711,
+          "priming_trial_w_each": 5.42191592,
+          "peak_gain_kg_m2": 0.00974462389,
+          "margin_kg_m2": 0.000104045079,
+          "stays_aloft": true,
+          "required_bottom_pa": 20.7458003,
+          "air_pump_upper_j_m2_day": 41.8514115,
+          "cooling_room_k": 0.00345771454,
+          "fresh_daily_fraction": 0.00198090874,
+          "salt_daily_fraction": [
+            0.00752295603,
+            0.0228942948
+          ],
+          "fresh_primed_daily_fraction": 0.00199931657,
+          "salt_primed_daily_fraction": [
+            0.00781216919,
+            0.0239346095
+          ]
+        },
+        {
+          "drinks_day": 24,
+          "minutes": 10.0,
+          "conservative_margin_kg_m2": 0.00445306825,
+          "additional_priming_fraction": 0.0977275422,
+          "priming_trial_w_each": 5.82820094,
+          "peak_gain_kg_m2": 0.00487231194,
+          "margin_kg_m2": 0.00497635702,
+          "stays_aloft": true,
+          "required_bottom_pa": 32.1934214,
+          "air_pump_upper_j_m2_day": 56.3245,
+          "cooling_room_k": 0.056531714,
+          "fresh_daily_fraction": 0.00213025373,
+          "salt_daily_fraction": [
+            0.00767230103,
+            0.0230436397
+          ],
+          "fresh_primed_daily_fraction": 0.00216802532,
+          "salt_primed_daily_fraction": [
+            0.00825168327,
+            0.0251252251
+          ]
+        }
+      ],
+      "ideal_weight_kg_each": 20.8627974,
+      "weight_variant_added_kg_m2": -0.00285403009
+    },
+    "delivery": [
+      {
+        "hours": 4,
+        "volume_m3": 442.162888,
+        "lift_input_w": 5074.29305,
+        "lift_share": 0.00144002112,
+        "intake_m3_if_salty": 884.325775,
+        "salt": [
+          {
+            "kwh_m3": 1.06,
+            "separation_w": 117173.165,
+            "total_share": 0.0346923049
+          },
+          {
+            "kwh_m3": 4,
+            "separation_w": 442162.888,
+            "total_share": 0.126920337
+          }
+        ]
+      },
+      {
+        "hours": 24,
+        "volume_m3": 442.162888,
+        "lift_input_w": 633.746331,
+        "lift_share": 0.000179849309,
+        "intake_m3_if_salty": 884.325775,
+        "salt": [
+          {
+            "kwh_m3": 1.06,
+            "separation_w": 19528.8609,
+            "total_share": 0.0057218966
+          },
+          {
+            "kwh_m3": 4,
+            "separation_w": 73693.8146,
+            "total_share": 0.0210932353
+          }
+        ]
+      }
+    ],
+    "original_fixation": {
+      "hours": 24,
+      "volume_m3": 793.055715,
+      "lift_input_w": 1154.45803,
+      "lift_share": 0.000327620798,
+      "intake_m3_if_salty": 1586.11143,
+      "salt": [
+        {
+          "kwh_m3": 1.06,
+          "separation_w": 35026.6274,
+          "total_share": 0.0102677411
+        },
+        {
+          "kwh_m3": 4,
+          "separation_w": 132175.953,
+          "total_share": 0.0378375086
+        }
+      ]
+    },
+    "daily_kg_m2": 0.140322584,
+    "daily_phosphorus_mg_m2": 0.380126915,
+    "phosphorus": [
+      {
+        "mg_m3": 10,
+        "perfect_m3_day": 119420.392,
+        "screened_l_s_each": 2.74332971
+      },
+      {
+        "mg_m3": 1,
+        "perfect_m3_day": 1194203.92,
+        "screened_l_s_each": 27.4332971
+      }
+    ]
+  }
+}

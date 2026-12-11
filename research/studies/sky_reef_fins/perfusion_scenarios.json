@@ -1,0 +1,85 @@
+{
+  "schema": "terluna.research.reef-perfusion-input/1",
+  "parents": {
+    "results/circulation.json": "3532f2ae716e1f1f47f8d7b13d213d0ba47da2337213a2a8229accc4408d5319"
+  },
+  "evidence": "Full-load transport requirements in proposed conduits, with a separate trial charging circulation against local carbon. Solution composition, drag, pressure, strength and loading assumptions are unmeasured on Terluna.",
+  "tubes": {
+    "max_bore_m": 0.005,
+    "minimum_thickness_m": 0.000025,
+    "minimum_thickness_over_radius": 0.1,
+    "wall_density_kg_m3": 1200,
+    "wall_stress_pa": 2000000,
+    "head_m": 5,
+    "minor_loss_coefficient": 5,
+    "pump_efficiency": 0.2,
+    "reynolds_limit": 2000,
+    "water_viscosity_pa_s": 0.0012,
+    "sap_viscosity_pa_s": 0.002,
+    "sap_density_kg_m3": 1080,
+    "carbon_kg_m3": 80,
+    "phosphorus_kg_m3": 0.1,
+    "sucrose_kg_per_mol": 0.342,
+    "carbon_kg_per_mol": 0.012,
+    "phosphorus_kg_per_mol": 0.031,
+    "starch_c_fraction": 0.4444444444444444,
+    "loading_c_per_c": 0.016
+  },
+  "cases": {
+    "rim": {},
+    "narrow": {
+      "max_bore_m": 0.0005
+    },
+    "micro": {
+      "max_bore_m": 0.0001
+    },
+    "dilute": {
+      "phosphorus_kg_m3": 0.001
+    },
+    "very_dilute": {
+      "phosphorus_kg_m3": 0.00005
+    },
+    "osmotic": {
+      "sucrose_osmotic_head": true
+    },
+    "via_rim": {
+      "length_factor": 12
+    },
+    "via_rim_slow": {
+      "length_factor": 12,
+      "time_factor": 12
+    },
+    "one_hour": {
+      "all_hours": 1
+    },
+    "six_minutes": {
+      "all_hours": 0.1
+    }
+  },
+  "histories": [
+    "rim",
+    "via_rim",
+    "via_rim_slow",
+    "one_hour",
+    "six_minutes"
+  ],
+  "sources": {
+    "sucrose": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23516065/",
+      "read": "Jensen et al., Optimal concentration for sugar transport in plants. Indexed abstract reports a mean sugar concentration of 18.2% over all species. The model uses a trial 80 g C/L as sucrose, about 17.6% by mass."
+    },
+    "loading": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13353576/",
+      "read": "The Contribution of Phloem Metabolism to Leaf Respiration, indexed text on marginal cost. Active loading at one ATP per sucrose with the stated respiratory yield costs about 0.016 mol C per mol C loaded. A matching ATP cost per P atom is a separate sensitivity."
+    },
+    "tube": {
+      "url": "https://engineeringlibrary.org/reference/thick-pressure-vessels-air-force-stress-manual",
+      "read": "Reference equations for circumferential stress in a thick cylindrical shell. Isotropic continuum only."
+    },
+    "loss": {
+      "url": "https://engineeringlibrary.org/reference/head-loss-fluid-flow-doe-handbook",
+      "read": "Darcy and local head loss conventions. The straight-tube term uses fully developed laminar flow."
+    }
+  },
+  "assumptions": "Other properties are trial inputs. Concentrations refer to elemental mass. Solutes draw on booked starch and P. The remaining solution mass including counterions is reserved against the water allowance. Pressure sizing includes a five metre column but a closed circuit recovers its head."
+}
