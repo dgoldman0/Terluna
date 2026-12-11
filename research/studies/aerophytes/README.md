@@ -46,6 +46,11 @@ from [run.py](run.py) unless marked *derived*:
   eight bundles bearing and 0.1 kg/m² of retained rain needs 26.5 MPa in service. Replacing one whole bundle at a
   time over a century requires 1.22 m of growth per day. Wet joint life, local renewal and fast unloading in a
   gust remain open.
+- **Steering with edge fins.** In the [fin comparison](../sky_reef_fins/README.md), wind shear alone moves
+  a reef with 314 square fins sideways by 91–226 m per Earth day under the old mean profile. Spreading a blade
+  on the backward stroke and opening it on return gives 2.8–8.1 km per day relative to the air with 156 forward
+  fins and a 20 s cycle in the shared flow calculation. The drag of the reef and the sustained output of the wet
+  blades are open.
 - **The canopy nursery.** Megaforest crowns can raise juveniles to 50–60 m, the smallest round bodies that float with
   their reserve, in one to seven years from fermented host sugar and their own light, with water and phosphorus drawn
   from the host's sap as mistletoes draw theirs. Beyond that the gas outgrows any host (a 200-m body's trimmed gas is
@@ -67,10 +72,10 @@ the [checks](checks.json) list each; two further reviews checked the new sources
 
 The giant the physics allows is wide and flat, a sky reef. A colony of wet gas modules 60–150 m across (80–150 m at
 20 km) lies one layer deep on a hexagonal raft at 10–20 km, a kilometre or two wide, its upper faces green with
-photosynthetic tissue and its undersides furred with sorbent and fibre fringes that drink from the air. Weighted wings
-hang on tethers kilometres below to sail it across the wind, and fringes comb cloud. Modules are specialised as a
-siphonophore's zooids are: floats, collectors, gas-makers, sails and the reproductive modules that bud the next
-generation. Storms and lightning take modules, and the colony regrows them as a tree regrows branches, so the colony
+photosynthetic tissue and its undersides furred with sorbent and fibre fringes that drink from the air. One proposal hangs
+weighted wings on tethers kilometres below to sail across the wind. Another gives the rim many short rowing fins.
+Like the zooids of a siphonophore, the modules specialise. Some provide lift, collect food or make gas.
+Others steer the colony or bud the next generation. Storms and lightning take modules, and the colony regrows them as a tree regrows branches, so the colony
 can grow for centuries. Round giants are the other form: single bodies of hundreds of metres to a few kilometres,
 divided into eight to over a hundred slack gas cells inside a wet skin, slower and older, banking storm rain in their
 tall gas columns. Migrating flyers roost on both and bring the land's and seas' phosphorus up to them.
@@ -193,8 +198,11 @@ north and south between the rain and the twilight. [Navigation](navigation.md), 
 
 ## What would decide it next
 
-1. **A locally controlled living sail.** Test load transfer through a wet joint during fibre renewal. Specify the
-   actuator and sensory delay on a supported panel. Test whether it can generate a steering moment, remain stable
+1. **Steering organs.** For edge fins, measure the drag of a porous raft and the net thrust and work of wet blades
+   opening on their return among neighbours. The low-drag trial needs 6.06 N per active site to sustain 0.1 m/s.
+   [Fin comparison](../sky_reef_fins/README.md). For a locally controlled living sail, test load transfer through
+   a wet joint during fibre renewal. Specify the actuator and sensory delay on a supported panel. Test whether it
+   can generate a steering moment, remain stable
    and shed load passively before it fails. Then account for service, growth and renewal and connect multiple sails
    to the reef. [Biological requirements](sail_biology.md).
 2. **A joint wet membrane test.** Hydrogen, oxygen and nitrogen permeation, sustained-load strength and creep at the
