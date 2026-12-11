@@ -475,6 +475,12 @@ The promising visual anatomy is therefore a reef with durable suspension roots a
 narrow clean steering blades, some collecting fringes, folded panels resting beside new buds, and older panels being
 retired. The next mechanical comparison sets their number, dimensions and tissue mix.
 
+## Growth under load
+
+The [suspension study](../sky_reef_sails/README.md) follows the load from the panel through the service bundle to
+the reef. In its thicker cable trial a growing free tip requires much less strength if the colony adds the blades
+last. Renewal of the mature cable under load and passive relief of gust loads remain the two main tests.
+
 ## Requirements for the next model
 
 The next useful calculation is a single shaped sail with its suspension, tail, finite actuator and local delay in

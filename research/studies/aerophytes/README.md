@@ -41,6 +41,11 @@ from [run.py](run.py) unless marked *derived*:
   signal delay, fluid head, retrieval, local torque and renewal under explicit scenarios and leaves the saved sailing
   speeds unchanged. Those speeds come from a force balance that assigns the sign of lift and assumes an airfoil can
   provide it; steering by a living sail remains to be tested.
+- **Growing the sail and carrying it.** The [suspension study](../sky_reef_sails/README.md) reproduces the four
+  original hanging depths. Their cables have little room for added tissue. A trial with a 25 cm core, seven of
+  eight bundles bearing and 0.1 kg/m² of retained rain needs 26.5 MPa in service. Replacing one whole bundle at a
+  time over a century requires 1.22 m of growth per day. Wet joint life, local renewal and fast unloading in a
+  gust remain open.
 - **The canopy nursery.** Megaforest crowns can raise juveniles to 50–60 m, the smallest round bodies that float with
   their reserve, in one to seven years from fermented host sugar and their own light, with water and phosphorus drawn
   from the host's sap as mistletoes draw theirs. Beyond that the gas outgrows any host (a 200-m body's trimmed gas is
@@ -188,9 +193,10 @@ north and south between the rain and the twilight. [Navigation](navigation.md), 
 
 ## What would decide it next
 
-1. **A locally controlled living sail.** Specify one wet panel's support, actuator and sensory delay, and test its
-   moments, stability, passive unloading and failure; those decide whether it can steer. Then close service, growth and
-   renewal costs and connect multiple sails to the reef. [Biological requirements](sail_biology.md).
+1. **A locally controlled living sail.** Test load transfer through a wet joint during fibre renewal. Specify the
+   actuator and sensory delay on a supported panel. Test whether it can generate a steering moment, remain stable
+   and shed load passively before it fails. Then account for service, growth and renewal and connect multiple sails
+   to the reef. [Biological requirements](sail_biology.md).
 2. **A joint wet membrane test.** Hydrogen, oxygen and nitrogen permeation, sustained-load strength and creep at the
    renewal interval, seams and joints, tear arrest and healing time, on one assembled living-compatible film, with and
    without guanine-like plates.

@@ -79,6 +79,7 @@ the explorable experience, which reads them as baked products, is in
 | [aerial_ecology](studies/aerial_ecology/README.md) | Ecology, resources and provisioning: aeroplankton and large photosynthetic aerial organisms together, their consumers, food harvest and a functioning phosphorus cycle | A requirements evaluation; no safe yield or species count assumed |
 | [uv_biology](studies/uv_biology/README.md) | Protection, atmosphere and biology: restricted ultraviolet against vitamin D, plants and animals, with local ultraviolet provision | A fixed-column comparison; no added ultraviolet transmission adopted |
 | [aerophytes](studies/aerophytes/README.md) | Ecology, the design climate's winds and storms, the air's gases and the engineering of membranes and structure: the giant aerophytes' size limits, ages, water, storms, sailing and photoperiod, and the sky reefs' living sails | Screen values and conditional requirements; no organism size or route adopted |
+| [sky_reef_sails](studies/sky_reef_sails/README.md) | Growth and tensile loads on the sky reef's suspended sail, from the growing tip through renewal to the colony's lifting modules | Static bounds under earlier winds. Wet joint life and unloading in a gust remain open. |
 | [sky_ecology](studies/sky_ecology/README.md) | The aerophyte product, the design winds and resources' phosphorus: the sky's food web, tenants, guards and symbioses, and phosphorus aloft | Accounting on design guesses; no community or phosphorus cycle simulated |
 | [aerial_productivity](studies/aerial_productivity/README.md) | Sky organisms, illumination, surface production, the GCM's rain response, the shared-sky rules and resources: richer projected-area scenarios with vertical photon sharing, displaced surface production and rain, reef passes and beam switching, water and phosphorus return, and a separate microbial optical screen; with light limitation's comparison of production against Earth | Prescribed cover; about 0.2–3.3 Gt C/year added at 10–20% area after the surface's light and first-order rain losses; the rich sky's own climate needs a GCM run |
 | [ways_of_living](studies/ways_of_living/README.md) | Provisioning, habitation, climate, illumination and geography: eighteen ways of living on and around the Moon, each placed on the atlas with its physical situation and its costs per billion residents | Costs by setting; the distribution is the author's choice |
@@ -222,7 +223,9 @@ pressure, permeability, carbon, water/trim, reproduction and navigation accounts
 the slow Sun are explicit regimes. Positive budgets remain conditional requirements, with no selected organism size.
 Its [living-sail note](studies/aerophytes/sail_biology.md) gives a sky reef's sails distributed sensing and
 movement, staged growth, a renewable suspension, other life histories and other uses, and computes signal travel,
-fluid head, local torque and renewal; one sail tested for stability is next.
+fluid head, local torque and renewal. The [suspension study](studies/sky_reef_sails/README.md) finds that a
+thicker cable can carry the assumed steady pull. Renewal needs a working joint under tension and the sail has
+to shed most of the force in the severe gust case.
 
 The [sky-ecology study](studies/sky_ecology/README.md) gives a sky of aerophytes its food web, tenant habitat and
 phosphorus as screen values, with sudden loads timed against a 25-minute buoyancy period. Its [guards and symbioses
