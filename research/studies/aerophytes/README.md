@@ -52,7 +52,7 @@ from [run.py](run.py) unless marked *derived*:
   fins and a 20 s cycle in the shared flow calculation. The drag of the reef and the sustained output of the wet
   blades are open. A [guided wet shutter](../sky_reef_fins/movement.md) meets the prescribed mean pull with an
   18.52 s cycle in the low-drag trial. [Groups of three](../sky_reef_fins/coordination.md) can spread the pull
-  over the cycle while the colony signals changes of direction more slowly.
+  over the cycle while the colony signals changes of direction more slowly. At continuous duty a working blade would complete [1.70–4.85 million beats a year](../sky_reef_fins/renewal.md). In a [trial with competing needs](../sky_reef_fins/preference.md), passing a preference between neighbours lets the rear of the colony influence steering even while only the front rows.
 - **The canopy nursery.** Megaforest crowns can raise juveniles to 50–60 m, the smallest round bodies that float with
   their reserve, in one to seven years from fermented host sugar and their own light, with water and phosphorus drawn
   from the host's sap as mistletoes draw theirs. Beyond that the gas outgrows any host (a 200-m body's trimmed gas is

@@ -1,0 +1,121 @@
+{
+  "schema": "terluna.research.reef-colony-input/1",
+  "parents": {
+    "results/fin_organs.json": "98d0713dc14d86a081b3f5d99f53bea7f2270cadf4e44d23777c90e9860261cc",
+    "results/fin_motion.json": "428e5e8e29e8abe5d5ec4cecc8770f7717dc80f0bafc8c9538e518092a21d27d"
+  },
+  "renewal": {
+    "life_trials": [
+      100000,
+      1000000,
+      10000000
+    ],
+    "duty_trials": [
+      0.25,
+      1
+    ],
+    "rebuild_days": 7,
+    "area_factors": [
+      1,
+      2,
+      4
+    ],
+    "load_marker_mpa": 10,
+    "hinge_thickness_mm": [
+      0.2,
+      1
+    ],
+    "flexure_mm": [
+      5,
+      20,
+      50
+    ],
+    "coupon": {
+      "min_mpa": 11.5,
+      "peak_mpa": 28,
+      "frequency_hz": 1.1,
+      "seconds_at_min": 303000,
+      "log10_slope_per_mpa": -0.043
+    }
+  },
+  "choice": {
+    "seed": 10318,
+    "step_s": 5,
+    "rim_groups": 104,
+    "history_minutes": 15,
+    "threshold": 0.1,
+    "release": 0.04,
+    "light_water_pair": [
+      0.15,
+      0.65
+    ],
+    "food_weight": 0.2,
+    "thermal_penalty": 0.5,
+    "gradient": 0.7,
+    "noise": 0.1,
+    "hazard_arc_groups": 5,
+    "quorum": 3,
+    "alert_duration_min": 20,
+    "transient_minutes": 5,
+    "noise_trials": 128,
+    "local_saturation": 0.35,
+    "slow_step_s": 30,
+    "decay_diameters": [
+      0.5,
+      1
+    ],
+    "bias": 0.11,
+    "relay_retention": [
+      0.7,
+      0.97,
+      0.99
+    ]
+  },
+  "evidence": "Prescribed strokes and artificial sensory fields on the 2 km reference reef. Lifetimes, duty, thresholds, need weights, retention and warning rules are trials. No material endurance, specific neural anatomy, or completed turn demonstrated.",
+  "sources": {
+    "wallaby": {
+      "url": "https://www.researchgate.net/publication/13974727_Fatigue_rupture_of_wallaby_tail_tendons",
+      "read": "Wang, Ker and Alexander (1995), methods and Fig. 3 with accompanying text. The six-test 1.1 Hz line uses a common extrapolated intercept and a slope of −0.0430 ± 0.0040 per MPa in log10 seconds. The authors flag the intercept uncertainty. The 28 MPa evaluation is illustrative."
+    },
+    "cuticle": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23393276/",
+      "read": "Fatigue of insect cuticle, indexed abstract. Locust wing and leg samples withstand different fractions of single-load strength for the same number of cycles."
+    },
+    "valves": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11154630/",
+      "read": "Indexed abstract of Effect of mechanical fatigue on commercial bioprosthetic TAVR valve mechanical and microstructural properties. Changes in leaflet strains after 200 million accelerated cycles in fixed pericardium. The full page returned a browser check."
+    },
+    "clonal": {
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0038288",
+      "read": "Louâpre et al. (2012), Fig. 3, results and discussion. Later internode lengths depended on the earlier soil treatment of connected shoots in two Potentilla species. No specific mechanism or memory interval imported."
+    },
+    "strawberry": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28311662/",
+      "read": "Resource sharing among ramets in the clonal herb, Fragaria chiloensis, indexed abstract. Connecting runners transport water and photosynthates."
+    },
+    "alga": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2895142/",
+      "read": "Fidelity of adaptive phototaxis, abstract and indexed text. Local responses, position and rotation in Volvox allow collective steering."
+    },
+    "colonial": {
+      "url": "https://www.nature.com/articles/ncomms9158",
+      "read": "Multi-jet propulsion organized by clonal development in a colonial siphonophore, indexed abstract. The swimming units of Nanomia bijuga contribute differently to thrust and torque."
+    },
+    "nerve_ring": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6716452/",
+      "read": "Decentralized Control Mechanism for Determination of Moving Direction in Brittle Stars With Penta-Radially Symmetric Body, indexed description of experiments 1 and 4. Connected arms coordinate, an isolated arm can fail to participate. The authors' controller is a model."
+    },
+    "scouts": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22157081/",
+      "read": "Stop signals provide cross inhibition in collective decision-making by honeybee swarms, indexed abstract. Inhibition between scouts supporting different nest sites motivates competing signals. The threshold rule here is independent."
+    },
+    "speeds": {
+      "local": "organ_scenarios.json",
+      "read": "Earlier trial speeds and their biological comparisons. The 3 m/s case is hypothetical. No evidence of these speeds along kilometres of wet rim."
+    },
+    "tendon_variation": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10729280/",
+      "read": "Fatigue quality of mammalian tendons, indexed abstract. Excised tendons from the same wallaby limb varied substantially in time to rupture at a given stress."
+    }
+  }
+}

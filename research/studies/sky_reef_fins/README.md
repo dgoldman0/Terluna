@@ -8,6 +8,10 @@ There are two targets. At 0.1 m/s the colony could shift its track by 8.64 km pe
 
 The [movement study](movement.md) replaces ideal translation with a wet shutter hanging from parallel arms. At 0.1 m/s in the low-drag case the guided blade needs an 18.52 s period. A free shutter can approach the same thrust, but very little force is available to release a leaf stuck open. The [coordination study](coordination.md) tests groups of three drives with independent local rhythms. It follows a cue to turn along the rim and tests how much of a failed group’s work two neighbours can take over.
 
+Two further studies ask how a colony keeps moving and how it chooses a direction. The [renewal calculation](renewal.md) finds that taking one group at a time out of continuous service for seven days requires about 1.67–4.76 million beats of useful life. The groups covering the gap face higher peak stresses. In the [choice trials](preference.md), local responses steer towards a resource gradient. Passing a signal between neighbours also lets the non-rowing half influence the turn. Memory helps the reef ignore a short disturbance and delays its response to a lasting change. These are proposed mechanisms. Actual wet fatigue life and the development of a shared preference through resource exchange remain open.
+
+Run `python3 -m research.studies.sky_reef_fins.run_colony` to reproduce the new [wear and choice results](results/colony.json) in `research/runs/sky_reef_fins/`. The [scenario record](colony_scenarios.json) identifies the source readings, assumed needs, timing and material trials.
+
 These calculations leave the original comparison below intact. The [organ calculation](run_organs.py) takes the original target loads and through-flow from the [saved fin comparison](results/fin_motion.json). The [input record](organ_scenarios.json) and [results](results/fin_organs.json) distinguish the mechanical and signalling assumptions. Run `python3 -m research.studies.sky_reef_fins.run_organs` from the repository root to reproduce the second calculation under `research/runs/sky_reef_fins/`.
 
 ## Which fins work on which part of the reef?

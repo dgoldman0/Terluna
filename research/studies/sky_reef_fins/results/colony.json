@@ -1,0 +1,812 @@
+{
+  "schema": "terluna.research.reef-colony/1",
+  "producer": {
+    "directory": "research/studies/sky_reef_fins",
+    "inputs_sha256": {
+      "organ_scenarios.json": "1093079c0d263029fce10a56e2a830427e9577bf76fdc5ba0e747e20973c185a",
+      "results/fin_motion.json": "428e5e8e29e8abe5d5ec4cecc8770f7717dc80f0bafc8c9538e518092a21d27d",
+      "fin_scenarios.json": "52170f0da0451a7642edbeff08332b72045f9ced3d7f23f795c8cb403f72e2ee",
+      "../aerophytes/sail_biology_sources.json": "ecef12b6ae1ec67f008fdabba2edc953462ddabb74b1e188c350927bb74ee876",
+      "run_organs.py": "be5c2a25a9d3fb947995012569949516a89eb07f4738f4e080b68bcaa30264fa",
+      "stroke.py": "a8514364aa39dfaad8dec50ea33efa9433b96e40b332ca3aa77005db96c5564f",
+      "coordination.py": "8c73cdc2717d6ca22c9902a92c93a7356b1e0ce08f77806800d5790bacf57d81",
+      "colony_scenarios.json": "06b5345346b4ce37ff720fdf5e09a6f3077518ff3a07d09b1431cea43da30408",
+      "results/fin_organs.json": "98d0713dc14d86a081b3f5d99f53bea7f2270cadf4e44d23777c90e9860261cc",
+      "choice.py": "bd2af10245736cd1d2510d0e84d8db8437a1918e83251e5b87c659aaccb5ef79",
+      "renewal.py": "268a49df50499e188672746aaaf119a618ab808a8292146f6320e5b42e02c68e",
+      "run_colony.py": "b2f18f5ecd8f1bec603b20862b572fd93571cfaababf45c86c08835e607f7faa"
+    },
+    "day_s": 86400.0,
+    "year_days": 365.25
+  },
+  "evidence": "Prescribed strokes and artificial sensory fields on the 2 km reference reef. Lifetimes, duty, thresholds, need weights, retention and warning rules are trials. No material endurance, specific neural anatomy, or completed turn demonstrated.",
+  "reading_rule": "Read wear as a requirement at fixed inflow. Read each command as a fraction of the earlier single-flank moment at the same load. Durability and choice are independent trials.",
+  "renewal": {
+    "comparison_only": {
+      "seconds": 59148.3492,
+      "cycles": 65063.1842
+    },
+    "bending": [
+      {
+        "thickness_mm": 0.2,
+        "length_mm": 5,
+        "outer_strain_change": 0.027925268
+      },
+      {
+        "thickness_mm": 0.2,
+        "length_mm": 20,
+        "outer_strain_change": 0.00698131701
+      },
+      {
+        "thickness_mm": 0.2,
+        "length_mm": 50,
+        "outer_strain_change": 0.0027925268
+      },
+      {
+        "thickness_mm": 1,
+        "length_mm": 5,
+        "outer_strain_change": 0.13962634
+      },
+      {
+        "thickness_mm": 1,
+        "length_mm": 20,
+        "outer_strain_change": 0.034906585
+      },
+      {
+        "thickness_mm": 1,
+        "length_mm": 50,
+        "outer_strain_change": 0.013962634
+      }
+    ],
+    "low": {
+      "period_s": 18.5203058,
+      "active": 156,
+      "beats_year": 1703945.95,
+      "open_and_close_events_year": 3407891.89,
+      "boost": 0.131505456,
+      "ten_year_beats": 17039459.5,
+      "rate_hz": 0.0539947888,
+      "paths": {
+        "wet": [
+          {
+            "area_factor": 1,
+            "area_mm2_each": 31.271399,
+            "backup_peak_mpa": 37.988535,
+            "positive": {
+              "peak_mpa": 9.51605773,
+              "mean_mpa": 2.76595053,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            },
+            "negative": {
+              "peak_mpa": 28.0,
+              "mean_mpa": 6.62166209,
+              "seconds_above": 4.81656564,
+              "excursions_per_beat": 1,
+              "excursions_year": 1703945.95
+            }
+          },
+          {
+            "area_factor": 2,
+            "area_mm2_each": 62.542798,
+            "backup_peak_mpa": 18.9942675,
+            "positive": {
+              "peak_mpa": 4.75802886,
+              "mean_mpa": 1.38297527,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            },
+            "negative": {
+              "peak_mpa": 14.0,
+              "mean_mpa": 3.31083104,
+              "seconds_above": 2.89701311,
+              "excursions_per_beat": 1,
+              "excursions_year": 1703945.95
+            }
+          },
+          {
+            "area_factor": 4,
+            "area_mm2_each": 125.085596,
+            "backup_peak_mpa": 9.49713375,
+            "positive": {
+              "peak_mpa": 2.37901443,
+              "mean_mpa": 0.691487633,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            },
+            "negative": {
+              "peak_mpa": 7.0,
+              "mean_mpa": 1.65541552,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            }
+          }
+        ],
+        "wet_and_air": [
+          {
+            "area_factor": 1,
+            "area_mm2_each": 139.882761,
+            "backup_peak_mpa": 36.9615105,
+            "positive": {
+              "peak_mpa": 28.0,
+              "mean_mpa": 8.46754436,
+              "seconds_above": 6.79720946,
+              "excursions_per_beat": 1,
+              "excursions_year": 1703945.95
+            },
+            "negative": {
+              "peak_mpa": 27.2623999,
+              "mean_mpa": 9.32950543,
+              "seconds_above": 7.6139035,
+              "excursions_per_beat": 1,
+              "excursions_year": 1703945.95
+            }
+          },
+          {
+            "area_factor": 2,
+            "area_mm2_each": 279.765522,
+            "backup_peak_mpa": 18.4807553,
+            "positive": {
+              "peak_mpa": 14.0,
+              "mean_mpa": 4.23377218,
+              "seconds_above": 4.40339562,
+              "excursions_per_beat": 1,
+              "excursions_year": 1703945.95
+            },
+            "negative": {
+              "peak_mpa": 13.6312,
+              "mean_mpa": 4.66475271,
+              "seconds_above": 4.88247992,
+              "excursions_per_beat": 1,
+              "excursions_year": 1703945.95
+            }
+          },
+          {
+            "area_factor": 4,
+            "area_mm2_each": 559.531043,
+            "backup_peak_mpa": 9.24037764,
+            "positive": {
+              "peak_mpa": 7.0,
+              "mean_mpa": 2.11688609,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            },
+            "negative": {
+              "peak_mpa": 6.81559998,
+              "mean_mpa": 2.33237636,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            }
+          }
+        ]
+      },
+      "schedules": [
+        {
+          "life_cycles": 100000,
+          "duty": 0.25,
+          "hot_site_cycles_year": 425986.487,
+          "rotated_cycles_year": 211636.598,
+          "hot_site_life_days": 85.7421565,
+          "rotated_life_days": 172.583571,
+          "blade_starts_year": 664.538919,
+          "mean_concurrent": 12.7358588,
+          "full_face_surplus_fraction": 0.00132905989
+        },
+        {
+          "life_cycles": 100000,
+          "duty": 1,
+          "hot_site_cycles_year": 1703945.95,
+          "rotated_cycles_year": 846546.394,
+          "hot_site_life_days": 21.4355391,
+          "rotated_life_days": 43.1458928,
+          "blade_starts_year": 2658.15568,
+          "mean_concurrent": 50.9434353,
+          "full_face_surplus_fraction": 0.00531623958
+        },
+        {
+          "life_cycles": 1000000,
+          "duty": 0.25,
+          "hot_site_cycles_year": 425986.487,
+          "rotated_cycles_year": 211636.598,
+          "hot_site_life_days": 857.421565,
+          "rotated_life_days": 1725.83571,
+          "blade_starts_year": 66.4538919,
+          "mean_concurrent": 1.27358588,
+          "full_face_surplus_fraction": 0.000132905989
+        },
+        {
+          "life_cycles": 1000000,
+          "duty": 1,
+          "hot_site_cycles_year": 1703945.95,
+          "rotated_cycles_year": 846546.394,
+          "hot_site_life_days": 214.355391,
+          "rotated_life_days": 431.458928,
+          "blade_starts_year": 265.815568,
+          "mean_concurrent": 5.09434353,
+          "full_face_surplus_fraction": 0.000531623958
+        },
+        {
+          "life_cycles": 10000000,
+          "duty": 0.25,
+          "hot_site_cycles_year": 425986.487,
+          "rotated_cycles_year": 211636.598,
+          "hot_site_life_days": 8574.21565,
+          "rotated_life_days": 17258.3571,
+          "blade_starts_year": 6.64538919,
+          "mean_concurrent": 0.127358588,
+          "full_face_surplus_fraction": 1.32905989e-05
+        },
+        {
+          "life_cycles": 10000000,
+          "duty": 1,
+          "hot_site_cycles_year": 1703945.95,
+          "rotated_cycles_year": 846546.394,
+          "hot_site_life_days": 2143.55391,
+          "rotated_life_days": 4314.58928,
+          "blade_starts_year": 26.5815568,
+          "mean_concurrent": 0.509434353,
+          "full_face_surplus_fraction": 5.31623958e-05
+        }
+      ],
+      "three_fin_service": [
+        {
+          "life_cycles": 100000,
+          "minimum_for_serial": 1674047.36,
+          "interval_days": 26.5944627,
+          "max_serial_days": 0.418148266,
+          "fits_one_at_a_time": false
+        },
+        {
+          "life_cycles": 1000000,
+          "minimum_for_serial": 1674047.36,
+          "interval_days": 219.514315,
+          "max_serial_days": 4.18148266,
+          "fits_one_at_a_time": false
+        },
+        {
+          "life_cycles": 10000000,
+          "minimum_for_serial": 1674047.36,
+          "interval_days": 2148.71284,
+          "max_serial_days": 41.8148266,
+          "fits_one_at_a_time": true
+        }
+      ]
+    },
+    "high": {
+      "period_s": 6.51107754,
+      "active": 156,
+      "beats_year": 4846755.37,
+      "open_and_close_events_year": 9693510.73,
+      "boost": 0.143845893,
+      "ten_year_beats": 48467553.7,
+      "rate_hz": 0.15358441,
+      "paths": {
+        "wet": [
+          {
+            "area_factor": 1,
+            "area_mm2_each": 272.470703,
+            "backup_peak_mpa": 39.0014797,
+            "positive": {
+              "peak_mpa": 13.8436126,
+              "mean_mpa": 3.65761977,
+              "seconds_above": 1.14565574,
+              "excursions_per_beat": 1,
+              "excursions_year": 4846755.37
+            },
+            "negative": {
+              "peak_mpa": 28.0,
+              "mean_mpa": 7.81204345,
+              "seconds_above": 2.17714155,
+              "excursions_per_beat": 1,
+              "excursions_year": 4846755.37
+            }
+          },
+          {
+            "area_factor": 2,
+            "area_mm2_each": 544.941406,
+            "backup_peak_mpa": 19.5007398,
+            "positive": {
+              "peak_mpa": 6.92180629,
+              "mean_mpa": 1.82880988,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            },
+            "negative": {
+              "peak_mpa": 14.0,
+              "mean_mpa": 3.90602172,
+              "seconds_above": 1.07670162,
+              "excursions_per_beat": 1,
+              "excursions_year": 4846755.37
+            }
+          },
+          {
+            "area_factor": 4,
+            "area_mm2_each": 1089.88281,
+            "backup_peak_mpa": 9.75036992,
+            "positive": {
+              "peak_mpa": 3.46090315,
+              "mean_mpa": 0.914404941,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            },
+            "negative": {
+              "peak_mpa": 7.0,
+              "mean_mpa": 1.95301086,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            }
+          }
+        ],
+        "wet_and_air": [
+          {
+            "area_factor": 1,
+            "area_mm2_each": 1276.4945,
+            "backup_peak_mpa": 36.7417992,
+            "positive": {
+              "peak_mpa": 28.0,
+              "mean_mpa": 8.46869562,
+              "seconds_above": 2.3873951,
+              "excursions_per_beat": 1,
+              "excursions_year": 4846755.37
+            },
+            "negative": {
+              "peak_mpa": 27.3603736,
+              "mean_mpa": 9.35546696,
+              "seconds_above": 2.67281994,
+              "excursions_per_beat": 1,
+              "excursions_year": 4846755.37
+            }
+          },
+          {
+            "area_factor": 2,
+            "area_mm2_each": 2552.98901,
+            "backup_peak_mpa": 18.3708996,
+            "positive": {
+              "peak_mpa": 14.0,
+              "mean_mpa": 4.23434781,
+              "seconds_above": 1.54355493,
+              "excursions_per_beat": 1,
+              "excursions_year": 4846755.37
+            },
+            "negative": {
+              "peak_mpa": 13.6801868,
+              "mean_mpa": 4.67773348,
+              "seconds_above": 1.71989661,
+              "excursions_per_beat": 1,
+              "excursions_year": 4846755.37
+            }
+          },
+          {
+            "area_factor": 4,
+            "area_mm2_each": 5105.97801,
+            "backup_peak_mpa": 9.1854498,
+            "positive": {
+              "peak_mpa": 7.0,
+              "mean_mpa": 2.11717391,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            },
+            "negative": {
+              "peak_mpa": 6.84009341,
+              "mean_mpa": 2.33886674,
+              "seconds_above": 0.0,
+              "excursions_per_beat": 0,
+              "excursions_year": 0.0
+            }
+          }
+        ]
+      },
+      "schedules": [
+        {
+          "life_cycles": 100000,
+          "duty": 0.25,
+          "hot_site_cycles_year": 1211688.84,
+          "rotated_cycles_year": 601985.539,
+          "hot_site_life_days": 30.1438775,
+          "rotated_life_days": 60.674215,
+          "blade_starts_year": 1890.23459,
+          "mean_concurrent": 36.2262619,
+          "full_face_surplus_fraction": 0.00378041814
+        },
+        {
+          "life_cycles": 100000,
+          "duty": 1,
+          "hot_site_cycles_year": 4846755.37,
+          "rotated_cycles_year": 2407942.16,
+          "hot_site_life_days": 7.53596937,
+          "rotated_life_days": 15.1685537,
+          "blade_starts_year": 7560.93837,
+          "mean_concurrent": 144.905047,
+          "full_face_surplus_fraction": 0.0151216726
+        },
+        {
+          "life_cycles": 1000000,
+          "duty": 0.25,
+          "hot_site_cycles_year": 1211688.84,
+          "rotated_cycles_year": 601985.539,
+          "hot_site_life_days": 301.438775,
+          "rotated_life_days": 606.74215,
+          "blade_starts_year": 189.023459,
+          "mean_concurrent": 3.62262619,
+          "full_face_surplus_fraction": 0.000378041814
+        },
+        {
+          "life_cycles": 1000000,
+          "duty": 1,
+          "hot_site_cycles_year": 4846755.37,
+          "rotated_cycles_year": 2407942.16,
+          "hot_site_life_days": 75.3596937,
+          "rotated_life_days": 151.685537,
+          "blade_starts_year": 756.093837,
+          "mean_concurrent": 14.4905047,
+          "full_face_surplus_fraction": 0.00151216726
+        },
+        {
+          "life_cycles": 10000000,
+          "duty": 0.25,
+          "hot_site_cycles_year": 1211688.84,
+          "rotated_cycles_year": 601985.539,
+          "hot_site_life_days": 3014.38775,
+          "rotated_life_days": 6067.4215,
+          "blade_starts_year": 18.9023459,
+          "mean_concurrent": 0.362262619,
+          "full_face_surplus_fraction": 3.78041814e-05
+        },
+        {
+          "life_cycles": 10000000,
+          "duty": 1,
+          "hot_site_cycles_year": 4846755.37,
+          "rotated_cycles_year": 2407942.16,
+          "hot_site_life_days": 753.596937,
+          "rotated_life_days": 1516.85537,
+          "blade_starts_year": 75.6093837,
+          "mean_concurrent": 1.44905047,
+          "full_face_surplus_fraction": 0.000151216726
+        }
+      ],
+      "three_fin_service": [
+        {
+          "life_cycles": 100000,
+          "minimum_for_serial": 4764003.47,
+          "interval_days": 12.5221269,
+          "max_serial_days": 0.146935241,
+          "fits_one_at_a_time": false
+        },
+        {
+          "life_cycles": 1000000,
+          "minimum_for_serial": 4764003.47,
+          "interval_days": 80.3458512,
+          "max_serial_days": 1.46935241,
+          "fits_one_at_a_time": false
+        },
+        {
+          "life_cycles": 10000000,
+          "minimum_for_serial": 4764003.47,
+          "interval_days": 758.583095,
+          "max_serial_days": 14.6935241,
+          "fits_one_at_a_time": true
+        }
+      ]
+    }
+  },
+  "choice": {
+    "static": {
+      "water_short": {
+        "local_moment": 0.785322216,
+        "local_loss": 0.0640764809,
+        "evidence": 0.224267683,
+        "shared_moment": 1.0,
+        "shared_loss": 0.1
+      },
+      "carbon_short": {
+        "local_moment": -0.785322216,
+        "local_loss": 0.0640764809,
+        "evidence": -0.224267683,
+        "shared_moment": -1.0,
+        "shared_loss": 0.1
+      },
+      "aft_alone_senses": {
+        "local_moment": 0.0,
+        "local_loss": 0.0,
+        "evidence": 0.112133842,
+        "shared_moment": 1.0,
+        "shared_loss": 0.1
+      },
+      "front_alone_water_short": {
+        "local_moment": 0.785322216,
+        "local_loss": 0.0640764809,
+        "evidence": 0.0,
+        "shared_moment": 0.0,
+        "shared_loss": 0.0
+      },
+      "flanks_carbon_short": {
+        "local_moment": -0.495220606,
+        "local_loss": 0.0640764809,
+        "evidence": 0.0664738751,
+        "shared_moment": 0.0,
+        "shared_loss": 0.0
+      },
+      "centre_carbon_short": {
+        "local_moment": 0.495220606,
+        "local_loss": 0.0640764809,
+        "evidence": 0.157793808,
+        "shared_moment": 1.0,
+        "shared_loss": 0.1
+      },
+      "even_glow": {
+        "local_moment": 0.0,
+        "local_loss": 0.0857142857,
+        "evidence": 0.0,
+        "shared_moment": 0.0,
+        "shared_loss": 0.0
+      },
+      "food_only": {
+        "local_moment": 0.314128887,
+        "local_loss": 0.0256305924,
+        "evidence": 0.0897070733,
+        "shared_moment": 0.0,
+        "shared_loss": 0.0
+      },
+      "hot_water_side": {
+        "local_moment": 0.0,
+        "local_loss": 0.0,
+        "evidence": 0.0,
+        "shared_moment": 0.0,
+        "shared_loss": 0.0
+      }
+    },
+    "routes": {
+      "plant_order": {
+        "direct": {
+          "speed_m_s": 0.005,
+          "memory_s": 0.0,
+          "long_step_s": 210,
+          "onset_90_s": 288330.0,
+          "reversal_release_90_s": 192150.0,
+          "reversal_zero_s": 280350.0,
+          "reversal_90_s": 508410.0,
+          "brief_minimum": 1.0,
+          "brief_opposite_s": 0
+        },
+        "history": {
+          "speed_m_s": 0.005,
+          "memory_s": 900,
+          "long_step_s": 210,
+          "onset_90_s": 290640.0,
+          "reversal_release_90_s": 193200.0,
+          "reversal_zero_s": 280350.0,
+          "reversal_90_s": 509250.0,
+          "brief_minimum": 1.0,
+          "brief_opposite_s": 0
+        },
+        "warning": {
+          "first_away_90_s": null,
+          "minimum": 1.0,
+          "away_s": 0,
+          "away_after_source_stops_s": 0
+        }
+      },
+      "epithelium_order": {
+        "direct": {
+          "speed_m_s": 0.3,
+          "memory_s": 0.0,
+          "long_step_s": 5,
+          "onset_90_s": 4805.0,
+          "reversal_release_90_s": 3205.0,
+          "reversal_zero_s": 4670.0,
+          "reversal_90_s": 8475.0,
+          "brief_minimum": 1.0,
+          "brief_opposite_s": 0
+        },
+        "history": {
+          "speed_m_s": 0.3,
+          "memory_s": 900,
+          "long_step_s": 5,
+          "onset_90_s": 5700.0,
+          "reversal_release_90_s": 4280.0,
+          "reversal_zero_s": 5500.0,
+          "reversal_90_s": 9315.0,
+          "brief_minimum": 1.0,
+          "brief_opposite_s": 0
+        },
+        "warning": {
+          "first_away_90_s": null,
+          "minimum": 0.592024621,
+          "away_s": 0,
+          "away_after_source_stops_s": 0
+        }
+      },
+      "slow_cord_trial": {
+        "direct": {
+          "speed_m_s": 3,
+          "memory_s": 0.0,
+          "long_step_s": 5,
+          "onset_90_s": 485.0,
+          "reversal_release_90_s": 325.0,
+          "reversal_zero_s": 470.0,
+          "reversal_90_s": 850.0,
+          "brief_minimum": 0.932306127,
+          "brief_opposite_s": 0
+        },
+        "history": {
+          "speed_m_s": 3,
+          "memory_s": 900,
+          "long_step_s": 5,
+          "onset_90_s": 1125.0,
+          "reversal_release_90_s": 1040.0,
+          "reversal_zero_s": 1070.0,
+          "reversal_90_s": 1750.0,
+          "brief_minimum": 1.0,
+          "brief_opposite_s": 0
+        },
+        "warning": {
+          "first_away_90_s": 1010.0,
+          "minimum": -1.0,
+          "away_s": 1175,
+          "away_after_source_stops_s": 505
+        }
+      },
+      "giant_fibre_order": {
+        "direct": {
+          "speed_m_s": 30,
+          "memory_s": 0.0,
+          "long_step_s": 5,
+          "onset_90_s": 50.0,
+          "reversal_release_90_s": 35.0,
+          "reversal_zero_s": 50.0,
+          "reversal_90_s": 85.0,
+          "brief_minimum": -1.0,
+          "brief_opposite_s": 280
+        },
+        "history": {
+          "speed_m_s": 30,
+          "memory_s": 900,
+          "long_step_s": 5,
+          "onset_90_s": 585.0,
+          "reversal_release_90_s": 530.0,
+          "reversal_zero_s": 530.0,
+          "reversal_90_s": 1210.0,
+          "brief_minimum": 1.0,
+          "brief_opposite_s": 0
+        },
+        "warning": {
+          "first_away_90_s": 105.0,
+          "minimum": -1.0,
+          "away_s": 1200,
+          "away_after_source_stops_s": 55
+        }
+      }
+    },
+    "relays": [
+      {
+        "keep": 0.7,
+        "speed_m_s": 30,
+        "uniform": false,
+        "memory_s": 0.0,
+        "step_s": 0.66700481,
+        "pulse_steps": 450,
+        "initial_moment": 0.968929537,
+        "final_moment": -0.968929537,
+        "reversal_90_s": 8.00405772,
+        "brief_minimum": -0.968929537,
+        "static_moment": {
+          "flanks_carbon_short": -0.53491239,
+          "centre_carbon_short": 0.53491239,
+          "aft_alone_senses": 0.0599973874
+        }
+      },
+      {
+        "keep": 0.97,
+        "speed_m_s": 30,
+        "uniform": false,
+        "memory_s": 0.0,
+        "step_s": 0.66700481,
+        "pulse_steps": 450,
+        "initial_moment": 1.0,
+        "final_moment": -1.0,
+        "reversal_90_s": 86.7106253,
+        "brief_minimum": -1.0,
+        "static_moment": {
+          "flanks_carbon_short": 0.0,
+          "centre_carbon_short": 1.0,
+          "aft_alone_senses": 0.462018236
+        }
+      },
+      {
+        "keep": 0.99,
+        "speed_m_s": 30,
+        "uniform": false,
+        "memory_s": 0.0,
+        "step_s": 0.66700481,
+        "pulse_steps": 450,
+        "initial_moment": 1.0,
+        "final_moment": -1.0,
+        "reversal_90_s": 259.464871,
+        "brief_minimum": -1.0,
+        "static_moment": {
+          "flanks_carbon_short": 0.0,
+          "centre_carbon_short": 1.0,
+          "aft_alone_senses": 1.0
+        }
+      },
+      {
+        "keep": 0.99,
+        "speed_m_s": 30,
+        "uniform": true,
+        "memory_s": 0.0,
+        "step_s": 0.66700481,
+        "pulse_steps": 450,
+        "initial_moment": 1.0,
+        "final_moment": -1.0,
+        "reversal_90_s": 344.174482,
+        "brief_minimum": 0.0,
+        "static_moment": {
+          "flanks_carbon_short": 0.0,
+          "centre_carbon_short": 1.0,
+          "aft_alone_senses": 1.0
+        }
+      },
+      {
+        "keep": 0.99,
+        "speed_m_s": 30,
+        "uniform": false,
+        "memory_s": 900,
+        "step_s": 0.66700481,
+        "pulse_steps": 450,
+        "initial_moment": 1.0,
+        "final_moment": -1.0,
+        "reversal_90_s": 1384.70198,
+        "brief_minimum": 1.0,
+        "static_moment": {
+          "flanks_carbon_short": 0.0,
+          "centre_carbon_short": 1.0,
+          "aft_alone_senses": 1.0
+        }
+      }
+    ],
+    "solo_warning": {
+      "first_away_90_s": null,
+      "minimum": 1.0,
+      "away_s": 0,
+      "away_after_source_stops_s": 0
+    },
+    "sensors": {
+      "attenuation": [
+        {
+          "length_m": 1000.0,
+          "min_evidence": 0.0585422074,
+          "max_evidence": 0.0769698946,
+          "moment": 0.0
+        },
+        {
+          "length_m": 2000.0,
+          "min_evidence": 0.108379628,
+          "max_evidence": 0.117336185,
+          "moment": 1.0
+        }
+      ],
+      "errors": {
+        "uniform": {
+          "local_rms": 0.0511618424,
+          "shared_nonzero": 0,
+          "shared_positive": 0
+        },
+        "flank_bias": {
+          "local_rms": 0.314993003,
+          "shared_nonzero": 109,
+          "shared_positive": 109
+        }
+      }
+    }
+  }
+}
