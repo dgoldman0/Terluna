@@ -4,6 +4,8 @@
 
 That contrast suggests two different ways a reef could use its fins. It could stay within moist air long enough to keep photosynthesising. It could also position itself to cross a productive layer during a climb or descent it already needs to make. The [passage trials](#following-water) give an immediate advantage to finding moisture. The case for feeding on the climb depends on the existence of that living layer, on the air passing close enough to the reef for it to capture particles, and on replenishment of the water it uses in flight. These are conditional calculations for Terluna's gas-borne photosynthetic organisms, called aerophytes here.
 
+The [aeroplankton calculation](aeroplankton.md) tests how much of that food could grow on nutrients from surface waters, tree crowns and the ground. At the mean supply in the favourable resident trial, repeated vertical passages replace only 1.83% of the lower phosphorus loss at 1% reef cover. The rich layer below tests what a reef could gain where food has accumulated.
+
 ## What is suspended in the air?
 
 The [near-ground aerosol study](../open_moon_aerosol/README.md) estimated the numbers and sizes of several types of particle for an earlier climate. From those distributions the [calculation](foraging.py) obtains the following **dry masses at two metres**, with biological material divided into coarse particles and very small fungal fragments. Only the coarse biological mode enters the feeding trial. Its assumed abundance includes all material in the mode, even though some could be indigestible. A missing component means the earlier calculation did not assign it a separate population.

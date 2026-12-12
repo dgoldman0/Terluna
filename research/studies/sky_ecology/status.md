@@ -1,5 +1,7 @@
 # Sky ecology status
 
+**12 December 2026.** The [aeroplankton study](aeroplankton.md) follows phosphorus from forest crowns and floors, open land, dust and surface waters into the [seasonal population calculation](results/aeroplankton.json). In the 20 km column, 10 µm cells active for 40% of daylight replace themselves with a 100-day removal time. They decline without immigrants at 30 days or with activity confined to the trial cloud fraction. The resident case gives 0.022 µg/m³ at the mean supply, about one part in 775 of the richer feeding trial. Actual emissions, wet hours in sunlight, removal, concentration over small areas and return by animals remain open.
+
 **12 December 2026.** The [foraging study](foraging.md) adds a separate [particle and passage product](results/foraging.json). It compares passive drift, steering and reversed steering, dry settling and lateral collection, one or two vertical crossings through fresh parcels and replacement of the food supply. The earlier community, aerosol, climate and fin results remain intact. Dry physical size and mass by mode are available for later air quality work. Particle profiles aloft, filter performance, life histories, exposure and population persistence remain open.
 
 **The guards and symbioses analysis extends the study from the checkpoint at commit `980d203`.** It answers the author's

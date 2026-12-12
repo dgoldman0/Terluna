@@ -1,0 +1,250 @@
+{
+  "schema": "terluna.research.aeroplankton-input/1",
+  "parents": {
+    "open_moon_aerosol": {
+      "path": "../open_moon_aerosol/results/open_moon_aerosol.json",
+      "sha256": "7e404540ec06f5dd6782834ff26eb79cf5ce07cb59ed32015e68a669945da460",
+      "schema": "terluna.research.open-moon-aerosol/1"
+    },
+    "sea_nutrients": {
+      "path": "../sea_nutrients/results/sea_nutrients.json",
+      "sha256": "fc215de81c97d5078a2bbfa864ab686344a80d25c22c61ed4c9a825876db1f56",
+      "schema": "terluna.research.sea-nutrients/1"
+    },
+    "loads": {
+      "path": "../sea_nutrients/results/loads.json",
+      "sha256": "9a10e2df2fad2b0b782bc3812a79a6615fb53488191b2b19bbb56739fa9e39af",
+      "schema": "terluna.research.sea-nutrients-loads/1"
+    },
+    "dust": {
+      "path": "../sea_nutrients/results/dust.json",
+      "sha256": "576767a55cf41ec0f9f79bafad25da88492f8fef1e7d52a773b8fcd04e4dc8f9",
+      "schema": "terluna.research.sea-nutrients-dust/1"
+    },
+    "spray": {
+      "path": "../south_sea_ocean/results/spray.json",
+      "sha256": "a6d22356c528cb51550a43c9e31c78128758b220401d3433063a1fc5d5970315",
+      "schema": "terluna.research.south-sea-spray/1"
+    },
+    "south_sea_ocean": {
+      "path": "../south_sea_ocean/results/south_sea_ocean.json",
+      "sha256": "9df7b08d9efdad085d6625f6347b871dd4493fd9bf8cf09ccb4ba43ddac5721e",
+      "schema": "terluna.research.south-sea-ocean/1"
+    },
+    "land_use": {
+      "path": "../atlas_round/results/land_use.json",
+      "sha256": "cdfcc5253f68a68949b542685c28eb3f2dfc07d23dd8f59da8e1493fea8e0dc4",
+      "schema": "terluna.research.atlas-round-land-use/1"
+    },
+    "foraging": {
+      "path": "results/foraging.json",
+      "sha256": "a271c1be0d92287c21523f4e32ee4fb4bbd813f39ec02950d36efc3370a6b038",
+      "schema": "terluna.research.sky-foraging/1"
+    },
+    "aerial_ecology": {
+      "path": "../aerial_ecology/results/aerial_ecology.json",
+      "sha256": "deeca7f1bc7e2893da4096b0d0c431ab4703aa625ffaea48a971e090b4abba61",
+      "schema": "terluna.research.aerial-ecology/1"
+    },
+    "aerial_productivity": {
+      "path": "../aerial_productivity/results/aerial_productivity.json",
+      "sha256": "3220eb4b0ac3aaf164e2b11ebad89e9ff99fa90309e107e2d66429369fb8ffd2",
+      "schema": "terluna.research.aerial-productivity/2"
+    },
+    "aerophytes": {
+      "path": "../aerophytes/results/aerophytes.json",
+      "sha256": "3721a734cfc100c2d2070db9f7b56de94b03e227631cb56ac6a7b08801f096ca",
+      "schema": "terluna.research.aerophytes/1"
+    },
+    "parameters": {
+      "path": "../aerial_productivity/parameters.json",
+      "sha256": "f12ac7cf4e9e591543dcd9524d411a65ca9416e079dea5495f8a2029685f783a",
+      "schema": "terluna.research.aerial-productivity-parameters/1"
+    }
+  },
+  "evidence": "Hypothetical surface supply, transfer and seasonal budgets on earlier design products. The density aloft, biological import fraction and favourable time remain unknown.",
+  "surface": {
+    "forest_fraction": 0.75,
+    "open_vegetation_fraction": 0.5,
+    "crown_share": 0.75,
+    "floor_escape": 0.5,
+    "terrestrial_emission_kg_m2_s": {
+      "forest": [
+        3.06e-12,
+        6.4e-12,
+        1.51e-11
+      ],
+      "open": [
+        4.65e-13,
+        5.44e-12,
+        3.67e-11
+      ]
+    },
+    "dry_fraction": 0.8,
+    "biology_grade": 1,
+    "dust_available": 0.1,
+    "salt_mg_m3": 5,
+    "fresh_mg_m3": 5,
+    "lake_mg_m3": 5,
+    "ocean_enrichment": 10,
+    "fresh_spray_ratio": 1,
+    "lake_spray_ratio": 1,
+    "transit_days": 10,
+    "local_other_loss_days": 30,
+    "organic_carrier_um": 10,
+    "mineral_to_bio_speed": 2.6,
+    "dust_share": 0.5,
+    "changes": {
+      "forest_fraction": [
+        0.25,
+        1
+      ],
+      "open_vegetation_fraction": [
+        0,
+        1
+      ],
+      "crown_share": [
+        0,
+        1
+      ],
+      "floor_escape": [
+        0,
+        1
+      ],
+      "biology_grade": [
+        0,
+        2
+      ],
+      "dust_share": [
+        0,
+        1
+      ],
+      "dust_available": [
+        0.01,
+        1
+      ],
+      "ocean_enrichment": [
+        1,
+        4,
+        170
+      ],
+      "salt_mg_m3": [
+        1,
+        10
+      ],
+      "fresh_spray_ratio": [
+        0.1,
+        3
+      ],
+      "lake_spray_ratio": [
+        0.1,
+        3
+      ],
+      "lake_mg_m3": [
+        1,
+        50
+      ],
+      "transit_days": [
+        1,
+        30
+      ],
+      "organic_carrier_um": [
+        1,
+        25
+      ],
+      "dust_carrier_um": [
+        1,
+        25
+      ],
+      "spray_law": [
+        "low",
+        "high",
+        "gentle_wind_law"
+      ]
+    },
+    "dust_carrier_um": 10,
+    "spray_law": "central"
+  },
+  "community": {
+    "reference_diameter_um": 10,
+    "reference_tau": 0.1,
+    "reef_cover": 0.01,
+    "mobile_input_share": 0.01,
+    "recycled_mortality": 0.9,
+    "bright_fraction": 0.5,
+    "carried_wet_day_share": 0.4,
+    "steps_per_cycle": 48,
+    "local_multipliers": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "cloud_height_km": 10,
+    "special_migrant_cover": [
+      0.01,
+      0.1
+    ],
+    "mortality_recovery_cases": [
+      0,
+      1
+    ],
+    "max_periods": 400,
+    "retention_note": "Half of caught phosphorus retained, as in the foraging comparison.",
+    "reef_retention": 0.5,
+    "arrival_trials": [
+      0.001,
+      0.1
+    ],
+    "period_tolerance": 1e-10,
+    "depths_m": [
+      100,
+      500,
+      1000,
+      2500,
+      5000,
+      10000
+    ],
+    "source_variants": "Compare the same flux, canopy and soil classes over their source footprint and a sustained regional concentration of the summed flux. Keep local losses separate from upper removal.",
+    "arrival_groups": {
+      "water": [
+        "salt",
+        "fresh",
+        "lakes"
+      ],
+      "ground": [
+        "floor",
+        "open"
+      ],
+      "arboreal": [
+        "crowns"
+      ]
+    }
+  },
+  "sources": {
+    "woodland": {
+      "url": "https://bg.copernicus.org/articles/8/1181/2011/bg-8-1181-2011.pdf#page=4",
+      "use": "Sesartic and Dallafior (2011), Table 3 and spore mass assumptions. Transfer tropical forest and grassland inferred mass fluxes as terrestrial analogues. Their total mass includes about 20% water. No separate arboreal flux inferred."
+    },
+    "canopy": {
+      "url": "https://doi.org/10.1038/s41612-022-00294-y",
+      "use": "Published summary and indexed text on coarse Amazon canopy particles and spores at different heights. Supports an arboreal source. Provides no lunar canopy share."
+    },
+    "salt": {
+      "url": "https://doi.org/10.1016/0304-4203(79)90019-7",
+      "use": "Graham, Piotrowicz and Duce (1979), publisher abstract. Total phosphorus enrichment 4 to 170 in a coastal Earth comparison. Enrichment was concentration dependent. A factor of 10 is an illustrative transfer."
+    },
+    "lake": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27548099/",
+      "use": "May et al. (2016), indexed abstract. Freshwater lake spray has distinct chemistry. Equal water-equivalent emission per area is a scale comparison with the saline sea."
+    },
+    "biology": "The previous foraging study gives a dry phosphorus fraction for coarse biological particles based on Myriokefalitakis et al. (2016). Its atmospheric and ocean compositions are separate. The marine enrichment factors apply only to saline water.",
+    "source_area": "Atlas land classes and the sea nutrient census supply mutually exclusive areas. Transfer the south sea spray per unit area to the newer census. Residual land has no biological emission assigned. The windblown mineral source is a whole-Moon total counted once.",
+    "transport": "Competing clocks for leaving the source region and returning to the surface. The wet and dry losses near the source apply before the losses in the receiving sky. Mixing depths are from the old aerosol cases. Transfer out of a forest interior can impose a further loss.",
+    "biology_limits": "Aerial productivity parameters are inherited requirements. A fraction of the imported biological P can arrive in resident photosynthetic material. Atmospheric debris and dissolved or mineral P supply the other pool. Favourable daylight is a scenario. The cloud coincidence proxy uses the previous equatorial case.",
+    "terrestrial_limits": "Forest eligibility means wet and humid terrain. Open vegetation eligibility also includes subhumid and semi-arid land. Neither a tree census nor a measurement of the separate flux from the ground is available. The biological flux envelope includes fungal material only. Any new pollen or living ocean contribution must be reconciled with that inventory.",
+    "depth": "When the active band thins, the dry fall time is shortened while other physical loss rates are held fixed. Sweep by resident reefs also depletes a thinner slab more quickly. The cloud proxy is the daylight cloud fraction at 10 km.",
+    "arrivals": "Trial substitution. Part of the nonmineral stream can be arriving phototrophs in place of debris or solutes at fixed P. The Earth mass proxies give no count of viable arrivals. No conversion of fungal spores into phototrophs.",
+    "area": "The total surface is computed from shared constants. The lake census uses water area irrespective of outlet type, not a single lake chemistry."
+  }
+}
