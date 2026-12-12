@@ -1844,18 +1844,21 @@
     },
     {
       "topic": "human_locomotion",
-      "condition": "Brief lunar-gravity experiments observed walking up to 1.70 m/s in one participant. Repeating strides of one articulated body screen continuous support and flight at lunar, Martian and Earth gravity.",
+      "condition": "Brief lunar-gravity experiments observed walking up to 1.70 m/s in one participant. Repeating strides of one articulated body screen continuous support and flight at lunar, Martian and Earth gravity. Under lunar gravity at 2 m/s the two landing orders in skipping score similarly, while repeating the order concentrates positive leg work on one side.",
       "material": [
         "../humanities/locomotion/README.md",
         "../humanities/locomotion/methods.md",
         "../humanities/locomotion/results.json",
         "../humanities/locomotion/results.csv",
+        "../humanities/locomotion/bouncing/README.md",
+        "../humanities/locomotion/bouncing/results.json",
+        "../humanities/locomotion/bouncing/results.csv",
         "../visualization/locomotion/build.py"
       ],
       "unresolved": [
-        "The grounded 2 m/s solution has little support reserve. The exact maximum, preferred gait, fatigue in open air, stability and transfer to other bodies remain open."
+        "The grounded 2 m/s solution has little support reserve. Hopping is sensitive to contact duration and the time mesh changes the ranking of bouncing gaits. Preferred gait, fatigue, stability, maximum speed and transfer to other bodies remain open."
       ],
-      "next_session_task": "Test recovery from disturbances and compare with measured contact forces and metabolic costs across participants."
+      "next_session_task": "Test changes of lead and recovery after a cue at different points in flight. Compare with measured force histories, joint work and metabolic costs across participants."
     },
     {
       "topic": "cultural_economics_sport",

@@ -10,7 +10,7 @@ its products through the immersion's bake when they mature.
 | Subject | Holds |
 |---|---|
 | [dance](dance/README.md) | A dancer's body, the physics of dancing at lunar gravity in dense air, a movement vocabulary and grammar, a whole-body motion engine and the garments, toward flowing dances that only the Moon allows |
-| [Everyday locomotion](locomotion/README.md) | How people might walk, turn and lope under lunar gravity. Force treadmill observations and modelled strides distinguish a preferred transition from a limit on continuous contact. |
+| [Everyday locomotion](locomotion/README.md) | Force treadmill observations and modelled strides distinguish a preferred walk–run transition from a limit on continuous contact. [Hopping, skipping and bounding](locomotion/bouncing/README.md) compares how the legs share work and how long a traveller must wait for ground contact. |
 | [sport](sport/README.md) | What an athlete's body can do at lunar gravity against Earth, from the dance's body model and a larger scaled body; what the dance's solved phrase did in its landings and take-offs; a vocabulary of 24 athletic moves, where players can be and when, and four contests between players across the floor's grips, with candidate forms of play; toward one sport that works on the Moon and as an e-sport |
 
 ## Cultural economics

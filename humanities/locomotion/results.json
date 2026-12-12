@@ -1,12 +1,12 @@
 {
   "schema": "terluna.humanities.locomotion/1",
   "producer": "humanities.locomotion.report",
-  "model_sha256": "5a830e3b203712df7f13cf497b07a056e79e40973305997a0547acddd483ac95",
+  "model_sha256": "661a27c0ec135d881c3d14e1f125b024f3d26cfdb312574b221168b6302bab1a",
   "inputs": {
     "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "__main__.py": "5531c270b073a1ef581dc07224f42713e428f443870b5ed158c905ba235872f5",
     "arms.py": "2b731442b06dbeaec27cb69baec05613f15fa0985dc5194d1732ded863fbb541",
-    "audit.py": "44c3a4de65c86da9a297e7f419ef1910e367b4eb7f30d1d60fb686399453f914",
+    "audit.py": "300e4fda9bd9dc050e58de77d882db49d5199df1f128f9419c711b356259a942",
     "comparison.py": "1288f3747280ec07aafa5e7e6c607f985bfd3c166f9fd1d521c00b835d9a6ca3",
     "dynamics.py": "2baff3d055708b58777da33e976188c51faf12e8c6849076f7b04c7c6e1a6535",
     "posture.py": "163bc8beb365d9daa9c610999fc07398af17e7b0b8295e66da858b0fa9045ddc",

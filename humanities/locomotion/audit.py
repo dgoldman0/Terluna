@@ -50,6 +50,15 @@ def audit(a, result, path=None, provenance=None):
     weight = MASS*a.gravity
     residuals, torque, work, centres, gaps, feet = [], [], [], [], [], []
     pin_errors, pin_strength, pin_positions, pin_rotations = [], [], [], []
+    pattern = getattr(a, "pattern", None)
+    if pattern is not None:
+        # Combine the ankle and subtalar axes at their shared joint centre.
+        # Match the segment-level power convention of the discrete equations.
+        def axes(segment):
+            ids = [m.getJointId(j["name"]) for j in PARTS[segment]["joints"]]
+            return [i for jid in ids for i in range(m.idx_vs[jid], m.idx_vs[jid]+m.nvs[jid])]
+        groups = [[axes(s+"_"+part) for part in ("thigh", "shank", "foot", "toes")] for s in "LR"]
+        pin_leg_work = np.zeros(2)
     for i in range(n):
         err, share, points, c, watts, _ = eq(*full[i:i+3], dt, a.gravity, a.drag, force[i].T)
         residuals.append(np.array(err).ravel())
@@ -78,6 +87,9 @@ def audit(a, result, path=None, provenance=None):
             foot.append(d.oMf[fid].translation.copy())
             jac = pin.getFrameJacobian(m, d, fid, pin.LOCAL_WORLD_ALIGNED)
             tau -= jac[:3].T @ load
+        if pattern is not None:
+            for side, leg in enumerate(groups):
+                pin_leg_work[side] += sum(max(0., tau[j] @ velocity[j]) for j in leg)*dt
         pin_errors.append(np.r_[R @ tau[:3], R @ tau[3:6]])
         pin_strength.append(np.maximum(tau[6:]/limits["effort_lower"][6:],
                                        tau[6:]/limits["effort_upper"][6:]).max())
@@ -95,15 +107,18 @@ def audit(a, result, path=None, provenance=None):
     anchor_error = 0.
     for i in range(n):
         for leg in (0, 1):
-            age = (i-leg*a.n) % n
-            allowed = contact(a.family, age, a.m)
+            sign = 1-2*leg
+            if pattern is None:
+                age = (i-leg*a.n) % n
+                allowed = contact(a.family, age, a.m)
+                origin = (i-age)*shift[:3]/n + [0, sign*result["b"], 0]
+            else:
+                allowed, origin = a.placement(i, leg, result)
             for pt in range(5):
                 idx = 5*leg+pt
                 if pt not in allowed:
                     assert np.linalg.norm(force[i, idx]) < 1e-6
                     continue
-                sign = 1-2*leg
-                origin = (i-age)*shift[:3]/n + [0, sign*result["b"], 0]
                 p = BODY["contacts"][CONTACTS[idx]]
                 local = np.array(p["pos"])+PARTS[p["segment"]]["origin"]
                 local[1] -= sign*.082
@@ -135,6 +150,11 @@ def audit(a, result, path=None, provenance=None):
              pin_min_weight=(loads[:, 2]+pin_errors[:, 2]).min()/weight,
              pin_moment_Nm=np.linalg.norm(pin_errors[:, 3:], axis=1).max(),
              pin_torque_fraction=max(pin_strength))
+    if pattern is not None:
+        r["flight_s"] = (pattern.main_flight+pattern.short_flight)*dt
+        r["overlap_s"] = pattern.overlap*dt
+        r["pin_left_work_share"] = pin_leg_work[0]/pin_leg_work.sum()
+        r["pin_leg_work_J_kg_m"] = pin_leg_work.sum()/(2*t*MASS*a.speed)
     errors = dict(balance=max(r["balance_N"], r["moment_Nm"], r["mean_force_error_N"]) > .002,
                   placement=max(r["anchor_error_mm"], -r["floor_min_mm"]) > .01,
                   friction=max(-r["min_normal_N"], r["cone_error_N"]) > .001,
