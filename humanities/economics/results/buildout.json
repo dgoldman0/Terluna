@@ -5,7 +5,7 @@
     "files": {
       "humanities/economics/accounts.py": "1b3b180283e5c22d789a9322fe23a387946a60481521c2fccb5a706af56d89de",
       "humanities/economics/buildout.py": "f6d43d697d9b8161738b3dfbb39094369ac914a2566220a90593c88fc67c1b11",
-      "humanities/economics/buildout_inputs.json": "7aea9c65af9ebac05d34975d91125efdb2e91e6fb7f65af2e9fc2ef3181f2548"
+      "humanities/economics/buildout_inputs.json": "3968d4679f461c8179fe46db6888956fcabe2289609942d6fb1c2e835992bc7c"
     },
     "constants": {}
   },
@@ -19,12 +19,12 @@
     "products": {
       "humanities/economics/results/sports.json": {
         "schema": "terluna.humanities.sports-economics/1",
-        "sha256": "809b2cec731454bbf6c0e1a58fc20ff05e589ba986a0b2a70ec51d08ca080518",
+        "sha256": "0a2f0e4bc9e98f4490c28096ebfdd88473de0a11b1145a63236ba37ba31b49fa",
         "use": "Existing physical capital, participant costs, acquired audience and renewal; kept unchanged."
       },
       "humanities/economics/results/entertainment.json": {
         "schema": "terluna.humanities.entertainment-economics/1",
-        "sha256": "ef178d43eb545f3b8d138ac48e70093b65030075384f484995697fd28f03bb49",
+        "sha256": "7d95487519480d17dffc4b1d3ff5c929253731123cfeb6917b9a8d393b53287c",
         "use": "Existing physical capital, participant costs, acquired audience and renewal; kept unchanged."
       }
     },

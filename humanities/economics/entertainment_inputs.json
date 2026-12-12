@@ -5,7 +5,7 @@
   "products": {
     "humanities/economics/results/sports.json": {
       "schema": "terluna.humanities.sports-economics/1",
-      "sha256": "809b2cec731454bbf6c0e1a58fc20ff05e589ba986a0b2a70ec51d08ca080518",
+      "sha256": "0a2f0e4bc9e98f4490c28096ebfdd88473de0a11b1145a63236ba37ba31b49fa",
       "use": "Consolidated touring sports circuit, physical capacity, costs and common accounting assumptions."
     }
   },

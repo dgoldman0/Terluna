@@ -44,14 +44,14 @@
 
   {"id": "shuffle", "name": "shuffle", "family": "going", "source": "a defender's slide in basketball and handball; a fencer's footwork",
    "description": "Quick side steps with a foot always on the floor, the body level and facing the play.",
-   "lunar": "adapted: a foot can stay on the floor only below about sqrt(g h), 1.2 m/s on the Moon against 3.0 m/s on Earth; faster, the body leaves the floor over the standing foot and the gait becomes a bound. Two metres aside take 2.3 s (Earth 0.96 s), with control at every moment.",
+   "lunar": "adapted: the sport model caps this shuffle at the rigid-leg scale sqrt(g h), 1.2 m/s on the Moon against 3.0 m/s on Earth. Under this assumption two metres aside take 2.3 s (Earth 0.96 s). The locomotion study evaluates continuous contact separately.",
    "params": {"distance_m": {"default": 2.0, "min": 0.3, "max": 6.0}},
    "entry": {"posture": ["ready", "split", "moving"], "momentum": ["still", "slow"], "ball": "any"},
    "exit": {"posture": "moving", "momentum": "slow", "ball": "same"},
    "phases": [{"kind": "steps", "support": "S", "duration": "start_s(distance_m, half_stance, h_ready, walk_max)"}],
    "tell_s": "0", "commits_s": "0", "recover_s": "0",
    "figures": {"top_m_s": "walk_max", "stop_m": "grip_m(walk_max)"},
-   "checks": ["a foot down at every moment, so the speed stays under sqrt(g h)", "the push at most the grip's"]},
+   "checks": ["a foot down at every moment, with an assumed speed cap of sqrt(g h)", "the push at most the grip's"]},
 
   {"id": "bound", "name": "bounding run", "family": "going", "source": "the Apollo astronauts' lope and skip on the Moon; the dance's orbit run",
    "description": "Low running bounds, each stance a push and each flight a short glide; speed builds or bleeds stride by stride.",

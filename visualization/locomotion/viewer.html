@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walking and loping · Terluna movement laboratory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#182b35;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:24px}h1{font:normal clamp(29px,4vw,46px)/1.08 Georgia,serif;margin:8px 0}
+small,.id{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#47606c;font-weight:600}
+p{margin:10px 0 18px}nav,.legend,header,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between}nav{padding:12px 0;border-top:1px solid #b9c7c8}
+button,select{border:1px solid #bacacb;background:white;font:inherit;color:inherit;padding:7px 10px;border-radius:6px}
+button{background:#163746;color:white;border:0;min-width:80px;cursor:pointer}input[type=range]{accent-color:#116d69;flex:1;min-width:100px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{min-width:0;background:white;border:1px solid #d5dfdc;
+padding:16px;border-radius:9px}article select{width:100%;font-weight:600;font-size:16px}canvas{display:block;width:100%;aspect-ratio:520/347}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border-top:1px solid #deebe7;padding-top:10px}
+strong{font-size:21px;font-weight:550;display:block;color:#132e3a}footer,.note,.stats,.legend{font-size:14px;color:#48606a}
+.legend i{width:11px;height:11px;display:inline-block;border-radius:4px;margin-right:5px}.note{margin:10px 0 0}
+footer{margin:15px 0 0}output{font-variant-numeric:tabular-nums}#seconds{min-width:55px}
+@media(max-width:740px){section{grid-template-columns:1fr}main{padding:14px}article{padding:10px}small{font-size:10px}nav{gap:7px}}
+</style>
+<main>
+<header><small>Terluna &nbsp; / &nbsp; Movement laboratory</small><small>Modelled strides · Level ground</small></header>
+<h1>Walking and loping in low gravity</h1>
+<p>Compare two gaits on the same clock. Follow the load on each foot to see when the body leaves the ground.</p>
+<nav><button id="play">Play</button><button id="reset">Restart</button>
+<select id="speed" aria-label="Playback speed"><option value="0.25">¼ speed</option><option value=".5" selected>½ speed</option><option value="1">Real time</option></select>
+<input id="scrub" aria-label="Time in seconds" type="range" min="0" max="4" step=".001" value=".18">
+<output id="seconds"></output><label><input type="checkbox" id="angle"> Oblique view</label></nav>
+<section></section>
+<footer><div class="legend"><span><i style="background:#06766b"></i>Left</span><span><i style="background:#aa5122"></i>Right</span>
+<span>⊕ Centre of mass</span></div><span>Each plot shows one repeating stride. Ground marks are 25 cm apart.</span></footer>
+<p class="note">These are numerical candidates for a 55 kg body. The figures show sampled poses and forces, with a moving camera. The force check gives the largest disagreement with a second inverse dynamics calculation as a percentage of body weight. Large values weaken the evidence for that stride. The simulation leaves balance recovery, fatigue and preference open.</p>
+<p class="note">Game cases use the timing of the forward lope. At 4.5 m/s the finer calculation reached a joint limit. The coarser example here illustrates the timing only. The body and poses come from this study. The sidestep is shown from the front. Moon, Mars and Earth cases vary gravity with air resistance switched off.</p>
+</main>
+<script>
+const data=/*STRIDES*/null;
+const titles={"rolling_1.42":"Moon · Rolling walk · 1.42 m/s","lope_1.42":"Moon · Low lope · 1.42 m/s","upright_1.42":"Moon · Upright roll · 1.42 m/s",
+ "paired_1.42":"Moon · Paired arms · 1.42 m/s","paired_2.0":"Moon · Paired arms · 2 m/s",
+ "grip_0.5":"Moon · Grip 0.5 · 1.7 m/s","grip_0.8":"Moon · Grip 0.8 · 1.7 m/s",
+ "rolling_2.0":"Moon · Rolling walk · 2 m/s","lope_2.0":"Moon · Low lope · 2 m/s",
+ "lean_rolling":"Moon · Lean with roll · 1.42 m/s","crouch_rolling":"Moon · Crouch with roll · 1.42 m/s",
+ walk:"Moon · Flat sole · 0.85 m/s",lean:"Moon · Lean · 0.85 m/s",crouch:"Moon · Deep crouch · 0.85 m/s",
+ shuffle:"Moon · Side shuffle · 0.85 m/s","moon_1.7":"Moon · Rolling step · 1.7 m/s","mars_1.7":"Mars · Rolling step · 1.7 m/s","earth_1.7":"Earth · Rolling step · 1.7 m/s",
+ "game_1.2":"Game timing · 1.2 m/s","game_2.0":"Game timing · 2 m/s","game_4.5":"Game · 4.5 m/s · Coarse only"};
+const el=id=>document.getElementById(id),colors=["#06766b","#aa5122"];
+const cards=[0,1].map((i)=>{
+ const box=document.createElement("article");document.querySelector("section").append(box);
+ box.innerHTML='<select aria-label="Comparison '+(i+1)+'"></select><canvas width="1040" height="694" aria-label="Sampled body motion and vertical loads"></canvas><div class="stats"></div><div class="note"></div>';
+ const sel=box.querySelector("select");
+ for(const [k,v] of Object.entries(titles))if(data.tracks[k])sel.add(new Option(v,k));
+ sel.selectedIndex=i;sel.onchange=draw;
+ const ctx=box.querySelector("canvas").getContext("2d");ctx.scale(2,2);
+ return function render(time){
+ const tr=data.tracks[sel.value],m=tr.meta,p=tr.points,N=p.com.length,T=m.stride_period_s;
+ const frame=Math.floor((time%T)/T*N)%N, angle=el("angle").checked?.42:0, origin=p.com[frame][0];
+ const project=point=>[260+120*((point[0]-origin)*Math.cos(angle)+point[1]*Math.sin(angle)),222-120*point[2]];
+ const at=name=>project(p[name][frame]);
+ function line(coords,color,width){
+  ctx.beginPath();ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=color;ctx.lineWidth=width;
+  coords.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()
+ }
+ function dot(pos,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(...pos,r,0,2*Math.PI);ctx.fill()}
+ function label(s,x,y){ctx.font="13px system-ui";ctx.fillStyle="#46606d";ctx.fillText(s,x,y)}
+ ctx.clearRect(0,0,520,347);line([[4,222],[516,222]],"#91aaa9",1);
+ const dx=120*Math.cos(angle), travel=origin+Math.floor(time/T)*T*m.trial.speed;
+ for(let i=-11;i<=11;i++){let x=260+dx*(i*.25-travel%.25);line([[x,222],[x,227]],"#829f9c",1)}
+ const bone=(names,c,w)=>line(names.map(at),c,w);
+ function limbs(i){
+  const side=i?"R_":"L_",c=colors[i];
+  const chain=(names,w)=>bone(names.map(n=>side+n),c,w);
+  chain(["thigh","shank","foot"],9);chain(["foot","heel_m","toe","foot"],4);
+  chain(["upper_arm","forearm","hand"],6);
+  for(const k of ["shank","forearm","foot"])dot(at(side+k),2,"#fff");
+ }
+ const side=m.trial.family==="shuffle";
+ limbs(side?0:1);bone(["pelvis","abdomen","thorax","neck","head"],"#435967",14);
+ bone(["L_thigh","pelvis","R_thigh"],"#435967",9);bone(["L_upper_arm","R_upper_arm"],"#435967",9);
+ dot(at("head"),12,"#253e4d");limbs(side?1:0);
+ const [cx,cy]=at("com");dot([cx,cy],6,"#132d39");dot([cx,cy],4.5,"white");
+ line([[cx-4,cy],[cx+4,cy]],"#132d39",1.5);line([[cx,cy-4],[cx,cy+4]],"#132d39",1.5);
+ const force=tr.forces.map(a=>a[frame]);
+ const labelNow=force[0]>.001?(force[1]>.001?"Both feet":"Left foot"):(force[1]>.001?"Right foot":"Flight");
+ label(labelNow,6,23);label((frame*T/N).toFixed(2)+" / "+T.toFixed(2)+" s",415,23);
+ const high=Math.max(3,Math.ceil(Math.max(...tr.forces.flat()))),y=f=>328-60*f/high;
+ label("Vertical load per foot  /  body weight",6,253);
+ for(const n of [0,1,high]){line([[39,y(n)],[510,y(n)]],"#dee6e5",1);label(n+"×",6,y(n)+4)}
+ const px=i=>39+471*i/N;
+ tr.forces.forEach((series,i)=>line([...series,series[0]].map((f,j)=>[px(j),y(f)]),colors[i],2.3));
+ line([[px(frame),264],[px(frame),334]],"#233f51",1);
+ force.forEach((f,i)=>dot([px(frame),y(f)],3.6,colors[i]));
+ const info=[["Steps/min",m.cadence_per_min.toFixed(0)],["Flight / step",m.flight_s.toFixed(2)+" s"],["Vertical travel",m.vertical_cm.toFixed(1)+" cm"]];
+ box.querySelector(".stats").innerHTML=info.map(([s,v])=>"<div>"+s+"<strong>"+v+"</strong></div>").join("");
+ box.querySelector(".note").textContent="Force check "+(100*m.pin_force_fraction).toFixed(1)+"% · "+N+" samples per stride · Mean lean "+m.lean_deg.toFixed(1)+"°";
+ }
+});
+let t=.18, playing=false, last=0;
+function draw(){el("seconds").textContent=t.toFixed(2)+" s";el("scrub").value=t;cards.forEach(card=>card(t))}
+function pause(){playing=false;el("play").textContent="Play"}
+function tick(now){if(!playing)return;t+=Math.min(.08,(now-last)/1000)*Number(el("speed").value);last=now;
+ if(t>=4){t=4;pause()}draw();if(playing)requestAnimationFrame(tick)}
+el("play").onclick=()=>{if(playing)return pause();if(t>=4)t=0;playing=true;el("play").textContent="Pause";last=performance.now();requestAnimationFrame(tick)};
+el("reset").onclick=()=>{pause();t=0;draw()};el("scrub").oninput=e=>{pause();t=Number(e.target.value);draw()};el("angle").onchange=draw;draw();
+</script></html>

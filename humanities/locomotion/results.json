@@ -1,0 +1,230 @@
+{
+  "schema": "terluna.humanities.locomotion/1",
+  "producer": "humanities.locomotion.report",
+  "model_sha256": "5a830e3b203712df7f13cf497b07a056e79e40973305997a0547acddd483ac95",
+  "inputs": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "__main__.py": "5531c270b073a1ef581dc07224f42713e428f443870b5ed158c905ba235872f5",
+    "arms.py": "2b731442b06dbeaec27cb69baec05613f15fa0985dc5194d1732ded863fbb541",
+    "audit.py": "44c3a4de65c86da9a297e7f419ef1910e367b4eb7f30d1d60fb686399453f914",
+    "comparison.py": "1288f3747280ec07aafa5e7e6c607f985bfd3c166f9fd1d521c00b835d9a6ca3",
+    "dynamics.py": "2baff3d055708b58777da33e976188c51faf12e8c6849076f7b04c7c6e1a6535",
+    "posture.py": "163bc8beb365d9daa9c610999fc07398af17e7b0b8295e66da858b0fa9045ddc",
+    "reference.py": "dc0e43ad9257c1ac61c554dd6ba62a61ae12a73bc19eedebf4cfdf0c39ef2ea3",
+    "refine.py": "178fbdfe7920fd19d1936c88d563d0fd9a61c050c10b16ccf535925957f28c4e",
+    "report.py": "1b29a885a214e185c03158b52c32f216d67786f2cbc6a830df93a458fe3ad73b",
+    "smooth.py": "b3caec772870704ed3d388ff749d44d198e318b00620373c1fd1f1c4d9502f6c",
+    "stride.py": "1482fbfd72adaba988ee75ca150720287b96e561b6fefb5b5da7fe1e0c402ccd",
+    "study.py": "28c024637598dd3b24e7bccc81e5a485e8cddb0dc808a9116db1d7270d4a7754",
+    "traction.py": "81e2f0c30fb5efe2d760d8708ff7fe6034f280ea8b1bfdfc70d761d5dbf2bafd",
+    "humanities/dance/body/body.json": "d3ad9784f806ecabc1ff8bbcba4926501fc280f80c0e1df13232c2ce515c5788",
+    "shared/constants.json": "40e0efed795ed079810c8fcda113f01f14e554b35c2a10282e1817daffafdd72",
+    "shared/constants.py": "d06f1ac00fa52b080a3d78eba7c10f7572c217d6607aa1f3d04842e18c6fccd4",
+    "humanities/dance/worlds.json": "7dabf074da51c222f3cd5400bc13a1f29f57b972db0b4231fcd87c22335a0b6a",
+    "humanities/dance/motion_io.py": "e6666f3d71988d0f62953ad2bdb906347160a78739e6e1090a2a6324e9cfa1b5",
+    "humanities/dance/body/dancer.xml": "42c67253bb8ebfd1b6f1630c2d5b7a43ed4af2e190b035e962468d0bb1a8dc10",
+    "humanities/dance/motion/apart.py": "0c8e794f77d5b8660ee19dea47bb3b8a86188178cded87a76bf44b2b9e1fd91b",
+    "humanities/dance/motion/pinmodel.py": "9ed50d00658dec750f63b1291e5bc0e19118b297c261217cc1d5c93083dc2b01"
+  },
+  "evidence": "Periodic model candidates on a discrete time mesh. Compare flags, mesh sensitivity and independent inverse dynamics before interpreting. No demonstrated maximum, endurance or preferred gait.",
+  "read": "Use the input columns and status in results.csv. Missing metrics mean no solution. Flags check the discrete solve, strength and sign of grounded support. Read pin_force_fraction separately.",
+  "csv_sha256": "5f5de1c5c85b08d4c15fc2c2855d1f3a79c1688b29bcda514112167e17dc1fe7",
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "pinocchio": "3.9.0",
+    "casadi": "3.7.2"
+  },
+  "attempts": 234,
+  "solved": 226,
+  "clear": 212,
+  "reference": {
+    "oxygen": [
+      {
+        "nominal_m_s": 0.85,
+        "ml_kg_min": 8.8,
+        "ml_kg_km": 172.55
+      },
+      {
+        "nominal_m_s": 0.98,
+        "ml_kg_min": 9.1,
+        "ml_kg_km": 154.76
+      },
+      {
+        "nominal_m_s": 1.12,
+        "ml_kg_min": 9.4,
+        "ml_kg_km": 139.88
+      },
+      {
+        "nominal_m_s": 1.56,
+        "ml_kg_min": 12.4,
+        "ml_kg_km": 132.48
+      },
+      {
+        "nominal_m_s": 2.01,
+        "ml_kg_min": 14.0,
+        "ml_kg_km": 116.09
+      },
+      {
+        "nominal_m_s": 2.46,
+        "ml_kg_min": 16.6,
+        "ml_kg_km": 112.47
+      }
+    ],
+    "ideal_grip_limits": [
+      {
+        "speed_m_s": 0.85,
+        "grip": 0.2,
+        "braking_m": 1.112,
+        "turn_radius_m": 2.224
+      },
+      {
+        "speed_m_s": 0.85,
+        "grip": 0.5,
+        "braking_m": 0.445,
+        "turn_radius_m": 0.89
+      },
+      {
+        "speed_m_s": 0.85,
+        "grip": 0.8,
+        "braking_m": 0.278,
+        "turn_radius_m": 0.556
+      },
+      {
+        "speed_m_s": 0.85,
+        "grip": 1.2,
+        "braking_m": 0.185,
+        "turn_radius_m": 0.371
+      },
+      {
+        "speed_m_s": 1.2,
+        "grip": 0.2,
+        "braking_m": 2.216,
+        "turn_radius_m": 4.433
+      },
+      {
+        "speed_m_s": 1.2,
+        "grip": 0.5,
+        "braking_m": 0.887,
+        "turn_radius_m": 1.773
+      },
+      {
+        "speed_m_s": 1.2,
+        "grip": 0.8,
+        "braking_m": 0.554,
+        "turn_radius_m": 1.108
+      },
+      {
+        "speed_m_s": 1.2,
+        "grip": 1.2,
+        "braking_m": 0.369,
+        "turn_radius_m": 0.739
+      },
+      {
+        "speed_m_s": 1.42,
+        "grip": 0.2,
+        "braking_m": 3.104,
+        "turn_radius_m": 6.207
+      },
+      {
+        "speed_m_s": 1.42,
+        "grip": 0.5,
+        "braking_m": 1.241,
+        "turn_radius_m": 2.483
+      },
+      {
+        "speed_m_s": 1.42,
+        "grip": 0.8,
+        "braking_m": 0.776,
+        "turn_radius_m": 1.552
+      },
+      {
+        "speed_m_s": 1.42,
+        "grip": 1.2,
+        "braking_m": 0.517,
+        "turn_radius_m": 1.035
+      },
+      {
+        "speed_m_s": 1.7,
+        "grip": 0.2,
+        "braking_m": 4.448,
+        "turn_radius_m": 8.897
+      },
+      {
+        "speed_m_s": 1.7,
+        "grip": 0.5,
+        "braking_m": 1.779,
+        "turn_radius_m": 3.559
+      },
+      {
+        "speed_m_s": 1.7,
+        "grip": 0.8,
+        "braking_m": 1.112,
+        "turn_radius_m": 2.224
+      },
+      {
+        "speed_m_s": 1.7,
+        "grip": 1.2,
+        "braking_m": 0.741,
+        "turn_radius_m": 1.483
+      },
+      {
+        "speed_m_s": 2.0,
+        "grip": 0.2,
+        "braking_m": 6.157,
+        "turn_radius_m": 12.314
+      },
+      {
+        "speed_m_s": 2.0,
+        "grip": 0.5,
+        "braking_m": 2.463,
+        "turn_radius_m": 4.925
+      },
+      {
+        "speed_m_s": 2.0,
+        "grip": 0.8,
+        "braking_m": 1.539,
+        "turn_radius_m": 3.078
+      },
+      {
+        "speed_m_s": 2.0,
+        "grip": 1.2,
+        "braking_m": 1.026,
+        "turn_radius_m": 2.052
+      },
+      {
+        "speed_m_s": 4.5,
+        "grip": 0.2,
+        "braking_m": 31.169,
+        "turn_radius_m": 62.338
+      },
+      {
+        "speed_m_s": 4.5,
+        "grip": 0.5,
+        "braking_m": 12.468,
+        "turn_radius_m": 24.935
+      },
+      {
+        "speed_m_s": 4.5,
+        "grip": 0.8,
+        "braking_m": 7.792,
+        "turn_radius_m": 15.584
+      },
+      {
+        "speed_m_s": 4.5,
+        "grip": 1.2,
+        "braking_m": 5.195,
+        "turn_radius_m": 10.39
+      }
+    ],
+    "game_step_s": 0.6969039949999533,
+    "game_at_4_5_m_s": {
+      "step_m": 3.1360679774997897,
+      "strafe_target_drift_m": 0.405
+    },
+    "flight_study_leg_m": 0.91,
+    "froude_half_m_s": 0.8596624854180679,
+    "rigid_leg_m_s": 1.2157463459415947,
+    "constant_height_grip": 0.3224650823559707
+  }
+}
