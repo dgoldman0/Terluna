@@ -14,7 +14,7 @@ In the [circulation study](circulation.md), two model reefs with identical total
 
 The [cost of circulation](perfusion.md) changes the decision. When water travels between groups in 90 minutes and sugars and phosphorus take 108 hours, the first strong command towards moisture survives with a six-minute delay. Giving all three a one-hour transit time suppresses that command in the active loading trial.
 
-A [water visit](visit.md) could keep the colony airborne. Over smooth water, a tube per module with a small diving vane could supply the break-even demand in ten minutes each hour. The reef has little lift to spare during each drink. Direct contact with the gas cells risks collapse on entry, while landing pads would need to vent as they lift away. Whether steering improves the reef's chances of finding and using water remains open.
+A [water visit](visit.md) could keep the colony airborne. Over smooth water, a tube per module with a small diving vane could supply the break-even demand in ten minutes each hour. The reef has little lift to spare during each drink. Direct contact with the gas cells risks collapse on entry, while landing pads would need to vent as they lift away. In [paired passages](../sky_ecology/foraging.md#following-water) steering extends the time spent in a humid band when its cross-flow is slow enough. The band lifetimes and real survival benefit remain open.
 
 Run `python3 -m research.studies.sky_reef_fins.run_colony` to reproduce the new [wear and choice results](results/colony.json) in `research/runs/sky_reef_fins/`. The [scenario record](colony_scenarios.json) identifies the source readings, assumed needs, timing and material trials.
 

@@ -1,0 +1,160 @@
+{
+  "schema": "terluna.research.sky-foraging-input/1",
+  "parents": {
+    "open_moon_aerosol": {
+      "path": "../open_moon_aerosol/results/open_moon_aerosol.json",
+      "sha256": "7e404540ec06f5dd6782834ff26eb79cf5ce07cb59ed32015e68a669945da460",
+      "schema": "terluna.research.open-moon-aerosol/1"
+    },
+    "aerial_ecology": {
+      "path": "../aerial_ecology/results/aerial_ecology.json",
+      "sha256": "deeca7f1bc7e2893da4096b0d0c431ab4703aa625ffaea48a971e090b4abba61",
+      "schema": "terluna.research.aerial-ecology/1"
+    },
+    "aerial_productivity": {
+      "path": "../aerial_productivity/results/aerial_productivity.json",
+      "sha256": "3220eb4b0ac3aaf164e2b11ebad89e9ff99fa90309e107e2d66429369fb8ffd2",
+      "schema": "terluna.research.aerial-productivity/2"
+    },
+    "dust": {
+      "path": "../sea_nutrients/results/dust.json",
+      "sha256": "576767a55cf41ec0f9f79bafad25da88492f8fef1e7d52a773b8fcd04e4dc8f9",
+      "schema": "terluna.research.sea-nutrients-dust/1"
+    },
+    "sky_ecology": {
+      "path": "results/sky_ecology.json",
+      "sha256": "16c6e70e051728833ac47fbb3ab3df61364dd0a1bedfbc371f095705124058af",
+      "schema": "terluna.research.sky-ecology/1"
+    },
+    "aerophytes": {
+      "path": "../aerophytes/results/aerophytes.json",
+      "sha256": "3721a734cfc100c2d2070db9f7b56de94b03e227631cb56ac6a7b08801f096ca",
+      "schema": "terluna.research.aerophytes/1"
+    },
+    "circulation": {
+      "path": "../sky_reef_fins/results/circulation.json",
+      "sha256": "3532f2ae716e1f1f47f8d7b13d213d0ba47da2337213a2a8229accc4408d5319",
+      "schema": "terluna.research.reef-circulation/1"
+    },
+    "fin_motion": {
+      "path": "../sky_reef_fins/results/fin_motion.json",
+      "sha256": "428e5e8e29e8abe5d5ec4cecc8770f7717dc80f0bafc8c9538e518092a21d27d",
+      "schema": "terluna.research.fin-motion/1"
+    },
+    "perfusion": {
+      "path": "../sky_reef_fins/results/perfusion.json",
+      "sha256": "f42e4b9b20e0e93fa1c672be6d3a5b829e3e6d2b0f2fdd0c01dfac0d44a9fa6e",
+      "schema": "terluna.research.reef-perfusion/1"
+    },
+    "visit": {
+      "path": "../sky_reef_fins/results/visit.json",
+      "sha256": "b1f1e074d23c363f59a65007645b9ccb40435ddff27b4f16a868101802d2484d",
+      "schema": "terluna.research.reef-water-visit/1"
+    }
+  },
+  "evidence": "Earlier climates and boundary-layer particle spectra transferred as scenarios. No surface-to-altitude mapping, viable diet, weather frequency, health effect or population survival inferred.",
+  "air": {
+    "density_kg_m3": {
+      "biological": 1000,
+      "fungal": 1000,
+      "dust": 2600,
+      "remaining": 1700
+    },
+    "diameter_cuts_um": [
+      1,
+      2.5,
+      10
+    ],
+    "day_angle_deg": 95,
+    "source_height_m": 1000,
+    "deep_height_m": 5000,
+    "other_loss_days": [
+      3,
+      30
+    ],
+    "bio_p_c_atomic": 0.001,
+    "redfield_c_p_atomic": 106,
+    "dry_p_retained": 0.5,
+    "coarse_impactor_mm": 0.1,
+    "frontal_drag": 1,
+    "particle_cases": [
+      "clean",
+      "central",
+      "loaded"
+    ],
+    "reference_phase": "central",
+    "quadrature_order": 32
+  },
+  "sky": {
+    "covers": [
+      0.01,
+      0.1,
+      0.2
+    ],
+    "layer_m": 20000,
+    "reference_tau": 0.1,
+    "removal_days": [
+      30,
+      100
+    ],
+    "turnover_cover": 0.01,
+    "light_charge": "The rich-strip sensitivity places the reef below the optical column and reduces usable light and corresponding transpiration together by direct-beam extinction. No recovery of scattered light.",
+    "litter_interception": 0.5
+  },
+  "passage": {
+    "dt_h": 0.125,
+    "windows_h": [
+      12,
+      48,
+      72
+    ],
+    "width_km": 2,
+    "offsets_km": [
+      0,
+      0.5,
+      1,
+      1.5,
+      1.9,
+      2,
+      2.5
+    ],
+    "cross_flows_m_s": [
+      0,
+      0.05,
+      0.15
+    ],
+    "delay_h": 0.5,
+    "cost_efficiency": 0.2,
+    "low_reserve_g_m2": 9,
+    "hydrogen_replacement": "Fixed in the mature carbon ledger. No additional gas venting or damage.",
+    "lift": "Aerial depletion limited to inherited working water. Low travel starts with 9 g/m² accessible beyond the tube load allowance. Pressure regulation and local water sharing are assumed prompt.",
+    "light": "Cycle-average rates over a short passage. Does not resolve dark metabolism.",
+    "sorbent_areas": [
+      0,
+      0.08,
+      0.2
+    ],
+    "activity": 0.5,
+    "transfer_w_m2_k": 2,
+    "timing": "The initial difference across the disc starts a delayed response. Motion follows the sign of the earlier gradient with a fixed 120 m dead zone. Test a reversed response separately.",
+    "dead_zone_m": 120,
+    "rich_sorbent_area": 0.08
+  },
+  "sources": {
+    "primary_biological": {
+      "url": "https://bg.copernicus.org/articles/13/6519/2016/bg-13-6519-2016.pdf#page=7",
+      "use": "Myriokefalitakis et al. (2016), p. 6525, assume atomic P:C of 0.001 in primary biological aerosols. Earth model parameter transferred only to the coarse biological mode."
+    },
+    "density": {
+      "url": "https://doi.org/10.1029/2023JD039236",
+      "use": "Density comparison for biological particles and dust, 1 and 2.6 g/cm³. Other modes use the 1.7 g/cm³ default from open_moon_aerosol/particles.py."
+    },
+    "dry_loss": {
+      "url": "https://repository.library.noaa.gov/view/noaa/65867/noaa_65867_DS1.pdf",
+      "use": "Farmer, Boedicker and DeBolt, Dry deposition of atmospheric aerosols. Settling alone omits turbulence, interception and surface properties. Other losses are scenarios."
+    },
+    "sizes": "open_moon_aerosol/results/open_moon_aerosol.json gives dry number medians at 2 m. Day angle follows its reading rule. Ground density at feeding height is a deliberately generous transfer test.",
+    "filter": "aerophytes/water_sources.json, Park et al. (2013), cylinder impaction approximation for fog droplets. Its extension to dry biological particles is illustrative. No efficiency or drag is validated.",
+    "costs": "aerial_ecology supplies the dry carbon and assimilation fractions, optical conventions and a trial capture fraction."
+  }
+}

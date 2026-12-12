@@ -238,5 +238,5 @@ their strokes while different modules start independently. The [renewal study](s
 The [sky-ecology study](studies/sky_ecology/README.md) gives a sky of aerophytes its food web, tenant habitat and
 phosphorus as screen values, with sudden loads timed against a 25-minute buoyancy period. Its [guards and symbioses
 analysis](studies/sky_ecology/symbioses.md) compares partners that share a reef's defence and computes the live mass,
-response distance and shared diet each needs; whether a mixture defends and persists is open.
+response distance and shared diet each needs. Whether a mixture defends and persists is open. The [foraging study](studies/sky_ecology/foraging.md) couples steering to water and food intake. Following a humid strip can protect carbon reserves. Filter feeding contributes appreciable phosphorus only in the richer trials, especially when a broad reef crosses a layer vertically.
 

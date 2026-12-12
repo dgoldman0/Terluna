@@ -1,5 +1,9 @@
 # Aerophytes in the living sky: food, tenants and phosphorus
 
+**A reef can seek water while it feeds.** In the [foraging study](foraging.md), steering along a humid band leaves a reef enough working carbon and phosphorus in 11 of 13 trials over 48 hours, against six by drifting at a cross-flow of 0.05 m/s. Ordinary airborne particles supply very little food. A climbing reef could intercept appreciable phosphorus if it traverses a dense layer of plankton. Supplying that layer would itself require nutrient transport. Its existence and the frequency of such passages remain open.
+
+## Earlier community studies
+
 **Partial ecology screen, extended 10 October 2026.** The interrupted work is preserved in checkpoint `980d203`. The
 [guards and symbioses analysis](symbioses.md), which the author asked for
 ([decisions](../../decisions.md#sky-reefs-partners-and-control-10-october-2026)), separates body size from collective

@@ -1,5 +1,7 @@
 # Sky ecology status
 
+**12 December 2026.** The [foraging study](foraging.md) adds a separate [particle and passage product](results/foraging.json). It compares passive drift, steering and reversed steering, dry settling and lateral collection, one or two vertical crossings through fresh parcels and replacement of the food supply. The earlier community, aerosol, climate and fin results remain intact. Dry physical size and mass by mode are available for later air quality work. Particle profiles aloft, filter performance, life histories, exposure and population persistence remain open.
+
 **The guards and symbioses analysis extends the study from the checkpoint at commit `980d203`.** It answers the author's
 direction of 10 October 2026 for a deeper analysis of the sky reefs' guards and wider symbioses, with the guards free to
 be several species ([decisions](../../decisions.md#sky-reefs-partners-and-control-10-october-2026)). The

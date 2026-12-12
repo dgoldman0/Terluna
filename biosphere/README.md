@@ -64,7 +64,9 @@ The [sky-ecology study](../research/studies/sky_ecology/README.md) gives a sky o
 and phosphorus: what the sky's production feeds, how much life a body carries and how fast a load may land, and how
 the sky's phosphorus cycles and reaches the land. Its [guards and symbioses
 analysis](../research/studies/sky_ecology/symbioses.md) gives a sky reef's defence to several species sharing the
-work, with the response distances and the shared food each needs; which mixtures persist is open.
+work, with the response distances and the shared food each needs. Which mixtures persist is open.
+
+The [foraging study](../research/studies/sky_ecology/foraging.md) compares drifting and steering across humid air and surface water. A reef can preserve its carbon by following moisture. Particle collection could supply phosphorus in a dense plankton layer if the reef's broad face can collect during a climb. The [air quality inputs](../research/studies/sky_ecology/foraging.md#what-to-carry-into-the-air-quality-study) preserve dry physical sizes and concentrations for later exposure work.
 
 The [living-sail note](../research/studies/aerophytes/sail_biology.md) gives a sky reef excitable and contractile
 tissue with its photosynthetic colonial growth, as the author allowed: a lasting support system carries replaceable
