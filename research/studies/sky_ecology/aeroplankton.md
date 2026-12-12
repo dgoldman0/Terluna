@@ -6,6 +6,8 @@ An organism can reach the sky from a forest, a lake or the ocean and spend weeks
 
 In the resident case the [surface budget](#where-the-nutrients-come-from) supports about **0.022 µg of living dry matter per cubic metre** in the reference 20 km column. The [rich food layer](foraging.md#if-the-food-grows-in-the-sky) used to test the benefits of filter feeding contained 16.7 µg/m³ of 10 µm cells. It would take roughly 775 times the reference standing concentration to reach it. Both are scenarios. We lack measurements of water retention, nutrient delivery aloft and the abundance of the organisms that would actually live there.
 
+The [hydration study](shade.md) tests the overlap of warmth, light and moisture in two earlier weather archives. Exposed drops evaporate rapidly in shade. Alternating between free flight and growth on a wet surface could meet the replacement requirement with relatively few days on the host if most of the population survives dispersal.
+
 ## Where the nutrients come from
 
 Earth observations offer several mechanisms for carrying material into the air. Tree crowns support spores, leaf fragments and material from organisms living on branches. The ground sends up organic debris from low vegetation and litter as well as mineral particles. Breaking waves carry dissolved and particulate material away from surface waters. In each case phosphorus can enter the airborne food web even when the organism that carried it cannot live there.
