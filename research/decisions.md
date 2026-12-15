@@ -1229,3 +1229,9 @@ The author's decisions in the Codex session of 12 to 14 November that began with
 | Decision | Source | Status |
 |---|---|---|
 | Study everyday travel as another application of the humanities movement laboratory. Use the game for comparison and retain the lab's eventual transfer to World-crafting. | Research direction, 12 December 2026 | The [locomotion study](../humanities/locomotion/README.md) tests repeated strides. No preferred gait, population speed or change to the game has been adopted. |
+
+## The lunar chicken and the tenth integration, 15 December 2026
+
+| Decision | Source | Status |
+|---|---|---|
+| Retain the pictured heavy, feather-footed hybrid as an idea for study. Integrate the existing work and bring the branches up to date before considering whether to warm the Open Moon. | Author, 15 December 2026 ("Yeah, alright just lock in the idea of this breed so we don't lose it, and then let's get to the intergration of the old materials. Once integrated and branches are up to date, then it's time to consider whether we want to drive the world warmer or leave as is under the new understanding.") | The [breed concept](../biosphere/ecology/lunar_chicken.md) leaves parentage and viability open. The [tenth integration](integration/water-ecology-and-movement.md) retains the November atlas. No change in climate has been adopted. |

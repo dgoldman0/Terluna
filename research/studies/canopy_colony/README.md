@@ -183,7 +183,7 @@ So the rates are within what animals reach; the form is not. The catch and the p
 - **The parts.** The feeders remove a share of the flux at 250 m. The trunk lets surface water out evenly by thickness over its range, and each level below the surface passes its water to the one above. The capsules release below the trunk's foot in proportion to the demand left there. The trunk's size is the least flow at which the column's steady state meets the stated floor; `None` would mark a case that 60 m a year cannot hold, and none occurs.
 - **The seas.** [seas.py](seas.py) measures each sea of the design surface at its own level on the redrawn floor at 16 pixels per degree, with the river water the design routing sends into it. The fresh seas' columns take the salt sea's levels and mixing on their own floors.
 - **The currents.** [currents.py](currents.py) reads the yearly-mean flow of the 50-year run's last year and the oxygen run's year 53, without changing either run, and compares the top 35 m's water, cooled to the foot's temperature, with the foot's.
-- **The input copy.** `inputs/south_sea_lunar_mixing_1deg.json` is a byte copy of the south sea study's product on `domain/hydrosphere` (commit `18916584`); the product records its hash, and a test compares it with the source once both are in one checkout.
+- **The input copy.** `inputs/south_sea_lunar_mixing_1deg.json` is a byte copy of the south sea study's product on `domain/hydrosphere` (commit `18916584`); the product records its hash. The integrated study requires the [source record](../south_sea_ocean/results/lunar_mixing_1deg.json) and checks that the copy matches it byte for byte.
 
 ## Assumptions and limits
 

@@ -174,9 +174,9 @@ def test_the_water_past_a_canopy_is_the_difference_of_two_layers():
 def test_the_product_binds_its_inputs(product):
     for rel, digest in product['inputs'].items():
         assert R.sha256(ROOT / rel) == digest, rel
-    source = ROOT / R.MIXING_SOURCE                    # present once domain/hydrosphere's reading has joined this branch
-    if source.exists():
-        assert source.read_bytes() == R.MIXING.read_bytes()
+    copy = product['input_copies'][str(R.MIXING.relative_to(ROOT))]
+    assert copy['copy_of'] == R.MIXING_SOURCE
+    assert (ROOT / copy['copy_of']).read_bytes() == R.MIXING.read_bytes()
 
 
 def test_the_column_follows_the_paused_run(product):

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "base_commit": "b0537b83a070354e799085f9cb4918fae94698ab",
   "next_manuscript": "cef466e6-d9f8",
   "principle": "Each topic spans the open Moon; the root opening scene is one illustration",
@@ -854,7 +854,7 @@
     },
     {
       "topic": "biosphere",
-      "condition": "periodic_carbon_and_oxygen_requirement_models; hypothetical_traits; clear_sky_spectral_canopy_photosynthesis_moon_and_earth_prospect_d_fvcb; whole_plant_carbon_through_the_lunar_night_with_twilight_and_gcm_temperatures_scenarios; fruit_designed_for_the_lunar_day_on_the_whole_plant_degree_day_program_as_design_variable; domain_ecology_coupled_floater_requirements_summarized_on_main; ecology_first_screen_ultraviolet_settling_and_trace_gases_without_oh; aerial_food_web_and_aerophyte_requirements_screen; fixed_column_restricted_uv_window_screen; coupled_aerophyte_requirements_with_twilight_sun_following_and_water_trim; taxonomic_system_proposed_with_first_register_of_designed_groups_and_six_aerophyte_names_2026_10_09; giant_aerophyte_size_limits_ages_water_storms_sailing_and_gas_biology_screen_2026_10_09; sky_ecology_food_tenant_and_phosphorus_screen_with_guards_and_symbiosis_requirements_2026_10_10; living_sail_biology_ideation_and_separate_control_transport_renewal_requirements_2026_10_10; sky_ecology_review_passes_fixed_mature_feasibility_and_sudden_load_timescale_2026_10_10; taxonomy_entries_for_sky_reef_tenants_domatia_pools_and_distributed_control_2026_10_11; living_light_glow_costs_outdoor_needs_and_skyglow_2026_10_11; machines_in_the_living_world_and_what_may_live_wild_author_directions_2026_10_12; plant_twilight_from_the_solved_column_sky; forest_models_at_lai_6_and_294_9_k; lunar_cycle_register_on_the_corrected_products; canopy_light_response_and_where_light_limits_growth_screen_2026_10_13; lake_model_corrected_after_review_wind_driven_deep_mixing_osborn_with_energetic_regime_bracket_2026_10_18; lake_anoxia_methane_bubble_point_phosphorus_remedies_rerun_2026_10_18; lake_kinds_301k_census_and_needs_2026_10_18; sea_basins_in_columns_at_301k_osborn_and_shih_bouffard_2026_10_18; lake_methane_tracer_301k_lakes_and_seas_2026_10_18; sky_reef_sail_growth_and_tension_requirements_2026_12_11; sky_reef_fin_cycles_and_steering_requirements_2026_12_11; sky_reef_wet_fins_and_distributed_control_trials_2026_12_11",
+      "condition": "periodic_carbon_and_oxygen_requirement_models; hypothetical_traits; clear_sky_spectral_canopy_photosynthesis_moon_and_earth_prospect_d_fvcb; whole_plant_carbon_through_the_lunar_night_with_twilight_and_gcm_temperatures_scenarios; fruit_designed_for_the_lunar_day_on_the_whole_plant_degree_day_program_as_design_variable; domain_ecology_coupled_floater_requirements_summarized_on_main; ecology_first_screen_ultraviolet_settling_and_trace_gases_without_oh; aerial_food_web_and_aerophyte_requirements_screen; fixed_column_restricted_uv_window_screen; coupled_aerophyte_requirements_with_twilight_sun_following_and_water_trim; taxonomic_system_proposed_with_first_register_of_designed_groups_and_six_aerophyte_names_2026_10_09; giant_aerophyte_size_limits_ages_water_storms_sailing_and_gas_biology_screen_2026_10_09; sky_ecology_food_tenant_and_phosphorus_screen_with_guards_and_symbiosis_requirements_2026_10_10; living_sail_biology_ideation_and_separate_control_transport_renewal_requirements_2026_10_10; sky_ecology_review_passes_fixed_mature_feasibility_and_sudden_load_timescale_2026_10_10; taxonomy_entries_for_sky_reef_tenants_domatia_pools_and_distributed_control_2026_10_11; living_light_glow_costs_outdoor_needs_and_skyglow_2026_10_11; machines_in_the_living_world_and_what_may_live_wild_author_directions_2026_10_12; plant_twilight_from_the_solved_column_sky; forest_models_at_lai_6_and_294_9_k; lunar_cycle_register_on_the_corrected_products; canopy_light_response_and_where_light_limits_growth_screen_2026_10_13; lake_model_corrected_after_review_wind_driven_deep_mixing_osborn_with_energetic_regime_bracket_2026_10_18; lake_anoxia_methane_bubble_point_phosphorus_remedies_rerun_2026_10_18; lake_kinds_301k_census_and_needs_2026_10_18; sea_basins_in_columns_at_301k_osborn_and_shih_bouffard_2026_10_18; lake_methane_tracer_301k_lakes_and_seas_2026_10_18; sky_reef_sail_growth_and_tension_requirements_2026_12_11; sky_reef_fin_cycles_and_steering_requirements_2026_12_11; sky_reef_wet_fins_and_distributed_control_trials_2026_12_11; heavy_feather_footed_lunar_chicken_proposal_2026_12_15",
       "material": [
         "../biosphere/README.md",
         "../ensemble/papers/74a946e2-8f98/seed-02.md",
@@ -875,6 +875,7 @@
         "studies/lunar_cycle_ecology/results/lunar_cycle_ecology.json",
         "integration/floater_viability.md",
         "../biosphere/ecology/README.md",
+        "../biosphere/ecology/lunar_chicken.md",
         "../biosphere/ecology/state.md",
         "../biosphere/ecology/literature.md",
         "../biosphere/ecology/screen.py",
@@ -999,6 +1000,7 @@
         "studies/lake_methane/results/lake_methane.json"
       ],
       "unresolved": [
+        "The heavy, feather-footed chicken is a proposed hybrid. Comfort, traction, egg damage, shell formation and development through hatching in lunar gravity remain open.",
         "the sky, land and people (biosphere/ecology/people_and_land.md, 2026-10-09), with the aerial biomes first at the author's direction: the sky's 9.2e8 km3 of air above freezing as the largest habitat, fed from below; the vegetated Moon's ethylene at 94-233 ppb with soils its only sink, above the 50 ppb that costs wheat a third of its yield; about 0.4 billion affluent people with Earth's practice and 3-15 billion with the lunar design; the sky binding before the land through light at night",
         "complete life cycles",
         "trait calibration",

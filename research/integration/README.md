@@ -1,3 +1,5 @@
+The [tenth joint integration](water-ecology-and-movement.md) of 15 December 2026 brings the water, ecology and movement studies together and retains the November atlas as the design reference. The choice of warmth remains open.
+
 # The joint integration of 8 October 2026
 
 The second joint integration, of the three domain branches on 12 October 2026, is recorded in

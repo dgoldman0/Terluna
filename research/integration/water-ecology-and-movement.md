@@ -1,0 +1,53 @@
+# Water, ecology and movement on the Open Moon
+
+The tenth joint integration on 15 December 2026 brings together the three branches with work beyond the November atlas. The November atlas remains the design reference. Each study retains the surface and weather it used. The [decision register](../decisions.md#the-lunar-chicken-and-the-tenth-integration-15-december-2026) leaves the choice of warming open.
+
+## What the studies say together
+
+Water can bring both oxygen and the nutrients that ultimately cost a sea oxygen. The [river calculation](../studies/river_oxygen/README.md) puts the oxygen carried below the depth mixed at night, including the surface water drawn down with the rivers, at 4.3 million tonnes per year in the central case for the six fresh seas. That meets just 0.55% of estimated demand at depth in nutrient-poor water. The [phosphorus budget](../studies/sea_nutrients/README.md) puts 5.6% of the land's dissolved loss into the seas under the assumed lake retention. When the same calculation starts from the land used by people, 8.4–9.2% reaches the seas across the two land allocations. Where waste enters the drainage therefore matters even when the same amount leaves the land.
+
+The [southern salt sea](../studies/south_sea_ocean/README.md#the-paused-runs-three-years-and-how-fast-the-matter-sinks) poses a different question. In the three years examined, mixing reached much of the upper 250 m. Slower sinking of small particles in lunar gravity would allow more decay there, where contact with air can replenish oxygen. The estimate at greater depths remains sensitive to particle size, decay and the renewal of deep water. The [canopy colony](../studies/canopy_colony/README.md) gives requirements for a proposed living system under those assumptions. The circulation calculation still uses the earlier basin. Its three years cannot establish the long-term state of the redrawn sea.
+
+What the [rock carriers](../studies/rock_return/README.md) would have to lift also depends on drainage. In the central erosion estimate the land loses 3.2 billion tonnes of rock a year. A different runoff map would change where that material collects and the distances back to high ground. The [sky reef studies](../studies/sky_reef_sails/README.md) distinguish loads on the suspension from the work of [steering](../studies/sky_reef_fins/README.md). A reef that can change course may still have to [shade itself](../studies/sky_ecology/shade.md) where it is. The two archived weather samples establish neither the winds nor the water available under the newer climate calculations.
+
+The [human movement studies](../../humanities/locomotion/README.md) separate weight from the ability to change motion. At 2 m/s in the [level-ground comparison](../../humanities/locomotion/bouncing/README.md), the alternating lope and a skip with alternating foot order cost 0.37 and 0.42 J of calculated work per kilogram per metre. Their mean waits for ground contact were 73 and 116 milliseconds. Work and time to contact answer different questions. Neither measures comfort or establishes a preferred gait. [Dance](../../humanities/dance/README.md) adds tests of whether the foot carrying a load is actually on the floor, alongside tools for the body, clothing, hair and playback. The [duet](../../humanities/dance/plan.md) remains a goal.
+
+The [heavy lunar chicken](../../biosphere/ecology/lunar_chicken.md) is a proposal. Its broad stance and feathers over the toes make it particularly important to distinguish the relief of standing under lower gravity from the ability to stop, turn and settle over eggs. The human gait figures cannot answer those questions for a bird.
+
+## Which climate these findings describe
+
+The [atlas round](../studies/atlas_round/README.md) took years 45–59 of the design-surface run at sunlight factor 0.936 and scaled the spatial pattern from 301.00 K to 300.31 K (27.16 °C), the mean from the earlier surface at 0.930. The map of moisture at [the end of that calculation](../studies/atlas_round/results/moisture_map_final.json) retains SHA-256 `fde70af444198294fb55209738644c60fee007529363378bd18fed2b4f4e9e08`. The studies that name other runs retain those inputs.
+
+The separate World-crafting repository at `bb1abdd` reports the change to a common 1,800 s step for atmospheric dynamics and physics, corrected damping and subsequent cloud comparisons. The timing test appears in section 34 of `lab/design/gap_series.md` and the reference configuration in `lab/design/settled_climate.md`. Its `lab/design/open_moon_columns.md` and `lab/validation/open_moon_columns.json` compare three calculations with full available shielded light (1,236.12 W/m²), 400 ppm carbon dioxide, bare land reflectance 0.20 and a 50 m mixed layer without currents. Over years 31–160 the global surface means were 288.59 K with the original clouds, 284.06 K after revising phase and particle size, and 285.86 K after also revising cloud water amount. The two revised cases still gained an average of 0.19 and 0.15 W/m² respectively at the top of the atmosphere. The differences from the atlas temperature combine several changes in the model and its inputs.
+
+In the second year of the southern seawater comparison, the revised cloud water case averaged 282.92 K with currents and 285.16 K in isolated columns (`lab/design/open_moon_cloud_seas.md`). The mildest cool period over land with currents averaged 285.36 K (12.21 °C) in the air near the surface. Here a cool period means the coolest of twelve complete lunar days at a place, each about 30 Earth days long (`lab/design/open_moon_regional_warmth.md`). The ocean was still adjusting. The choice of warmth depends on which places need sustained warmth and which can make use of shorter warm spells. No new drainage, habitat map or settled temperature follows from these comparisons alone.
+
+## What was merged
+
+The standing branch `maintenance/integration` advanced to main at `0800daaf`. The three merges preserve 57 commits from the active branches, including the chicken proposal.
+
+| Merge | Branch and incoming commit | Work included |
+|---|---|---|
+| `43ac8009` | `domain/hydrosphere` at `0e7a1b22` | Four commits on rivers, storms, mixing and the depth of oxygen demand |
+| `336f7454` | `domain/ecology` at `62868a04` | Twenty-three commits on water, nutrients, terrain, the living sky and the breed concept |
+| `3fe1df19` | `domain/humanities` at `1248d6dc` | Thirty commits on the dance programme and everyday travel |
+
+The shared index kept the later date in each conflict and all 41 topics. The decision register retains the November entries on main followed by the December entries from humanities. The merge preserved both additions to their common text at `33652197` byte for byte. The eight older research branches for the returns studies were already ancestors of main.
+
+## Research inputs and review
+
+The southern circulation record acquired new estimates by depth. Its SHA-256 changed from `52be16262f4d6cfc6578488c8916b10456c2ee9f7e0536723e9e2e7ff637e72c` to `ecc285a4c1691fcf3ae97a66860c7d720609e408f35423a67b02683867f98ad4`. The volume, saturation concentration and nutrient-poor ocean profile read downstream stayed identical. The colony's copy of the lunar mixing record matched the hydrosphere result byte for byte. The input test now requires that source and verifies the recorded path. The branch and commit in the product identify the origin of the copy. The calculation reads local files.
+
+Recalculating the colony, sea nutrient budget and human contribution changed one input digest and the elapsed time in each product. The budget also feeds the [aerial phosphorus study](../studies/sky_ecology/aeroplankton.md), which feeds the shade study. Both scenario files now identify their updated input. Reproducing both results, including the two archived weather years, changed only their recorded input digests. The five comparisons covered every output field.
+
+An independent review of the three merges checked history, the decisions and topic index, the humanities links and the proposed bird. The overview now distinguishes the 35 dance units from the 33 solo units audited in December. Two displaced status cells in the dance plan have been restored. The product comparisons above were checked separately.
+
+## Checks and limits
+
+The integration logs are on the research drive under `session-tools/integration10/`. All 19 frozen products matched their stored hashes. The read-only comparison using the registry in `settle.py` found no stale inputs among its 74 current products. Of the 82 historical records that retain earlier inputs, 32 still differ from the present source. Those records and the files they name are unchanged from `0800daaf`.
+
+The ninth integration's digest audit found 497 SHA-256 values in 85 changed JSON files through `e1f22489`. It matched 354 directly. The remaining 125 water profiles matched in the [river study's](../studies/river_oxygen/waters.py) column directory on the research drive. Two hashes that the audit attributed to the dress form script belong to the dancer mesh on GEEKOM and the body description in the repository. Both matched, as did all 16 identifiers for source code, models and result tables when checked by their producers' rules. The older completeness check reports eight historical branch references already in main and one additional reference to the origin of the mixing record above. None of these requires access to an unmerged branch.
+
+The GEEKOM copy of the November tree matched all 1,315 tracked files compared in atmosphere, climate, shared code and test configuration. Both sets of 51 ExoPlaSim Fortran sources reproduced on that machine matched the local originals. The planet parameters generated from the shared constants also matched. With the two source sets in their usual order, 351 tests passed and eight skipped across 25 modules. A diagnostic run with only the secondary ExoPlaSim sources failed the exact comparison of two rainfall routines. The maximum relative difference was 4.77 × 10⁻¹⁵. The standard comparison starts from a source already carrying the mass-flux patch, so its pass does not establish bitwise identity for the alternate input. The integration changes no climate code.
+
+The three groups of ecology tests passed 167 checks with five optional rebuilds skipped. With the archive reader enabled, the shade tests passed all 13 checks. The movement laboratory's dependencies gave 55 passes across body, motion, locomotion and the viewer. The 21 stride and ten bouncing examples rebuilt the original viewer byte for byte. The dance display tools passed 32 checks. These groups overlap the full suite.

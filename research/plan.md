@@ -2,6 +2,10 @@
 
 The next full manuscript is **Constructing and Sustaining an Open Moon**, paper `cef466e6-d9f8`. Develop its supporting studies alongside the writing; the four companions subsequently deepen their distinct arguments. Use several planetary/regional/vertical possibilities rather than treating the opening forest-and-lake scene as the whole Moon.
 
+## After the tenth integration, 15 December 2026
+
+The [water, ecology and movement studies](integration/water-ecology-and-movement.md) retain their original surfaces and climates. The next design question is whether the desired habitats need a warmer Moon than the corrected full-light calculations suggest. Compare air temperatures through a whole lunar day and night where sustained warmth matters. A global surface mean alone cannot establish that a coast stays warm enough. The November atlas remains the reference until a new choice and its regional consequences are established.
+
 ## Where the work stands (8 October 2026)
 
 The scenario family is set: an open 1.2-atm atmosphere, standing water over 28% of the surface, the titania-stack
