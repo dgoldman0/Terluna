@@ -75,6 +75,10 @@ signal times, fluid pressure and renewal; one sail tested for stability decides 
 
 ## Remaining biological work
 
+[A heavy, feather-footed lunar chicken](ecology/lunar_chicken.md) preserves a
+proposed hybrid and the open questions about mobility, comfort, laying and
+hatching under lunar gravity.
+
 The wider portfolio retains soils, aquatic communities, detrital/subsurface habitats, varied plant architectures, aerial exchange and human developmental requirements. Nutrient compartments, ecological interactions, plant hydraulics, structural support and complete life cycles still need separate models and empirical tests. Megaforests remain one candidate within this scope.
 
 For aquatic communities, the food study's [aquatic foods](../research/studies/food_systems/aquatic_novelty.md) set out founders bred from Earth stock for the waters, with the breeding and trials that would test them.
