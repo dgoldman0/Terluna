@@ -8,7 +8,7 @@
     },
     "sea_nutrients": {
       "path": "../sea_nutrients/results/sea_nutrients.json",
-      "sha256": "fc215de81c97d5078a2bbfa864ab686344a80d25c22c61ed4c9a825876db1f56",
+      "sha256": "f4f467647424fd768e6e43884de459d6e8230c2d79c2024d8564b8946978d73b",
       "schema": "terluna.research.sea-nutrients/1"
     },
     "loads": {

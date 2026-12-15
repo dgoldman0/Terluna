@@ -19,7 +19,7 @@
     "plankton": {
       "path": "results/aeroplankton.json",
       "schema": "terluna.research.aeroplankton/1",
-      "sha256": "95b696768246460b4cc249f3e8b714cc5cb57f064012cb33f36fbfc7f3964d77"
+      "sha256": "8729294b196e3e2e1c9812fb45b6d788f4f56efb034d02e7f8aaba332f39a6c6"
     },
     "food": {
       "path": "results/foraging.json",

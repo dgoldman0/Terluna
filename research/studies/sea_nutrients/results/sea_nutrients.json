@@ -11,7 +11,7 @@
   "research/studies/atmospheric_electricity/results/nitrogen_oxides.json": "d48c3d326d9b498ea3b9ab0ae7712de06f492c2b0f133c752a16340a1018dc53",
   "research/studies/canopy_colony/results/seas.json": "335f0ea749952eb86364e50beb74c5da42014a5dde7efd107633b50a88061520",
   "research/studies/canopy_colony/inputs/south_sea_lunar_mixing_1deg.json": "1e3971ed3aa842cba55dec3d51d8b4fbc173ad14873b937dc7044e3879c9ae59",
-  "research/studies/south_sea_ocean/results/circulation_1deg.json": "52be16262f4d6cfc6578488c8916b10456c2ee9f7e0536723e9e2e7ff637e72c",
+  "research/studies/south_sea_ocean/results/circulation_1deg.json": "ecc285a4c1691fcf3ae97a66860c7d720609e408f35423a67b02683867f98ad4",
   "research/studies/sea_oxygen/results/sea_oxygen.json": "144e7f663d526180f5802afbdaee0681762d46b3d3ab5309686048075d3666f5"
  },
  "evidence": "Arithmetic on the phosphorus study's loss from the land, this study's routing of it through the design surface's lakes, and the canopy colony study's one-dimensional column of each sea. The rule that a layered sea without an outlet spends 106 mol of oxygen below its renewed water for each mol of phosphorus supplied assumes Redfield's matter and no return from below within the horizon. The fresh seas borrow the salt sea's mixing. Not validated.",
@@ -1608,5 +1608,5 @@
    }
   }
  },
- "seconds": 15
+ "seconds": 21
 }
