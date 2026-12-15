@@ -1,0 +1,874 @@
+{
+  "schema": "terluna.research.settlement-heat/1",
+  "producer": {
+    "file": "research/studies/settlement_heat/run.py",
+    "sha256": "326e0d46082b4d6cd594e7ee933345ee57a3d6255c6098d5b4d3b198c2489a50",
+    "inputs": {
+      "weather.json": "df480478ea83bd99fec95426103472b268b9daf9ba29420e4b3690cd3dab22b9",
+      "ways_of_living.json": "9ef2b91e2d80edf9703036d011045f83655d10d4fccc39968fafa738c0d38148"
+    },
+    "stefan_boltzmann_W_m2_K4": 5.670374419e-08
+  },
+  "evidence": "Conditional outdoor heat requirements at a coarse reference coast. No simulated city climate.",
+  "reading_rule": "Power per plan area. Compare alternatives separately. Null storage means annual deficit. Cycle target uses the coolest complete cycle. Floor uses every 71.5-hour mean.",
+  "parameters": {
+    "bands": [
+      "efficient",
+      "european",
+      "high_income"
+    ],
+    "useful_fraction": 0.5,
+    "city_km": 50,
+    "focus_km": 20,
+    "ventilation_m2_s": [
+      100,
+      500,
+      2000
+    ],
+    "air_J_m3_K": 1500.0,
+    "threshold_C": 18.0,
+    "latent_J_kg": 2501000.0,
+    "bulk_material_density_kg_m3_and_cp_J_kg_K": {
+      "asphalt": [
+        2114,
+        920
+      ],
+      "concrete": [
+        2307,
+        670
+      ]
+    }
+  },
+  "people": {
+    "nearside_towns": {
+      "people_km2": 10000.0,
+      "heat_W_m2": [
+        15.1,
+        27.8,
+        45.2
+      ]
+    },
+    "summit_metropolis": {
+      "people_km2": 40000.0,
+      "heat_W_m2": [
+        60.4,
+        111.0,
+        181.0
+      ]
+    },
+    "elevated_districts": {
+      "people_km2": 85700.0,
+      "heat_W_m2": [
+        129.0,
+        238.0,
+        388.0
+      ]
+    }
+  },
+  "pavement": {
+    "per_material_m2_kWh": {
+      "asphalt": 1.080488889,
+      "concrete": 0.8587166667
+    },
+    "per_district_m2_kWh": 0.4848013889,
+    "over_half_cycle_W_m2": 1.356087801
+  },
+  "weather": {
+    "reference_1": {
+      "coolest_cycle_C": 12.21287,
+      "coldest_interval_C": 6.94738,
+      "coldest_night_interval_C": 7.32647,
+      "night_mean_C": 10.98222167,
+      "annual_air_C": 12.86137008,
+      "annual_absorbed_sun_W_m2": 159.8143,
+      "unchanged_W_m2": 0,
+      "managed_garden_change_W_m2": -24.46177338,
+      "darker_paving_change_W_m2": 9.98839375,
+      "dark_gain_min_cycle_W_m2": 9.231231875,
+      "city_heat_GW": 277.5,
+      "loss_limit_whole_city_W_m2_K": 9.590245942,
+      "loss_limit_target_W_m2_K": 59.93903714,
+      "width_and_ventilation": {
+        "town": {
+          "100": {
+            "loss_W_m2_K": 20.2270483,
+            "cycle_target_W_m2": 117.056558,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 223.5618786,
+            "floor_mean_W_m2": 104.0532326,
+            "floor_intervals_short": 111,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 11.7056558,
+            "floor_peak_GW": 22.35618786,
+            "floor_mean_GW": 10.40532326,
+            "floor_storage_TWh": null
+          },
+          "500": {
+            "loss_W_m2_K": 80.2270483,
+            "cycle_target_W_m2": 464.284358,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 886.7190786,
+            "floor_mean_W_m2": 412.7089426,
+            "floor_intervals_short": 115,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 46.4284358,
+            "floor_peak_GW": 88.67190786,
+            "floor_mean_GW": 41.27089426,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 305.2270483,
+            "cycle_target_W_m2": 1766.388608,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 3373.558579,
+            "floor_mean_W_m2": 1570.167855,
+            "floor_intervals_short": 117,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 176.6388608,
+            "floor_peak_GW": 337.3558579,
+            "floor_mean_GW": 157.0167855,
+            "floor_storage_TWh": null
+          }
+        },
+        "towers": {
+          "100": {
+            "loss_W_m2_K": 20.2270483,
+            "cycle_target_W_m2": 117.056558,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 223.5618786,
+            "floor_mean_W_m2": 104.0532326,
+            "floor_intervals_short": 53,
+            "floor_storage_kWh_m2": 18.13378273,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 11.7056558,
+            "floor_peak_GW": 22.35618786,
+            "floor_mean_GW": 10.40532326,
+            "floor_storage_TWh": 1.813378273
+          },
+          "500": {
+            "loss_W_m2_K": 80.2270483,
+            "cycle_target_W_m2": 464.284358,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 886.7190786,
+            "floor_mean_W_m2": 412.7089426,
+            "floor_intervals_short": 99,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 46.4284358,
+            "floor_peak_GW": 88.67190786,
+            "floor_mean_GW": 41.27089426,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 305.2270483,
+            "cycle_target_W_m2": 1766.388608,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 3373.558579,
+            "floor_mean_W_m2": 1570.167855,
+            "floor_intervals_short": 113,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 176.6388608,
+            "floor_peak_GW": 337.3558579,
+            "floor_mean_GW": 157.0167855,
+            "floor_storage_TWh": null
+          }
+        },
+        "city": {
+          "100": {
+            "loss_W_m2_K": 8.227048301,
+            "cycle_target_W_m2": 47.61099804,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 90.9304386,
+            "floor_mean_W_m2": 42.32209058,
+            "floor_intervals_short": 43,
+            "floor_storage_kWh_m2": 5.293057645,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 119.0274951,
+            "floor_peak_GW": 227.3260965,
+            "floor_mean_GW": 105.8052264,
+            "floor_storage_TWh": 13.23264411
+          },
+          "500": {
+            "loss_W_m2_K": 20.2270483,
+            "cycle_target_W_m2": 117.056558,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 223.5618786,
+            "floor_mean_W_m2": 104.0532326,
+            "floor_intervals_short": 86,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 292.6413951,
+            "floor_peak_GW": 558.9046965,
+            "floor_mean_GW": 260.1330814,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 65.2270483,
+            "cycle_target_W_m2": 377.477408,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 720.9297786,
+            "floor_mean_W_m2": 335.5450151,
+            "floor_intervals_short": 108,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 943.6935201,
+            "floor_peak_GW": 1802.324446,
+            "floor_mean_GW": 838.8625377,
+            "floor_storage_TWh": null
+          }
+        },
+        "focus": {
+          "100": {
+            "loss_W_m2_K": 12.7270483,
+            "cycle_target_W_m2": 73.65308304,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 140.6672286,
+            "floor_mean_W_m2": 65.47126883,
+            "floor_intervals_short": 0,
+            "floor_storage_kWh_m2": 0.0,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 29.46123321,
+            "floor_peak_GW": 56.26689144,
+            "floor_mean_GW": 26.18850753,
+            "floor_storage_TWh": 0.0
+          },
+          "500": {
+            "loss_W_m2_K": 42.7270483,
+            "cycle_target_W_m2": 247.266983,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 472.2458286,
+            "floor_mean_W_m2": 219.7991238,
+            "floor_intervals_short": 18,
+            "floor_storage_kWh_m2": 15.00550864,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 98.90679321,
+            "floor_peak_GW": 188.8983314,
+            "floor_mean_GW": 87.91964953,
+            "floor_storage_TWh": 6.002203456
+          },
+          "2000": {
+            "loss_W_m2_K": 155.2270483,
+            "cycle_target_W_m2": 898.319108,
+            "coldest_interval_at_cycle_target_C": 12.73451,
+            "floor_peak_W_m2": 1715.665579,
+            "floor_mean_W_m2": 798.5285801,
+            "floor_intervals_short": 91,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 359.3276432,
+            "floor_peak_GW": 686.2662314,
+            "floor_mean_GW": 319.411432,
+            "floor_storage_TWh": null
+          }
+        }
+      },
+      "focus_city_heat_share_at_500": {
+        "cycle_target": 0.3564208764,
+        "floor_peak": 0.6807147079,
+        "floor_mean": 0.3168275659
+      },
+      "focus_max_ventilation_cycle_m2_s": 729.4931845
+    },
+    "reference_2": {
+      "coolest_cycle_C": 11.266551,
+      "coldest_interval_C": 5.44866,
+      "coldest_night_interval_C": 5.44866,
+      "night_mean_C": 9.574212203,
+      "annual_air_C": 11.62821525,
+      "annual_absorbed_sun_W_m2": 164.268665,
+      "unchanged_W_m2": 0,
+      "managed_garden_change_W_m2": -24.74017119,
+      "darker_paving_change_W_m2": 10.26679156,
+      "dark_gain_min_cycle_W_m2": 9.543135625,
+      "city_heat_GW": 277.5,
+      "loss_limit_whole_city_W_m2_K": 8.242432667,
+      "loss_limit_target_W_m2_K": 51.51520417,
+      "width_and_ventilation": {
+        "town": {
+          "100": {
+            "loss_W_m2_K": 20.18678955,
+            "cycle_target_W_m2": 135.9267179,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 253.3712592,
+            "floor_mean_W_m2": 128.6258778,
+            "floor_intervals_short": 120,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 13.59267179,
+            "floor_peak_GW": 25.33712592,
+            "floor_mean_GW": 12.86258778,
+            "floor_storage_TWh": null
+          },
+          "500": {
+            "loss_W_m2_K": 80.18678955,
+            "cycle_target_W_m2": 539.9336579,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 1006.451659,
+            "floor_mean_W_m2": 510.9329628,
+            "floor_intervals_short": 120,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 53.99336579,
+            "floor_peak_GW": 100.6451659,
+            "floor_mean_GW": 51.09329628,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 305.1867896,
+            "cycle_target_W_m2": 2054.959683,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 3830.503159,
+            "floor_mean_W_m2": 1944.584532,
+            "floor_intervals_short": 120,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 205.4959683,
+            "floor_peak_GW": 383.0503159,
+            "floor_mean_GW": 194.4584532,
+            "floor_storage_TWh": null
+          }
+        },
+        "towers": {
+          "100": {
+            "loss_W_m2_K": 20.18678955,
+            "cycle_target_W_m2": 135.9267179,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 253.3712592,
+            "floor_mean_W_m2": 128.6258778,
+            "floor_intervals_short": 67,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 13.59267179,
+            "floor_peak_GW": 25.33712592,
+            "floor_mean_GW": 12.86258778,
+            "floor_storage_TWh": null
+          },
+          "500": {
+            "loss_W_m2_K": 80.18678955,
+            "cycle_target_W_m2": 539.9336579,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 1006.451659,
+            "floor_mean_W_m2": 510.9329628,
+            "floor_intervals_short": 107,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 53.99336579,
+            "floor_peak_GW": 100.6451659,
+            "floor_mean_GW": 51.09329628,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 305.1867896,
+            "cycle_target_W_m2": 2054.959683,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 3830.503159,
+            "floor_mean_W_m2": 1944.584532,
+            "floor_intervals_short": 120,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 205.4959683,
+            "floor_peak_GW": 383.0503159,
+            "floor_mean_GW": 194.4584532,
+            "floor_storage_TWh": null
+          }
+        },
+        "city": {
+          "100": {
+            "loss_W_m2_K": 8.186789552,
+            "cycle_target_W_m2": 55.12532992,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 102.7551792,
+            "floor_mean_W_m2": 52.16446082,
+            "floor_intervals_short": 60,
+            "floor_storage_kWh_m2": 10.78381315,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 137.8133248,
+            "floor_peak_GW": 256.8879479,
+            "floor_mean_GW": 130.411152,
+            "floor_storage_TWh": 26.95953286
+          },
+          "500": {
+            "loss_W_m2_K": 20.18678955,
+            "cycle_target_W_m2": 135.9267179,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 253.3712592,
+            "floor_mean_W_m2": 128.6258778,
+            "floor_intervals_short": 94,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 339.8167948,
+            "floor_peak_GW": 633.4281479,
+            "floor_mean_GW": 321.5646945,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 65.18678955,
+            "cycle_target_W_m2": 438.9319229,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 818.1815592,
+            "floor_mean_W_m2": 415.3561916,
+            "floor_intervals_short": 119,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 1097.329807,
+            "floor_peak_GW": 2045.453898,
+            "floor_mean_GW": 1038.390479,
+            "floor_storage_TWh": null
+          }
+        },
+        "focus": {
+          "100": {
+            "loss_W_m2_K": 12.68678955,
+            "cycle_target_W_m2": 85.42585042,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 159.2362092,
+            "floor_mean_W_m2": 80.83749219,
+            "floor_intervals_short": 0,
+            "floor_storage_kWh_m2": 0.0,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 34.17034017,
+            "floor_peak_GW": 63.69448367,
+            "floor_mean_GW": 32.33499688,
+            "floor_storage_TWh": 0.0
+          },
+          "500": {
+            "loss_W_m2_K": 42.68678955,
+            "cycle_target_W_m2": 287.4293204,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 535.7764092,
+            "floor_mean_W_m2": 271.9910347,
+            "floor_intervals_short": 40,
+            "floor_storage_kWh_m2": 34.49785145,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 114.9717282,
+            "floor_peak_GW": 214.3105637,
+            "floor_mean_GW": 108.7964139,
+            "floor_storage_TWh": 13.79914058
+          },
+          "2000": {
+            "loss_W_m2_K": 155.1867896,
+            "cycle_target_W_m2": 1044.942333,
+            "coldest_interval_at_cycle_target_C": 12.182109,
+            "floor_peak_W_m2": 1947.802159,
+            "floor_mean_W_m2": 988.8168191,
+            "floor_intervals_short": 99,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 417.9769332,
+            "floor_peak_GW": 779.1208637,
+            "floor_mean_GW": 395.5267276,
+            "floor_storage_TWh": null
+          }
+        }
+      },
+      "focus_city_heat_share_at_500": {
+        "cycle_target": 0.4143125339,
+        "floor_peak": 0.7722903195,
+        "floor_mean": 0.3920591491
+      },
+      "focus_max_ventilation_cycle_m2_s": 617.7121949
+    },
+    "ascent_1": {
+      "coolest_cycle_C": 12.830573,
+      "coldest_interval_C": 7.74264,
+      "coldest_night_interval_C": 7.93121,
+      "night_mean_C": 11.4930915,
+      "annual_air_C": 13.27939033,
+      "annual_absorbed_sun_W_m2": 160.820185,
+      "unchanged_W_m2": 0,
+      "managed_garden_change_W_m2": -24.52464119,
+      "darker_paving_change_W_m2": 10.05126156,
+      "dark_gain_min_cycle_W_m2": 9.599819375,
+      "city_heat_GW": 277.5,
+      "loss_limit_whole_city_W_m2_K": 10.73619958,
+      "loss_limit_target_W_m2_K": 67.10124739,
+      "width_and_ventilation": {
+        "town": {
+          "100": {
+            "loss_W_m2_K": 20.25087666,
+            "cycle_target_W_m2": 104.6854286,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 207.7205322,
+            "floor_mean_W_m2": 95.81923025,
+            "floor_intervals_short": 105,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 10.46854286,
+            "floor_peak_GW": 20.77205322,
+            "floor_mean_GW": 9.581923025,
+            "floor_storage_TWh": null
+          },
+          "500": {
+            "loss_W_m2_K": 80.25087666,
+            "cycle_target_W_m2": 414.8510486,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 823.1621322,
+            "floor_mean_W_m2": 379.7157702,
+            "floor_intervals_short": 113,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 41.48510486,
+            "floor_peak_GW": 82.31621322,
+            "floor_mean_GW": 37.97157702,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 305.2508767,
+            "cycle_target_W_m2": 1577.972124,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 3131.068132,
+            "floor_mean_W_m2": 1444.327795,
+            "floor_intervals_short": 115,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 157.7972124,
+            "floor_peak_GW": 313.1068132,
+            "floor_mean_GW": 144.4327795,
+            "floor_storage_TWh": null
+          }
+        },
+        "towers": {
+          "100": {
+            "loss_W_m2_K": 20.25087666,
+            "cycle_target_W_m2": 104.6854286,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 207.7205322,
+            "floor_mean_W_m2": 95.81923025,
+            "floor_intervals_short": 48,
+            "floor_storage_kWh_m2": 13.79569646,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 10.46854286,
+            "floor_peak_GW": 20.77205322,
+            "floor_mean_GW": 9.581923025,
+            "floor_storage_TWh": 1.379569646
+          },
+          "500": {
+            "loss_W_m2_K": 80.25087666,
+            "cycle_target_W_m2": 414.8510486,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 823.1621322,
+            "floor_mean_W_m2": 379.7157702,
+            "floor_intervals_short": 96,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 41.48510486,
+            "floor_peak_GW": 82.31621322,
+            "floor_mean_GW": 37.97157702,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 305.2508767,
+            "cycle_target_W_m2": 1577.972124,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 3131.068132,
+            "floor_mean_W_m2": 1444.327795,
+            "floor_intervals_short": 110,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 157.7972124,
+            "floor_peak_GW": 313.1068132,
+            "floor_mean_GW": 144.4327795,
+            "floor_storage_TWh": null
+          }
+        },
+        "city": {
+          "100": {
+            "loss_W_m2_K": 8.250876657,
+            "cycle_target_W_m2": 42.65230456,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 84.63221218,
+            "floor_mean_W_m2": 39.03992225,
+            "floor_intervals_short": 35,
+            "floor_storage_kWh_m2": 3.893751599,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 106.6307614,
+            "floor_peak_GW": 211.5805305,
+            "floor_mean_GW": 97.59980562,
+            "floor_storage_TWh": 9.734378998
+          },
+          "500": {
+            "loss_W_m2_K": 20.25087666,
+            "cycle_target_W_m2": 104.6854286,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 207.7205322,
+            "floor_mean_W_m2": 95.81923025,
+            "floor_intervals_short": 86,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 261.7135714,
+            "floor_peak_GW": 519.3013305,
+            "floor_mean_GW": 239.5480756,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 65.25087666,
+            "cycle_target_W_m2": 337.3096436,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 669.3017322,
+            "floor_mean_W_m2": 308.7416352,
+            "floor_intervals_short": 103,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 843.2741089,
+            "floor_peak_GW": 1673.25433,
+            "floor_mean_GW": 771.8540881,
+            "floor_storage_TWh": null
+          }
+        },
+        "focus": {
+          "100": {
+            "loss_W_m2_K": 12.75087666,
+            "cycle_target_W_m2": 65.91472606,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 130.7903322,
+            "floor_mean_W_m2": 60.33216275,
+            "floor_intervals_short": 0,
+            "floor_storage_kWh_m2": 0.0,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 26.36589043,
+            "floor_peak_GW": 52.31613287,
+            "floor_mean_GW": 24.1328651,
+            "floor_storage_TWh": 0.0
+          },
+          "500": {
+            "loss_W_m2_K": 42.75087666,
+            "cycle_target_W_m2": 220.9975361,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 438.5111322,
+            "floor_mean_W_m2": 202.2804327,
+            "floor_intervals_short": 15,
+            "floor_storage_kWh_m2": 9.9035232,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 88.39901443,
+            "floor_peak_GW": 175.4044529,
+            "floor_mean_GW": 80.9121731,
+            "floor_storage_TWh": 3.96140928
+          },
+          "2000": {
+            "loss_W_m2_K": 155.2508767,
+            "cycle_target_W_m2": 802.5580736,
+            "coldest_interval_at_cycle_target_C": 12.912067,
+            "floor_peak_W_m2": 1592.464132,
+            "floor_mean_W_m2": 734.5864452,
+            "floor_intervals_short": 88,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 321.0232294,
+            "floor_peak_GW": 636.9856529,
+            "floor_mean_GW": 293.8345781,
+            "floor_storage_TWh": null
+          }
+        }
+      },
+      "focus_city_heat_share_at_500": {
+        "cycle_target": 0.3185550069,
+        "floor_peak": 0.6320881185,
+        "floor_mean": 0.2915753986
+      },
+      "focus_max_ventilation_cycle_m2_s": 824.6716098
+    },
+    "ascent_2": {
+      "coolest_cycle_C": 12.079841,
+      "coldest_interval_C": 6.30645,
+      "coldest_night_interval_C": 6.70022,
+      "night_mean_C": 10.43305441,
+      "annual_air_C": 12.47789625,
+      "annual_absorbed_sun_W_m2": 163.308965,
+      "unchanged_W_m2": 0,
+      "managed_garden_change_W_m2": -24.68018994,
+      "darker_paving_change_W_m2": 10.20681031,
+      "dark_gain_min_cycle_W_m2": 9.319644375,
+      "city_heat_GW": 277.5,
+      "loss_limit_whole_city_W_m2_K": 9.374748212,
+      "loss_limit_target_W_m2_K": 58.59217632,
+      "width_and_ventilation": {
+        "town": {
+          "100": {
+            "loss_W_m2_K": 20.24568011,
+            "cycle_target_W_m2": 119.8576453,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 236.7438726,
+            "floor_mean_W_m2": 111.798746,
+            "floor_intervals_short": 109,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 11.98576453,
+            "floor_peak_GW": 23.67438726,
+            "floor_mean_GW": 11.1798746,
+            "floor_storage_TWh": null
+          },
+          "500": {
+            "loss_W_m2_K": 80.24568011,
+            "cycle_target_W_m2": 475.0671853,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 938.3568726,
+            "floor_mean_W_m2": 443.124971,
+            "floor_intervals_short": 120,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 47.50671853,
+            "floor_peak_GW": 93.83568726,
+            "floor_mean_GW": 44.3124971,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 305.2456801,
+            "cycle_target_W_m2": 1807.10296,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 3569.405623,
+            "floor_mean_W_m2": 1685.598315,
+            "floor_intervals_short": 120,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 13.9,
+            "cycle_target_GW": 180.710296,
+            "floor_peak_GW": 356.9405623,
+            "floor_mean_GW": 168.5598315,
+            "floor_storage_TWh": null
+          }
+        },
+        "towers": {
+          "100": {
+            "loss_W_m2_K": 20.24568011,
+            "cycle_target_W_m2": 119.8576453,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 236.7438726,
+            "floor_mean_W_m2": 111.798746,
+            "floor_intervals_short": 61,
+            "floor_storage_kWh_m2": 27.75195227,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 11.98576453,
+            "floor_peak_GW": 23.67438726,
+            "floor_mean_GW": 11.1798746,
+            "floor_storage_TWh": 2.775195227
+          },
+          "500": {
+            "loss_W_m2_K": 80.24568011,
+            "cycle_target_W_m2": 475.0671853,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 938.3568726,
+            "floor_mean_W_m2": 443.124971,
+            "floor_intervals_short": 95,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 47.50671853,
+            "floor_peak_GW": 93.83568726,
+            "floor_mean_GW": 44.3124971,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 305.2456801,
+            "cycle_target_W_m2": 1807.10296,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 3569.405623,
+            "floor_mean_W_m2": 1685.598315,
+            "floor_intervals_short": 117,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 119.0,
+            "cycle_target_GW": 180.710296,
+            "floor_peak_GW": 356.9405623,
+            "floor_mean_GW": 168.5598315,
+            "floor_storage_TWh": null
+          }
+        },
+        "city": {
+          "100": {
+            "loss_W_m2_K": 8.245680106,
+            "cycle_target_W_m2": 48.81573729,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 96.4212726,
+            "floor_mean_W_m2": 45.53350103,
+            "floor_intervals_short": 48,
+            "floor_storage_kWh_m2": 8.375302326,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 122.0393432,
+            "floor_peak_GW": 241.0531815,
+            "floor_mean_GW": 113.8337526,
+            "floor_storage_TWh": 20.93825582
+          },
+          "500": {
+            "loss_W_m2_K": 20.24568011,
+            "cycle_target_W_m2": 119.8576453,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 236.7438726,
+            "floor_mean_W_m2": 111.798746,
+            "floor_intervals_short": 86,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 299.6441132,
+            "floor_peak_GW": 591.8596815,
+            "floor_mean_GW": 279.4968651,
+            "floor_storage_TWh": null
+          },
+          "2000": {
+            "loss_W_m2_K": 65.24568011,
+            "cycle_target_W_m2": 386.2648003,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 762.9536226,
+            "floor_mean_W_m2": 360.2934148,
+            "floor_intervals_short": 102,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 55.5,
+            "cycle_target_GW": 965.6620007,
+            "floor_peak_GW": 1907.384057,
+            "floor_mean_GW": 900.733537,
+            "floor_storage_TWh": null
+          }
+        },
+        "focus": {
+          "100": {
+            "loss_W_m2_K": 12.74568011,
+            "cycle_target_W_m2": 75.45645279,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 149.0422476,
+            "floor_mean_W_m2": 70.38296791,
+            "floor_intervals_short": 0,
+            "floor_storage_kWh_m2": 0.0,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 30.18258112,
+            "floor_peak_GW": 59.61689904,
+            "floor_mean_GW": 28.15318716,
+            "floor_storage_TWh": 0.0
+          },
+          "500": {
+            "loss_W_m2_K": 42.74568011,
+            "cycle_target_W_m2": 253.0612228,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 499.8487476,
+            "floor_mean_W_m2": 236.0460804,
+            "floor_intervals_short": 31,
+            "floor_storage_kWh_m2": 23.84485769,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 101.2244891,
+            "floor_peak_GW": 199.939499,
+            "floor_mean_GW": 94.41843216,
+            "floor_storage_TWh": 9.537943076
+          },
+          "2000": {
+            "loss_W_m2_K": 155.2456801,
+            "cycle_target_W_m2": 919.0791103,
+            "coldest_interval_at_cycle_target_C": 12.226609,
+            "floor_peak_W_m2": 1815.373123,
+            "floor_mean_W_m2": 857.2827523,
+            "floor_intervals_short": 90,
+            "floor_storage_kWh_m2": null,
+            "available_W_m2": 346.875,
+            "cycle_target_GW": 367.6316441,
+            "floor_peak_GW": 726.149249,
+            "floor_mean_GW": 342.9131009,
+            "floor_storage_TWh": null
+          }
+        }
+      },
+      "focus_city_heat_share_at_500": {
+        "cycle_target": 0.3647729338,
+        "floor_peak": 0.7205026992,
+        "floor_mean": 0.3402466024
+      },
+      "focus_max_ventilation_cycle_m2_s": 711.2866163
+    }
+  }
+}
