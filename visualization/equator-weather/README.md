@@ -29,3 +29,5 @@ python3 -m pytest visualization/equator-weather/tests   # the page shows the pro
 
 The built page is self-contained and ignored by Git. Its tests run on their own,
 like the other Python viewers' here.
+
+The [cloud and storm illustrations](illustrations/README.md) have a separate archive. It holds the original noon cloud profile, an Earth–Moon comparison, two projections of a three-dimensional storm and an artist’s view from the ground. The page builds independently of these files.

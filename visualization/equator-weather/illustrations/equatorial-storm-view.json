@@ -1,0 +1,65 @@
+{
+  "title": "A dry observer looking southeast toward an equatorial storm on the Open Moon",
+  "image": "equatorial-storm-from-the-ground.png",
+  "image_sha256": "b74bac2fd0900ccc9171701b6c2439dcd5b833413999cc64c974282f1ab3adc6",
+  "status": "Artist’s interpretation of one saved three-dimensional CM1 storm. A spherical projection from a chosen location constrains the mass and viewing angles. Daylight shading, the visibility of individual particles, the cloud texture and the plain are illustrative.",
+  "case": "box_0e_elec_corrected_storms_first",
+  "tracked_storm": 55,
+  "snapshot": 272,
+  "snapshot_model_time_s": 1101000.0384,
+  "hours_from_start_of_tracking_window": 29.83334,
+  "snapshot_path": "climate/crm/runs/box_0e_elec_corrected_storms_first/cm1out_t000272_s.dat",
+  "snapshot_sha256": "c5796aee518defa3adcf1f5a4de6db61f5d85e85d5636ac983e9560b14d0952a",
+  "track_product": "climate/results/crm/storms_box_0e_elec_corrected_storms_first.json",
+  "track_product_sha256": "b5902dedce041bc63c1dd1e4a13b407ec41dd0022d6d862657a5608bb6c08945",
+  "camera": {
+    "surface": "Flat land in the model",
+    "eye_height_m": 1.6,
+    "box_easting_km": 120,
+    "box_northing_km": 136,
+    "lunar_radius_km": 1737.4,
+    "azimuth_deg_from_north": 135,
+    "pitch_deg": 22,
+    "guide_horizontal_field_of_view_deg": 84,
+    "model_sun_elevation_deg": 24.695,
+    "model_rain_at_eye_mm_per_h": 0
+  },
+  "storm": {
+    "top_definition": "Highest cell centre at which the summed mixing ratio of cloud liquid, rain, cloud ice, snow, graupel and hail is at least 1e-5 kg/kg within the core. At the top, modeled snow contributes most of the mass.",
+    "threshold_kg_per_kg": 0.00001,
+    "horizontal_grid_km": 6.0112,
+    "highest_cells_km_above_ground": 97.794,
+    "arc_ranges_from_eye_to_the_two_highest_columns_km": [
+      87.84,
+      92.27
+    ],
+    "view_elevations_of_these_centres_deg": [
+      45.82,
+      44.34
+    ],
+    "highest_cloud_liquid_plus_cloud_ice_at_same_threshold_km": 77.794,
+    "foreground_part_of_connected_upper_crown": {
+      "altitude_km": 73.794,
+      "arc_range_km": 62.35,
+      "view_elevation_deg": 48.18,
+      "reading": "This nearer part of the crown projects higher than the maximum-altitude cells. The higher material can overlap other cloud in projection."
+    },
+    "rain_max_within_tracked_core_at_snapshot_mm_per_h": 45.38,
+    "flashes_assigned_to_10_minute_output": 0
+  },
+  "composition": {
+    "guide": "equatorial-storm-projection.png",
+    "guide_sha256": "c20c4677cd913fd110de0fe5c2da0607d7b57bcd8f050f7c98a3d8001ccfd208",
+    "method": "The view projects the native three-dimensional hydrometeor distribution onto rays from the stated observer on a sphere. The guide blends the mass distribution across cells and depicts rainfall translucently. Its shading and display colours distinguish structure.",
+    "horizon_fraction_from_top_in_guide": 0.82,
+    "horizon_fraction_from_top_in_final": 0.834,
+    "horizon_check": "Median RGB edge at row 876 of 1050 agrees with visual inspection of the final land line. The guide places the horizontal at approximately 82% of the frame.",
+    "limits": "Cloud optics through this three-dimensional storm and human visual adaptation have not been solved for this camera. More distant clouds outside the limited model box did not enter the guide."
+  },
+  "image_generation": {
+    "tool": "Built-in ImageGen",
+    "structural_reference": "equatorial-storm-projection.png",
+    "initial_prompt": "Use case: sketch-to-render. Create one beautiful, photoreal scientific field photograph, landscape 10:7. The supplied picture is a coarse perspective projection of an ACTUAL three-dimensional atmospheric simulation on a terraformed Moon. It is the structural reference, not an earlier photograph. Reconstruct the scene as it might look to one standing observer at natural eye level. Closely preserve the camera framing, horizon about 82% of frame height, primary cloud silhouette, broad upper mass, lower banks and clear sky on the upper right. Strong visual presence and depth; this cloud should read from across the room.\n\nLooking southeast from a flat, low, living equatorial plain with short irregular mossy grasses and some natural weathered dark grey basalt pebbles. Foreground is only the bottom strip. On the visible horizon a realistically broad, soft blue-grey rain curtain shades the plain below the brightest tower. The observer is dry. The main storm at centre and slightly left is roughly 90 km away. TILT THE EYE UP: its top crests about 45 degrees above the real horizon. It should fill much of the frame vertically. Retain a substantial blended-in secondary shoulder at left and a lower broken gray bank at right. Track the actual outer contour from the guide. The upper mass broadens at the 60–75 km levels, above an irregular column; a narrower crown of diffuse ice and snow extends across the top centre. The central upper region is made of fused evolving turrets, lobes and thin soft ice veils; a gentle, irregular wind-frayed edge, not a razor lip or isolated streak with gap. The drawn silhouette is a low-resolution mass density reference: feather the edges naturally, vary sizes of soft turbulent forms. The foot of the cloud and curtains fade together in humid air. Small low clouds read distinctly in front of a far taller, more luminous crown; keep a sense of depth and coherent anatomy without a collection of competing thunderstorms.\n\nNatural broad afternoon sunlight is from behind the observer's right shoulder, 25 degrees high in the west, outside this frame. Distant upper crown pearl to ivory, softly sunlit on the right with cool blue-gray folded shadows, headroom of pale muted blue sky; distant low sky can be faintly cream, warm haze. There should be a credible daylight transition down to the gray shaded rain. Set a believable human photographic exposure; no starry black sky, dusk, neon, lightning, glowing energy, volcanic explosion, smoke, sharply flattened mushroom cap, pin-like spire, funnel cloud, impossible rock wall, crepuscular shafts, ocean, planet, astronauts, architecture, typography, split panels, labels or border. Continuous natural scene. This is not the barren present-day Moon.",
+    "framing_refinement_prompt": "Use case: precise-object-edit. Image 1 is the photographic storm illustration to refine. Image 2 is the measured eye-level perspective projection to match. Make just the framing correction at the ground. In Image 1, the nearly straight distant land line lies at 89% down the frame, too near the bottom. Raise the land-to-air horizon to 82% of total image height, just as in Image 2. The bottom 18 percent of the final frame must be textured flat equatorial grassland. On a 1050-pixel-high canvas the horizon is around row 860, leaving about 190 pixels of ground. Make the green-brown low grass and scattered stones extend away to this new level horizon, with fine texture diminishing naturally into distance. Cut off the lowest part of the distant rain at this raised horizon. Keep the main silvery high crown at the same screen position and size, the feathered top with its headroom, the upper-left shoulder, the right-hand low cloud bank, daylight exposure and rain. Preserve the landscape aspect ratio and framing across the width. Natural eye-level photograph, same coherent physically grounded scene, one image, no scale markings, diagrams, labels, extraordinary new objects or frame."
+  }
+}
