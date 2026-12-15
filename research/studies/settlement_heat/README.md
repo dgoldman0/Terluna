@@ -2,7 +2,9 @@
 
 15 December 2026 · [Heat budgets](results.json) · [Local weather](weather.json) · [Calculation](run.py)
 
-**Where the heat goes matters as much as how much the city produces.** In a calculation for a favourable shore of the Near-side Sea, a city of 100 million people could supply enough heat for a 20 km by 20 km district to average 18 °C through its coolest lunar day and night. That result requires delivering 36–41% of the city's entire heat output to the district outdoors, under the middle of three assumed rates of air exchange. The same budget falls short across the whole city. Stronger exchange rules out even the district.
+**The depth of the warmed air changes the answer.** The [comparison of air, ground and lake heating](transfer.md) uses wind and temperature profiles from the same four model years. When heat can spread upward through those profiles, directing half a metropolis's heat into the outdoor air of a 20 km by 20 km coastal district raises its coolest cycle by about 1.4 °C in year 2 under both cloud treatments. Reaching 18 °C in both takes unusually shallow mixing in this calculation. Ground and water can delay heat release, with the longest delay in a deep, isolated lake.
+
+The simpler budget below shows where the possibility comes from. Under the middle of three assumed rates of air exchange, a city of 100 million people could supply enough heat for the district to average 18 °C through its coolest lunar day and night. That result requires delivering 36–41% of the city's entire heat output to the district outdoors. The same budget falls short across the whole city. Stronger exchange rules out even the district.
 
 The calculation tests energy requirements. The air exchange, the fraction of heat available at a useful temperature and its delivery over kilometres remain unknown. The example borrows the summit metropolis's population and density for a coastal comparison. The planned city stays on its summit. Sunlight stays at full available light through the shield. Neither the atlas nor the array changes.
 

@@ -1,0 +1,37 @@
+{
+  "schema": "terluna.research.settlement-profiles/1",
+  "producer": {
+    "file": "profiles.py",
+    "sha256": "0c0a0c541c60a5b19233556da914023b36d86027ff28d7d47616c1f5601f353d",
+    "weather": "df480478ea83bd99fec95426103472b268b9daf9ba29420e4b3690cd3dab22b9",
+    "readers": {
+      "twin_common.py": "421c5c875e0ac6a8697ee047bd37b349cca9ff5503a4d4e44011d330a6218605",
+      "hourly_common.py": "89bb1ae4a6d3290ef1ad6b3bcb15e14374124dc7ed18886a7b4a8189cdcc3b75",
+      "pyburn.py": "b8c4c1dfde96e6804de1458a4f9310c33807fd22463bd6c99080c0c2301fcfe2",
+      "pyfft.cpython-313-x86_64-linux-gnu.so": "a5fc4e120b78962767e3d0fba17a3b6a27844a951afc59af5fe5466ab02abaab",
+      "plasim_column.py": "7db17d36ca8f5017b642e12bab3d995b71b2bad9377629f9d5dce7cd2faff2cf",
+      "year_files.py": "65f3235a1e54d67c9e1ea46d019460c1019eb705db5a187545619e4d8f1183db"
+    }
+  },
+  "evidence": "Four saved ocean years, one coarse land cell. Humidity uses pairs of records for indices 1 to 118 and repeats the nearest mean at each end.",
+  "reading_rule": "Bottom six levels in ascending height. Winds in m/s, T in K, ps in Pa, specific humidity in kg/kg, net_lw in W/m\u00b2 downward over land, sigma is pressure divided by surface pressure.",
+  "sha256": "99128f3417513d8d32feea3b93411679928213392cd332533a18db81511ba6f1",
+  "inputs": {
+    "reference_1": {
+      "raw": "7c8c03f4f232b9b3c6842a99863e214b58010cf641a575f6c18e55485afffbed",
+      "reduction": "6984ab5d4b0940cd5c3d5bb30a694e01b4014f01ab1f5e147472d7d813f3b14d"
+    },
+    "reference_2": {
+      "raw": "caf30e9648df13605bb0c4bf7701eec6ac7ca392978ef2288c8aeddce9647afb",
+      "reduction": "7fa0a2c80795d4c39c5885cadf0c1e130027dac89b79ce931dfb6527dfbceace"
+    },
+    "ascent_1": {
+      "raw": "998fd619efcf94d581e4ba5a5d69c806896912d5a0f4ada899221f6397d39bee",
+      "reduction": "e82d50a7aa9b1fb6e8ad6d0b5a87d12ec2585b5d525b65c3f1c34038997ecc45"
+    },
+    "ascent_2": {
+      "raw": "4c291cb769402d415fe8220ca9345f4596d87e955b657875e415fb570ed6b812",
+      "reduction": "16585c96679e6714bf19fe421172646dd264a04c486c30523a4d61e1bf641003"
+    }
+  }
+}
