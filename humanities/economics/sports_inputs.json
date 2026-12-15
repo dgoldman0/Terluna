@@ -15,7 +15,7 @@
     },
     "humanities/sport/results/parkour.json": {
       "schema": "terluna.humanities.sport-parkour/1",
-      "sha256": "bfddacb07bcf57edafa24f4e24662a500f0e9cd583718c22ff15b5c240aa5693",
+      "sha256": "61a164ef40884c1f68fce2cfe3e7ac7c1e45cf0a36201214c7ab9982a323d716",
       "use": "Physical context only; no sport selected or demand inferred"
     },
     "humanities/sport/projectiles/results/projectiles.json": {

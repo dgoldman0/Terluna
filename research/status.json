@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "base_commit": "b0537b83a070354e799085f9cb4918fae94698ab",
   "next_manuscript": "cef466e6-d9f8",
   "principle": "Each topic spans the open Moon; the root opening scene is one illustration",
@@ -1918,6 +1918,24 @@
       "boundary": "Lunar surface electrical service in the enclosed off-Earth programme served by U. No atmospheric heating penalty, shield credit or habitat array; remote sources and depots retain separate supplies.",
       "finding": "Local fission has the lowest cost under middle assumptions; solar thermal storage can compete under development targets; beam utilization, reactor mass and the import burden of long-night storage determine crossovers. Neither technology bundles nor future prices are probability distributions or qualified hardware.",
       "next": "Qualify actual sites, complete plants and commissioning sequences; allocate existing development expenditure once; recouple chosen generating and storage cohorts, freight, maintenance and load scheduling into the industrial and financial producers."
+    },
+    {
+      "topic": "human_locomotion",
+      "condition": "Brief lunar-gravity experiments observed walking up to 1.70 m/s in one participant. Repeating strides of one articulated body screen continuous support and flight at lunar, Martian and Earth gravity. Under lunar gravity at 2 m/s the two landing orders in skipping score similarly, while repeating the order concentrates positive leg work on one side.",
+      "material": [
+        "../humanities/locomotion/README.md",
+        "../humanities/locomotion/methods.md",
+        "../humanities/locomotion/results.json",
+        "../humanities/locomotion/results.csv",
+        "../humanities/locomotion/bouncing/README.md",
+        "../humanities/locomotion/bouncing/results.json",
+        "../humanities/locomotion/bouncing/results.csv",
+        "../visualization/locomotion/build.py"
+      ],
+      "unresolved": [
+        "The grounded 2 m/s solution has little support reserve. Hopping is sensitive to contact duration and the time mesh changes the ranking of bouncing gaits. Preferred gait, fatigue, stability, maximum speed and transfer to other bodies remain open."
+      ],
+      "next_session_task": "Test changes of lead and recovery after a cue at different points in flight. Compare with measured force histories, joint work and metabolic costs across participants."
     },
     {
       "topic": "cultural_economics_sport",

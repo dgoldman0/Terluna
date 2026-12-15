@@ -1,0 +1,33 @@
+{
+  "schema": "terluna.dance-performance/1",
+  "name": "veil_gown_whirl",
+  "_note": "The veil gown (the recut of 2 December 2026) on the phrase's whirl section with its run-in, 10.4 s, with long curls worn half up, at dusk on the polished floor. The first performance written as one file; its cloth and hair runs were made before the file existed and are adopted by it. The shots are the views the gown's design stills were judged from.",
+  "world": "moon",
+  "motion": "drive:humanities/dance-runs/motion_apart/sections/whirl_runin.npz",
+  "dancer": {
+    "blend": "drive:humanities/dance-runs/renders/dancer_mpfb_loose.blend",
+    "setup": "drive:humanities/dance-runs/hair_study/setup.npz"
+  },
+  "costume": "repo:humanities/dance/garment/costumes/veil_gown.json",
+  "hair": {"style": "curls", "length": 0.8, "half_up": true},
+  "look": {
+    "costume": "veil",
+    "palette": "repo:visualization/dance/palettes/wine_veil.json",
+    "bodice": "0.48,0.08,0.18",
+    "bodice_shell": "lining,sweetheart",
+    "waist_band": "seam",
+    "leggings": true,
+    "light": "dusk",
+    "exposure": -0.8,
+    "engine": "cycles"
+  },
+  "playblast": {"views": [[119, 6.5], [209, 6.5]], "aim": 0.06},
+  "shots": {
+    "mid0": {"still": 0.0, "az": 95, "dist": 3.2, "aim": 0.3, "fstop": 8},
+    "wide2": {"still": 2.0, "az": 119, "dist": 5.5, "aim": 0.3, "fstop": 8},
+    "portrait2": {"still": 2.0, "az": 45, "follow": "head", "dist": 1.3, "aim": -0.1, "fstop": 8},
+    "back4": {"still": 4.0, "az": 275, "dist": 3.2, "aim": 0.3, "fstop": 8},
+    "wide6": {"still": 6.0, "az": 119, "dist": 5.5, "aim": 0.3, "fstop": 8},
+    "clip": {"frames": [61, 313], "preset": "draft", "az": 119, "dist": 5.0, "aim": 0.3, "fstop": 8}
+  }
+}

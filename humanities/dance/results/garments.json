@@ -5,8 +5,8 @@
   "files": {
    "humanities/dance/garment/screen.py": "447934a3750b5826",
    "humanities/dance/garment/materials.py": "a51f15efecb2b963",
-   "humanities/dance/garment/cloth.py": "568af9150a75ff1e",
-   "humanities/dance/garment/garments.py": "f5fedfca30ad8865",
+   "humanities/dance/garment/cloth.py": "a754443fbea20be1",
+   "humanities/dance/garment/garments.py": "a59794776f0be84d",
    "humanities/dance/envelope.py": "660f3247df5da23d"
   },
   "constants": {

@@ -30,13 +30,15 @@ from __future__ import annotations
 
 import argparse
 import os
+import shlex
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-BLENDER = '/usr/bin/blender'
+BLENDER = os.environ.get('TERLUNA_BLENDER') or shutil.which('blender') or '/usr/bin/blender'
 DRIVE = Path('/media/projectspace/terluna-research/humanities')
 DANCER = DRIVE / 'dance-runs' / 'renders' / 'dancer_rigged.blend'
 REPORT = DRIVE / 'agents' / 'render'
@@ -50,11 +52,21 @@ def gpu_env():
     if Path('/proc/driver/nvidia/version').exists():
         env.setdefault('__NV_PRIME_RENDER_OFFLOAD', '1')
         env.setdefault('__GLX_VENDOR_LIBRARY_NAME', 'nvidia')
+    if env.get('TERLUNA_BLENDER_LIBS'):
+        env['LD_LIBRARY_PATH'] = env['TERLUNA_BLENDER_LIBS'] + os.pathsep + env.get('LD_LIBRARY_PATH', '')
     return env
 
 
-def blender(args, threads=3):
-    cmd = [BLENDER, '-b', '--factory-startup', '--threads', str(threads), '--python', str(HERE / 'render.py'), '--']
+def blender(args, threads=None):
+    """Run Blender on render.py. Three settings come from the machine's environment: TERLUNA_BLENDER_THREADS, Blender's
+    CPU threads (3 by default, the laptop's share); TERLUNA_RENDER_WRAP, a command put before Blender's own; and
+    TERLUNA_BLENDER_LIBS, a library folder searched first by Blender alone. A headless machine needs the second for
+    EEVEE, which draws through a display: on the GEEKOM `xwfb-run -c cage --` gives it one on the Radeon. The third
+    is for libraries that only Blender should load: on the GEEKOM, the shim through which Blender 4.0's Cycles finds
+    the Radeon's HIP runtime, which a cloth or hair run in the same environment must not pick up."""
+    threads = threads or int(os.environ.get('TERLUNA_BLENDER_THREADS', '3'))
+    cmd = shlex.split(os.environ.get('TERLUNA_RENDER_WRAP', ''))
+    cmd += [BLENDER, '-b', '--factory-startup', '--threads', str(threads), '--python', str(HERE / 'render.py'), '--']
     return subprocess.run(cmd + [str(a) for a in args], cwd=ROOT, env=gpu_env()).returncode
 
 
@@ -96,12 +108,34 @@ def main(argv=None) -> int:
                     help='STYLE[,NECKLINE]: make the bodice a shell over the torso (structured, ruched or pleated; '
                          'sweetheart, vee or straight neckline), coloured by --bodice')
     ap.add_argument('--trim', default='0.70,0.52,0.25', help="sRGB r,g,b of the bodice shell's piped edge")
-    ap.add_argument('--waist-band', default='', choices=['', 'obi'],
+    ap.add_argument('--waist-band', default='', choices=['', 'obi', 'seam'],
                     help='draw a stiff waist band over the gown, for runs dressed without a sash: obi (13 cm, piped, '
                          'with a cord round its middle)')
     ap.add_argument('--waist-band-rgb', default='0.70,0.52,0.25', help='sRGB r,g,b of the waist band')
-    ap.add_argument('--light', choices=['stage', 'soft'], default='soft',
+    ap.add_argument('--light', choices=['stage', 'soft', 'form', 'dusk'], default='soft',
                     help='the lighting: soft (an even, stronger front light, the default) or stage (side light from coloured booms)')
+    ap.add_argument('--engine', choices=['eevee', 'cycles'], default='eevee',
+                    help='eevee (rasterised on the GPU, the default) or cycles (path traced; samples are then its own)')
+    ap.add_argument('--yoke-form', choices=['shell', 'paint'], default='shell',
+                    help='the sheer yoke as a garment standing off the skin with bound edges (shell, the default) or as '
+                         'a tint painted on the skin (paint, the form before 2 December)')
+    ap.add_argument('--cam-height', type=float, default=1.1,
+                    help='the camera\'s height (m): 1.1 for the stage views; near her head\'s height for a portrait')
+    ap.add_argument('--hair-sim', default='', help='simulated loose hair (humanities.dance.hair.run)')
+    ap.add_argument('--hair-children', type=int, default=90000)
+    ap.add_argument('--cam-follow', default='',
+                    help='a body segment for the camera to follow in place of the centre of mass, level with it (head, L_hand)')
+    ap.add_argument('--exposure', type=float, default=0.0, help="stops added to the picture's exposure")
+    ap.add_argument('--palette', default='',
+                    help='a JSON file of colours for garment files, keyed by a part of their names (the longest key '
+                         'that matches wins): an sRGB colour [r, g, b] or {"color": [r, g, b], "alpha": a}')
+    ap.add_argument('--leggings', action='store_true',
+                    help="slim leggings and slippers in the bodice's colour under the skirts")
+    ap.add_argument('--yoke-cap', action='store_true',
+                    help="extend the yoke over the point of the shoulder to the seam of sleeves sewn there")
+    ap.add_argument('--costume', default='', choices=['', 'veil'],
+                    help="veil: the veil gown's net sleeves, straps, chain, waist cord and ornaments on the body")
+    ap.add_argument('--haze', type=float, default=1.0, help="the stage haze's density as a multiple of the designed one")
     a = ap.parse_args(argv)
     if a.rebuild or not Path(a.dancer).exists():
         rc = blender(['build', '--blend', a.dancer, '--report-dir', a.report_dir])
@@ -139,7 +173,23 @@ def main(argv=None) -> int:
         args += ['--bodice-shell', a.bodice_shell, '--trim', a.trim]
     if a.waist_band:
         args += ['--waist-band', a.waist_band, '--waist-band-rgb', a.waist_band_rgb]
-    args += ['--light', a.light]
+    args += ['--light', a.light, '--engine', a.engine, '--haze', a.haze, '--yoke-form', a.yoke_form]
+    if a.yoke_cap:
+        args += ['--yoke-cap']
+    if a.leggings:
+        args += ['--leggings']
+    if a.costume:
+        args += ['--costume', a.costume]
+    if a.exposure:
+        args += ['--exposure', a.exposure]
+    if a.cam_height != 1.1:
+        args += ['--cam-height', a.cam_height]
+    if a.cam_follow:
+        args += ['--cam-follow', a.cam_follow]
+    if a.hair_sim:
+        args += ['--hair-sim', a.hair_sim, '--hair-children', str(a.hair_children)]
+    if a.palette:
+        args += ['--palette', str(Path(a.palette).resolve())]
     return blender(args)
 
 

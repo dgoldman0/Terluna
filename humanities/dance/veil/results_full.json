@@ -1,0 +1,65 @@
+{
+ "schema": "terluna.humanities.dance-veil-figures/1",
+ "tail_m": 2.0,
+ "cloth_unit": "review",
+ "figures": [
+  {
+   "figure": "wide",
+   "about": "arms straight out and level through the whole turn, lowered only after the braking step",
+   "seconds": 14.13,
+   "revolutions": 3.34,
+   "net_revolutions": 3.2,
+   "hand_radius_turning_m": {
+    "mean": 0.6,
+    "least": 0.43
+   },
+   "path_winding_turning": {
+    "mean": 0.51,
+    "most": 0.58
+   },
+   "winding_turning": {
+    "mean": 0.54,
+    "most": 0.8
+   },
+   "winding_end": 0.58,
+   "over_half_a_turn_share": 0.81,
+   "close_turning": {
+    "mean": 0.278,
+    "most": 0.407
+   },
+   "close_end": 0.439,
+   "reach_turning_m": 0.47,
+   "at_head_most": 0.0267,
+   "on_floor_most": 0.0345,
+   "lifted_most": 0.262,
+   "p99_stretch": 0.15829268097877502,
+   "path_against_cloth": 0.2,
+   "cloth": {
+    "vertices": 60807,
+    "preview": false,
+    "review": "/media/projectspace/terluna-research/humanities/dance-runs/performances/veil_fig_wide/review/review.json"
+   },
+   "motion": {
+    "file": "/media/projectspace/terluna-research/humanities/dance-runs/veil_study/motion/wide_section.npz",
+    "sha256": "defc25ccf82d5bbd8336b558a2b45f4eb3acb00a43b8b336005177b85dd09802",
+    "dynamic_gap": 0.0,
+    "solve_s": 4867.0,
+    "turns": [
+     {
+      "nodes": 267,
+      "friction_most": 0.538,
+      "friction_nodes_over": 6,
+      "least_press_N": 0.9,
+      "strength_share_most": 0.852,
+      "spin_rev_s": 0.447,
+      "legs_apart_m": 0.0024,
+      "arm_head_apart_m": 0.1457,
+      "verdict": "marginal"
+     }
+    ],
+    "verdict": "marginal"
+   }
+  }
+ ],
+ "evidence": "Each figure is a phrase solved with whole-body dynamics at lunar gravity and a cloth run of the veil gown on it (XPBD, stated fabric values); the winding and the cloth near her are read from the cloth, the path winding from the motion alone. Simulations of one costume on one dancer; not compared with a filmed dancer."
+}

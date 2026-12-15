@@ -1,0 +1,28 @@
+{
+ "_note": "The veil gown's colours (2 December 2026): the wine palette carried to the gown built toward the visual goal. A costume file gives each piece its look (humanities/dance/garment/costumes); this palette holds what lies on the body and what the renderer adds to every piece: _bodice the lining's colour, _leggings the footed leggings', _slippers the slippers', _net the fitted sleeves' net, _gold the bands, chain, cord and ornaments. A key naming a piece overrides that piece's look from its file.",
+ "_bodice": [
+  0.48,
+  0.08,
+  0.18
+ ],
+ "_leggings": [
+  0.26,
+  0.04,
+  0.1
+ ],
+ "_slippers": [
+  0.8,
+  0.6,
+  0.24
+ ],
+ "_net": [
+  0.62,
+  0.14,
+  0.24
+ ],
+ "_gold": [
+  0.83,
+  0.62,
+  0.22
+ ]
+}

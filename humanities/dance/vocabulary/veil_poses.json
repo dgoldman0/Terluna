@@ -1,0 +1,14 @@
+{
+ "schema": "terluna.humanities.dance-poses-extension/1",
+ "conventions": "Arm shapes for veil work, added to the shapes of poses.json when the grammar loads its vocabulary and written in that file's conventions. They are kept apart from it because the body's envelope and the sport study record that file's contents with their products, and these shapes change neither. In each the arm is straight and out to its own side, so that in a turn the hand circles far from the turn's axis: a veil's tail lies roughly along the path its hand has just drawn, and winds round a dancer whose hands come in (humanities/dance/veil/README.md).",
+ "evidence": "Shapes chosen for a study of one costume on one dancer; the motion engine holds them as posture targets, and the solved hands' distances from the axis are in that study's table.",
+ "regions": {
+  "arms": {
+   "veil_wide": {"origin": "veil work (the arms straight out to the sides, level, so the hands circle at arm's length in a turn)", "joints": {"G_shoulder": {"elev": 90, "az": 88, "twist": 0}, "S_shoulder": {"elev": 90, "az": 88, "twist": 0}, "G_elbow": 0, "S_elbow": 0, "G_pronation": 60, "S_pronation": 60}},
+   "veil_wide_high": {"origin": "veil work (wide and raised: the hands above head height and still far from the turn's axis)", "joints": {"G_shoulder": {"elev": 122, "az": 88, "twist": 0}, "S_shoulder": {"elev": 122, "az": 88, "twist": 0}, "G_elbow": 0, "S_elbow": 0, "G_pronation": 60, "S_pronation": 60}},
+   "veil_wide_low": {"origin": "veil work (wide and lowered: the hands at hip height, far from the axis)", "joints": {"G_shoulder": {"elev": 55, "az": 88, "twist": 0}, "S_shoulder": {"elev": 55, "az": 88, "twist": 0}, "G_elbow": 0, "S_elbow": 0, "G_pronation": 60, "S_pronation": 60}},
+   "veil_diagonal": {"origin": "veil work (one line through both arms: the gesture arm wide and raised, the other wide and lowered)", "joints": {"G_shoulder": {"elev": 122, "az": 88, "twist": 0}, "S_shoulder": {"elev": 55, "az": 88, "twist": 0}, "G_elbow": 0, "S_elbow": 0, "G_pronation": 60, "S_pronation": 60}},
+   "veil_diagonal_other": {"origin": "veil work (the diagonal's other line: the gesture arm wide and lowered, the other wide and raised)", "joints": {"G_shoulder": {"elev": 55, "az": 88, "twist": 0}, "S_shoulder": {"elev": 122, "az": 88, "twist": 0}, "G_elbow": 0, "S_elbow": 0, "G_pronation": 60, "S_pronation": 60}}
+  }
+ }
+}

@@ -153,6 +153,115 @@ def test_footholds_are_planned_for_the_whole_phrase():
     assert np.linalg.norm(pivot[:2] - nodes[i].com) < 0.02
 
 
+def _planned(ph, finish_s=0.0):
+    nodes = rz.timeline(ph.placed, finish_s=finish_s)
+    prob = rz.Problem(nodes)
+    prob.plan()
+    return nodes, prob
+
+
+def _ball(prob, i, side):
+    """The planned place of a foot's ball at node i, whatever kind of contact holds it."""
+    kind = prob.nodes[i].contacts[side]
+    M = prob.placed_at[i][(side, kind)]
+    return (M * pin.SE3(np.eye(3), prob.toes_ahead[side]) if kind == 'flat' else M).translation[:2]
+
+
+def _facing(M):
+    return math.atan2(M.rotation[1, 0], M.rotation[0, 0])
+
+
+def _turned(angle):
+    """An angle's size with whole revolutions taken out."""
+    return abs((angle + math.pi) % (2 * math.pi) - math.pi)
+
+
+def test_a_turn_begun_from_a_foot_already_down_is_prepared_in_fourth_over_its_pivot():
+    """Until 3 December only a turn landed into from the air was prepared: begun from a foot on the floor, a whirl
+    was planned with its centre of mass 19 to 34 cm from its pivot, the free foot across the standing leg, and the
+    turning foot facing where the dancer would face mid-turn. Such whirls gave no solution or a turn that failed its
+    checks (humanities/dance/veil/README.md)."""
+    pdb = ('pas_de_bourree', 'L', {'step_s': 0.35})
+    whirl = lambda side, revs: ('whirl', side, dict(revolutions=revs, rev_per_s=0.45))
+    carry = ('port_de_bras', 'R', {'seconds': 2.0, 'path': ['second', 'first']})
+    cases = {'two revolutions from a pas de bourree': [pdb, whirl('R', 2)],
+             'three revolutions from a pas de bourree': [pdb, whirl('R', 3)],
+             'from standing on both feet': [whirl('R', 3)],
+             'a turn back': [pdb, whirl('R', 3), carry, whirl('L', 3)]}
+    for name, items in cases.items():
+        nodes, prob = _planned(gr.build(name, gr.motif(*items)))
+        starts = [k for k in range(1, len(nodes)) if nodes[k].phase == 'turn' and nodes[k - 1].phase != 'turn']
+        assert len(starts) == sum(1 for u, _, _ in items if u == 'whirl'), name
+        for k in starts:
+            side = next(sd for sd, kind in nodes[k].contacts.items() if kind == 'pivot')
+            free = gr.other(side)
+            # the turn begins with the centre of mass over its pivot
+            assert np.linalg.norm(nodes[k].com - prob.placed_at[k][(side, 'pivot')].translation[:2]) < 1e-3, name
+            prep = [j for j in range(k) if nodes[j].phase_id == nodes[k - 1].phase_id]
+            stepped = [j for j in prep if nodes[j].landing]
+            if stepped:
+                # a foot stepped into the preparation: the feet stand in fourth, the free foot's ball behind and
+                # beside the turning foot's, on the free foot's own side
+                j, yaw = stepped[0], nodes[stepped[0]].yaw
+                d = rz.rz(-yaw)[:2, :2] @ (_ball(prob, j, free) - _ball(prob, j, side))
+                assert np.allclose(d, [rz.FOURTH_M[0], (1 if free == 'L' else -1) * rz.FOURTH_M[1]], atol=1e-6), name
+                step = nodes[j].landing[0]
+                assert _turned(_facing(prob.placed_at[j][(step, nodes[j].contacts[step])]) - yaw) < 1e-6, name
+            # the turning foot, if it landed on its own before the turn, faces as the dancer faced then
+            landed = [j for j in range(k) if nodes[j].landing == [side] and len(nodes[j].contacts) == 1]
+            if landed:
+                j = landed[-1]
+                assert _turned(_facing(prob.placed_at[j][(side, nodes[j].contacts[side])]) - nodes[j].yaw) < 1e-6, name
+
+
+def test_the_composed_whirl_is_prepared_as_it_was_and_the_air_studys_last_landing_is_set_under_the_dancer():
+    # The composed phrase lands into its whirl from the air on both feet: that plan is the one its solved motion has.
+    nodes, prob = _planned(gr.canopy_and_salto(), finish_s=1.0)
+    k = next(i for i, n in enumerate(nodes) if n.unit == 'whirl')
+    feet = {sd: prob.placed_at[k][(sd, 'flat')] for sd in 'LR'}
+    assert np.allclose(feet['L'].translation[:2], [9.402, 5.163], atol=1e-3)
+    assert np.allclose(feet['R'].translation[:2], [9.615, 4.836], atol=1e-3)
+    assert round(math.degrees(_facing(feet['L']))) == round(math.degrees(_facing(feet['R']))) == 83
+    t = next(i for i, n in enumerate(nodes) if n.unit == 'whirl' and n.phase == 'turn')
+    assert np.allclose(prob.placed_at[t][('L', 'pivot')].translation[:2], [9.415, 5.275], atol=1e-3)
+    # The air study's flat spin lands on one foot that then pivots through the spiral descent. That foot was planned
+    # half a metre from her and facing backward (the middle of its stay falls mid-turn); it is set under her now.
+    nodes, prob = _planned(gr.air_study(), finish_s=1.0)
+    k = next(i for i, n in enumerate(nodes) if n.unit == 'spiral_descent' and n.phase == 'turn')
+    side = next(sd for sd, kind in nodes[k].contacts.items() if kind == 'pivot')
+    j = max(i for i in range(k) if side in nodes[i].landing)
+    M = prob.placed_at[j][(side, nodes[j].contacts[side])]
+    assert np.linalg.norm(M.translation[:2] - nodes[j].com) < 0.15
+    assert _turned(_facing(M) - nodes[j].yaw) < math.radians(1.0)
+    assert np.linalg.norm(nodes[k].com - prob.placed_at[k][(side, 'pivot')].translation[:2]) < 1e-3
+
+
+def test_a_sketch_carries_the_body_through_the_plan_without_solving(tmp_path):
+    import json
+    from humanities.dance.motion import sketch as sk
+    ph = gr.build('a sketch', gr.motif(('port_de_bras', 'R', {'seconds': 2.0, 'path': ['bras_bas', 'second']}),
+                                       ('whirl', 'R', dict(revolutions=3, rev_per_s=0.45))))
+    r = sk.sketch(ph, tmp_path / 'whole.npz', finish_s=1.0)
+    M = np.load(tmp_path / 'whole.npz', allow_pickle=True)
+    meta = json.loads(str(M['meta']))
+    assert meta['kind'] == 'sketch' and 'No dynamics' in meta['evidence'] and r['frames'] == len(M['time'])
+    assert M['time'][0] == 0.0 and M['time'][-1] == pytest.approx(ph.duration + 1.0, abs=0.05)
+    names = [str(n) for n in M['segments']]
+    w, x, y, z = M['seg_quat'][:, names.index('pelvis')].T
+    turned = np.unwrap(np.arctan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))) / (2 * math.pi)
+    assert abs(turned[-1] - turned[0]) == pytest.approx(3.0, abs=0.05)              # the plan's three revolutions
+    assert np.abs(np.diff(M['seg_pos'], axis=0)).max() < 0.12                      # no segment snaps between frames
+    nodes, prob = _planned(ph, finish_s=1.0)
+    k = next(i for i, n in enumerate(nodes) if n.phase == 'turn')
+    pivot = prob.placed_at[k][(next(iter(nodes[k].contacts)), 'pivot')].translation[:2]
+    turning = (M['time'] > nodes[k].t + 0.5) & (M['time'] < nodes[k].t + 5.0)
+    assert np.linalg.norm(M['com'][turning][:, :2] - pivot, axis=1).max() < 0.03   # she turns over her pivot
+    # cut with a run-in before a unit, the file's time starts at the cut
+    c = sk.sketch(ph, tmp_path / 'cut.npz', finish_s=1.0, cut=('whirl', 1.0))
+    start = next(p.t0 for p in ph.placed if p.unit == 'whirl') - 1.0
+    assert c['span_s'][0] == pytest.approx(start, abs=0.02) and c['seconds'] == pytest.approx(r['seconds'] - start, abs=0.05)
+
+
 def test_pivot_friction_opposes_the_swivel_with_exact_velocity_derivatives():
     m, _ = build()
     state = crocoddyl.StateMultibody(m)
@@ -463,3 +572,163 @@ def test_a_windowed_solve_stopped_and_resumed_from_its_checkpoint_matches_one_ne
         assert rz.window_key(prob, 0.75, 0.5, 1) != pickle.loads(path.read_bytes())['key']
     finally:
         rz.LANDING_FORCE_WEIGHT = old
+
+
+def test_a_variant_begun_from_an_earlier_solve_is_the_solve_of_the_whole_variant(tmp_path):
+    def phrase(depth):
+        return gr.build('t', gr.motif(('plie_rise', 'R', {'depth_m': 0.12}), ('plie_rise', 'R', {'depth_m': depth})))
+
+    def solve(ph, log=None, checkpoint=None, begin=None, at_s=None):
+        prob = rz.Problem(rz.timeline(ph.placed))
+        start = rz.begin_from(prob, begin, at_s, 0.75, 0.5) if begin else None
+        return prob, rz.solve_windows(prob, window_s=0.75, step_s=0.5, maxiter=1, log=log, checkpoint=checkpoint,
+                                      begin=start)
+
+    first = tmp_path / 'first.pkl'
+    earlier = solve(phrase(0.12), checkpoint=first)[1]
+    seen = []
+    prob, begun = solve(phrase(0.08), log=seen.append, begin=first)
+    whole = solve(phrase(0.08))[1]
+    source = prob.begun_from
+    # It begins on a window start of the earlier solve, a window's overlap before the two plans part, and solves
+    # only what follows.
+    assert source['node'] > 0 and source['same_code'] and source['as_a_whole_solve_would']
+    assert source['plans_differ_from_s'] - source['t'] >= 0.25 - 1e-9
+    assert seen[0]['nodes'][0] == source['node'] and len(seen) < len(pickle.loads(first.read_bytes())['starts'])
+    # What it keeps is the earlier solve's, and the whole is the solve a whole solve of the variant makes.
+    kept = [r for r in begun.records if r['node'] < source['node']]
+    assert kept and all(p['x'] is q['x'] or np.array_equal(p['x'], q['x']) for p, q in zip(earlier.records, kept))
+    assert len(begun.records) == len(whole.records)
+    for p, q in zip(whole.records, begun.records):
+        assert p['node'] == q['node'] and np.allclose(p['x'], q['x'], rtol=1e-9, atol=1e-12)
+        assert np.allclose(p['u'], q['u'], rtol=1e-9, atol=1e-9)
+    # A checkpoint that does not record its plan (those written before 3 December) needs the time to begin at; the
+    # record then does not claim a whole solve's result. A time after the plans part is refused.
+    old = pickle.loads(first.read_bytes())
+    for k in ('plan', 'starts', 'tails'):
+        old.pop(k)
+    bare = tmp_path / 'bare.pkl'
+    bare.write_bytes(pickle.dumps(old))
+    with pytest.raises(ValueError, match='does not record its plan'):
+        solve(phrase(0.08), begin=bare)
+    prob, begun = solve(phrase(0.08), begin=bare, at_s=source['t'])
+    assert prob.begun_from['node'] == source['node'] and not prob.begun_from['as_a_whole_solve_would']
+    assert [r['node'] for r in begun.records] == [r['node'] for r in whole.records]
+    with pytest.raises(ValueError, match='the plans differ from'):
+        solve(phrase(0.08), begin=first, at_s=source['plans_differ_from_s'] + 0.5)
+
+
+def test_a_track_carries_the_arms_through_its_keys_over_the_footwork_and_leaves_the_legs_alone():
+    ph = gr.build('t', gr.motif(('weight_shift', 'R', {}), ('plie_rise', 'R', {'depth_m': 0.12})))
+    plain = rz.timeline(ph.placed, finish_s=0.5)
+    t0 = min((n.t for n in plain), key=lambda t: abs(t - ph.placed[-1].t0))          # keys set on nodes' own times
+    track = dict(region='arms', side='R', keys=[(t0 + 0.5, 'veil_wide'), (t0 + 1.2, 'high_v')], reach_s=0.4, release_s=0.5)
+    laid = rz.timeline(ph.placed, finish_s=0.5, tracks=[track])
+    wide, high = (rz.shape_targets({'arms': name}, 'R') for name in ('veil_wide', 'high_v'))
+
+    def same(a, b):
+        return a[0] == b[0] and (abs(a[1] - b[1]) < 1e-9 if a[0] == 'hinge' else a[1].angularDistance(b[1]) < 1e-9)
+
+    at = lambda nodes, t: min(nodes, key=lambda n: abs(n.t - t))
+    arms = set(wide) | set(high)
+    # On a key the arms are the key's shape; between keys they are on the way; the legs are the footwork's throughout.
+    assert all(same(at(laid, t0 + 0.5).targets[j], wide[j]) for j in wide)
+    assert all(same(at(laid, t0 + 1.2).targets[j], high[j]) for j in high)
+    assert same(at(laid, t0 + 1.2).targets['R_pronation'], ('hinge', 0.0))     # a joint high_v leaves at rest
+    mid = at(laid, t0 + 0.85).targets['R_shoulder'][1]
+    assert 0.2 < mid.angularDistance(wide['R_shoulder'][1]) / wide['R_shoulder'][1].angularDistance(high['R_shoulder'][1]) < 0.8
+    for a, b in zip(plain, laid):
+        assert all(same(a.targets[j], b.targets[j]) for j in a.targets if j not in arms)
+        # Before the reach and after the release the arms are the footwork's own.
+        if a.t < t0 + 0.5 - 0.4 - 1e-6 or a.t > t0 + 1.2 + 0.5 + 1e-6:
+            assert all(same(a.targets[j], b.targets[j]) for j in a.targets)
+    # A held track keeps its last key to the phrase's end, through the closing hold.
+    held = rz.timeline(ph.placed, finish_s=0.5, tracks=[dict(track, release_s=None)])
+    assert all(same(held[-1].targets[j], high[j]) for j in high)
+    with pytest.raises(ValueError, match='not legs'):
+        rz.timeline(ph.placed, tracks=[dict(track, region='legs')])
+
+
+def test_a_standing_start_is_opened_until_the_legs_are_out_of_each_other():
+    ph = gr.build('t', gr.motif(('weight_shift', 'R', {}), ('plie_rise', 'R', {'depth_m': 0.12})))
+    prob = rz.Problem(rz.timeline(ph.placed))
+    x0 = prob.plan()
+    # The carriage's turned-out stance has the thighs' capsules 6 mm deep; each foot goes a little to its own side.
+    assert 0.0 < prob.start_spread_m <= rz.START_SPREAD_MOST_M
+    assert rz.self_scan(prob.model, np.array([x0[:prob.model.nq]]))['legs'][0] >= 0.0
+    feet = {s: prob.placed_at[0][(s, k)].translation for s, k in prob.nodes[0].contacts.items()}
+    assert feet['L'][2] == feet['R'][2] == 0.0 and np.linalg.norm(feet['L'] - feet['R']) < 0.35
+
+
+def test_a_whirls_push_is_set_down_beside_the_pivot_and_the_plans_pose_keeps_the_legs_apart():
+    ph = gr.build('t', gr.motif(('weight_shift', 'R', {}), ('whirl', 'R', {'revolutions': 2, 'rev_per_s': 0.45})))
+    prob = rz.Problem(rz.timeline(ph.placed))
+    prob.plan()
+    data = prob.model.createData()
+    pushes = [i for i, n in enumerate(prob.nodes) if n.phase == 'turn' and len(n.contacts) == 2]
+    assert pushes
+    first = [i for i in pushes if i - 1 not in pushes]
+    for a in first:
+        stretch = [i for i in pushes if a <= i and all(j in pushes for j in range(a, i + 1))]
+        n, mid = prob.nodes[a], prob.nodes[(a + stretch[-1]) // 2]
+        pivot_side = next(s for s, k in n.contacts.items() if k == 'pivot')
+        free = 'L' if pivot_side == 'R' else 'R'
+        d = prob.placed_at[a][(free, 'ball')].translation - prob.placed_at[a][(pivot_side, 'pivot')].translation
+        # A fourth's distance from the pivot, straight to the free foot's own side as she faces mid-push.
+        assert np.linalg.norm(d[:2]) == pytest.approx(rz.PUSH_RADIUS_M, abs=1e-6)
+        own = rz.rz(mid.yaw) @ np.array([0.0, 1.0 if free == 'L' else -1.0, 0.0])
+        assert float(d[:2] @ own[:2]) == pytest.approx(rz.PUSH_RADIUS_M, abs=1e-6)
+        # Through the push the plan's own pose has the legs apart (set down behind the pivot they were 4 cm inside).
+        for i in stretch[::3]:
+            q = prob.reference_q(prob.nodes[i])
+            q[2] = prob.q0[2]
+            q = rz.place_feet(prob.model, data, q, prob.node_targets[i], com=prob.nodes[i].com)
+            assert rz.self_scan(prob.model, np.array([q]))['legs'][0] > 0.0
+
+
+def test_a_steps_free_leg_stands_clear_of_the_standing_leg_and_of_the_floor():
+    ph = gr.build('t', gr.motif(('waltz_balance', 'R', {}), ('waltz_balance', 'L', {})))       # from both feet
+    prob = rz.Problem(rz.timeline(ph.placed))
+    prob.plan()
+    data = prob.model.createData()
+    one = [i for i, n in enumerate(prob.nodes) if n.unit == 'waltz_balance' and len(n.contacts) == 1]
+    assert len(one) > 100
+    for i in one[::6]:
+        n = prob.nodes[i]
+        free = gr.other(next(iter(n.contacts)))
+        q = prob.reference_q(n)
+        q[2] = prob.q0[2]
+        q = rz.place_feet(prob.model, data, q, prob.node_targets[i], com=n.com)
+        # In the plan's own pose the legs are apart and the free foot is off the floor (with the two-foot shapes the
+        # waltz names, the free leg was 9 cm inside the standing one and its foot 6 cm under the floor).
+        assert rz.self_scan(prob.model, np.array([q]))['legs'][0] > 0.01
+        pin.framesForwardKinematics(prob.model, data, q)
+        assert min(data.oMf[prob.model.getFrameId(f'{free}_{pt}')].translation[2] for pt in ('heel_m', 'ball_m', 'toe')) > 0.02
+    # A step takes the weight a stance's width from the other foot; a foot landing from the air keeps its 6 cm.
+    steps = [i for i in one if prob.nodes[i - 1].contacts and not set(prob.nodes[i].contacts) & set(prob.nodes[i - 1].contacts)]
+    for i in steps:
+        (side, kind), = prob.nodes[i].contacts.items()
+        (old, was), = prob.nodes[i - 1].contacts.items()
+        d = rz.rz(prob.nodes[i].yaw).T @ (prob.placed_at[i][(side, kind)].translation - prob.placed_at[i - 1][(old, was)].translation)
+        assert abs(d[1]) == pytest.approx(2 * rz.STEP_HALF_WIDTH_M, abs=0.03)
+    # In the air a shape for planted feet folds each hip by half its knee's bend toward its own side, so the legs
+    # hang apart (read as written, the two shanks crossed 9.6 cm inside each other through every jump's flight).
+    for unit in ('saute', 'orbit_run'):
+        jump = gr.build('t', gr.motif((unit, 'R', {})))
+        prob = rz.Problem(rz.timeline(jump.placed))
+        prob.plan()
+        air = [n for n in prob.nodes if not n.contacts]
+        assert len(air) > 20
+        assert min(rz.self_scan(prob.model, np.array([prob.reference_q(n)]))['legs'][0] for n in air[::3]) > 0.0
+    # A whirl's free leg takes the same place between its pushes, and a whirl is entered from one foot: from both
+    # feet the grammar gives the change of weight its time before the preparation.
+    whirl = gr.build('t', gr.motif(('whirl', 'R', {'revolutions': 2, 'rev_per_s': 0.45})))
+    assert [p.unit for p in whirl.placed][:2] == ['weight_shift', 'whirl'] and whirl.placed[0].connector
+    prob = rz.Problem(rz.timeline(whirl.placed))
+    prob.plan()
+    data = prob.model.createData()
+    for i in [i for i, n in enumerate(prob.nodes) if n.phase == 'turn' and len(n.contacts) == 1][::8]:
+        q = prob.reference_q(prob.nodes[i])
+        q[2] = prob.q0[2]
+        q = rz.place_feet(prob.model, data, q, prob.node_targets[i], com=prob.nodes[i].com)
+        assert rz.self_scan(prob.model, np.array([q]))['legs'][0] > 0.0

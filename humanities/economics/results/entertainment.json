@@ -5,7 +5,7 @@
     "files": {
       "humanities/economics/accounts.py": "1b3b180283e5c22d789a9322fe23a387946a60481521c2fccb5a706af56d89de",
       "humanities/economics/entertainment.py": "ef123a5d0909d8d95602ea1c7db1d50516391f0785b4af0c4513e8c2ce9d44ab",
-      "humanities/economics/entertainment_inputs.json": "985dbc7761bca8e444cd10f6a37d9fd9da02ce90eb8fc8141e2dd1c591d46f67",
+      "humanities/economics/entertainment_inputs.json": "a81cc6cf388c5c6e677a4bac95225b5fcff2c93c13abdb3b6c406339e9851de1",
       "humanities/economics/entertainment_sources.json": "306980cb71927b61c60bd80585d0226cb013d0cf1290eca72f4576e6614abd1b"
     },
     "constants": {}
@@ -20,7 +20,7 @@
     "products": {
       "humanities/economics/results/sports.json": {
         "schema": "terluna.humanities.sports-economics/1",
-        "sha256": "809b2cec731454bbf6c0e1a58fc20ff05e589ba986a0b2a70ec51d08ca080518",
+        "sha256": "0a2f0e4bc9e98f4490c28096ebfdd88473de0a11b1145a63236ba37ba31b49fa",
         "use": "Consolidated touring sports circuit, physical capacity, costs and common accounting assumptions."
       }
     },
@@ -1198,5 +1198,5 @@
       "initial_paid_audience_acquisition_U": 224000000.0
     }
   },
-  "sports_input_sha256": "809b2cec731454bbf6c0e1a58fc20ff05e589ba986a0b2a70ec51d08ca080518"
+  "sports_input_sha256": "0a2f0e4bc9e98f4490c28096ebfdd88473de0a11b1145a63236ba37ba31b49fa"
 }

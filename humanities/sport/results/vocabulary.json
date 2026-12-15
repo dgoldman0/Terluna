@@ -4,7 +4,7 @@
   "domain": "humanities",
   "files": {
    "humanities/sport/vocabulary.py": "6e0e8fe32f18edfd",
-   "humanities/sport/vocabulary/units.json": "82305d7805978f89",
+   "humanities/sport/vocabulary/units.json": "0eb3046d04b6d1f1",
    "humanities/sport/state.py": "9a8e995c0621bea6",
    "humanities/sport/envelope.py": "df4abe3934e22013",
    "humanities/dance/envelope.py": "660f3247df5da23d",

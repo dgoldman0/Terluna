@@ -377,3 +377,57 @@ def test_squeezed_layers_lie_together():
         d, _ = cl.self_contact(cl.x.clone(), torch.zeros_like(cl.x))
         moved[squeezed] = float(d.abs().max())
     assert moved[False] > 1e-6 and moved[True] == 0.0
+
+
+def test_arm_veils_start_flat_on_their_two_seams():
+    """Each arm veil is sewn at an upper-arm band and a wrist cuff only; it starts on those seams, flat and at its
+    cut size (the ease between the seams taken up, nothing stretched beyond a tenth), above the floor, with every
+    free edge bound."""
+    from humanities.dance.garment.body import Body, MotionPose
+    from humanities.dance.garment.garments import veil_wings
+    from humanities.dance.garment.patterns import boundary_vertices
+    from humanities.dance.garment.trials import TEST_PATTERN
+    body = Body()
+    mp = MotionPose(TEST_PATTERN, body, t_raised=1.0, t_lower=1.0, t_hold=1.0)
+    p0 = mp(-mp.pre)
+    G = veil_wings(body, p0, tail=2.0, h=0.03)
+    assert np.allclose(G.attachment.targets(*p0), G.X0[G.pinned], atol=1e-9)
+    assert (np.diff(G.pinned) > 0).all()
+    half = G.piece.n_vertices // 2
+    for lo in (0, half):                                       # two seams a side, each a few centimetres of the top edge
+        pins = G.pinned[(G.pinned >= lo) & (G.pinned < lo + half)]
+        x = G.piece.vertex_uv[pins, 0]
+        assert x.min() == 0.0 and x.max() - x.min() > 0.3 and len(pins) <= 8
+    F, X, UV = G.piece.F, G.X0, G.piece.UV
+    r = np.concatenate([np.linalg.norm(X[F[:, i]] - X[F[:, j]], axis=1)
+                        / np.linalg.norm(UV[:, i] - UV[:, j], axis=1) for i, j in ((0, 1), (1, 2), (2, 0))])
+    assert 0.965 < np.percentile(r, 1) and np.percentile(r, 99) < 1.01 and r.max() < 1.3    # the ease; the seams
+    assert X[:, 2].min() > 0.1
+    arm = G.params['parts'][0]['arm_m']
+    assert G.piece.area() == pytest.approx(2 * (0.5 * (0.70 + 0.95) * arm + 0.5 * (0.95 + 0.60) * 2.0), rel=0.02)
+    edge = np.setdiff1d(boundary_vertices(F), G.pinned)
+    bound = np.unique(F[np.asarray(G.params['binding_tris'])])
+    assert np.isin(edge, bound).all()
+    assert G.extra_mass.sum() == pytest.approx(2 * 0.001 * (2 * (arm + 2.0) + 0.70 + 0.60), rel=1e-6)
+
+
+def test_cord_ends_hang_from_the_knot_with_the_cords_mass():
+    from humanities.dance.garment.body import Body, MotionPose
+    from humanities.dance.garment.garments import cord_ends
+    from humanities.dance.garment.trials import TEST_PATTERN
+    th = np.linspace(0.0, 2 * np.pi, 73)[:-1]
+    form = dict(schema='terluna.visualization.dance-dress-form/1', pieces=[],
+                waist=dict(theta=th.tolist(), r=np.full(72, 0.11).tolist(), axis_x=-0.005, z=1.02))
+    body = Body(form=form)
+    mp = MotionPose(TEST_PATTERN, body, t_raised=1.0, t_lower=1.0, t_hold=1.0)
+    p0 = mp(-mp.pre)
+    G = cord_ends(body, p0, lengths=(0.44, 0.36))
+    assert np.allclose(G.attachment.targets(*p0), G.X0[G.pinned], atol=1e-9)
+    assert G.extra_mass.sum() == pytest.approx(0.015 * 0.80 + 2 * 0.006)
+    uv = G.piece.vertex_uv
+    o = G.params['offsets']
+    first = uv[o[0]:o[1]]
+    assert np.ptp(first[first[:, 1] < 0.3, 0]) == pytest.approx(0.012, abs=1e-9)     # the cord's width
+    assert np.ptp(first[first[:, 1] > 0.439, 0]) == pytest.approx(0.030, abs=1e-9)   # the tassel's
+    knot = np.array(G.params['knot_rest'])
+    assert np.hypot(knot[0] + 0.005, knot[1]) == pytest.approx(0.11 + 0.022)

@@ -1,0 +1,37 @@
+{
+ "schema": "terluna.humanities.dance-design/1",
+ "kind": "choreography",
+ "name": "Veil figure: wide",
+ "about": "arms straight out and level through the whole turn, lowered only after the braking step",
+ "operations": [
+  {
+   "op": "lead_in",
+   "phrase": "under_the_canopy",
+   "note": "entered as the composed phrase enters its whirl"
+  },
+  {
+   "op": "unit",
+   "id": "whirl",
+   "side": "R",
+   "values": {
+    "revolutions": 3,
+    "rev_per_s": 0.45,
+    "arm_path": [
+     "veil_wide"
+    ]
+   }
+  },
+  {
+   "op": "unit",
+   "id": "port_de_bras",
+   "side": "R",
+   "values": {
+    "seconds": 2.0,
+    "path": [
+     "veil_wide",
+     "bras_bas"
+    ]
+   }
+  }
+ ]
+}

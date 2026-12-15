@@ -1,0 +1,14 @@
+{
+ "schema": "terluna.humanities.dance-worlds/1",
+ "_note": "The worlds the movement tools run in. A solver takes its world from here (garment.cloth.world), by name or as a description of the same form given inline: the gravity at the surface and the density of the air there. Other values a world needs are added here as tools come to need them.",
+ "moon": {
+  "gravity_m_s2": 1.6242,
+  "air_density_kg_m3": 1.40,
+  "basis": "the Open Moon: GM/R^2 (shared/constants.json) and the design run's air at the sea-level datum (garment/sources.json)"
+ },
+ "earth": {
+  "gravity_m_s2": 9.80665,
+  "air_density_kg_m3": 1.225,
+  "basis": "standard gravity and the standard atmosphere at sea level"
+ }
+}

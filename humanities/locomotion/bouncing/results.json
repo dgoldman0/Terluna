@@ -1,0 +1,38 @@
+{
+  "schema": "terluna.humanities.bouncing/1",
+  "producer": "humanities.locomotion.bouncing.report",
+  "inputs": {
+    "humanities/locomotion/bouncing/__init__.py": "344ffbaab7f5574dd5459e7094fa0b69e2772b8a931c257e8a01f59da3095a29",
+    "humanities/locomotion/bouncing/__main__.py": "2fb8d0e024aca5be9d6e7998646f5bb75c2008803708ad2c2a74082e41270c73",
+    "humanities/locomotion/bouncing/duration.py": "18fc34ec73dc790ec795870d0bfeac8acd6efdf97c1a01a59e3c620ed60188ae",
+    "humanities/locomotion/bouncing/pattern.py": "b900da0d1520e5cdc6df87dfbc58198e7621eed219cd087be640fed8a3a040ea",
+    "humanities/locomotion/bouncing/report.py": "0f253c6b99af2358611554e02343acc3f20db0daee6ff9ad341ae16f112d5150",
+    "humanities/locomotion/bouncing/solve.py": "03f7ec257c9f68319648ad746c40e6f48c213813272f4af622c9ef4d12a3bc1e",
+    "humanities/locomotion/bouncing/study.py": "f375a7e456478d48a534a98d2a8da94dcad1df76b2fea2efda167a360e0fa160",
+    "humanities/dance/body/body.json": "d3ad9784f806ecabc1ff8bbcba4926501fc280f80c0e1df13232c2ce515c5788",
+    "humanities/locomotion/study.py": "28c024637598dd3b24e7bccc81e5a485e8cddb0dc808a9116db1d7270d4a7754",
+    "humanities/locomotion/stride.py": "1482fbfd72adaba988ee75ca150720287b96e561b6fefb5b5da7fe1e0c402ccd",
+    "humanities/locomotion/audit.py": "300e4fda9bd9dc050e58de77d882db49d5199df1f128f9419c711b356259a942",
+    "humanities/locomotion/dynamics.py": "2baff3d055708b58777da33e976188c51faf12e8c6849076f7b04c7c6e1a6535",
+    "shared/constants.json": "40e0efed795ed079810c8fcda113f01f14e554b35c2a10282e1817daffafdd72",
+    "shared/constants.py": "d06f1ac00fa52b080a3d78eba7c10f7572c217d6607aa1f3d04842e18c6fccd4",
+    "humanities/dance/worlds.json": "7dabf074da51c222f3cd5400bc13a1f29f57b972db0b4231fcd87c22335a0b6a",
+    "humanities/dance/motion_io.py": "e6666f3d71988d0f62953ad2bdb906347160a78739e6e1090a2a6324e9cfa1b5",
+    "humanities/dance/body/dancer.xml": "42c67253bb8ebfd1b6f1630c2d5b7a43ed4af2e190b035e962468d0bb1a8dc10",
+    "humanities/dance/motion/apart.py": "0c8e794f77d5b8660ee19dea47bb3b8a86188178cded87a76bf44b2b9e1fd91b",
+    "humanities/dance/motion/pinmodel.py": "9ed50d00658dec750f63b1291e5bc0e19118b297c261217cc1d5c93083dc2b01"
+  },
+  "model_sha256": "410bfa39a6adc6b1492b3e59591f5c16a3367dcc8b23b48e1f21a2ebbf57ce6f",
+  "csv_sha256": "04badb6e6988d7b14461362e9c8843212cf079194bcd45ddd86ce4dfdc028920",
+  "evidence": "Discrete periodic candidates on one body for specified contact sequences. Check force disagreement, sampling and flags. Mechanical work and the search score do not estimate metabolic cost, stability or human preference.",
+  "read": "Read results.csv by group and family. One step column spans one beat. Absent results denote unsuccessful solves. Pair-only metrics are blank for single and simultaneous contacts. Clear screens discrete constraints. Compare pin_force_fraction and mesh dependence separately.",
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "pinocchio": "3.9.0",
+    "casadi": "3.7.2"
+  },
+  "attempts": 97,
+  "solved": 97,
+  "clear": 95
+}
