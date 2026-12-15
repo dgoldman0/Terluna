@@ -1,0 +1,1879 @@
+{
+  "schema": "terluna.research.fin-motion/1",
+  "producer": {
+    "path": "research/studies/sky_reef_fins/fin_motion.py",
+    "sha256": "d44e06a8127e8ed127035b9d65f5138105e7b4935d9aa20e9e00d2627c4f945f",
+    "inputs": {
+      "research/studies/sky_reef_fins/fin_scenarios.json": "52170f0da0451a7642edbeff08332b72045f9ced3d7f23f795c8cb403f72e2ee",
+      "research/studies/aerophytes/results/aerophytes.json": "3721a734cfc100c2d2070db9f7b56de94b03e227631cb56ac6a7b08801f096ca",
+      "research/studies/aerophytes/sail_biology_scenarios.json": "0c29d9ae9f8472e0b41993f3974ccdf1e1865c5a0f6e6e4fe8b17fe7ab565445",
+      "research/studies/sky_reef_sails/sail_support_inputs.json": "2b9b051942b994ed8ef89fdf962e62a663783c485fb719eaac2a9134ba89849a"
+    },
+    "phase_samples": 4000
+  },
+  "constants": {
+    "day_s": 86400.0,
+    "year_days": 365.25,
+    "gm": 4902800118000.0,
+    "radius_m": 1737400.0,
+    "viscosity_coefficient": 1.496e-06,
+    "sutherland_k": 120.0
+  },
+  "evidence": "Prescribed historical shear, water-tunnel pitch scaling and hypothetical rowing cycles. No air-array validation.",
+  "reading_rule": "Speeds relative to the local air. Compare shapes separately. Costs use continuous activity and exclude hinge upkeep, controls and extra trim. Glide is a force requirement.",
+  "reference": {
+    "diameter_m": 2000.0,
+    "altitude_km": 10.0,
+    "depth_m": 60,
+    "area_m2": 3141592.654,
+    "gravity_m_s2": 1.605681949,
+    "density_kg_m3": 1.204,
+    "dynamic_viscosity_proxy_pa_s": 1.788877802e-05,
+    "wind_gradient_per_s": 0.0002165676724,
+    "surplus_kg_c_year": 2780037.535,
+    "surplus_equivalent_w": 3523762.941,
+    "trim_kg_m2": 0.04362868979,
+    "spare_lift_kg": 10626492.94,
+    "sites": 314,
+    "wet_kg_each": 60.0,
+    "one_tier_kg": 18840.0,
+    "annual_one_tier_renewal_fraction": 0.000627991521,
+    "gust_force_n_each": 14300.0,
+    "suspended_across_m_s": {
+      "low": 0.4577955758,
+      "high": 0.390244168
+    }
+  },
+  "shapes": {
+    "low": {
+      "drag_area_m2": 157079.6327,
+      "required": [
+        {
+          "air_speed_m_s": 0.1,
+          "required_n": 945.6193887,
+          "previous_surplus_fraction": 0.0001073419983,
+          "chord_reynolds": 67304.76494
+        },
+        {
+          "air_speed_m_s": 0.4,
+          "required_n": 15129.91022,
+          "previous_surplus_fraction": 0.006869887888,
+          "chord_reynolds": 269219.0598
+        }
+      ],
+      "passive": [
+        {
+          "fins": 314,
+          "fin_area_m2": 31400.0,
+          "centre_gap_m": 35.0,
+          "differential_m_s": 0.007579868534,
+          "along_m_s": 0.001442388838,
+          "across_m_day": 226.4012248,
+          "required_differentials_m_s": [
+            0.2892655029,
+            1.157062011
+          ]
+        },
+        {
+          "fins": 628,
+          "fin_area_m2": 314000.0,
+          "centre_gap_m": 55.0,
+          "differential_m_s": 0.01191122198,
+          "along_m_s": 0.007781471034,
+          "across_m_day": 441.0252673,
+          "required_differentials_m_s": [
+            0.2333493465,
+            0.9333973862
+          ]
+        }
+      ],
+      "glide": [
+        {
+          "horizontal_m_s": 0.1,
+          "vertical_m_s": 0.02,
+          "leg_seconds": 2500.0,
+          "glide_drag_n": 983.4441643,
+          "required_lift_n": 4917.220821,
+          "net_buoyancy_n": 5014.600984,
+          "fin_only_cl": 25.01268036,
+          "reef_cl": 0.25,
+          "one_side_kg_m2": 0.0009940929269,
+          "one_side_over_trim": 0.02278530324,
+          "reversal_kg": 6246.070072,
+          "minimum_aero_work_per_leg_j": 250730.0492
+        },
+        {
+          "horizontal_m_s": 0.4,
+          "vertical_m_s": 0.08,
+          "leg_seconds": 625.0,
+          "glide_drag_n": 15735.10663,
+          "required_lift_n": 78675.53314,
+          "net_buoyancy_n": 80233.61575,
+          "fin_only_cl": 25.01268036,
+          "reef_cl": 0.25,
+          "one_side_kg_m2": 0.01590548683,
+          "one_side_over_trim": 0.3645648519,
+          "reversal_kg": 99937.12116,
+          "minimum_aero_work_per_leg_j": 4011680.787
+        }
+      ]
+    },
+    "high": {
+      "drag_area_m2": 1476548.547,
+      "required": [
+        {
+          "air_speed_m_s": 0.1,
+          "required_n": 8888.822254,
+          "previous_surplus_fraction": 0.001009014784,
+          "chord_reynolds": 67304.76494
+        },
+        {
+          "air_speed_m_s": 0.4,
+          "required_n": 142221.1561,
+          "previous_surplus_fraction": 0.06457694615,
+          "chord_reynolds": 269219.0598
+        }
+      ],
+      "passive": [
+        {
+          "fins": 314,
+          "fin_area_m2": 31400.0,
+          "centre_gap_m": 35.0,
+          "differential_m_s": 0.007579868534,
+          "along_m_s": 0.0002591776812,
+          "across_m_day": 90.68896343,
+          "required_differentials_m_s": [
+            0.7221392952,
+            2.888557181
+          ]
+        },
+        {
+          "fins": 628,
+          "fin_area_m2": 314000.0,
+          "centre_gap_m": 55.0,
+          "differential_m_s": 0.01191122198,
+          "along_m_s": 0.002369246593,
+          "across_m_day": 362.560797,
+          "required_differentials_m_s": [
+            0.2838502088,
+            1.135400835
+          ]
+        }
+      ],
+      "glide": [
+        {
+          "horizontal_m_s": 0.1,
+          "vertical_m_s": 0.02,
+          "leg_seconds": 2500.0,
+          "glide_drag_n": 9244.375144,
+          "required_lift_n": 46221.87572,
+          "net_buoyancy_n": 47137.24925,
+          "fin_only_cl": 235.1191954,
+          "reef_cl": 2.35,
+          "one_side_kg_m2": 0.009344473513,
+          "one_side_over_trim": 0.2141818505,
+          "reversal_kg": 58713.05868,
+          "minimum_aero_work_per_leg_j": 2356862.463
+        },
+        {
+          "horizontal_m_s": 0.4,
+          "vertical_m_s": 0.08,
+          "leg_seconds": 625.0,
+          "glide_drag_n": 147910.0023,
+          "required_lift_n": 739550.0115,
+          "net_buoyancy_n": 754195.988,
+          "fin_only_cl": 235.1191954,
+          "reef_cl": 2.35,
+          "one_side_kg_m2": 0.1495115762,
+          "one_side_over_trim": 3.426909608,
+          "reversal_kg": 939408.9389,
+          "minimum_aero_work_per_leg_j": 37709799.4
+        }
+      ]
+    },
+    "thin": {
+      "drag_area_m2": 87815.92654,
+      "required": [
+        {
+          "air_speed_m_s": 0.1,
+          "required_n": 528.6518777,
+          "previous_surplus_fraction": 6.000992536e-05,
+          "chord_reynolds": 67304.76494
+        },
+        {
+          "air_speed_m_s": 0.4,
+          "required_n": 8458.430044,
+          "previous_surplus_fraction": 0.003840635223,
+          "chord_reynolds": 269219.0598
+        }
+      ],
+      "passive": [
+        {
+          "fins": 314,
+          "fin_area_m2": 31400.0,
+          "centre_gap_m": 35.0,
+          "differential_m_s": 0.007579868534,
+          "along_m_s": 0.002147875779,
+          "across_m_day": 264.1855312,
+          "required_differentials_m_s": [
+            0.2478942123,
+            0.991576849
+          ]
+        },
+        {
+          "fins": 628,
+          "fin_area_m2": 314000.0,
+          "centre_gap_m": 55.0,
+          "differential_m_s": 0.01191122198,
+          "along_m_s": 0.009062962344,
+          "across_m_day": 390.5229121,
+          "required_differentials_m_s": [
+            0.2635260435,
+            1.054104174
+          ]
+        }
+      ],
+      "glide": [
+        {
+          "horizontal_m_s": 0.1,
+          "vertical_m_s": 0.02,
+          "leg_seconds": 2500.0,
+          "glide_drag_n": 549.7979529,
+          "required_lift_n": 2748.989764,
+          "net_buoyancy_n": 2803.43049,
+          "fin_only_cl": 13.98342779,
+          "reef_cl": 0.1397633879,
+          "one_side_kg_m2": 0.0005557511814,
+          "one_side_over_trim": 0.0127382047,
+          "reversal_kg": 3491.887658,
+          "minimum_aero_work_per_leg_j": 140171.5245
+        },
+        {
+          "horizontal_m_s": 0.4,
+          "vertical_m_s": 0.08,
+          "leg_seconds": 625.0,
+          "glide_drag_n": 8796.767246,
+          "required_lift_n": 43983.83623,
+          "net_buoyancy_n": 44854.88784,
+          "fin_only_cl": 13.98342779,
+          "reef_cl": 0.1397633879,
+          "one_side_kg_m2": 0.008892018903,
+          "one_side_over_trim": 0.2038112752,
+          "reversal_kg": 55870.20252,
+          "minimum_aero_work_per_leg_j": 2242744.392
+        }
+      ]
+    },
+    "edge_only": {
+      "drag_area_m2": 56400.0,
+      "required": [
+        {
+          "air_speed_m_s": 0.1,
+          "required_n": 339.528,
+          "previous_surplus_fraction": 3.854152571e-05,
+          "chord_reynolds": 67304.76494
+        },
+        {
+          "air_speed_m_s": 0.4,
+          "required_n": 5432.448,
+          "previous_surplus_fraction": 0.002466657646,
+          "chord_reynolds": 269219.0598
+        }
+      ],
+      "passive": [
+        {
+          "fins": 314,
+          "fin_area_m2": 31400.0,
+          "centre_gap_m": 35.0,
+          "differential_m_s": 0.007579868534,
+          "along_m_s": 0.002812740548,
+          "across_m_day": 285.3235185,
+          "required_differentials_m_s": [
+            0.2295291481,
+            0.9181165924
+          ]
+        },
+        {
+          "fins": 628,
+          "fin_area_m2": 314000.0,
+          "centre_gap_m": 55.0,
+          "differential_m_s": 0.01191122198,
+          "along_m_s": 0.009828716614,
+          "across_m_day": 342.8064047,
+          "required_differentials_m_s": [
+            0.3002072205,
+            1.200828882
+          ]
+        }
+      ],
+      "glide": [
+        {
+          "horizontal_m_s": 0.1,
+          "vertical_m_s": 0.02,
+          "leg_seconds": 2500.0,
+          "glide_drag_n": 353.10912,
+          "required_lift_n": 1765.5456,
+          "net_buoyancy_n": 1800.510293,
+          "fin_only_cl": 8.98089172,
+          "reef_cl": 0.0897633879,
+          "one_side_kg_m2": 0.000356932596,
+          "one_side_over_trim": 0.008181144054,
+          "reversal_kg": 2242.673643,
+          "minimum_aero_work_per_leg_j": 90025.51467
+        },
+        {
+          "horizontal_m_s": 0.4,
+          "vertical_m_s": 0.08,
+          "leg_seconds": 625.0,
+          "glide_drag_n": 5649.74592,
+          "required_lift_n": 28248.7296,
+          "net_buoyancy_n": 28808.16469,
+          "fin_only_cl": 8.98089172,
+          "reef_cl": 0.0897633879,
+          "one_side_kg_m2": 0.005710921537,
+          "one_side_over_trim": 0.1308983049,
+          "reversal_kg": 35882.77829,
+          "minimum_aero_work_per_leg_j": 1440408.235
+        }
+      ]
+    }
+  },
+  "pitching": [
+    {
+      "aspect": 1,
+      "queries": 27,
+      "k": 1.333333333,
+      "travel_over_chord": 0.3,
+      "st": 0.4,
+      "thrust_coefficient": 0.2991114457,
+      "power_coefficient": 1.980476066,
+      "propulsive_efficiency": 0.1510300735,
+      "total_area_m2": 31400.0,
+      "max_body_drag_area_m2": 9392.099395,
+      "fraction_of_required": {
+        "low": 0.05979196179,
+        "high": 0.006360846999,
+        "thin": 0.1069521187,
+        "edge_only": 0.166526585
+      },
+      "at_speed": [
+        {
+          "air_speed_m_s": 0.1,
+          "period_s": 75.0,
+          "force_n": 56.54043836,
+          "fluid_w": 37.43654297
+        },
+        {
+          "air_speed_m_s": 0.4,
+          "period_s": 18.75,
+          "force_n": 904.6470137,
+          "fluid_w": 2395.93875
+        }
+      ]
+    },
+    {
+      "aspect": 1.5,
+      "queries": 27,
+      "k": 1.333333333,
+      "travel_over_chord": 0.3,
+      "st": 0.4,
+      "thrust_coefficient": 0.3575547159,
+      "power_coefficient": 2.346603703,
+      "propulsive_efficiency": 0.1523711547,
+      "total_area_m2": 47100.0,
+      "max_body_drag_area_m2": 16840.82712,
+      "fraction_of_required": {
+        "low": 0.1072120353,
+        "high": 0.01140553567,
+        "thin": 0.1917741779,
+        "edge_only": 0.2985962255
+      },
+      "at_speed": [
+        {
+          "air_speed_m_s": 0.1,
+          "period_s": 75.0,
+          "force_n": 101.3817793,
+          "fluid_w": 66.53607072
+        },
+        {
+          "air_speed_m_s": 0.4,
+          "period_s": 18.75,
+          "force_n": 1622.108468,
+          "fluid_w": 4258.308526
+        }
+      ]
+    },
+    {
+      "aspect": 2,
+      "queries": 27,
+      "k": 1.333333333,
+      "travel_over_chord": 0.3,
+      "st": 0.4,
+      "thrust_coefficient": 0.3909605019,
+      "power_coefficient": 2.612162274,
+      "propulsive_efficiency": 0.1496693011,
+      "total_area_m2": 62800.0,
+      "max_body_drag_area_m2": 24552.31952,
+      "fraction_of_required": {
+        "low": 0.1563049206,
+        "high": 0.01662818305,
+        "thin": 0.2795884583,
+        "edge_only": 0.4353248142
+      },
+      "at_speed": [
+        {
+          "air_speed_m_s": 0.1,
+          "period_s": 75.0,
+          "force_n": 147.8049635,
+          "fluid_w": 98.75436207
+        },
+        {
+          "air_speed_m_s": 0.4,
+          "period_s": 18.75,
+          "force_n": 2364.879416,
+          "fluid_w": 6320.279173
+        }
+      ]
+    }
+  ],
+  "rowing": {
+    "low": {
+      "paired": {
+        "sites": 314,
+        "working": 156,
+        "loading": 10.06920722,
+        "advance_ratio": 0.08834167222,
+        "test_speed_m_s": 0.08326006454,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 16.65201291,
+            "cycles_year": 1895122.24,
+            "peak_stroke_m_s": 1.131968611,
+            "peak_acceleration_m_s2": 0.4271176455,
+            "mean_forward_n_each": 6.061662748,
+            "total_thrust_n": 945.6193887,
+            "peak_air_n_each": 37.18409076,
+            "signed_fluid_work_w_each": 11.25759525,
+            "useful_w_each": 0.6061662748,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 10.65142897,
+            "ideal_recovery_surplus_fraction": 0.002491916862,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 13.33226583,
+              "peak_drive_n_each": 41.21978487,
+              "peak_drive_w_each": 45.12097254,
+              "chemical_w": 10399.16734,
+              "net_efficiency": 0.009093222153,
+              "surplus_fraction": 0.00295115407
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 57.03975969,
+              "peak_drive_n_each": 283.1010413,
+              "peak_drive_w_each": 175.4587662,
+              "chemical_w": 44491.01255,
+              "net_efficiency": 0.00212541665,
+              "surplus_fraction": 0.0126259948
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 4.163003227,
+            "cycles_year": 7580488.96,
+            "peak_stroke_m_s": 4.527874444,
+            "peak_acceleration_m_s2": 6.833882327,
+            "mean_forward_n_each": 96.98660397,
+            "total_thrust_n": 15129.91022,
+            "peak_air_n_each": 594.9454522,
+            "signed_fluid_work_w_each": 720.4860958,
+            "useful_w_each": 38.79464159,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 681.6914542,
+            "ideal_recovery_surplus_fraction": 0.1594826792,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 853.2650129,
+              "peak_drive_n_each": 659.5165578,
+              "peak_drive_w_each": 2887.742243,
+              "chemical_w": 665546.71,
+              "net_efficiency": 0.009093222153,
+              "surplus_fraction": 0.1888738605
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 3650.54462,
+              "peak_drive_n_each": 4529.616661,
+              "peak_drive_w_each": 11229.36104,
+              "chemical_w": 2847424.803,
+              "net_efficiency": 0.00212541665,
+              "surplus_fraction": 0.8080636669
+            }
+          }
+        ],
+        "phase_groups_at_first_target": {
+          "1": {
+            "mean_n": 945.6193887,
+            "rms_about_mean_n": 3693.619803,
+            "minimum_n": -4051.967725,
+            "maximum_n": 6430.286609,
+            "propagation_m_s": null
+          },
+          "2": {
+            "mean_n": 945.6193887,
+            "rms_about_mean_n": 767.9258214,
+            "minimum_n": -32.55252858,
+            "maximum_n": 2073.660115,
+            "propagation_m_s": 2.403330414
+          },
+          "6": {
+            "mean_n": 945.6193887,
+            "rms_about_mean_n": 17.94521523,
+            "minimum_n": 924.4096418,
+            "maximum_n": 975.5360227,
+            "propagation_m_s": 7.209991241
+          }
+        },
+        "yaw": {
+          "mean_lever_m": 901.5585613,
+          "loss_fraction": 0.1,
+          "moment_n_m": [
+            85253.12556,
+            1364050.009
+          ]
+        }
+      },
+      "clear": {
+        "sites": 314,
+        "working": 156,
+        "loading": 10.06920722,
+        "advance_ratio": 0.12802572,
+        "test_speed_m_s": 0.1206613984,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 24.13227968,
+            "cycles_year": 1307692.452,
+            "peak_stroke_m_s": 0.7810930492,
+            "peak_acceleration_m_s2": 0.2033687838,
+            "mean_forward_n_each": 6.061662748,
+            "total_thrust_n": 945.6193887,
+            "peak_air_n_each": 32.39418586,
+            "signed_fluid_work_w_each": 6.041379529,
+            "useful_w_each": 0.6061662748,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 5.435213254,
+            "ideal_recovery_surplus_fraction": 0.001337285201,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 6.636315482,
+              "peak_drive_n_each": 33.39716553,
+              "peak_drive_w_each": 25.84293144,
+              "chemical_w": 5176.326076,
+              "net_efficiency": 0.01826815728,
+              "surplus_fraction": 0.001468976819
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 20.23572138,
+              "peak_drive_n_each": 135.3284549,
+              "peak_drive_w_each": 62.50044576,
+              "chemical_w": 15783.86268,
+              "net_efficiency": 0.005991051799,
+              "surplus_fraction": 0.004479263486
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 6.033069921,
+            "cycles_year": 5230769.809,
+            "peak_stroke_m_s": 3.124372197,
+            "peak_acceleration_m_s2": 3.253900541,
+            "mean_forward_n_each": 96.98660397,
+            "total_thrust_n": 15129.91022,
+            "peak_air_n_each": 518.3069737,
+            "signed_fluid_work_w_each": 386.6482898,
+            "useful_w_each": 38.79464159,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 347.8536482,
+            "ideal_recovery_surplus_fraction": 0.08558625285,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 424.7241909,
+              "peak_drive_n_each": 534.3546484,
+              "peak_drive_w_each": 1653.947612,
+              "chemical_w": 331284.8689,
+              "net_efficiency": 0.01826815728,
+              "surplus_fraction": 0.09401451641
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 1295.086168,
+              "peak_drive_n_each": 2165.255278,
+              "peak_drive_w_each": 4000.028528,
+              "chemical_w": 1010167.211,
+              "net_efficiency": 0.005991051799,
+              "surplus_fraction": 0.2866728631
+            }
+          }
+        ]
+      },
+      "all_clear": {
+        "sites": 314,
+        "working": 314,
+        "loading": 5.002536073,
+        "advance_ratio": 0.1666716747,
+        "test_speed_m_s": 0.1570843527,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 31.41687053,
+            "cycles_year": 1004479.424,
+            "peak_stroke_m_s": 0.5999819716,
+            "peak_acceleration_m_s2": 0.1199927887,
+            "mean_forward_n_each": 3.011526716,
+            "total_thrust_n": 945.6193887,
+            "peak_air_n_each": 17.45672814,
+            "signed_fluid_work_w_each": 2.535504224,
+            "useful_w_each": 0.3011526716,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 2.234351553,
+            "ideal_recovery_surplus_fraction": 0.001129684856,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 2.807373152,
+              "peak_drive_n_each": 18.07626562,
+              "peak_drive_w_each": 10.73310501,
+              "chemical_w": 4407.575849,
+              "net_efficiency": 0.02145440989,
+              "surplus_fraction": 0.001250815087
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 9.036707198,
+              "peak_drive_n_each": 80.13354615,
+              "peak_drive_w_each": 27.71806159,
+              "chemical_w": 14187.6303,
+              "net_efficiency": 0.006665097473,
+              "surplus_fraction": 0.004026272635
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 7.854217633,
+            "cycles_year": 4017917.694,
+            "peak_stroke_m_s": 2.399927886,
+            "peak_acceleration_m_s2": 1.91988462,
+            "mean_forward_n_each": 48.18442745,
+            "total_thrust_n": 15129.91022,
+            "peak_air_n_each": 279.3076502,
+            "signed_fluid_work_w_each": 162.2722704,
+            "useful_w_each": 19.27377098,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 142.9984994,
+            "ideal_recovery_surplus_fraction": 0.07229983081,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 179.6718817,
+              "peak_drive_n_each": 289.22025,
+              "peak_drive_w_each": 686.9187205,
+              "chemical_w": 282084.8543,
+              "net_efficiency": 0.02145440989,
+              "surplus_fraction": 0.08005216554
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 578.3492607,
+              "peak_drive_n_each": 1282.136738,
+              "peak_drive_w_each": 1773.955942,
+              "chemical_w": 908008.3393,
+              "net_efficiency": 0.006665097473,
+              "surplus_fraction": 0.2576814486
+            }
+          }
+        ]
+      },
+      "leaky": {
+        "sites": 314,
+        "working": 156,
+        "loading": 10.06920722,
+        "advance_ratio": 0.05431706018,
+        "test_speed_m_s": 0.05119262317,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 10.23852463,
+            "cycles_year": 3082240.96,
+            "peak_stroke_m_s": 1.8410422,
+            "peak_acceleration_m_s2": 1.129812128,
+            "mean_forward_n_each": 6.061662748,
+            "total_thrust_n": 945.6193887,
+            "peak_air_n_each": 52.91914292,
+            "signed_fluid_work_w_each": 30.7327744,
+            "useful_w_each": 0.6061662748,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 30.12660813,
+            "ideal_recovery_surplus_fraction": 0.006802831074,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 41.22562996,
+              "peak_drive_n_each": 73.58799908,
+              "peak_drive_w_each": 120.3855256,
+              "chemical_w": 32155.99137,
+              "net_efficiency": 0.002940725347,
+              "surplus_fraction": 0.009125469534
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 235.2018912,
+              "peak_drive_n_each": 748.1102087,
+              "peak_drive_w_each": 723.3584387,
+              "chemical_w": 183457.4751,
+              "net_efficiency": 0.000515443368,
+              "surplus_fraction": 0.0520629447
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 2.559631159,
+            "cycles_year": 12328963.84,
+            "peak_stroke_m_s": 7.364168802,
+            "peak_acceleration_m_s2": 18.07699405,
+            "mean_forward_n_each": 96.98660397,
+            "total_thrust_n": 15129.91022,
+            "peak_air_n_each": 846.7062868,
+            "signed_fluid_work_w_each": 1966.897562,
+            "useful_w_each": 38.79464159,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 1928.10292,
+            "ideal_recovery_surplus_fraction": 0.4353811887,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 2638.440317,
+              "peak_drive_n_each": 1177.407985,
+              "peak_drive_w_each": 7704.673641,
+              "chemical_w": 2057983.447,
+              "net_efficiency": 0.002940725347,
+              "surplus_fraction": 0.5840300502
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 15052.92104,
+              "peak_drive_n_each": 11969.76334,
+              "peak_drive_w_each": 46294.94008,
+              "chemical_w": 11741278.41,
+              "net_efficiency": 0.000515443368,
+              "surplus_fraction": 3.332028461
+            }
+          }
+        ]
+      },
+      "stiff": {
+        "sites": 314,
+        "working": 156,
+        "loading": 10.06920722,
+        "advance_ratio": 0.06199033426,
+        "test_speed_m_s": 0.05842451361,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 11.68490272,
+            "cycles_year": 2700715.68,
+            "peak_stroke_m_s": 1.613154715,
+            "peak_acceleration_m_s2": 0.8674227115,
+            "mean_forward_n_each": 6.061662748,
+            "total_thrust_n": 945.6193887,
+            "peak_air_n_each": 79.9449196,
+            "signed_fluid_work_w_each": 44.65277859,
+            "useful_w_each": 0.6061662748,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 44.04661232,
+            "ideal_recovery_surplus_fraction": 0.009884083545,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 48.89932889,
+              "peak_drive_n_each": 87.90337129,
+              "peak_drive_w_each": 137.4254403,
+              "chemical_w": 38141.47654,
+              "net_efficiency": 0.002479241693,
+              "surplus_fraction": 0.01082407562
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 171.7497437,
+              "peak_drive_n_each": 574.582995,
+              "peak_drive_w_each": 511.829046,
+              "chemical_w": 133964.8001,
+              "net_efficiency": 0.0007058715334,
+              "surplus_fraction": 0.03801754044
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 2.921225681,
+            "cycles_year": 10802862.72,
+            "peak_stroke_m_s": 6.45261886,
+            "peak_acceleration_m_s2": 13.87876338,
+            "mean_forward_n_each": 96.98660397,
+            "total_thrust_n": 15129.91022,
+            "peak_air_n_each": 1279.118714,
+            "signed_fluid_work_w_each": 2857.77783,
+            "useful_w_each": 38.79464159,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 2818.983188,
+            "ideal_recovery_surplus_fraction": 0.6325813469,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 3129.557049,
+              "peak_drive_n_each": 1406.453941,
+              "peak_drive_w_each": 8795.228182,
+              "chemical_w": 2441054.498,
+              "net_efficiency": 0.002479241693,
+              "surplus_fraction": 0.6927408396
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 10991.9836,
+              "peak_drive_n_each": 9193.32792,
+              "peak_drive_w_each": 32757.05895,
+              "chemical_w": 8573747.207,
+              "net_efficiency": 0.0007058715334,
+              "surplus_fraction": 2.433122588
+            }
+          }
+        ]
+      },
+      "five_tiers": {
+        "sites": 314,
+        "working": 780,
+        "loading": 2.013841445,
+        "advance_ratio": 0.1590068794,
+        "test_speed_m_s": 0.1498604532,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 29.97209065,
+            "cycles_year": 1052899.525,
+            "peak_stroke_m_s": 0.6289036072,
+            "peak_acceleration_m_s2": 0.1318399157,
+            "mean_forward_n_each": 1.21233255,
+            "total_thrust_n": 945.6193887,
+            "peak_air_n_each": 9.767360657,
+            "signed_fluid_work_w_each": 1.742834764,
+            "useful_w_each": 0.121233255,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 1.621601509,
+            "ideal_recovery_surplus_fraction": 0.00192891965,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 2.104907571,
+              "peak_drive_n_each": 11.12236174,
+              "peak_drive_w_each": 6.716571746,
+              "chemical_w": 8209.139526,
+              "net_efficiency": 0.01151910484,
+              "surplus_fraction": 0.002329651473
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 9.669407777,
+              "peak_drive_n_each": 87.6271842,
+              "peak_drive_w_each": 29.50486294,
+              "chemical_w": 37710.69033,
+              "net_efficiency": 0.002507563188,
+              "surplus_fraction": 0.01070182386
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 7.493022661,
+            "cycles_year": 4211598.1,
+            "peak_stroke_m_s": 2.515614429,
+            "peak_acceleration_m_s2": 2.109438651,
+            "mean_forward_n_each": 19.39732079,
+            "total_thrust_n": 15129.91022,
+            "peak_air_n_each": 156.2777705,
+            "signed_fluid_work_w_each": 111.5414249,
+            "useful_w_each": 7.758928318,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 103.7824966,
+            "ideal_recovery_surplus_fraction": 0.1234508576,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 134.7140845,
+              "peak_drive_n_each": 177.9577878,
+              "peak_drive_w_each": 429.8605917,
+              "chemical_w": 525384.9296,
+              "net_efficiency": 0.01151910484,
+              "surplus_fraction": 0.1490976943
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 618.8420977,
+              "peak_drive_n_each": 1402.034947,
+              "peak_drive_w_each": 1888.311228,
+              "chemical_w": 2413484.181,
+              "net_efficiency": 0.002507563188,
+              "surplus_fraction": 0.6849167272
+            }
+          }
+        ]
+      }
+    },
+    "high": {
+      "paired": {
+        "sites": 314,
+        "working": 156,
+        "loading": 94.6505479,
+        "advance_ratio": 0.03278238938,
+        "test_speed_m_s": 0.03089667409,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 6.179334818,
+            "cycles_year": 5106957.453,
+            "peak_stroke_m_s": 3.050418286,
+            "peak_acceleration_m_s2": 3.101683906,
+            "mean_forward_n_each": 56.97962983,
+            "total_thrust_n": 8888.822254,
+            "peak_air_n_each": 303.942471,
+            "signed_fluid_work_w_each": 239.7839034,
+            "useful_w_each": 5.697962983,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 234.0859404,
+            "ideal_recovery_surplus_fraction": 0.05307719269,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 279.967758,
+              "peak_drive_n_each": 331.5172062,
+              "peak_drive_w_each": 982.201204,
+              "chemical_w": 218374.8512,
+              "net_efficiency": 0.004070442271,
+              "surplus_fraction": 0.0619720608
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 1128.08313,
+              "peak_drive_n_each": 2053.663906,
+              "peak_drive_w_each": 3492.392015,
+              "chemical_w": 879904.8412,
+              "net_efficiency": 0.001010202676,
+              "surplus_fraction": 0.2497060262
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 1.544833704,
+            "cycles_year": 20427829.81,
+            "peak_stroke_m_s": 12.20167314,
+            "peak_acceleration_m_s2": 49.62694249,
+            "mean_forward_n_each": 911.6740773,
+            "total_thrust_n": 142221.1561,
+            "peak_air_n_each": 4863.079535,
+            "signed_fluid_work_w_each": 15346.16982,
+            "useful_w_each": 364.6696309,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 14981.50019,
+            "ideal_recovery_surplus_fraction": 3.396940332,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 17917.93651,
+              "peak_drive_n_each": 5304.275299,
+              "peak_drive_w_each": 62860.87705,
+              "chemical_w": 13975990.48,
+              "net_efficiency": 0.004070442271,
+              "surplus_fraction": 3.966211891
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 72197.3203,
+              "peak_drive_n_each": 32858.62249,
+              "peak_drive_w_each": 223513.089,
+              "chemical_w": 56313909.84,
+              "net_efficiency": 0.001010202676,
+              "surplus_fraction": 15.98118567
+            }
+          }
+        ],
+        "phase_groups_at_first_target": {
+          "1": {
+            "mean_n": 8888.822254,
+            "rms_about_mean_n": 27908.92036,
+            "minimum_n": -29085.36306,
+            "maximum_n": 51716.6866,
+            "propagation_m_s": null
+          },
+          "2": {
+            "mean_n": 8888.822254,
+            "rms_about_mean_n": 6571.309506,
+            "minimum_n": -32.33547002,
+            "maximum_n": 18301.40868,
+            "propagation_m_s": 6.476471971
+          },
+          "6": {
+            "mean_n": 8888.822254,
+            "rms_about_mean_n": 52.49840304,
+            "minimum_n": 8829.292611,
+            "maximum_n": 8992.225271,
+            "propagation_m_s": 19.42941591
+          }
+        },
+        "yaw": {
+          "mean_lever_m": 901.5585613,
+          "loss_fraction": 0.1,
+          "moment_n_m": [
+            801379.3803,
+            12822070.08
+          ]
+        }
+      },
+      "clear": {
+        "sites": 314,
+        "working": 156,
+        "loading": 94.6505479,
+        "advance_ratio": 0.0485161058,
+        "test_speed_m_s": 0.04572535247,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 9.145070494,
+            "cycles_year": 3450777.118,
+            "peak_stroke_m_s": 2.0611712,
+            "peak_acceleration_m_s2": 1.416142238,
+            "mean_forward_n_each": 56.97962983,
+            "total_thrust_n": 8888.822254,
+            "peak_air_n_each": 268.5871388,
+            "signed_fluid_work_w_each": 129.8942061,
+            "useful_w_each": 5.697962983,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 124.1962431,
+            "ideal_recovery_surplus_fraction": 0.02875263814,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 140.7352608,
+              "peak_drive_n_each": 274.9831288,
+              "peak_drive_w_each": 562.4675102,
+              "chemical_w": 109773.5034,
+              "net_efficiency": 0.008097420579,
+              "surplus_fraction": 0.03115235197
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 384.6477305,
+              "peak_drive_n_each": 938.1844817,
+              "peak_drive_w_each": 1205.387666,
+              "chemical_w": 300025.2298,
+              "net_efficiency": 0.002962691591,
+              "surplus_fraction": 0.08514342049
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 2.286267623,
+            "cycles_year": 13803108.47,
+            "peak_stroke_m_s": 8.244684799,
+            "peak_acceleration_m_s2": 22.65827581,
+            "mean_forward_n_each": 911.6740773,
+            "total_thrust_n": 142221.1561,
+            "peak_air_n_each": 4297.39422,
+            "signed_fluid_work_w_each": 8313.229189,
+            "useful_w_each": 364.6696309,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 7948.559558,
+            "ideal_recovery_surplus_fraction": 1.840168841,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 9007.056689,
+              "peak_drive_n_each": 4399.73006,
+              "peak_drive_w_each": 35997.92065,
+              "chemical_w": 7025504.217,
+              "net_efficiency": 0.008097420579,
+              "surplus_fraction": 1.993750526
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 24617.45475,
+              "peak_drive_n_each": 15010.95171,
+              "peak_drive_w_each": 77144.81063,
+              "chemical_w": 19201614.71,
+              "net_efficiency": 0.002962691591,
+              "surplus_fraction": 5.449178911
+            }
+          }
+        ]
+      },
+      "all_clear": {
+        "sites": 314,
+        "working": 314,
+        "loading": 47.02383908,
+        "advance_ratio": 0.06668050402,
+        "test_speed_m_s": 0.06284489447,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 12.56897889,
+            "cycles_year": 2510752.883,
+            "peak_stroke_m_s": 1.499688724,
+            "peak_acceleration_m_s2": 0.7496887564,
+            "mean_forward_n_each": 28.30835113,
+            "total_thrust_n": 8888.822254,
+            "peak_air_n_each": 136.8097727,
+            "signed_fluid_work_w_each": 48.27947853,
+            "useful_w_each": 2.830835113,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 45.44864342,
+            "ideal_recovery_surplus_fraction": 0.02151074932,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 52.4590097,
+              "peak_drive_n_each": 140.2620721,
+              "peak_drive_w_each": 208.6727672,
+              "chemical_w": 82360.64523,
+              "net_efficiency": 0.01079256024,
+              "surplus_fraction": 0.02337292451
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 146.9557401,
+              "peak_drive_n_each": 496.9922767,
+              "peak_drive_w_each": 458.9932629,
+              "chemical_w": 230720.512,
+              "net_efficiency": 0.003852636325,
+              "surplus_fraction": 0.06547560543
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 3.142244724,
+            "cycles_year": 10043011.53,
+            "peak_stroke_m_s": 5.998754896,
+            "peak_acceleration_m_s2": 11.9950201,
+            "mean_forward_n_each": 452.933618,
+            "total_thrust_n": 142221.1561,
+            "peak_air_n_each": 2188.956363,
+            "signed_fluid_work_w_each": 3089.886626,
+            "useful_w_each": 181.1734472,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 2908.713179,
+            "ideal_recovery_surplus_fraction": 1.376687956,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 3357.376621,
+              "peak_drive_n_each": 2244.193153,
+              "peak_drive_w_each": 13355.0571,
+              "chemical_w": 5271081.294,
+              "net_efficiency": 0.01079256024,
+              "surplus_fraction": 1.495867169
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 9405.167367,
+              "peak_drive_n_each": 7951.876428,
+              "peak_drive_w_each": 29375.56882,
+              "chemical_w": 14766112.77,
+              "net_efficiency": 0.003852636325,
+              "surplus_fraction": 4.190438748
+            }
+          }
+        ]
+      },
+      "leaky": {
+        "sites": 314,
+        "working": 156,
+        "loading": 94.6505479,
+        "advance_ratio": 0.02012453826,
+        "test_speed_m_s": 0.01896693046,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 3.793386093,
+            "cycles_year": 8319111.008,
+            "peak_stroke_m_s": 4.969058108,
+            "peak_acceleration_m_s2": 8.230512828,
+            "mean_forward_n_each": 56.97962983,
+            "total_thrust_n": 8888.822254,
+            "peak_air_n_each": 413.889235,
+            "signed_fluid_work_w_each": 623.8157149,
+            "useful_w_each": 5.697962983,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 618.1177519,
+            "ideal_recovery_surplus_fraction": 0.1380842769,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 828.8974682,
+              "peak_drive_n_each": 558.5402645,
+              "peak_drive_w_each": 2490.704108,
+              "chemical_w": 646540.0252,
+              "net_efficiency": 0.001374829385,
+              "surplus_fraction": 0.1834800002
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 4635.654158,
+              "peak_drive_n_each": 5448.774072,
+              "peak_drive_w_each": 14297.97137,
+              "chemical_w": 3615810.244,
+              "net_efficiency": 0.0002458321,
+              "surplus_fraction": 1.026121877
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 0.9483465232,
+            "cycles_year": 33276444.03,
+            "peak_stroke_m_s": 19.87623243,
+            "peak_acceleration_m_s2": 131.6882052,
+            "mean_forward_n_each": 911.6740773,
+            "total_thrust_n": 142221.1561,
+            "peak_air_n_each": 6622.22776,
+            "signed_fluid_work_w_each": 39924.20575,
+            "useful_w_each": 364.6696309,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 39559.53612,
+            "ideal_recovery_surplus_fraction": 8.83739372,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 53049.43796,
+              "peak_drive_n_each": 8936.644232,
+              "peak_drive_w_each": 159405.0629,
+              "chemical_w": 41378561.61,
+              "net_efficiency": 0.001374829385,
+              "surplus_fraction": 11.74272001
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 296681.8661,
+              "peak_drive_n_each": 87180.38515,
+              "peak_drive_w_each": 915070.1679,
+              "chemical_w": 231411855.6,
+              "net_efficiency": 0.0002458321,
+              "surplus_fraction": 65.67180013
+            }
+          }
+        ]
+      },
+      "stiff": {
+        "sites": 314,
+        "working": 156,
+        "loading": 94.6505479,
+        "advance_ratio": 0.0249214008,
+        "test_speed_m_s": 0.0234878669,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 4.697573379,
+            "cycles_year": 6717851.421,
+            "peak_stroke_m_s": 4.012615536,
+            "peak_acceleration_m_s2": 5.367027812,
+            "mean_forward_n_each": 56.97962983,
+            "total_thrust_n": 8888.822254,
+            "peak_air_n_each": 534.5133543,
+            "signed_fluid_work_w_each": 704.6685275,
+            "useful_w_each": 5.697962983,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 698.9705645,
+            "ideal_recovery_surplus_fraction": 0.1559813928,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 769.9835107,
+              "peak_drive_n_each": 581.8330933,
+              "peak_drive_w_each": 2268.82266,
+              "chemical_w": 600587.1384,
+              "net_efficiency": 0.001480022079,
+              "surplus_fraction": 0.1704391437
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 2654.454924,
+              "peak_drive_n_each": 3553.321572,
+              "peak_drive_w_each": 7969.242918,
+              "chemical_w": 2070474.841,
+              "net_efficiency": 0.0004293132222,
+              "surplus_fraction": 0.5875749519
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 1.174393345,
+            "cycles_year": 26871405.68,
+            "peak_stroke_m_s": 16.05046214,
+            "peak_acceleration_m_s2": 85.87244499,
+            "mean_forward_n_each": 911.6740773,
+            "total_thrust_n": 142221.1561,
+            "peak_air_n_each": 8552.213669,
+            "signed_fluid_work_w_each": 45098.78576,
+            "useful_w_each": 364.6696309,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 44734.11613,
+            "ideal_recovery_surplus_fraction": 9.982809138,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 49278.94469,
+              "peak_drive_n_each": 9309.329493,
+              "peak_drive_w_each": 145204.6503,
+              "chemical_w": 38437576.86,
+              "net_efficiency": 0.001480022079,
+              "surplus_fraction": 10.9081052
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 169885.1151,
+              "peak_drive_n_each": 56853.14514,
+              "peak_drive_w_each": 510031.5468,
+              "chemical_w": 132510389.8,
+              "net_efficiency": 0.0004293132222,
+              "surplus_fraction": 37.60479692
+            }
+          }
+        ]
+      },
+      "five_tiers": {
+        "sites": 314,
+        "working": 780,
+        "loading": 18.93010958,
+        "advance_ratio": 0.06778929289,
+        "test_speed_m_s": 0.06388990336,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 12.77798067,
+            "cycles_year": 2469686.002,
+            "peak_stroke_m_s": 1.475159214,
+            "peak_acceleration_m_s2": 0.7253649019,
+            "mean_forward_n_each": 11.39592597,
+            "total_thrust_n": 8888.822254,
+            "peak_air_n_each": 66.02830724,
+            "signed_fluid_work_w_each": 25.69918973,
+            "useful_w_each": 1.139592597,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 24.55959714,
+            "ideal_recovery_surplus_fraction": 0.02844312788,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 30.27166049,
+              "peak_drive_n_each": 72.72607243,
+              "peak_drive_w_each": 103.9235259,
+              "chemical_w": 118059.4759,
+              "net_efficiency": 0.007529105297,
+              "surplus_fraction": 0.03350380769
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 126.713618,
+              "peak_drive_n_each": 480.5407251,
+              "peak_drive_w_each": 390.7049809,
+              "chemical_w": 494183.1102,
+              "net_efficiency": 0.001798690014,
+              "surplus_fraction": 0.1402430068
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 3.194495168,
+            "cycles_year": 9878744.008,
+            "peak_stroke_m_s": 5.900636855,
+            "peak_acceleration_m_s2": 11.60583843,
+            "mean_forward_n_each": 182.3348155,
+            "total_thrust_n": 142221.1561,
+            "peak_air_n_each": 1056.452916,
+            "signed_fluid_work_w_each": 1644.748143,
+            "useful_w_each": 72.93392619,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 1571.814217,
+            "ideal_recovery_surplus_fraction": 1.820360184,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 1937.386271,
+              "peak_drive_n_each": 1163.617159,
+              "peak_drive_w_each": 6651.105658,
+              "chemical_w": 7555806.458,
+              "net_efficiency": 0.007529105297,
+              "surplus_fraction": 2.144243692
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 8109.671552,
+              "peak_drive_n_each": 7688.651601,
+              "peak_drive_w_each": 25005.11877,
+              "chemical_w": 31627719.05,
+              "net_efficiency": 0.001798690014,
+              "surplus_fraction": 8.975552437
+            }
+          }
+        ]
+      }
+    },
+    "thin": {
+      "paired": {
+        "sites": 314,
+        "working": 156,
+        "loading": 5.62922606,
+        "advance_ratio": 0.111090901,
+        "test_speed_m_s": 0.1047007076,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "km_per_day": 8.64,
+            "period_s": 20.94014152,
+            "cycles_year": 1507038.526,
+            "peak_stroke_m_s": 0.9001637313,
+            "peak_acceleration_m_s2": 0.2700982477,
+            "mean_forward_n_each": 3.388794088,
+            "total_thrust_n": 528.6518777,
+            "peak_air_n_each": 22.35537237,
+            "signed_fluid_work_w_each": 5.473444081,
+            "useful_w_each": 0.3388794088,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 5.134564672,
+            "ideal_recovery_surplus_fraction": 0.00121157026,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 6.522086566,
+              "peak_drive_n_each": 24.9751829,
+              "peak_drive_w_each": 21.6955863,
+              "chemical_w": 5087.227522,
+              "net_efficiency": 0.01039174827,
+              "surplus_fraction": 0.00144369176
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 28.57077965,
+              "peak_drive_n_each": 179.1542,
+              "peak_drive_w_each": 87.65664667,
+              "chemical_w": 22285.20813,
+              "net_efficiency": 0.00237220974,
+              "surplus_fraction": 0.006324264287
+            }
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "km_per_day": 34.56,
+            "period_s": 5.235035379,
+            "cycles_year": 6028154.103,
+            "peak_stroke_m_s": 3.600654925,
+            "peak_acceleration_m_s2": 4.321571963,
+            "mean_forward_n_each": 54.22070541,
+            "total_thrust_n": 8458.430044,
+            "peak_air_n_each": 357.6859579,
+            "signed_fluid_work_w_each": 350.3004212,
+            "useful_w_each": 21.68828216,
+            "induced_w_each": 0.0,
+            "dissipated_w_each": 328.612139,
+            "ideal_recovery_surplus_fraction": 0.07754049665,
+            "wet": {
+              "moving_kg_each": 60.0,
+              "positive_w_each": 417.4135403,
+              "peak_drive_n_each": 399.6029264,
+              "peak_drive_w_each": 1388.517523,
+              "chemical_w": 325582.5614,
+              "net_efficiency": 0.01039174827,
+              "surplus_fraction": 0.09239627263
+            },
+            "wet_and_air": {
+              "moving_kg_each": 662.0,
+              "positive_w_each": 1828.529897,
+              "peak_drive_n_each": 2866.4672,
+              "peak_drive_w_each": 5610.025387,
+              "chemical_w": 1426253.32,
+              "net_efficiency": 0.00237220974,
+              "surplus_fraction": 0.4047529144
+            }
+          }
+        ],
+        "phase_groups_at_first_target": {
+          "1": {
+            "mean_n": 528.6518777,
+            "rms_about_mean_n": 2301.152159,
+            "minimum_n": -2582.332132,
+            "maximum_n": 3896.128674,
+            "propagation_m_s": null
+          },
+          "2": {
+            "mean_n": 528.6518777,
+            "rms_about_mean_n": 450.9334337,
+            "minimum_n": -32.57886725,
+            "maximum_n": 1198.852222,
+            "propagation_m_s": 1.911175682
+          },
+          "6": {
+            "mean_n": 528.6518777,
+            "rms_about_mean_n": 13.5386344,
+            "minimum_n": 512.2580009,
+            "maximum_n": 549.9372636,
+            "propagation_m_s": 5.733527045
+          }
+        },
+        "yaw": {
+          "mean_lever_m": 901.5585613,
+          "loss_fraction": 0.1,
+          "moment_n_m": [
+            47661.06263,
+            762577.0021
+          ]
+        }
+      }
+    }
+  },
+  "shared_air": {
+    "low": {
+      "sides": {
+        "area_m2": 5345.576194,
+        "mean_lever_m": 901.5585613,
+        "count": 156,
+        "inflow_ratio": 3.256128482,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "disk_speed_m_s": 0.3256128482,
+            "max_drag_area_at_test_period_m2": 94142.14932,
+            "period_s": 15.92617821,
+            "thrust_n": 945.6193887,
+            "induced_w": 213.3438836,
+            "wet_fraction": 0.003960864426,
+            "wet_and_air_fraction": 0.01482017657
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "disk_speed_m_s": 1.302451393,
+            "max_drag_area_at_test_period_m2": null,
+            "period_s": 3.981544552,
+            "thrust_n": 15129.91022,
+            "induced_w": 13654.00855,
+            "wet_fraction": 0.2534953233,
+            "wet_and_air_fraction": 0.9484913004
+          }
+        ],
+        "unloaded_speed_m_s": 0.3837971928,
+        "test_speed_m_s": 0.07963089103
+      },
+      "forward": {
+        "area_m2": 13145.57619,
+        "mean_lever_m": 640.6792898,
+        "count": 156,
+        "inflow_ratio": 2.299252558,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "disk_speed_m_s": 0.2299252558,
+            "max_drag_area_at_test_period_m2": 135597.5732,
+            "period_s": 18.74630685,
+            "thrust_n": 945.6193887,
+            "induced_w": 122.859841,
+            "wet_fraction": 0.002625324029,
+            "wet_and_air_fraction": 0.009216525622
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "disk_speed_m_s": 0.9197010233,
+            "max_drag_area_at_test_period_m2": null,
+            "period_s": 4.686576713,
+            "thrust_n": 15129.91022,
+            "induced_w": 7863.029823,
+            "wet_fraction": 0.1680207379,
+            "wet_and_air_fraction": 0.5898576398
+          }
+        ],
+        "unloaded_speed_m_s": 0.3837971928,
+        "test_speed_m_s": 0.09373153426
+      }
+    },
+    "high": {
+      "sides": {
+        "area_m2": 5345.576194,
+        "mean_lever_m": 901.5585613,
+        "count": 156,
+        "inflow_ratio": 8.824944179,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "disk_speed_m_s": 0.8824944179,
+            "max_drag_area_at_test_period_m2": 94142.14932,
+            "period_s": 5.528689826,
+            "thrust_n": 8888.822254,
+            "induced_w": 6955.453796,
+            "wet_fraction": 0.09726002637,
+            "wet_and_air_fraction": 0.3559493656
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "disk_speed_m_s": 3.529977672,
+            "max_drag_area_at_test_period_m2": null,
+            "period_s": 1.382172457,
+            "thrust_n": 142221.1561,
+            "induced_w": 445149.0429,
+            "wet_fraction": 6.224641688,
+            "wet_and_air_fraction": 22.7807594
+          }
+        ],
+        "unloaded_speed_m_s": 0.3837971928,
+        "test_speed_m_s": 0.02764344913
+      },
+      "forward": {
+        "area_m2": 13145.57619,
+        "mean_lever_m": 640.6792898,
+        "count": 156,
+        "inflow_ratio": 5.82266022,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "disk_speed_m_s": 0.582266022,
+            "max_drag_area_at_test_period_m2": 135597.5732,
+            "period_s": 6.580822323,
+            "thrust_n": 8888.822254,
+            "induced_w": 4286.776949,
+            "wet_fraction": 0.06340259947,
+            "wet_and_air_fraction": 0.2148417926
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "disk_speed_m_s": 2.329064088,
+            "max_drag_area_at_test_period_m2": null,
+            "period_s": 1.645205581,
+            "thrust_n": 142221.1561,
+            "induced_w": 274353.7247,
+            "wet_fraction": 4.057766366,
+            "wet_and_air_fraction": 13.74987472
+          }
+        ],
+        "unloaded_speed_m_s": 0.3837971928,
+        "test_speed_m_s": 0.03290411162
+      }
+    },
+    "thin": {
+      "sides": {
+        "area_m2": 5345.576194,
+        "mean_lever_m": 901.5585613,
+        "count": 156,
+        "inflow_ratio": 2.587329374,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "disk_speed_m_s": 0.2587329374,
+            "max_drag_area_at_test_period_m2": 94142.14932,
+            "period_s": 20.61534713,
+            "thrust_n": 528.6518777,
+            "induced_w": 83.91446544,
+            "wet_fraction": 0.001802966868,
+            "wet_and_air_fraction": 0.006817872669
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "disk_speed_m_s": 1.03493175,
+            "max_drag_area_at_test_period_m2": null,
+            "period_s": 5.153836784,
+            "thrust_n": 8458.430044,
+            "induced_w": 5370.525788,
+            "wet_fraction": 0.1153898795,
+            "wet_and_air_fraction": 0.4363438508
+          }
+        ],
+        "unloaded_speed_m_s": 0.3837971928,
+        "test_speed_m_s": 0.1030767357
+      },
+      "forward": {
+        "area_m2": 13145.57619,
+        "mean_lever_m": 640.6792898,
+        "count": 156,
+        "inflow_ratio": 1.88566451,
+        "targets": [
+          {
+            "air_speed_m_s": 0.1,
+            "disk_speed_m_s": 0.188566451,
+            "max_drag_area_at_test_period_m2": 135597.5732,
+            "period_s": 24.10127281,
+            "thrust_n": 528.6518777,
+            "induced_w": 46.82082065,
+            "wet_fraction": 0.001209538861,
+            "wet_and_air_fraction": 0.004320016936
+          },
+          {
+            "air_speed_m_s": 0.4,
+            "disk_speed_m_s": 0.7542658042,
+            "max_drag_area_at_test_period_m2": null,
+            "period_s": 6.025318203,
+            "thrust_n": 8458.430044,
+            "induced_w": 2996.532522,
+            "wet_fraction": 0.07741048713,
+            "wet_and_air_fraction": 0.2764810839
+          }
+        ],
+        "unloaded_speed_m_s": 0.3837971928,
+        "test_speed_m_s": 0.1205063641
+      }
+    }
+  },
+  "timing_at_test_period": {
+    "low": [
+      {
+        "lag_fraction": 0,
+        "delay_s": 0,
+        "speed_m_s": 0.08326006454
+      },
+      {
+        "lag_fraction": 0.05,
+        "delay_s": 1.0,
+        "speed_m_s": 0.08247216307
+      },
+      {
+        "lag_fraction": 0.1,
+        "delay_s": 2.0,
+        "speed_m_s": 0.07799594647
+      },
+      {
+        "lag_fraction": 0.15,
+        "delay_s": 3.0,
+        "speed_m_s": 0.06678417409
+      },
+      {
+        "lag_fraction": 0.2,
+        "delay_s": 4.0,
+        "speed_m_s": 0.0455962777
+      },
+      {
+        "lag_fraction": 0.25,
+        "delay_s": 5.0,
+        "speed_m_s": 0.0
+      }
+    ],
+    "high": [
+      {
+        "lag_fraction": 0,
+        "delay_s": 0,
+        "speed_m_s": 0.03089667409
+      },
+      {
+        "lag_fraction": 0.05,
+        "delay_s": 1.0,
+        "speed_m_s": 0.03067657601
+      },
+      {
+        "lag_fraction": 0.1,
+        "delay_s": 2.0,
+        "speed_m_s": 0.02923975008
+      },
+      {
+        "lag_fraction": 0.15,
+        "delay_s": 3.0,
+        "speed_m_s": 0.025551891
+      },
+      {
+        "lag_fraction": 0.2,
+        "delay_s": 4.0,
+        "speed_m_s": 0.01844420568
+      },
+      {
+        "lag_fraction": 0.25,
+        "delay_s": 5.0,
+        "speed_m_s": 0.0
+      }
+    ],
+    "thin": [
+      {
+        "lag_fraction": 0,
+        "delay_s": 0,
+        "speed_m_s": 0.1047007076
+      },
+      {
+        "lag_fraction": 0.05,
+        "delay_s": 1.0,
+        "speed_m_s": 0.1035563892
+      },
+      {
+        "lag_fraction": 0.1,
+        "delay_s": 2.0,
+        "speed_m_s": 0.09752546695
+      },
+      {
+        "lag_fraction": 0.15,
+        "delay_s": 3.0,
+        "speed_m_s": 0.08267255714
+      },
+      {
+        "lag_fraction": 0.2,
+        "delay_s": 4.0,
+        "speed_m_s": 0.05501643449
+      },
+      {
+        "lag_fraction": 0.25,
+        "delay_s": 5.0,
+        "speed_m_s": 0.0
+      }
+    ]
+  },
+  "scale_at_test_period": [
+    {
+      "diameter_m": 250,
+      "working": 18,
+      "speed_m_s": {
+        "low": 0.1684017028,
+        "high": 0.07537687411,
+        "thin": 0.1168499375,
+        "edge_only": 0.1197257097
+      }
+    },
+    {
+      "diameter_m": 500,
+      "working": 38,
+      "speed_m_s": {
+        "low": 0.138263736,
+        "high": 0.05733511523,
+        "thin": 0.1164684497,
+        "edge_only": 0.1220626787
+      }
+    },
+    {
+      "diameter_m": 1000,
+      "working": 78,
+      "speed_m_s": {
+        "low": 0.1091981421,
+        "high": 0.0425493763,
+        "thin": 0.1127180877,
+        "edge_only": 0.1231937314
+      }
+    },
+    {
+      "diameter_m": 2000,
+      "working": 156,
+      "speed_m_s": {
+        "low": 0.08326006454,
+        "high": 0.03089667409,
+        "thin": 0.1047007076,
+        "edge_only": 0.1231937314
+      }
+    },
+    {
+      "diameter_m": 4000,
+      "working": 314,
+      "speed_m_s": {
+        "low": 0.06237829854,
+        "high": 0.02233432643,
+        "thin": 0.09323408297,
+        "edge_only": 0.1234727736
+      }
+    }
+  ]
+}

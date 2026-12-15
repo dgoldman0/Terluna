@@ -1,0 +1,143 @@
+{
+  "schema": "terluna.research.reef-water-visit-input/1",
+  "parents": {
+    "results/perfusion.json": "f42e4b9b20e0e93fa1c672be6d3a5b829e3e6d2b0f2fdd0c01dfac0d44a9fa6e",
+    "../south_sea_ocean/results/south_sea_ocean.json": "9df7b08d9efdad085d6625f6347b871dd4493fd9bf8cf09ccb4ba43ddac5721e",
+    "../../../climate/waves/results/nearside.json": "974bc0e29c7ef563b5a72b0ffc0003fbd8d3a5d732269cc817277eac48dffe2b"
+  },
+  "evidence": "Calm descent, first contact and feed-rate trials on the earlier two-kilometre reef. Hypothetical pressure regulation, intake and float geometries. No weather availability, flotation integrity, biological pump performance or survival inferred.",
+  "flight": {
+    "up_kg_m2": 0.015,
+    "down_kg_m2": 0.01,
+    "vertical_cd": 1,
+    "pump_efficiency": 0.2,
+    "gas_loss": [
+      0,
+      0.01,
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "gas_cooling_k": [
+      0,
+      0.25,
+      1
+    ],
+    "water_floor_kg_m2": 1,
+    "fin_case": "wet_and_air",
+    "pad_skin_kg_m2": 1,
+    "air_entry_loss_pa": 10
+  },
+  "contact": {
+    "reference_bottom_pa": 20,
+    "pad_count": 4,
+    "pad_radius_m": 1,
+    "pad_stroke_m": 1,
+    "standoff_m": 2,
+    "water_rise_m_s": [
+      0,
+      0.15,
+      0.35,
+      0.75
+    ],
+    "pad_seal_pa": [
+      0,
+      1,
+      10,
+      100
+    ],
+    "retained_film_mm": [
+      0,
+      0.1,
+      1
+    ]
+  },
+  "intake": {
+    "height_m": [
+      5,
+      15,
+      30,
+      60
+    ],
+    "bore_mm": [
+      6,
+      10,
+      20
+    ],
+    "wall_mm": 1,
+    "wet_wall_density_kg_m3": 1100,
+    "payout_ratio": 1.5,
+    "immersed_m": [
+      0.25,
+      1
+    ],
+    "hours": [
+      4,
+      24
+    ],
+    "wind_water_m_s": [
+      1,
+      3.5,
+      7
+    ],
+    "section_cd": 1.2,
+    "viscosity_pa_s": 0.001,
+    "friction_trial": 0.05,
+    "minor_loss": 3,
+    "pump_efficiency": 0.2,
+    "desal_kwh_m3": [
+      1.06,
+      4
+    ],
+    "recovery": 0.5,
+    "capture_fraction": 0.5,
+    "phosphorus_mg_m3": [
+      10,
+      1
+    ],
+    "drinking_reference": {
+      "height_m": 15,
+      "bore_mm": 10,
+      "immersed_m": 0.25,
+      "hours": 4,
+      "wind_water_m_s": 3.5
+    },
+    "drinks_per_day": [
+      1,
+      4,
+      8,
+      12,
+      24
+    ],
+    "extra_tip_area_m2": [
+      0,
+      0.0005,
+      0.002
+    ],
+    "foot_density_kg_m3": 2000,
+    "diver": {
+      "normal": 0.6,
+      "drag": 0.2,
+      "limit_m2": 0.1
+    }
+  },
+  "sources": {
+    "pipes": {
+      "url": "https://nmwrri.nmsu.edu/footer_pages/nm-wrri-library-database-files/wrri-library-pdfs/wrrilibrary7/007529.pdf#page=17",
+      "read": "Indexed Darcy–Weisbach relations in Steady Flow Analysis of Pipe Networks. Viscosity, friction outside laminar flow, bends and efficiency are trial values."
+    },
+    "desalination": {
+      "url": "https://doi.org/10.1126/science.1200488",
+      "read": "Elimelech and Phillip (2011), indexed Figure 1 text. Reversible 1.06 kWh/m³ at 35 g/L, 50% recovery. A close terrestrial comparison for the south sea, 4 kWh/m³ a separate trial."
+    },
+    "meniscus": {
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=861608",
+      "read": "Bullard and Garboczi, equation 15, planar Young–Laplace balance. The rounded-contact estimate is a separate approximation."
+    },
+    "phosphorus": {
+      "local": "research/decisions.md at 0800daaf on main, 22 November 2026, initial phosphorus of the fill",
+      "read": "Under about 10 mg/m³ at filling only. The two concentrations test contrasts and do not predict contemporary surface supply."
+    }
+  }
+}

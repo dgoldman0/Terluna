@@ -1,0 +1,1612 @@
+{
+ "schema": "terluna.research.sea-nutrients/1",
+ "producer": {
+  "module": "research.studies.sea_nutrients.run",
+  "code_sha256": "84c7acf21e837ca61a8077460deb6c5fbd77a736ce1d7174e2b73a94aacf441c"
+ },
+ "inputs": {
+  "research/studies/sea_nutrients/results/loads.json": "9a10e2df2fad2b0b782bc3812a79a6615fb53488191b2b19bbb56739fa9e39af",
+  "research/studies/sea_nutrients/results/dust.json": "576767a55cf41ec0f9f79bafad25da88492f8fef1e7d52a773b8fcd04e4dc8f9",
+  "resources/results/sea_phosphorus.json": "cc6dffd09a6a9d7eba9c9a1ad0c7886f424fabbefc1e8bf745d84f71c70cf2f1",
+  "research/studies/atmospheric_electricity/results/nitrogen_oxides.json": "d48c3d326d9b498ea3b9ab0ae7712de06f492c2b0f133c752a16340a1018dc53",
+  "research/studies/canopy_colony/results/seas.json": "335f0ea749952eb86364e50beb74c5da42014a5dde7efd107633b50a88061520",
+  "research/studies/canopy_colony/inputs/south_sea_lunar_mixing_1deg.json": "1e3971ed3aa842cba55dec3d51d8b4fbc173ad14873b937dc7044e3879c9ae59",
+  "research/studies/south_sea_ocean/results/circulation_1deg.json": "52be16262f4d6cfc6578488c8916b10456c2ee9f7e0536723e9e2e7ff637e72c",
+  "research/studies/sea_oxygen/results/sea_oxygen.json": "144e7f663d526180f5802afbdaee0681762d46b3d3ab5309686048075d3666f5"
+ },
+ "evidence": "Arithmetic on the phosphorus study's loss from the land, this study's routing of it through the design surface's lakes, and the canopy colony study's one-dimensional column of each sea. The rule that a layered sea without an outlet spends 106 mol of oxygen below its renewed water for each mol of phosphorus supplied assumes Redfield's matter and no return from below within the horizon. The fresh seas borrow the salt sea's mixing. Not validated.",
+ "reading_rule": "seas: for each sea, the phosphorus entering a year per m2 of sea (low and high: the rivers' dissolved part after the lakes, with what other seas pass on; the rivers' particles, which settle at the mouths, and the part of them salt water frees; and dust on the phosphorus study's inherited envelope); the export each supply sustains with no colony and with the canopy colony's central system; the oxygen it takes below 250 m; the supply the unaided sea can take and keep 2 mg/L everywhere for 300, 1,000 and 3,000 years, and the room that leaves beside rivers and dust; the river phosphorus against the floor shallower than 20 m; and what the phosphorus in the delivered water does.",
+ "setting": {
+  "p_mg_per_g_c": 24.32832796351772,
+  "o2_mmol_per_mg_p": 3.422225092012656,
+  "ventilated_to_m": 250.0,
+  "sinking_stretch": 3.603742887615965,
+  "reference_export_g_c_m2_yr": 34.27571840427527,
+  "supply_that_would_sustain_the_reference_export_mg_m2_yr": {
+   "near_side_main": 149.64094477154396,
+   "near_side_south": 117.46877123915961,
+   "south_pole_aitken": 167.78241331448393,
+   "humboldtianum": 158.83116842349233,
+   "moscoviense": 159.7788420785229,
+   "orientale": 154.90572035730665,
+   "smythii_marginis": 156.75866967588826
+  },
+  "land_loss_kg_yr": {
+   "dissolved": [
+    70200000.0,
+    187200000.0
+   ],
+   "particulate": [
+    1399800000.0,
+    3972800000.0
+   ]
+  },
+  "dust_g_m2_yr": {
+   "inherited_envelope": [
+    0.0007,
+    0.028000000000000004
+   ],
+   "earths_oceans": [
+    0.00090506028,
+    0.01018192815
+   ]
+  },
+  "dust_mg_m2_yr": {
+   "used": [
+    0.03042439884773835,
+    2.6882337289219245
+   ],
+   "central": [
+    0.03042439884773835,
+    0.3595610772914532
+   ],
+   "outer": [
+    0.0016303654508734173,
+    2.6882337289219245
+   ],
+   "per_percent_of_dry_land_bared": [
+    0.11781027029604071,
+    1.3923031944077535
+   ],
+   "with_earths_alpha_factor": 6.0606060606060606
+  },
+  "nitrogen": {
+   "n_mg_per_mg_p": 7.2354878285013235,
+   "land_loss_g_m2_yr": [
+    0.1,
+    0.5
+   ],
+   "lightning_kg_n_km2_yr": [
+    0.07211956636849566,
+    4.565177133949398
+   ],
+   "land_km2": 22130560
+  },
+  "reactive_particles": [
+   0.1,
+   0.3
+  ],
+  "catch": 0.5,
+  "trunk_foot_m": [
+   250.0,
+   900.0
+  ]
+ },
+ "all_seas": {
+  "area_km2": 9243434.383374676,
+  "kt_yr": {
+   "rivers_dissolved": [
+    4.007446704178803,
+    10.686524544476807
+   ],
+   "rivers_particles": [
+    50.685923524219625,
+    169.281081807301
+   ],
+   "dust": [
+    0.2812259344026895,
+    24.848512080464435
+   ],
+   "dust_inherited_envelope": [
+    6.4704040683622726,
+    258.81616273449094
+   ],
+   "dust_at_earths_oceans_rate": [
+    8.365865311178712,
+    94.1159847507605
+   ]
+  },
+  "share_of_the_lands_loss_reaching_the_seas": {
+   "dissolved": 0.055973953693813035,
+   "particles": {
+    "low": 0.03620940386070841,
+    "central": 0.04010706381001206,
+    "high": 0.042610018578156716
+   }
+  },
+  "people": {
+   "mg_m2_yr_for_each_g_a_person_a_year_reaching_the_seas": {
+    "4 billion": 0.43273958943165497,
+    "8 billion": 0.8654791788633099
+   },
+   "design_loss_g_a_person_a_year": [
+    44.0,
+    180.0
+   ],
+   "through_the_lakes_share": 0.055973953693813035
+  }
+ },
+ "seas": {
+  "near_side_main": {
+   "salt": false,
+   "area_km2": 3839221.7884897003,
+   "mean_depth_m": 725.1157549814312,
+   "saturation_mg_l": 7.658022032164138,
+   "shares_of_the_exports_phosphorus": {
+    "below_250_m": 0.17945336795813355,
+    "taken_by_the_feeders": 0.08972668397906677,
+    "returned_by_the_trunk": 0.08058108575351954,
+    "below_the_trunks_reach": 0.009145598225547242
+   },
+   "supply_mg_m2_yr": {
+    "rivers_dissolved": [
+     0.4349389958041156,
+     1.1598373221443081
+    ],
+    "rivers_particles": [
+     4.738529960580309,
+     17.55676621190373
+    ],
+    "freed_from_particles": [
+     0.0,
+     0.0
+    ],
+    "dust": [
+     0.03042439884773835,
+     2.6882337289219245
+    ],
+    "dust_inherited": [
+     0.7,
+     28.000000000000004
+    ],
+    "rivers_alone": [
+     0.4349389958041156,
+     1.1598373221443081
+    ],
+    "rivers_and_dust": [
+     0.46536339465185395,
+     3.8480710510662326
+    ],
+    "rivers_and_inherited_dust": [
+     1.1349389958041156,
+     29.159837322144313
+    ]
+   },
+   "what_the_supply_does": {
+    "rivers_alone": {
+     "low": {
+      "supply_mg_m2_yr": 0.4349389958041156,
+      "export_g_c_m2_yr": 0.09962411401491657,
+      "export_with_the_colony_g_c_m2_yr": 1.9548073673170918,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0014884591449356318,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 1.1598373221443081,
+      "export_g_c_m2_yr": 0.2656643040397775,
+      "export_with_the_colony_g_c_m2_yr": 5.212819646178911,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.003969224386495017,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_dust": {
+     "low": {
+      "supply_mg_m2_yr": 0.46536339465185395,
+      "export_g_c_m2_yr": 0.1065929160972377,
+      "export_with_the_colony_g_c_m2_yr": 2.091548012758178,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0015925782860817628,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 3.8480710510662326,
+      "export_g_c_m2_yr": 0.8814125034251404,
+      "export_with_the_colony_g_c_m2_yr": 17.294925755453995,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.013168965306806375,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_inherited_dust": {
+     "low": {
+      "supply_mg_m2_yr": 1.1349389958041156,
+      "export_g_c_m2_yr": 0.25996126585275536,
+      "export_with_the_colony_g_c_m2_yr": 5.100915603926526,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.003884016709344491,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 29.159837322144313,
+      "export_g_c_m2_yr": 6.679150377553329,
+      "export_with_the_colony_g_c_m2_yr": 131.0571491105563,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.09979152696284939,
+      "unaided_sea_holds_through_years": 1000.0
+     }
+    }
+   },
+   "supply_the_unaided_sea_can_take": {
+    "300 years": {
+     "export_g_c_m2_yr": 18.89222093400109,
+     "supply_mg_m2_yr": 82.47966551866763
+    },
+    "1000 years": {
+     "export_g_c_m2_yr": 7.971348220970162,
+     "supply_mg_m2_yr": 34.80131517068819
+    },
+    "3000 years": {
+     "export_g_c_m2_yr": 3.7810001502045094,
+     "supply_mg_m2_yr": 16.507091929760403
+    }
+   },
+   "room_beside_rivers_and_dust": {
+    "300 years": {
+     "mg_m2_yr": [
+      78.6315944676014,
+      82.01430212401577
+     ],
+     "kt_yr": [
+      301.8841307437015,
+      314.87109568229846
+     ]
+    },
+    "1000 years": {
+     "mg_m2_yr": [
+      30.95324411962196,
+      34.33595177603634
+     ],
+     "kt_yr": [
+      118.83636924849331,
+      131.82333418709032
+     ]
+    },
+    "3000 years": {
+     "mg_m2_yr": [
+      12.65902087869417,
+      16.04172853510855
+     ],
+     "kt_yr": [
+      48.60078877842869,
+      61.58775371702571
+     ]
+    }
+   },
+   "river_mouths": {
+    "dissolved_kt_yr": [
+     1.639343192294768,
+     4.371581846119382
+    ],
+    "particles_kt_yr": [
+     18.192267470071165,
+     67.40431937616057
+    ],
+    "floor_km2": {
+     "under 20 m": 43546.392418520525,
+     "under 50 m": 115568.34390980471
+    },
+    "dissolved_g_per_m2_of_floor_under_20_m": [
+     0.03764590133068167,
+     0.10038907021515113
+    ],
+    "all_river_phosphorus_g_per_m2_of_floor_under_20_m": [
+     0.4554134007650067,
+     1.6482628579756535
+    ]
+   },
+   "water_above_250_m_per_m2": 229.4956928341122,
+   "oxygen_above_2_mg_l_at_250_900_m_mol_m2": 66.16437906109611,
+   "delivered_water": {
+    "1 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 229.4956928341122,
+     "oxygen_it_takes_below_mol_m2": 0.7853859185257278,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.011870222764434973
+    },
+    "10 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 2294.956928341122,
+     "oxygen_it_takes_below_mol_m2": 7.853859185257278,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.11870222764434973
+    },
+    "70 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 16064.698498387854,
+     "oxygen_it_takes_below_mol_m2": 54.977014296800945,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.8309155935104482
+    }
+   },
+   "levels_above_250_m": 13,
+   "nitrogen": {
+    "taken_up_with_the_phosphorus_mg_m2_yr": [
+     3.367131177833547,
+     27.84267125319802
+    ],
+    "rivers_mg_m2_yr": [
+     6.906299684333643,
+     696.6869104523744
+    ],
+    "lightning_mg_m2_yr": [
+     0.07211956636849566,
+     4.565177133949398
+    ],
+    "arrives_mg_m2_yr": [
+     6.978419250702139,
+     701.2520875863238
+    ],
+    "fixing_needed_in_the_sea_mg_m2_yr": [
+     0.0,
+     20.86425200249588
+    ],
+    "arriving_n_to_p_mol": [
+     4.010200996731214,
+     3332.2234296200736
+    ]
+   }
+  },
+  "near_side_south": {
+   "salt": false,
+   "area_km2": 973033.5985735413,
+   "mean_depth_m": 379.3887606049559,
+   "saturation_mg_l": 7.658022032164138,
+   "shares_of_the_exports_phosphorus": {
+    "below_250_m": 0.14087164887226356,
+    "taken_by_the_feeders": 0.07043582443613178,
+    "returned_by_the_trunk": 0.06878102185250605,
+    "below_the_trunks_reach": 0.0016548025836257251
+   },
+   "supply_mg_m2_yr": {
+    "rivers_dissolved": [
+     0.34505181412599084,
+     0.9201381710026422
+    ],
+    "rivers_particles": [
+     3.209719721626476,
+     12.222504747705601
+    ],
+    "freed_from_particles": [
+     0.0,
+     0.0
+    ],
+    "dust": [
+     0.03042439884773835,
+     2.6882337289219245
+    ],
+    "dust_inherited": [
+     0.7,
+     28.000000000000004
+    ],
+    "rivers_alone": [
+     0.34505181412599084,
+     0.9201381710026422
+    ],
+    "rivers_and_dust": [
+     0.3754762129737292,
+     3.608371899924567
+    ],
+    "rivers_and_inherited_dust": [
+     1.0450518141259908,
+     28.920138171002645
+    ]
+   },
+   "what_the_supply_does": {
+    "rivers_alone": {
+     "low": {
+      "supply_mg_m2_yr": 0.34505181412599084,
+      "export_g_c_m2_yr": 0.100681216727703,
+      "export_with_the_colony_g_c_m2_yr": 8.57088884876017,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0011808449763464528,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 0.9201381710026422,
+      "export_g_c_m2_yr": 0.26848324460720796,
+      "export_with_the_colony_g_c_m2_yr": 22.855703596693782,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.003148919936923874,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_dust": {
+     "low": {
+      "supply_mg_m2_yr": 0.3754762129737292,
+      "export_g_c_m2_yr": 0.10955862402943871,
+      "export_with_the_colony_g_c_m2_yr": 9.326613438920122,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0012849641174925838,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 3.608371899924567,
+      "export_g_c_m2_yr": 1.0528716512060028,
+      "export_with_the_colony_g_c_m2_yr": 89.62988517414509,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.012348660857235233,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_inherited_dust": {
+     "low": {
+      "supply_mg_m2_yr": 1.0450518141259908,
+      "export_g_c_m2_yr": 0.30493127084757055,
+      "export_with_the_colony_g_c_m2_yr": 25.95848673555592,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0035764025407553114,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 28.920138171002645,
+      "export_g_c_m2_yr": 8.43848540940191,
+      "export_with_the_colony_g_c_m2_yr": 718.3596190685239,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.09897122251327825,
+      "unaided_sea_holds_through_years": 300.0
+     }
+    }
+   },
+   "supply_the_unaided_sea_can_take": {
+    "300 years": {
+     "export_g_c_m2_yr": 14.222182252346123,
+     "supply_mg_m2_yr": 48.74186016518615
+    },
+    "1000 years": {
+     "export_g_c_m2_yr": 5.334553368963802,
+     "supply_mg_m2_yr": 18.282430202359663
+    },
+    "3000 years": {
+     "export_g_c_m2_yr": 2.0114787631246758,
+     "supply_mg_m2_yr": 6.893683040891359
+    }
+   },
+   "room_beside_rivers_and_dust": {
+    "300 years": {
+     "mg_m2_yr": [
+      45.133488265261576,
+      48.366383952212416
+     ],
+     "kt_yr": [
+      43.91640050292416,
+      47.06211662701083
+     ]
+    },
+    "1000 years": {
+     "mg_m2_yr": [
+      14.674058302435096,
+      17.906953989385933
+     ],
+     "kt_yr": [
+      14.278351755696372,
+      17.424067879783024
+     ]
+    },
+    "3000 years": {
+     "mg_m2_yr": [
+      3.285311140966792,
+      6.51820682791763
+     ],
+     "kt_yr": [
+      3.1967181219286647,
+      6.342434246015318
+     ]
+    }
+   },
+   "river_mouths": {
+    "dissolved_kt_yr": [
+     0.3187184695190111,
+     0.8499159187173629
+    ],
+    "particles_kt_yr": [
+     3.123165131146675,
+     11.892907778242174
+    ],
+    "floor_km2": {
+     "under 20 m": 22703.216195356566,
+     "under 50 m": 60621.47619246773
+    },
+    "dissolved_g_per_m2_of_floor_under_20_m": [
+     0.014038472204841083,
+     0.03743592587957622
+    ],
+    "all_river_phosphorus_g_per_m2_of_floor_under_20_m": [
+     0.15160334866430272,
+     0.5612783487286613
+    ]
+   },
+   "water_above_250_m_per_m2": 205.70867992338597,
+   "oxygen_above_2_mg_l_at_250_900_m_mol_m2": 30.957078378506594,
+   "delivered_water": {
+    "1 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 205.70867992338597,
+     "oxygen_it_takes_below_mol_m2": 0.7039814060786115,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.022740563481836312
+    },
+    "10 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 2057.08679923386,
+     "oxygen_it_takes_below_mol_m2": 7.039814060786116,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.22740563481836315
+    },
+    "70 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 14399.607594637018,
+     "oxygen_it_takes_below_mol_m2": 49.27869842550281,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 1.591839443728542
+    }
+   },
+   "levels_above_250_m": 13,
+   "nitrogen": {
+    "taken_up_with_the_phosphorus_mg_m2_yr": [
+     2.7167535688631883,
+     26.1083309626104
+    ],
+    "rivers_mg_m2_yr": [
+     4.727364216483592,
+     515.1185498971897
+    ],
+    "lightning_mg_m2_yr": [
+     0.07211956636849566,
+     4.565177133949398
+    ],
+    "arrives_mg_m2_yr": [
+     4.7994837828520875,
+     519.6837270311391
+    ],
+    "fixing_needed_in_the_sea_mg_m2_yr": [
+     0.0,
+     21.30884717975831
+    ],
+    "arriving_n_to_p_mol": [
+     2.94127344392893,
+     3060.6160705174193
+    ]
+   }
+  },
+  "south_pole_aitken": {
+   "salt": true,
+   "area_km2": 2410253.292512606,
+   "mean_depth_m": 2404.556524833542,
+   "saturation_mg_l": 6.356421342120728,
+   "shares_of_the_exports_phosphorus": {
+    "below_250_m": 0.2012090955412983,
+    "taken_by_the_feeders": 0.10060454777064914,
+    "returned_by_the_trunk": 0.07753271804336366,
+    "below_the_trunks_reach": 0.02307182972728548
+   },
+   "supply_mg_m2_yr": {
+    "rivers_dissolved": [
+     0.03721838254475616,
+     0.09924902011934976
+    ],
+    "rivers_particles": [
+     0.22018947360227228,
+     0.7056344916442264
+    ],
+    "freed_from_particles": [
+     0.02201894736022723,
+     0.21169034749326793
+    ],
+    "dust": [
+     0.03042439884773835,
+     2.6882337289219245
+    ],
+    "dust_inherited": [
+     0.7,
+     28.000000000000004
+    ],
+    "rivers_alone": [
+     0.059237329904983385,
+     0.3109393676126177
+    ],
+    "rivers_and_dust": [
+     0.08966172875272174,
+     2.999173096534542
+    ],
+    "rivers_and_inherited_dust": [
+     0.7592373299049834,
+     28.310939367612622
+    ]
+   },
+   "what_the_supply_does": {
+    "rivers_alone": {
+     "low": {
+      "supply_mg_m2_yr": 0.059237329904983385,
+      "export_g_c_m2_yr": 0.012101399656462616,
+      "export_with_the_colony_g_c_m2_yr": 0.10553613252359509,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.00020272347678466582,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 0.3109393676126177,
+      "export_g_c_m2_yr": 0.06352078262885186,
+      "export_with_the_colony_g_c_m2_yr": 0.5539638326002174,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0010641045059384476,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_dust": {
+     "low": {
+      "supply_mg_m2_yr": 0.08966172875272174,
+      "export_g_c_m2_yr": 0.018316700217015553,
+      "export_with_the_colony_g_c_m2_yr": 0.15973967940688416,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0003068426179307969,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 2.999173096534542,
+      "export_g_c_m2_yr": 0.6126912259261327,
+      "export_with_the_colony_g_c_m2_yr": 5.343271377774286,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.010263845426249805,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_inherited_dust": {
+     "low": {
+      "supply_mg_m2_yr": 0.7592373299049834,
+      "export_g_c_m2_yr": 0.15510210163123553,
+      "export_with_the_colony_g_c_m2_yr": 1.3526431997228165,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0025982810411935247,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 28.310939367612622,
+      "export_g_c_m2_yr": 5.783548861619769,
+      "export_with_the_colony_g_c_m2_yr": 50.43824652056908,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.09688640708229282,
+      "unaided_sea_holds_through_years": 1000.0
+     }
+    }
+   },
+   "supply_the_unaided_sea_can_take": {
+    "300 years": {
+     "export_g_c_m2_yr": 19.506224915939416,
+     "supply_mg_m2_yr": 95.4845483455486
+    },
+    "1000 years": {
+     "export_g_c_m2_yr": 9.275748704521273,
+     "supply_mg_m2_yr": 45.40553999735149
+    },
+    "3000 years": {
+     "export_g_c_m2_yr": 4.820819043824058,
+     "supply_mg_m2_yr": 23.598299057805725
+    }
+   },
+   "room_beside_rivers_and_dust": {
+    "300 years": {
+     "mg_m2_yr": [
+      92.48537524901406,
+      95.39488661679589
+     ],
+     "kt_yr": [
+      222.9131802032,
+      229.92583955699902
+     ]
+    },
+    "1000 years": {
+     "mg_m2_yr": [
+      42.40636690081695,
+      45.315878268598766
+     ],
+     "kt_yr": [
+      102.21008544619164,
+      109.22274479999062
+     ]
+    },
+    "3000 years": {
+     "mg_m2_yr": [
+      20.599125961271184,
+      23.508637329053002
+     ],
+     "kt_yr": [
+      49.64911117103577,
+      56.66177052483475
+     ]
+    }
+   },
+   "river_mouths": {
+    "dissolved_kt_yr": [
+     0.07304959566582173,
+     0.19479892177552463
+    ],
+    "particles_kt_yr": [
+     0.5307124037264944,
+     1.7007578567959558
+    ],
+    "floor_km2": {
+     "under 20 m": 5394.067190919537,
+     "under 50 m": 13762.498947234824
+    },
+    "dissolved_g_per_m2_of_floor_under_20_m": [
+     0.013542581706952897,
+     0.03611355121854106
+    ],
+    "all_river_phosphorus_g_per_m2_of_floor_under_20_m": [
+     0.1119307524401437,
+     0.3514151217401393
+    ]
+   },
+   "water_above_250_m_per_m2": 249.64294573487942,
+   "oxygen_above_2_mg_l_at_250_900_m_mol_m2": 87.7899978522827,
+   "delivered_water": {
+    "1 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 249.64294573487942,
+     "oxygen_it_takes_below_mol_m2": 0.8543343529378582,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.009731568217775552
+    },
+    "10 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 2496.429457348794,
+     "oxygen_it_takes_below_mol_m2": 8.54334352937858,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.09731568217775549
+    },
+    "70 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 17475.00620144156,
+     "oxygen_it_takes_below_mol_m2": 59.803404705650074,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.6812097752442886
+    }
+   },
+   "levels_above_250_m": 13,
+   "nitrogen": {
+    "taken_up_with_the_phosphorus_mg_m2_yr": [
+     0.6487463470727053,
+     21.700480435544304
+    ],
+    "rivers_mg_m2_yr": [
+     0.3453564127796524,
+     694.9513086444344
+    ],
+    "lightning_mg_m2_yr": [
+     0.07211956636849566,
+     4.565177133949398
+    ],
+    "arrives_mg_m2_yr": [
+     0.41747597914814805,
+     699.5164857783839
+    ],
+    "fixing_needed_in_the_sea_mg_m2_yr": [
+     0.0,
+     21.283004456396156
+    ],
+    "arriving_n_to_p_mol": [
+     0.3078095752861532,
+     17252.141492520524
+    ]
+   }
+  },
+  "humboldtianum": {
+   "salt": false,
+   "area_km2": 279469.76243540243,
+   "mean_depth_m": 1192.9766535121619,
+   "saturation_mg_l": 7.658022032164138,
+   "shares_of_the_exports_phosphorus": {
+    "below_250_m": 0.19047452656648423,
+    "taken_by_the_feeders": 0.09523726328324211,
+    "returned_by_the_trunk": 0.07878150541662811,
+    "below_the_trunks_reach": 0.016455757866614008
+   },
+   "supply_mg_m2_yr": {
+    "rivers_dissolved": [
+     0.017467104668664107,
+     0.046578945783104286
+    ],
+    "rivers_particles": [
+     0.005457613239889945,
+     0.015489359822428042
+    ],
+    "freed_from_particles": [
+     0.0,
+     0.0
+    ],
+    "dust": [
+     0.03042439884773835,
+     2.6882337289219245
+    ],
+    "dust_inherited": [
+     0.7,
+     28.000000000000004
+    ],
+    "rivers_alone": [
+     0.017467104668664107,
+     0.046578945783104286
+    ],
+    "rivers_and_dust": [
+     0.04789150351640246,
+     2.7348126747050285
+    ],
+    "rivers_and_inherited_dust": [
+     0.717467104668664,
+     28.046578945783107
+    ]
+   },
+   "what_the_supply_does": {
+    "rivers_alone": {
+     "low": {
+      "supply_mg_m2_yr": 0.017467104668664107,
+      "export_g_c_m2_yr": 0.0037693959372308,
+      "export_with_the_colony_g_c_m2_yr": 0.04363055851972124,
+      "oxygen_spent_below_250_m_mol_m2_yr": 5.9776363881913714e-05,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 0.046578945783104286,
+      "export_g_c_m2_yr": 0.010051722499282132,
+      "export_with_the_colony_g_c_m2_yr": 0.11634815605258997,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.00015940363701843658,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_dust": {
+     "low": {
+      "supply_mg_m2_yr": 0.04789150351640246,
+      "export_g_c_m2_yr": 0.01033497206359893,
+      "export_with_the_colony_g_c_m2_yr": 0.1196267547716963,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.00016389550502804483,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 2.7348126747050285,
+      "export_g_c_m2_yr": 0.5901717531706322,
+      "export_with_the_colony_g_c_m2_yr": 6.831206814616224,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.009359144557329793,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_inherited_dust": {
+     "low": {
+      "supply_mg_m2_yr": 0.717467104668664,
+      "export_g_c_m2_yr": 0.15482918553104671,
+      "export_with_the_colony_g_c_m2_yr": 1.7921396298940948,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.002455333928290773,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 28.046578945783107,
+      "export_g_c_m2_yr": 6.052443306251919,
+      "export_with_the_colony_g_c_m2_yr": 70.05671101102755,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0959817062133728,
+      "unaided_sea_holds_through_years": 1000.0
+     }
+    }
+   },
+   "supply_the_unaided_sea_can_take": {
+    "300 years": {
+     "export_g_c_m2_yr": 22.617483899044807,
+     "supply_mg_m2_yr": 104.80776368021306
+    },
+    "1000 years": {
+     "export_g_c_m2_yr": 10.398475318649751,
+     "supply_mg_m2_yr": 48.18577294875837
+    },
+    "3000 years": {
+     "export_g_c_m2_yr": 5.170527818285082,
+     "supply_mg_m2_yr": 23.95984717396778
+    }
+   },
+   "room_beside_rivers_and_dust": {
+    "300 years": {
+     "mg_m2_yr": [
+      102.07295100550803,
+      104.75987217669666
+     ],
+     "kt_yr": [
+      28.526303368589797,
+      29.27721658998454
+     ]
+    },
+    "1000 years": {
+     "mg_m2_yr": [
+      45.450960274053344,
+      48.137881445241966
+     ],
+     "kt_yr": [
+      12.7021690702506,
+      13.453082291645337
+     ]
+    },
+    "3000 years": {
+     "mg_m2_yr": [
+      21.22503449926275,
+      23.911955670451377
+     ],
+     "kt_yr": [
+      5.931755349192182,
+      6.6826685705869195
+     ]
+    }
+   },
+   "river_mouths": {
+    "dissolved_kt_yr": [
+     7.649149364279234e-05,
+     0.0002039773163807796
+    ],
+    "particles_kt_yr": [
+     0.00152523787561635,
+     0.0043288077098504315
+    ],
+    "floor_km2": {
+     "under 20 m": 1873.4388886967208,
+     "under 50 m": 4773.732798948011
+    },
+    "dissolved_g_per_m2_of_floor_under_20_m": [
+     4.0829457584284765e-05,
+     0.00010887855355809271
+    ],
+    "all_river_phosphorus_g_per_m2_of_floor_under_20_m": [
+     0.0008549675033026585,
+     0.002419499805186864
+    ]
+   },
+   "water_above_250_m_per_m2": 238.86501313300084,
+   "oxygen_above_2_mg_l_at_250_900_m_mol_m2": 91.14425171038292,
+   "delivered_water": {
+    "1 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 238.86501313300084,
+     "oxygen_it_takes_below_mol_m2": 0.8174498415476881,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.008968748178932784
+    },
+    "10 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 2388.6501313300087,
+     "oxygen_it_takes_below_mol_m2": 8.174498415476881,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.08968748178932784
+    },
+    "70 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 16720.55091931006,
+     "oxygen_it_takes_below_mol_m2": 57.221488908338166,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.6278123725252949
+    }
+   },
+   "levels_above_250_m": 13,
+   "nitrogen": {
+    "taken_up_with_the_phosphorus_mg_m2_yr": [
+     0.3465183907815583,
+     19.787703821059385
+    ],
+    "rivers_mg_m2_yr": [
+     0.008628378144176229,
+     18.534666669235186
+    ],
+    "lightning_mg_m2_yr": [
+     0.07211956636849566,
+     4.565177133949398
+    ],
+    "arrives_mg_m2_yr": [
+     0.0807479445126719,
+     23.099843803184584
+    ],
+    "fixing_needed_in_the_sea_mg_m2_yr": [
+     0.0,
+     19.70695587654671
+    ],
+    "arriving_n_to_p_mol": [
+     0.06529141146876039,
+     1066.6028432642233
+    ]
+   }
+  },
+  "moscoviense": {
+   "salt": false,
+   "area_km2": 844219.4749065948,
+   "mean_depth_m": 1706.287320177448,
+   "saturation_mg_l": 7.658022032164138,
+   "shares_of_the_exports_phosphorus": {
+    "below_250_m": 0.19161100180980795,
+    "taken_by_the_feeders": 0.09580550090490397,
+    "returned_by_the_trunk": 0.07728439981752885,
+    "below_the_trunks_reach": 0.018521101087375112
+   },
+   "supply_mg_m2_yr": {
+    "rivers_dissolved": [
+     1.1388357358331171,
+     3.0368952955549795
+    ],
+    "rivers_particles": [
+     17.225838809994446,
+     51.8410909758675
+    ],
+    "freed_from_particles": [
+     0.0,
+     0.0
+    ],
+    "dust": [
+     0.03042439884773835,
+     2.6882337289219245
+    ],
+    "dust_inherited": [
+     0.7,
+     28.000000000000004
+    ],
+    "rivers_alone": [
+     1.1388357358331171,
+     3.0368952955549795
+    ],
+    "rivers_and_dust": [
+     1.1692601346808555,
+     5.725129024476904
+    ],
+    "rivers_and_inherited_dust": [
+     1.838835735833117,
+     31.036895295554984
+    ]
+   },
+   "what_the_supply_does": {
+    "rivers_alone": {
+     "low": {
+      "supply_mg_m2_yr": 1.1388357358331171,
+      "export_g_c_m2_yr": 0.2443027655123335,
+      "export_with_the_colony_g_c_m2_yr": 2.5274467983241853,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.00389735223084879,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 3.0368952955549795,
+      "export_g_c_m2_yr": 0.6514740413662228,
+      "export_with_the_colony_g_c_m2_yr": 6.739858128864495,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.01039293928226344,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_dust": {
+     "low": {
+      "supply_mg_m2_yr": 1.1692601346808555,
+      "export_g_c_m2_yr": 0.25082940016532435,
+      "export_with_the_colony_g_c_m2_yr": 2.5949684320762216,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.004001471371994921,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 5.725129024476904,
+      "export_g_c_m2_yr": 1.228153288122312,
+      "export_with_the_colony_g_c_m2_yr": 12.705922871590866,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0195926802025748,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_inherited_dust": {
+     "low": {
+      "supply_mg_m2_yr": 1.838835735833117,
+      "export_g_c_m2_yr": 0.3944665955343422,
+      "export_with_the_colony_g_c_m2_yr": 4.080974408285124,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.006292909795257649,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 31.036895295554984,
+      "export_g_c_m2_yr": 6.658027242246573,
+      "export_with_the_colony_g_c_m2_yr": 68.88096252730206,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.10621524185861782,
+      "unaided_sea_holds_through_years": 1000.0
+     }
+    }
+   },
+   "supply_the_unaided_sea_can_take": {
+    "300 years": {
+     "export_g_c_m2_yr": 23.367089973076318,
+     "supply_mg_m2_yr": 108.92744929825024
+    },
+    "1000 years": {
+     "export_g_c_m2_yr": 10.928390252455314,
+     "supply_mg_m2_yr": 50.94351399799484
+    },
+    "3000 years": {
+     "export_g_c_m2_yr": 5.604540427719565,
+     "supply_mg_m2_yr": 26.1259871889835
+    }
+   },
+   "room_beside_rivers_and_dust": {
+    "300 years": {
+     "mg_m2_yr": [
+      103.20232027377334,
+      107.75818916356938
+     ],
+     "kt_yr": [
+      87.12540863066715,
+      90.97156187255406
+     ]
+    },
+    "1000 years": {
+     "mg_m2_yr": [
+      45.218384973517935,
+      49.77425386331399
+     ],
+     "kt_yr": [
+      38.17424121846757,
+      42.02039446035448
+     ]
+    },
+    "3000 years": {
+     "mg_m2_yr": [
+      20.400858164506598,
+      24.956727054302647
+     ],
+     "kt_yr": [
+      17.222801767283677,
+      21.06895500917059
+     ]
+    }
+   },
+   "river_mouths": {
+    "dissolved_kt_yr": [
+     0.9614273069098999,
+     2.563806151759733
+    ],
+    "particles_kt_yr": [
+     14.542388594999155,
+     43.76525860223188
+    ],
+    "floor_km2": {
+     "under 20 m": 5003.126393670798,
+     "under 50 m": 13094.857240853948
+    },
+    "dissolved_g_per_m2_of_floor_under_20_m": [
+     0.19216530450363054,
+     0.5124408120096815
+    ],
+    "all_river_phosphorus_g_per_m2_of_floor_under_20_m": [
+     3.0988255506641105,
+     9.260022855428991
+    ]
+   },
+   "water_above_250_m_per_m2": 239.77494199354652,
+   "oxygen_above_2_mg_l_at_250_900_m_mol_m2": 96.08252312647218,
+   "delivered_water": {
+    "1 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 239.77494199354652,
+     "oxygen_it_takes_below_mol_m2": 0.8205638229261939,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.00854019853169443
+    },
+    "10 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 2397.749419935465,
+     "oxygen_it_takes_below_mol_m2": 8.205638229261938,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.08540198531694429
+    },
+    "70 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 16784.245939548255,
+     "oxygen_it_takes_below_mol_m2": 57.43946760483357,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.5978138972186101
+    }
+   },
+   "levels_above_250_m": 13,
+   "nitrogen": {
+    "taken_up_with_the_phosphorus_mg_m2_yr": [
+     8.460167472835149,
+     41.4241013732023
+    ],
+    "rivers_mg_m2_yr": [
+     27.004003462129877,
+     3430.056794694678
+    ],
+    "lightning_mg_m2_yr": [
+     0.07211956636849566,
+     4.565177133949398
+    ],
+    "arrives_mg_m2_yr": [
+     27.076123028498372,
+     3434.6219718286275
+    ],
+    "fixing_needed_in_the_sea_mg_m2_yr": [
+     0.0,
+     14.347978344703925
+    ],
+    "arriving_n_to_p_mol": [
+     10.45811385388863,
+     6495.610367727391
+    ]
+   }
+  },
+  "orientale": {
+   "salt": false,
+   "area_km2": 297888.7927765544,
+   "mean_depth_m": 1574.2947498401763,
+   "saturation_mg_l": 7.658022032164138,
+   "shares_of_the_exports_phosphorus": {
+    "below_250_m": 0.18576702570636056,
+    "taken_by_the_feeders": 0.09288351285318028,
+    "returned_by_the_trunk": 0.07640048504469765,
+    "below_the_trunks_reach": 0.016483027808482632
+   },
+   "supply_mg_m2_yr": {
+    "rivers_dissolved": [
+     2.0370611164220707,
+     5.432162977125523
+    ],
+    "rivers_particles": [
+     29.001994741673386,
+     93.50557781318065
+    ],
+    "freed_from_particles": [
+     0.0,
+     0.0
+    ],
+    "dust": [
+     0.03042439884773835,
+     2.6882337289219245
+    ],
+    "dust_inherited": [
+     0.7,
+     28.000000000000004
+    ],
+    "rivers_alone": [
+     2.0370611164220707,
+     5.432162977125523
+    ],
+    "rivers_and_dust": [
+     2.067485515269809,
+     8.120396706047448
+    ],
+    "rivers_and_inherited_dust": [
+     2.737061116422071,
+     33.43216297712553
+    ]
+   },
+   "what_the_supply_does": {
+    "rivers_alone": {
+     "low": {
+      "supply_mg_m2_yr": 2.0370611164220707,
+      "export_g_c_m2_yr": 0.45073695818159704,
+      "export_with_the_colony_g_c_m2_yr": 5.079895821945809,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0069712816665829245,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 5.432162977125523,
+      "export_g_c_m2_yr": 1.2019652218175922,
+      "export_with_the_colony_g_c_m2_yr": 13.546388858522159,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.018590084444221135,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_dust": {
+     "low": {
+      "supply_mg_m2_yr": 2.067485515269809,
+      "export_g_c_m2_yr": 0.4574689118184225,
+      "export_with_the_colony_g_c_m2_yr": 5.15576628815121,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0070754008077290554,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 8.120396706047448,
+      "export_g_c_m2_yr": 1.7967860075501612,
+      "export_with_the_colony_g_c_m2_yr": 20.2501382835516,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.027789825364532495,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_inherited_dust": {
+     "low": {
+      "supply_mg_m2_yr": 2.737061116422071,
+      "export_g_c_m2_yr": 0.6056247365518874,
+      "export_with_the_colony_g_c_m2_yr": 6.825512115288916,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.009366839230991785,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 33.43216297712553,
+      "export_g_c_m2_yr": 7.397476356629207,
+      "export_with_the_colony_g_c_m2_yr": 83.37104059224644,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.11441238702057552,
+      "unaided_sea_holds_through_years": 1000.0
+     }
+    }
+   },
+   "supply_the_unaided_sea_can_take": {
+    "300 years": {
+     "export_g_c_m2_yr": 22.3176414694322,
+     "supply_mg_m2_yr": 100.86237399089148
+    },
+    "1000 years": {
+     "export_g_c_m2_yr": 10.347212859336805,
+     "supply_mg_m2_yr": 46.763205449430615
+    },
+    "3000 years": {
+     "export_g_c_m2_yr": 5.331331566353351,
+     "supply_mg_m2_yr": 24.09442588507798
+    }
+   },
+   "room_beside_rivers_and_dust": {
+    "300 years": {
+     "mg_m2_yr": [
+      92.74197728484404,
+      98.79488847562168
+     ],
+     "kt_yr": [
+      27.626795653092824,
+      29.429890060497275
+     ]
+    },
+    "1000 years": {
+     "mg_m2_yr": [
+      38.64280874338317,
+      44.695719934160806
+     ],
+     "kt_yr": [
+      11.511259646061696,
+      13.314354053466143
+     ]
+    },
+    "3000 years": {
+     "mg_m2_yr": [
+      15.974029179030534,
+      22.026940369808173
+     ],
+     "kt_yr": [
+      4.7584842679188615,
+      6.561578675323308
+     ]
+    }
+   },
+   "river_mouths": {
+    "dissolved_kt_yr": [
+     0.6068176767830309,
+     1.6181804714214156
+    ],
+    "particles_kt_yr": [
+     8.639369201709064,
+     27.85426369264256
+    ],
+    "floor_km2": {
+     "under 20 m": 2723.356405950559,
+     "under 50 m": 7048.2694649170735
+    },
+    "dissolved_g_per_m2_of_floor_under_20_m": [
+     0.2228197805682461,
+     0.5941860815153229
+    ],
+    "all_river_phosphorus_g_per_m2_of_floor_under_20_m": [
+     3.3951438960721743,
+     10.822103232491502
+    ]
+   },
+   "water_above_250_m_per_m2": 234.33124263652996,
+   "oxygen_above_2_mg_l_at_250_900_m_mol_m2": 86.97472136409051,
+   "delivered_water": {
+    "1 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 234.33124263652996,
+     "oxygen_it_takes_below_mol_m2": 0.8019342583932387,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.009220314199527123
+    },
+    "10 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 2343.3124263653,
+     "oxygen_it_takes_below_mol_m2": 8.019342583932389,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.09220314199527124
+    },
+    "70 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 16403.1869845571,
+     "oxygen_it_takes_below_mol_m2": 56.13539808752672,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.6454219939668986
+    }
+   },
+   "levels_above_250_m": 13,
+   "nitrogen": {
+    "taken_up_with_the_phosphorus_mg_m2_yr": [
+     14.959266281337491,
+     58.755031529208544
+    ],
+    "rivers_mg_m2_yr": [
+     44.903798810221396,
+     4262.280109157233
+    ],
+    "lightning_mg_m2_yr": [
+     0.07211956636849566,
+     4.565177133949398
+    ],
+    "arrives_mg_m2_yr": [
+     44.97591837658989,
+     4266.845286291182
+    ],
+    "fixing_needed_in_the_sea_mg_m2_yr": [
+     0.0,
+     13.779113152618656
+    ],
+    "arriving_n_to_p_mol": [
+     12.247711817969162,
+     4563.694722503129
+    ]
+   }
+  },
+  "smythii_marginis": {
+   "salt": false,
+   "area_km2": 599347.6736802767,
+   "mean_depth_m": 1411.1773587849766,
+   "saturation_mg_l": 7.658022032164138,
+   "shares_of_the_exports_phosphorus": {
+    "below_250_m": 0.18798913140331974,
+    "taken_by_the_feeders": 0.09399456570165987,
+    "returned_by_the_trunk": 0.07687655853316909,
+    "below_the_trunks_reach": 0.01711800716849078
+   },
+   "supply_mg_m2_yr": {
+    "rivers_dissolved": [
+     0.5656819922116243,
+     1.5084853125643316
+    ],
+    "rivers_particles": [
+     9.437753299279397,
+     27.795629190019874
+    ],
+    "freed_from_particles": [
+     0.0,
+     0.0
+    ],
+    "dust": [
+     0.03042439884773835,
+     2.6882337289219245
+    ],
+    "dust_inherited": [
+     0.7,
+     28.000000000000004
+    ],
+    "rivers_alone": [
+     0.5656819922116243,
+     1.5084853125643316
+    ],
+    "rivers_and_dust": [
+     0.5961063910593627,
+     4.196719041486256
+    ],
+    "rivers_and_inherited_dust": [
+     1.2656819922116243,
+     29.508485312564336
+    ]
+   },
+   "what_the_supply_does": {
+    "rivers_alone": {
+     "low": {
+      "supply_mg_m2_yr": 0.5656819922116243,
+      "export_g_c_m2_yr": 0.12368793835456617,
+      "export_with_the_colony_g_c_m2_yr": 1.3583349900181327,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0019358911078463284,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 1.5084853125643316,
+      "export_g_c_m2_yr": 0.32983450227884314,
+      "export_with_the_colony_g_c_m2_yr": 3.6222266400483543,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.005162376287590209,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_dust": {
+     "low": {
+      "supply_mg_m2_yr": 0.5961063910593627,
+      "export_g_c_m2_yr": 0.13034031764357487,
+      "export_with_the_colony_g_c_m2_yr": 1.4313910994119952,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.0020400102489924596,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 4.196719041486256,
+      "export_g_c_m2_yr": 0.9176242716607362,
+      "export_with_the_colony_g_c_m2_yr": 10.077305616604352,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.014362117207901568,
+      "unaided_sea_holds_through_years": 3000.0
+     }
+    },
+    "rivers_and_inherited_dust": {
+     "low": {
+      "supply_mg_m2_yr": 1.2656819922116243,
+      "export_g_c_m2_yr": 0.2767448820795942,
+      "export_with_the_colony_g_c_m2_yr": 3.039198984460051,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.004331448672255187,
+      "unaided_sea_holds_through_years": 3000.0
+     },
+     "high": {
+      "supply_mg_m2_yr": 29.508485312564336,
+      "export_g_c_m2_yr": 6.4521122512799645,
+      "export_with_the_colony_g_c_m2_yr": 70.85678641772509,
+      "oxygen_spent_below_250_m_mol_m2_yr": 0.10098467886394458,
+      "unaided_sea_holds_through_years": 1000.0
+     }
+    }
+   },
+   "supply_the_unaided_sea_can_take": {
+    "300 years": {
+     "export_g_c_m2_yr": 22.590742937378064,
+     "supply_mg_m2_yr": 103.31788726014396
+    },
+    "1000 years": {
+     "export_g_c_m2_yr": 10.610326739190272,
+     "supply_mg_m2_yr": 48.52591811042862
+    },
+    "3000 years": {
+     "export_g_c_m2_yr": 5.43453664330812,
+     "supply_mg_m2_yr": 24.854642708337458
+    }
+   },
+   "room_beside_rivers_and_dust": {
+    "300 years": {
+     "mg_m2_yr": [
+      99.1211682186577,
+      102.7217808690846
+     ],
+     "kt_yr": [
+      59.408041584323875,
+      61.56606040018101
+     ]
+    },
+    "1000 years": {
+     "mg_m2_yr": [
+      44.329199068942366,
+      47.929811719369255
+     ],
+     "kt_yr": [
+      26.568602338080495,
+      28.72662115393763
+     ]
+    },
+    "3000 years": {
+     "mg_m2_yr": [
+      20.657923666851204,
+      24.258536317278097
+     ],
+     "kt_yr": [
+      12.381278492792003,
+      14.539297308649134
+     ]
+    }
+   },
+   "river_mouths": {
+    "dissolved_kt_yr": [
+     0.3299388166395006,
+     0.8798368443720017
+    ],
+    "particles_kt_yr": [
+     5.656495484691463,
+     16.659245693518006
+    ],
+    "floor_km2": {
+     "under 20 m": 4588.955784105463,
+     "under 50 m": 11699.35169569694
+    },
+    "dissolved_g_per_m2_of_floor_under_20_m": [
+     0.07189845188360568,
+     0.19172920502294852
+    ],
+    "all_river_phosphorus_g_per_m2_of_floor_under_20_m": [
+     1.304530830753671,
+     3.8220203817694762
+    ]
+   },
+   "water_above_250_m_per_m2": 237.02543606626875,
+   "oxygen_above_2_mg_l_at_250_900_m_mol_m2": 90.30753464574927,
+   "delivered_water": {
+    "1 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 237.02543606626875,
+     "oxygen_it_takes_below_mol_m2": 0.8111543947512264,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.008982134192159647
+    },
+    "10 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 2370.2543606626878,
+     "oxygen_it_takes_below_mol_m2": 8.111543947512265,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.08982134192159648
+    },
+    "70 mg/m3": {
+     "lit_and_renewed_stock_mg_m2": 16591.780524638812,
+     "oxygen_it_takes_below_mol_m2": 56.78080763258585,
+     "share_of_the_oxygen_above_2_mg_l_at_250_900_m": 0.6287493934511752
+    }
+   },
+   "levels_above_250_m": 13,
+   "nitrogen": {
+    "taken_up_with_the_phosphorus_mg_m2_yr": [
+     4.313120537001869,
+     30.365309544313547
+    ],
+    "rivers_mg_m2_yr": [
+     14.787555452476425,
+     1538.3277366694485
+    ],
+    "lightning_mg_m2_yr": [
+     0.07211956636849566,
+     4.565177133949398
+    ],
+    "arrives_mg_m2_yr": [
+     14.859675018844921,
+     1542.892913803398
+    ],
+    "fixing_needed_in_the_sea_mg_m2_yr": [
+     0.0,
+     15.505634525468626
+    ],
+    "arriving_n_to_p_mol": [
+     7.829816454021383,
+     5723.532743653454
+    ]
+   }
+  }
+ },
+ "seconds": 15
+}

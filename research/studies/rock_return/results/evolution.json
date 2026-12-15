@@ -1,0 +1,5831 @@
+{
+ "schema": "terluna.research.rock-return-evolution/1",
+ "producer": {
+  "module": "research.studies.rock_return.evolve",
+  "code_sha256": "97b671325048743ec911a84874c76519c642c4b21a988f39d675bba7061e7bd5",
+  "compiled": true
+ },
+ "inputs": {
+  "research/studies/rock_return/results/placement.json": "6f96ea3bc43430ea8ed85cae66890c1c4617161766af22fe74d4e9c718861ec7"
+ },
+ "ignored_inputs": {
+  "/media/projectspace/terluna-research/terrain-return/evolution/regions_16ppd.npz": "0d3198ef76c6cafb837a9d362f498b1cb0b49d2aa1cf2d29b21ed43bbc7687dc"
+ },
+ "snapshots": {
+  "path": "/media/projectspace/terluna-research/terrain-return/evolution/snapshots.npz",
+  "sha256": "7805440e7aa1c5c0a63cd7ad0f3d6d2f57a06e8417831236858d9da171a2e9f4"
+ },
+ "pictures": {
+  "korolev, wet": "/media/projectspace/terluna-research/terrain-return/evolution/korolev_wet.png",
+  "korolev, dry": "/media/projectspace/terluna-research/terrain-return/evolution/korolev_dry.png",
+  "southern_highlands, wet": "/media/projectspace/terluna-research/terrain-return/evolution/southern_highlands_wet.png",
+  "southern_highlands, dry": "/media/projectspace/terluna-research/terrain-return/evolution/southern_highlands_dry.png"
+ },
+ "evidence": "A landscape model on squares of the design surface at 1.9 km: the stream-power law for cutting, scaled to the rock module's lowering, every hollow a trap that fills from the bottom, soil creep, ground that fails where it is steeper than 35 degrees, and rules of placement that are design guesses. Where on a slope rock is set down is below this grain, rain is even, the rock has one strength, and the region's edge is open. It shows what kinds of change each rule makes and how large; it predicts no place. Not validated.",
+ "reading_rule": "regions: for each region, each case of water (wet: every hollow holds a lake and spills; dry: none holds water) and each case (a rule, with the longer range or the smaller share where the case names one), at each year: mean_change_m and rms_change_m of the ground in the measured part; forms_kept, the correlation between the starting and the later ground once each is taken against its mean over about 30 km (1 when the forms are unchanged); forms_strength_over_start, the spread of those forms over their starting spread; relief_over_start, the mean height range within about 5 km over its start; hollow_volume and hollow_area over their starts; followed_hollows, for the largest hollows of the starting map, their depth below their rims over its start and the roundness of their outline at half depth (0 for a disc); rock, km3 cut, laid in hollows, set down by carriers, gone from the region and slid, with what is held where it slid onto water and the ground's whole change of volume.",
+ "setting": {
+  "area_exponent": 0.5,
+  "step_yr": 25000.0,
+  "years": [
+   1000000.0,
+   3000000.0,
+   10000000.0,
+   30000000.0
+  ],
+  "range_m": 20000.0,
+  "far_range_m": 50000.0,
+  "district_m": 10000.0,
+  "surroundings_m": 5000.0,
+  "floor_roughness_m": 0.01,
+  "critical_deg": 35.0,
+  "creep_m2_yr": 0.01,
+  "margin_cells": 64,
+  "form_cells": 8,
+  "hollows_followed": 12,
+  "cases": {
+   "none": {
+    "rule": "none"
+   },
+   "worn": {
+    "rule": "worn"
+   },
+   "healed": {
+    "rule": "healed"
+   },
+   "worn_far": {
+    "rule": "worn",
+    "range_m": 50000.0
+   },
+   "worn_six_tenths": {
+    "rule": "worn",
+    "reach": 0.6
+   },
+   "worn_by_district": {
+    "rule": "worn_by_district"
+   },
+   "crest": {
+    "rule": "crest"
+   },
+   "even": {
+    "rule": "even"
+   }
+  },
+  "waters": [
+   "wet",
+   "dry"
+  ],
+  "regions": {
+   "korolev": {
+    "centre": [
+     -4.0,
+     202.6
+    ],
+    "east_west_m": 1890.5927666601574,
+    "north_south_m": 1895.2094015093428,
+    "land_share": 0.4156629774305556,
+    "sea_share": 0.0,
+    "lake_share": 0.5843370225694444,
+    "mean_lowering_m_per_myr": 96.19909870698726,
+    "ground_range_m": [
+     -1093.3671875,
+     10033.8291015625
+    ]
+   },
+   "southern_highlands": {
+    "centre": [
+     -45.0,
+     350.0
+    ],
+    "east_west_m": 1340.1154195757547,
+    "north_south_m": 1895.2094015093428,
+    "land_share": 0.9985487196180556,
+    "sea_share": 0.0,
+    "lake_share": 0.0014512803819444445,
+    "mean_lowering_m_per_myr": 48.42089071541087,
+    "ground_range_m": [
+     -5164.42724609375,
+     2189.88671875
+    ]
+   }
+  }
+ },
+ "regions": {
+  "korolev": {
+   "wet": {
+    "none": {
+     "rate": 3.171831115415491e-07,
+     "case": {
+      "rule": "none"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -13.223615914398707,
+       "rms_change_m": 162.17618711878265,
+       "share_of_ground_moved_over_100_m": 0.1859588623046875,
+       "forms_kept": 0.9628352030174586,
+       "forms_strength_over_start": 0.890100662959337,
+       "relief_over_start": 0.9645069569734961,
+       "hollow_volume_over_start": 0.4993213004208907,
+       "hollow_area_over_start": 0.7718955948664585,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.7321239754261419,
+         "least": 0.28195495418493205,
+         "most": 2.185117862780012
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.20440852958099637,
+         "counted": 10
+        }
+       },
+       "rock": {
+        "cut": 31493.942039488153,
+        "laid": 18922.1176337635,
+        "set_down": 0.0,
+        "gone": 12571.824405724648,
+        "slid": 77.8340735938774,
+        "held": 0.0,
+        "ground": -12571.822454428164
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -58.73152641726563,
+       "rms_change_m": 435.02450240551246,
+       "share_of_ground_moved_over_100_m": 0.6594085693359375,
+       "forms_kept": 0.7877490981090594,
+       "forms_strength_over_start": 0.8053662955317437,
+       "relief_over_start": 1.1124010406302867,
+       "hollow_volume_over_start": 0.11622794708728565,
+       "hollow_area_over_start": 0.533168574401665,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.5650765102216053,
+         "least": 0.2250562469220395,
+         "most": 7.094399837025905
+        },
+        "roundness": {
+         "at_start": 0.19555620937931997,
+         "now": 0.2645619029862086,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 116883.64167960607,
+        "laid": 52215.429262567755,
+        "set_down": 0.0,
+        "gone": 64668.21241703831,
+        "slid": 349.62120301902956,
+        "held": 0.0,
+        "ground": -64668.24351257819
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -703.0806720207963,
+       "rms_change_m": 1288.243387524267,
+       "share_of_ground_moved_over_100_m": 0.93939208984375,
+       "forms_kept": 0.45925092410575696,
+       "forms_strength_over_start": 0.9783066283121777,
+       "relief_over_start": 1.6044346691469322,
+       "hollow_volume_over_start": 0.0004688827250406259,
+       "hollow_area_over_start": 0.0067854665279223035,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9208223688926519,
+         "least": 0.4239126407618302,
+         "most": 9.029585588131424
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.41306269131246287,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 499113.1480821986,
+        "laid": 83219.42501875658,
+        "set_down": 0.0,
+        "gone": 415893.72306344245,
+        "slid": 1018.4224075641815,
+        "held": 0.0,
+        "ground": -415893.76484283345
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -1778.0831352789683,
+       "rms_change_m": 2547.2059160930876,
+       "share_of_ground_moved_over_100_m": 0.914642333984375,
+       "forms_kept": 0.12980433883270004,
+       "forms_strength_over_start": 0.428394335553386,
+       "relief_over_start": 0.5459596590811847,
+       "hollow_volume_over_start": 1.9194975174605888e-11,
+       "hollow_area_over_start": 0.0,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.34756125384158293,
+         "least": 0.017490398728606815,
+         "most": 7.027907636859858
+        },
+        "roundness": {
+         "at_start": 0.20463574814008284,
+         "now": 0.3992945897134448,
+         "counted": 10
+        }
+       },
+       "rock": {
+        "cut": 1170790.8240559152,
+        "laid": 85153.56828178567,
+        "set_down": 0.0,
+        "gone": 1085637.2557741292,
+        "slid": 1592.5611859424152,
+        "held": 0.0,
+        "ground": -1085637.3029284196
+       }
+      }
+     },
+     "seconds": 81,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "worn_six_tenths": {
+     "rate": 3.171831115415491e-07,
+     "case": {
+      "rule": "worn",
+      "reach": 0.6
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -4.734071148564144,
+       "rms_change_m": 74.58416417790153,
+       "share_of_ground_moved_over_100_m": 0.0592041015625,
+       "forms_kept": 0.9916291367655192,
+       "forms_strength_over_start": 0.9516200540643385,
+       "relief_over_start": 0.945764591592609,
+       "hollow_volume_over_start": 0.6994099286254646,
+       "hollow_area_over_start": 0.8795959070412764,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.7813396208238301,
+         "least": 0.2801070390032503,
+         "most": 0.9399696918399358
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.194812441389575,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 28378.95763957869,
+        "laid": 7315.645416239413,
+        "set_down": 17027.37458374722,
+        "gone": 4035.9376395920654,
+        "slid": 3.8965174949352335,
+        "held": 0.0,
+        "ground": -4035.9393775052627
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -20.922138569337957,
+       "rms_change_m": 183.06393605041657,
+       "share_of_ground_moved_over_100_m": 0.251861572265625,
+       "forms_kept": 0.9595643219550216,
+       "forms_strength_over_start": 0.8656171605562641,
+       "relief_over_start": 0.9112608770449939,
+       "hollow_volume_over_start": 0.5674000644944088,
+       "hollow_area_over_start": 0.8130853277835588,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.6760419700902431,
+         "least": 0.019980744291546663,
+         "most": 2.0275462726093925
+        },
+        "roundness": {
+         "at_start": 0.19555620937931997,
+         "now": 0.19283562478427238,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 90679.81038187377,
+        "laid": 19484.970181693647,
+        "set_down": 54408.03599920162,
+        "gone": 16787.053817774093,
+        "slid": 14.716859684890315,
+        "held": 0.13076216353771175,
+        "ground": -16787.22014189617
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -102.71477811700386,
+       "rms_change_m": 474.8099564390851,
+       "share_of_ground_moved_over_100_m": 0.4726409912109375,
+       "forms_kept": 0.8020085077988025,
+       "forms_strength_over_start": 0.6982544136249954,
+       "relief_over_start": 0.8086924656208921,
+       "hollow_volume_over_start": 0.42983186680398994,
+       "hollow_area_over_start": 0.7526881720430108,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.31338887474512767,
+         "least": 5.968512136232174e-05,
+         "most": 4.172112303293766
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.36850267455708874,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 309754.1549394081,
+        "laid": 49086.12541906175,
+        "set_down": 185866.10471469018,
+        "gone": 74824.6110573983,
+        "slid": 56.92470609437195,
+        "held": 0.05303046389423164,
+        "ground": -74824.68682134827
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -331.0655529696817,
+       "rms_change_m": 989.6009989067969,
+       "share_of_ground_moved_over_100_m": 0.725616455078125,
+       "forms_kept": 0.4941847732735137,
+       "forms_strength_over_start": 0.5181457700477213,
+       "relief_over_start": 0.49307236734646487,
+       "hollow_volume_over_start": 0.26766745055060503,
+       "hollow_area_over_start": 0.6641302462712453,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.3446053263516853,
+         "least": 0.0031112236889219726,
+         "most": 3.6895477357256032
+        },
+        "roundness": {
+         "at_start": 0.22276330791782006,
+         "now": 0.420890138896241,
+         "counted": 10
+        }
+       },
+       "rock": {
+        "cut": 818719.5651379769,
+        "laid": 93345.58235441321,
+        "set_down": 491293.87573802704,
+        "gone": 234183.6681376047,
+        "slid": 179.12600218422435,
+        "held": 0.11994544898809502,
+        "ground": -234183.65106963625
+       }
+      }
+     },
+     "seconds": 84,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "worn_far": {
+     "rate": 3.171831115415491e-07,
+     "case": {
+      "rule": "worn",
+      "range_m": 50000.0
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -1.2744263074279447,
+       "rms_change_m": 12.689267070646933,
+       "share_of_ground_moved_over_100_m": 0.0024871826171875,
+       "forms_kept": 0.9997791397486911,
+       "forms_strength_over_start": 0.9968717256574958,
+       "relief_over_start": 0.9959631048421168,
+       "hollow_volume_over_start": 0.975042733198062,
+       "hollow_area_over_start": 0.9923690600069373,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9942532828465482,
+         "least": 0.9683527244968972,
+         "most": 1.0258344370185395
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.21607067268964106,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 25939.362435880015,
+        "laid": 0.0,
+        "set_down": 25939.36243588002,
+        "gone": 0.0,
+        "slid": 0.0,
+        "held": 0.0,
+        "ground": 2.91335150187033e-12
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -3.5066988186508166,
+       "rms_change_m": 31.860690525469998,
+       "share_of_ground_moved_over_100_m": 0.021820068359375,
+       "forms_kept": 0.9987428946341987,
+       "forms_strength_over_start": 0.9918456870238569,
+       "relief_over_start": 0.9891414355029186,
+       "hollow_volume_over_start": 0.9902923070558831,
+       "hollow_area_over_start": 1.0058749566423864,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.990435202530069,
+         "least": 0.8968222047094256,
+         "most": 1.0281981501948596
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.23154538974208871,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 76921.35320480162,
+        "laid": 0.0,
+        "set_down": 76922.10347670781,
+        "gone": 0.0,
+        "slid": 0.9415065753337721,
+        "held": 0.03631589240066329,
+        "ground": -0.036315892400312154
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -10.25934383690413,
+       "rms_change_m": 78.15261540542654,
+       "share_of_ground_moved_over_100_m": 0.074920654296875,
+       "forms_kept": 0.9932711549958566,
+       "forms_strength_over_start": 0.9791086670199115,
+       "relief_over_start": 0.9669489410656782,
+       "hollow_volume_over_start": 1.0047640548183692,
+       "hollow_area_over_start": 1.0163458203260494,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9709314637033887,
+         "least": 0.7262229785901579,
+         "most": 1.0368684575205207
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.251034876227577,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 247071.7501864961,
+        "laid": 0.0,
+        "set_down": 247349.5112402741,
+        "gone": 0.0,
+        "slid": 286.5168806544119,
+        "held": 1.5468667661642654,
+        "ground": -1.5468667661598023
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -21.30657004925642,
+       "rms_change_m": 151.1123652005382,
+       "share_of_ground_moved_over_100_m": 0.151031494140625,
+       "forms_kept": 0.9766428624599288,
+       "forms_strength_over_start": 0.9668080225975979,
+       "relief_over_start": 0.9392092357758164,
+       "hollow_volume_over_start": 0.8019942624637317,
+       "hollow_area_over_start": 0.9689342698577871,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9536504918074032,
+         "least": 0.5440223931482872,
+         "most": 1.0319908664254276
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.2594220095831332,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 720503.9321450407,
+        "laid": 0.0,
+        "set_down": 725761.3639559202,
+        "gone": 0.0,
+        "slid": 5536.39048055604,
+        "held": 12.759107934947771,
+        "ground": -12.759107934929181
+       }
+      }
+     },
+     "seconds": 118,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "worn": {
+     "rate": 3.171831115415491e-07,
+     "case": {
+      "rule": "worn"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -1.2363465083102192,
+       "rms_change_m": 24.981865172524447,
+       "share_of_ground_moved_over_100_m": 0.0120391845703125,
+       "forms_kept": 0.9991784566787063,
+       "forms_strength_over_start": 0.9976261287527546,
+       "relief_over_start": 0.9919783852774379,
+       "hollow_volume_over_start": 0.9459381386427363,
+       "hollow_area_over_start": 0.9973335067637877,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0016280907711528,
+         "least": 0.9793008185754853,
+         "most": 1.042585016512479
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.20683821547674894,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 25897.14436433588,
+        "laid": 0.0,
+        "set_down": 25897.265557338855,
+        "gone": 0.0,
+        "slid": 0.5465072672059832,
+        "held": 0.01750409027282524,
+        "ground": -0.017504090271715626
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -2.759068257759801,
+       "rms_change_m": 56.14112454829876,
+       "share_of_ground_moved_over_100_m": 0.0487518310546875,
+       "forms_kept": 0.9958572156322194,
+       "forms_strength_over_start": 0.9947248040411754,
+       "relief_over_start": 0.9782310968984916,
+       "hollow_volume_over_start": 0.9354643916639039,
+       "hollow_area_over_start": 1.0145681581685744,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0133222062039369,
+         "least": 0.93629598957638,
+         "most": 1.1383638898551494
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.205366571853703,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 75149.19473251786,
+        "laid": 0.0,
+        "set_down": 75404.8976745324,
+        "gone": 0.0,
+        "slid": 267.8029233233469,
+        "held": 7.307803839180785,
+        "ground": -7.307803839183427
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -6.371957210373655,
+       "rms_change_m": 110.91171869435448,
+       "share_of_ground_moved_over_100_m": 0.122772216796875,
+       "forms_kept": 0.9833823440597983,
+       "forms_strength_over_start": 0.993212709136397,
+       "relief_over_start": 0.9517230090925267,
+       "hollow_volume_over_start": 1.0128679999802275,
+       "hollow_area_over_start": 1.0729058272632674,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0114061683130884,
+         "least": 0.8629258707934488,
+         "most": 1.1089481925419156
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.20400597490236053,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 228315.4051516646,
+        "laid": 0.0,
+        "set_down": 233905.14722211545,
+        "gone": 0.0,
+        "slid": 5730.998005476334,
+        "held": 31.06490684446721,
+        "ground": -31.064906844466996
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -11.806286618145707,
+       "rms_change_m": 210.0184193430827,
+       "share_of_ground_moved_over_100_m": 0.1990814208984375,
+       "forms_kept": 0.9421149086239033,
+       "forms_strength_over_start": 1.0067255137850197,
+       "relief_over_start": 0.9082564100495283,
+       "hollow_volume_over_start": 0.8817436941320635,
+       "hollow_area_over_start": 1.05170395421436,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0006710711070101,
+         "least": 0.7017126790728885,
+         "most": 1.0453745501173604
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.22605417619982715,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 632926.5377452763,
+        "laid": 0.0,
+        "set_down": 693070.1718424389,
+        "gone": 0.0,
+        "slid": 63709.29762182067,
+        "held": 112.76578111105533,
+        "ground": -112.76578111088129
+       }
+      }
+     },
+     "seconds": 121,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "healed": {
+     "rate": 3.171831115415491e-07,
+     "case": {
+      "rule": "healed"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -2.4109812814408356,
+       "rms_change_m": 18.626341827048368,
+       "share_of_ground_moved_over_100_m": 0.0065155029296875,
+       "forms_kept": 0.9995314037689725,
+       "forms_strength_over_start": 0.9969758155396494,
+       "relief_over_start": 0.9956392772112018,
+       "hollow_volume_over_start": 0.9812791789472375,
+       "hollow_area_over_start": 0.9902011793270898,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9988144677138908,
+         "least": 0.2865154424428557,
+         "most": 1.0015264872220944
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.22139135434290738,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 26304.165663779873,
+        "laid": 842.8582996527192,
+        "set_down": 24627.44275595665,
+        "gone": 833.8646081705151,
+        "slid": 0.0,
+        "held": 0.0,
+        "ground": -833.8609387234267
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -8.444550140447518,
+       "rms_change_m": 56.11489700894509,
+       "share_of_ground_moved_over_100_m": 0.026824951171875,
+       "forms_kept": 0.9968962882145106,
+       "forms_strength_over_start": 0.9932484075161714,
+       "relief_over_start": 0.9929457248724859,
+       "hollow_volume_over_start": 0.9808106884602632,
+       "hollow_area_over_start": 0.9876214013180714,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9931055156041202,
+         "least": 0.2853947264634535,
+         "most": 1.0037416535275083
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.21295321046524449,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 78921.08179090131,
+        "laid": 1915.735113439815,
+        "set_down": 73218.97543697407,
+        "gone": 3786.371240487472,
+        "slid": 0.6879237510641057,
+        "held": 0.0,
+        "ground": -3786.3693819231466
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -30.14723971995368,
+       "rms_change_m": 167.911591685078,
+       "share_of_ground_moved_over_100_m": 0.068328857421875,
+       "forms_kept": 0.9812440615780305,
+       "forms_strength_over_start": 0.9852920061885148,
+       "relief_over_start": 0.9727492858757715,
+       "hollow_volume_over_start": 0.9800960003249016,
+       "hollow_area_over_start": 0.9822884148456469,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9726304733776598,
+         "least": 0.29034188299311425,
+         "most": 0.9975875765475282
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.22929798814563013,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 263188.49429869954,
+        "laid": 3782.904672479769,
+        "set_down": 241569.36109789487,
+        "gone": 17836.228528325086,
+        "slid": 48.98929252139581,
+        "held": 0.0,
+        "ground": -17836.25945057639
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -85.39764282844052,
+       "rms_change_m": 390.1239104513289,
+       "share_of_ground_moved_over_100_m": 0.1860504150390625,
+       "forms_kept": 0.91437999754626,
+       "forms_strength_over_start": 0.8844671670251922,
+       "relief_over_start": 0.8620631973895324,
+       "hollow_volume_over_start": 0.4184513127003106,
+       "hollow_area_over_start": 0.7848595213319459,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.7385422586900399,
+         "least": 0.22525533295491637,
+         "most": 0.9778241995234341
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.2297068703497653,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 853190.6061720196,
+        "laid": 11160.873694151478,
+        "set_down": 781538.4719385208,
+        "gone": 60491.26553740587,
+        "slid": 129.12421484740517,
+        "held": 0.0,
+        "ground": -60491.28581801612
+       }
+      }
+     },
+     "seconds": 140,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "worn_by_district": {
+     "rate": 3.171831115415491e-07,
+     "case": {
+      "rule": "worn_by_district"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -2.5409216292986154,
+       "rms_change_m": 66.39847324542528,
+       "share_of_ground_moved_over_100_m": 0.0532379150390625,
+       "forms_kept": 0.9918023696322922,
+       "forms_strength_over_start": 1.0033134764532647,
+       "relief_over_start": 1.0364225128727396,
+       "hollow_volume_over_start": 0.571424879842993,
+       "hollow_area_over_start": 0.8303850156087409,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9960732964354607,
+         "least": 0.9533707578901214,
+         "most": 1.7952751345928541
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.24768990762416626,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 31673.85414762207,
+        "laid": 0.0,
+        "set_down": 31677.52366049579,
+        "gone": 0.0,
+        "slid": 92.58496662438183,
+        "held": 0.5661670822040679,
+        "ground": -0.5661670822078073
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -9.868706555812278,
+       "rms_change_m": 190.05354945907965,
+       "share_of_ground_moved_over_100_m": 0.2677001953125,
+       "forms_kept": 0.9482289072360222,
+       "forms_strength_over_start": 1.0374970232166687,
+       "relief_over_start": 1.134638997860645,
+       "hollow_volume_over_start": 0.42539654359036666,
+       "hollow_area_over_start": 0.7468782518210197,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9852611139874363,
+         "least": 0.8658506007882586,
+         "most": 5.447834015482883
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.2943500053677063,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 116075.27338096761,
+        "laid": 0.0,
+        "set_down": 116315.98638274227,
+        "gone": 0.0,
+        "slid": 892.1940605360062,
+        "held": 5.502233448513845,
+        "ground": -5.502233448518578
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -27.003906289574275,
+       "rms_change_m": 537.5958677516104,
+       "share_of_ground_moved_over_100_m": 0.4279937744140625,
+       "forms_kept": 0.7662474175954003,
+       "forms_strength_over_start": 1.1977859344757131,
+       "relief_over_start": 1.1912698950636842,
+       "hollow_volume_over_start": 0.4704346989867984,
+       "hollow_area_over_start": 0.739615851543531,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.948398770361151,
+         "least": 0.46169948989206167,
+         "most": 7.556599131889425
+        },
+        "roundness": {
+         "at_start": 0.19555620937931997,
+         "now": 0.2508340886008853,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 476367.3802353834,
+        "laid": 0.0,
+        "set_down": 483354.4105773179,
+        "gone": 0.0,
+        "slid": 14648.589994370295,
+        "held": 47.76280052983604,
+        "ground": -47.762800529662904
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -68.52537310054426,
+       "rms_change_m": 861.7804704182012,
+       "share_of_ground_moved_over_100_m": 0.4598541259765625,
+       "forms_kept": 0.5872569283229753,
+       "forms_strength_over_start": 1.3577374172413812,
+       "relief_over_start": 0.9342275984032556,
+       "hollow_volume_over_start": 0.5202067200908609,
+       "hollow_area_over_start": 0.7379032258064516,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.8129537771903748,
+         "least": 0.09724773007480661,
+         "most": 3.9670192036419385
+        },
+        "roundness": {
+         "at_start": 0.23658513599996214,
+         "now": 0.37266548030889185,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 1462679.2068618825,
+        "laid": 0.0,
+        "set_down": 1540538.411416195,
+        "gone": 0.0,
+        "slid": 163090.44403402018,
+        "held": 119.08106368527625,
+        "ground": -119.08106368066044
+       }
+      }
+     },
+     "seconds": 161,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "even": {
+     "rate": 3.171831115415491e-07,
+     "case": {
+      "rule": "even"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -2.7642930753106287,
+       "rms_change_m": 71.80865389520439,
+       "share_of_ground_moved_over_100_m": 0.059234619140625,
+       "forms_kept": 0.9904023954049913,
+       "forms_strength_over_start": 1.005626448586984,
+       "relief_over_start": 1.041605716414164,
+       "hollow_volume_over_start": 0.5496864008310061,
+       "hollow_area_over_start": 0.8207596253902185,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.998334809637964,
+         "least": 0.9556267232602281,
+         "most": 2.136983101329687
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.2520598530524098,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 32046.17276997174,
+        "laid": 0.0,
+        "set_down": 32046.23334189071,
+        "gone": 0.0,
+        "slid": 70.73449850935793,
+        "held": 0.0,
+        "ground": -2.8155880286532046e-12
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -11.980484881395434,
+       "rms_change_m": 220.94560154469727,
+       "share_of_ground_moved_over_100_m": 0.3056182861328125,
+       "forms_kept": 0.9333597330500714,
+       "forms_strength_over_start": 1.06303914959999,
+       "relief_over_start": 1.1662859662124812,
+       "hollow_volume_over_start": 0.32495473266906993,
+       "hollow_area_over_start": 0.7033472077696844,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9984815590302452,
+         "least": 0.8510463634009767,
+         "most": 7.19645206629618
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.2918626832191423,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 120745.03590093863,
+        "laid": 0.0,
+        "set_down": 120988.30221200753,
+        "gone": 0.0,
+        "slid": 635.3216730099588,
+        "held": 8.4330576637906,
+        "ground": -8.433057663792507
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -33.36766536437768,
+       "rms_change_m": 641.8173066420399,
+       "share_of_ground_moved_over_100_m": 0.48065185546875,
+       "forms_kept": 0.7156456199570669,
+       "forms_strength_over_start": 1.3057632774026866,
+       "relief_over_start": 1.277484536029954,
+       "hollow_volume_over_start": 0.29529956735007856,
+       "hollow_area_over_start": 0.6600546305931322,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0133375267556797,
+         "least": 0.4162237584712068,
+         "most": 8.866016149718094
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.3550991862665618,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 532266.3238225159,
+        "laid": 0.0,
+        "set_down": 543378.504248281,
+        "gone": 0.0,
+        "slid": 16024.454231738137,
+        "held": 74.29883243180156,
+        "ground": -74.29883243162804
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -77.62990136706884,
+       "rms_change_m": 958.3239965871535,
+       "share_of_ground_moved_over_100_m": 0.50567626953125,
+       "forms_kept": 0.5622929560870786,
+       "forms_strength_over_start": 1.3993438808844514,
+       "relief_over_start": 0.9311525750349101,
+       "hollow_volume_over_start": 0.37459936525298526,
+       "hollow_area_over_start": 0.6665799514394728,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.7912080831417521,
+         "least": 0.12143031577944412,
+         "most": 5.242305999809551
+        },
+        "roundness": {
+         "at_start": 0.19555620937931997,
+         "now": 0.41550274561239803,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 1694369.4519669896,
+        "laid": 0.0,
+        "set_down": 1809183.8518348932,
+        "gone": 0.0,
+        "slid": 178221.21674677546,
+        "held": 170.60955551410706,
+        "ground": -170.6095555095142
+       }
+      }
+     },
+     "seconds": 155,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "crest": {
+     "rate": 3.171831115415491e-07,
+     "case": {
+      "rule": "crest"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -3.4569022519084323,
+       "rms_change_m": 122.668351026006,
+       "share_of_ground_moved_over_100_m": 0.144256591796875,
+       "forms_kept": 0.9713414435916582,
+       "forms_strength_over_start": 1.0743524784904783,
+       "relief_over_start": 1.2216337814536091,
+       "hollow_volume_over_start": 0.5450676343960796,
+       "hollow_area_over_start": 0.8078607353451266,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0348276174602054,
+         "least": 0.9538717063782098,
+         "most": 1.8214427214248303
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.256357756937194,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 34305.0757787634,
+        "laid": 0.0,
+        "set_down": 36341.864445531646,
+        "gone": 0.0,
+        "slid": 4702.5713715604315,
+        "held": 123.89768751938492,
+        "ground": -123.89768751938294
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -9.774695950511209,
+       "rms_change_m": 354.608591865638,
+       "share_of_ground_moved_over_100_m": 0.3691253662109375,
+       "forms_kept": 0.8460262120395871,
+       "forms_strength_over_start": 1.3272493254966258,
+       "relief_over_start": 1.6894480896109083,
+       "hollow_volume_over_start": 0.4613008717187554,
+       "hollow_area_over_start": 0.7632457509538675,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0478540993703818,
+         "least": 0.7907478142183478,
+         "most": 4.137403197316501
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.279206819862155,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 138477.7955299429,
+        "laid": 0.0,
+        "set_down": 154640.4488570786,
+        "gone": 0.0,
+        "slid": 51805.45469417411,
+        "held": 246.90067620890923,
+        "ground": -246.9006762088297
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -20.525450999702223,
+       "rms_change_m": 670.4958256079947,
+       "share_of_ground_moved_over_100_m": 0.4517974853515625,
+       "forms_kept": 0.6829347024784019,
+       "forms_strength_over_start": 1.6869115085167818,
+       "relief_over_start": 2.3529531133151305,
+       "hollow_volume_over_start": 0.4181039239929095,
+       "hollow_area_over_start": 0.7695542837322233,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0978314239119302,
+         "least": 0.5834822103984316,
+         "most": 7.87502303512839
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.3323481424605904,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 640367.5305431397,
+        "laid": 0.0,
+        "set_down": 747040.2673719943,
+        "gone": 0.0,
+        "slid": 424980.3826329993,
+        "held": 355.09164827189187,
+        "ground": -355.091648269918
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -39.123867699682485,
+       "rms_change_m": 837.1050626787963,
+       "share_of_ground_moved_over_100_m": 0.4689788818359375,
+       "forms_kept": 0.5952358340866954,
+       "forms_strength_over_start": 1.8230643704326246,
+       "relief_over_start": 2.5495127567689306,
+       "hollow_volume_over_start": 0.41086727710177756,
+       "hollow_area_over_start": 0.785639958376691,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.4828321858655718,
+         "least": 0.6527306222275678,
+         "most": 8.165706777884273
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.36714845162717835,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 2350112.691987285,
+        "laid": 0.0,
+        "set_down": 2799681.2175536244,
+        "gone": 0.0,
+        "slid": 1971950.048432869,
+        "held": 529.6574740321583,
+        "ground": -529.6574740172299
+       }
+      }
+     },
+     "seconds": 169,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    }
+   },
+   "dry": {
+    "none": {
+     "rate": 2.71936757887486e-07,
+     "case": {
+      "rule": "none"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -6.734215862159921,
+       "rms_change_m": 289.00117833273055,
+       "share_of_ground_moved_over_100_m": 0.396636962890625,
+       "forms_kept": 0.88443536717289,
+       "forms_strength_over_start": 0.8383841880608557,
+       "relief_over_start": 0.9548562316927982,
+       "hollow_volume_over_start": 0.9698721024829706,
+       "hollow_area_over_start": 0.9737469649670483,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.4781207769683635,
+         "least": 0.20227638859515695,
+         "most": 0.6670707094056653
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.19934987729691844,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 45613.574136094496,
+        "laid": 37245.34902738763,
+        "set_down": 0.0,
+        "gone": 8368.22510870687,
+        "slid": 4.600901281863283,
+        "held": 0.0,
+        "ground": -8368.226035356069
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -26.54055340496572,
+       "rms_change_m": 525.6823570452515,
+       "share_of_ground_moved_over_100_m": 0.85089111328125,
+       "forms_kept": 0.6950179195520736,
+       "forms_strength_over_start": 0.8016028682055043,
+       "relief_over_start": 1.0573515615024822,
+       "hollow_volume_over_start": 0.878963454443841,
+       "hollow_area_over_start": 0.9695846340617412,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.2994421666485608,
+         "least": 0.11097250521747022,
+         "most": 4.403476739876808
+        },
+        "roundness": {
+         "at_start": 0.19555620937931997,
+         "now": 0.1925021819079843,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 127376.73170949257,
+        "laid": 89150.39464615392,
+        "set_down": 0.0,
+        "gone": 38226.33706333862,
+        "slid": 140.37967504038804,
+        "held": 0.0,
+        "ground": -38226.39090096686
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -147.17251160745639,
+       "rms_change_m": 1240.1033481616464,
+       "share_of_ground_moved_over_100_m": 0.962677001953125,
+       "forms_kept": 0.31091410806133535,
+       "forms_strength_over_start": 0.7547100489836824,
+       "relief_over_start": 1.256727559623866,
+       "hollow_volume_over_start": 0.4332114148168468,
+       "hollow_area_over_start": 0.953607353451266,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.7313948572033835,
+         "least": 9.067987452742096e-05,
+         "most": 11.625171595333166
+        },
+        "roundness": {
+         "at_start": 0.1979431129119038,
+         "now": 0.4088650694024784,
+         "counted": 10
+        }
+       },
+       "rock": {
+        "cut": 395927.2810423022,
+        "laid": 204319.9192072859,
+        "set_down": 0.0,
+        "gone": 191607.3618350163,
+        "slid": 781.2713821668788,
+        "held": 0.0,
+        "ground": -191607.31535097718
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -761.7241422417603,
+       "rms_change_m": 2166.0402560396587,
+       "share_of_ground_moved_over_100_m": 0.9790496826171875,
+       "forms_kept": 0.0891156369177794,
+       "forms_strength_over_start": 0.49410690034978727,
+       "relief_over_start": 0.5896612414098741,
+       "hollow_volume_over_start": 9.746345919608196e-08,
+       "hollow_area_over_start": 0.07273239680887963,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.6205122632754247,
+         "least": 0.0033576015937246094,
+         "most": 9.891057042998652
+        },
+        "roundness": {
+         "at_start": 0.20463574814008284,
+         "now": 0.398804627397977,
+         "counted": 10
+        }
+       },
+       "rock": {
+        "cut": 981576.6818923571,
+        "laid": 243001.4965944932,
+        "set_down": 0.0,
+        "gone": 738575.1852978662,
+        "slid": 2144.275297469828,
+        "held": 0.0,
+        "ground": -738575.0953318876
+       }
+      }
+     },
+     "seconds": 104,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "worn": {
+     "rate": 2.71936757887486e-07,
+     "case": {
+      "rule": "worn"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -1.1602958162426809,
+       "rms_change_m": 22.848376802521177,
+       "share_of_ground_moved_over_100_m": 0.007720947265625,
+       "forms_kept": 0.9993800438498858,
+       "forms_strength_over_start": 0.9909500952500035,
+       "relief_over_start": 0.9893296199732727,
+       "hollow_volume_over_start": 0.9973814652142431,
+       "hollow_area_over_start": 1.0001517516475893,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9927066609252622,
+         "least": 0.981579870251442,
+         "most": 1.0524543770148096
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.21894318340790092,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 51613.04636873947,
+        "laid": 0.0,
+        "set_down": 51613.04636873946,
+        "gone": 0.0,
+        "slid": 0.5031761864607367,
+        "held": 0.0,
+        "ground": -9.7111716729011e-13
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -2.562569047614363,
+       "rms_change_m": 60.599620220851186,
+       "share_of_ground_moved_over_100_m": 0.0797271728515625,
+       "forms_kept": 0.9956120451280844,
+       "forms_strength_over_start": 0.9735884463377967,
+       "relief_over_start": 0.967525773594848,
+       "hollow_volume_over_start": 0.9899808174429028,
+       "hollow_area_over_start": 0.9995664238640305,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9825331348727646,
+         "least": 0.9414460985432556,
+         "most": 1.0470441789248925
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.22477922911704867,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 152222.3627026643,
+        "laid": 0.0,
+        "set_down": 152222.22156884376,
+        "gone": 0.14113382053802528,
+        "slid": 5.674935035045095,
+        "held": 0.0,
+        "ground": -0.14113382053912027
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -6.352646033460637,
+       "rms_change_m": 166.5979375388666,
+       "share_of_ground_moved_over_100_m": 0.320648193359375,
+       "forms_kept": 0.9652187240530667,
+       "forms_strength_over_start": 0.9220163143419439,
+       "relief_over_start": 0.9011362827879638,
+       "hollow_volume_over_start": 0.9683894344467991,
+       "hollow_area_over_start": 0.9932795698924731,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9507149840240856,
+         "least": 0.8832211158706089,
+         "most": 1.1164477809751636
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.25775307853057794,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 485858.99945652165,
+        "laid": 0.0,
+        "set_down": 485867.4589010896,
+        "gone": 8.151068604607762,
+        "slid": 150.05825157833613,
+        "held": 0.1810117833657961,
+        "ground": -8.33208038797671
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -14.140084299408365,
+       "rms_change_m": 392.12809187990973,
+       "share_of_ground_moved_over_100_m": 0.6455841064453125,
+       "forms_kept": 0.7960827818226778,
+       "forms_strength_over_start": 0.8475202755678279,
+       "relief_over_start": 0.7594052824272595,
+       "hollow_volume_over_start": 0.8776816051756663,
+       "hollow_area_over_start": 0.9666579951439472,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.7943922704004855,
+         "least": 0.6551120493438862,
+         "most": 1.4900614296830237
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.23906754598496083,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 1352672.5235796503,
+        "laid": 0.0,
+        "set_down": 1353019.3412394526,
+        "gone": 51.16942026306943,
+        "slid": 1716.1098494889568,
+        "held": 1.099157242208237,
+        "ground": -52.268577505269654
+       }
+      }
+     },
+     "seconds": 149,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "worn_far": {
+     "rate": 2.71936757887486e-07,
+     "case": {
+      "rule": "worn",
+      "range_m": 50000.0
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -0.9988282501528385,
+       "rms_change_m": 10.716136159375287,
+       "share_of_ground_moved_over_100_m": 0.000244140625,
+       "forms_kept": 0.9998870172343025,
+       "forms_strength_over_start": 0.9984454324331185,
+       "relief_over_start": 0.9978802626039052,
+       "hollow_volume_over_start": 1.0002197203092125,
+       "hollow_area_over_start": 1.0007154006243497,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9951720114821861,
+         "least": 0.9790676190191496,
+         "most": 1.0035388122491962
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.21607067268964106,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 51933.186869704856,
+        "laid": 0.0,
+        "set_down": 51932.60575958625,
+        "gone": 0.5811101186049664,
+        "slid": 0.14396729236752628,
+        "held": 0.0,
+        "ground": -0.581110118602392
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -2.844542718079726,
+       "rms_change_m": 30.877191583495346,
+       "share_of_ground_moved_over_100_m": 0.0191497802734375,
+       "forms_kept": 0.9990998333680301,
+       "forms_strength_over_start": 0.9954969339018382,
+       "relief_over_start": 0.9940631096093471,
+       "hollow_volume_over_start": 1.000713497969125,
+       "hollow_area_over_start": 1.001929413805064,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9914260101010549,
+         "least": 0.9409482460407648,
+         "most": 1.0117233679682478
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.2161109428335125,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 155153.54868347515,
+        "laid": 0.0,
+        "set_down": 155150.52048715757,
+        "gone": 3.02819631761668,
+        "slid": 0.22766527165987488,
+        "held": 0.0,
+        "ground": -3.0281963176138618
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -8.780964821175324,
+       "rms_change_m": 95.27295921183665,
+       "share_of_ground_moved_over_100_m": 0.174652099609375,
+       "forms_kept": 0.9920698212930386,
+       "forms_strength_over_start": 0.9862741570395108,
+       "relief_over_start": 0.9825013718666556,
+       "hollow_volume_over_start": 1.0021614768475702,
+       "hollow_area_over_start": 1.0049210891432536,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9701912838351883,
+         "least": 0.832127216096275,
+         "most": 1.01402797863741
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.21201141855449035,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 510145.0967478564,
+        "laid": 0.0,
+        "set_down": 510138.6654927376,
+        "gone": 6.431255118882038,
+        "slid": 14.477271670468214,
+        "held": 0.0,
+        "ground": -6.431255118874958
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -21.90325497548177,
+       "rms_change_m": 241.63650908245572,
+       "share_of_ground_moved_over_100_m": 0.464141845703125,
+       "forms_kept": 0.9529121232093208,
+       "forms_strength_over_start": 0.962708490922779,
+       "relief_over_start": 0.9509919583498155,
+       "hollow_volume_over_start": 1.0064422822042982,
+       "hollow_area_over_start": 1.0139394727714186,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.8928626361308356,
+         "least": 0.47596227211590936,
+         "most": 1.5913046044452746
+        },
+        "roundness": {
+         "at_start": 0.19555620937931997,
+         "now": 0.2140721182162825,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 1485346.9443100737,
+        "laid": 0.0,
+        "set_down": 1485230.8526876937,
+        "gone": 116.09162238219056,
+        "slid": 184.3948918856638,
+        "held": 0.0,
+        "ground": -116.0916223821766
+       }
+      }
+     },
+     "seconds": 129,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "healed": {
+     "rate": 2.71936757887486e-07,
+     "case": {
+      "rule": "healed"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -1.7463107872070271,
+       "rms_change_m": 18.389516748207342,
+       "share_of_ground_moved_over_100_m": 0.0043792724609375,
+       "forms_kept": 0.9994308956651832,
+       "forms_strength_over_start": 0.9948122949412443,
+       "relief_over_start": 0.9952299707932033,
+       "hollow_volume_over_start": 0.9996801029532406,
+       "hollow_area_over_start": 0.9989160596600763,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9964874646561811,
+         "least": 0.2847434266273755,
+         "most": 0.9999470712695328
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.22426386506116724,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 51695.27305326904,
+        "laid": 915.9565834480654,
+        "set_down": 50182.749963700175,
+        "gone": 596.5665061208191,
+        "slid": 0.12521150752227,
+        "held": 0.0,
+        "ground": -596.5634690833419
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -5.8090619809313955,
+       "rms_change_m": 44.9646549041421,
+       "share_of_ground_moved_over_100_m": 0.02691650390625,
+       "forms_kept": 0.9975619942102537,
+       "forms_strength_over_start": 0.988052645771193,
+       "relief_over_start": 0.9904328525677882,
+       "hollow_volume_over_start": 0.9991726577103766,
+       "hollow_area_over_start": 0.9996748178980229,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9804224901103549,
+         "least": 0.28364991553554003,
+         "most": 0.9978006849112069
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.22426386506116724,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 153590.84679380475,
+        "laid": 2346.3678185704957,
+        "set_down": 148599.27550733375,
+        "gone": 2645.2034679006065,
+        "slid": 0.3220762743584659,
+        "held": 0.0,
+        "ground": -2645.2018266831205
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -22.043216085122918,
+       "rms_change_m": 141.17791708683805,
+       "share_of_ground_moved_over_100_m": 0.073394775390625,
+       "forms_kept": 0.9843492216587619,
+       "forms_strength_over_start": 0.9677344125820353,
+       "relief_over_start": 0.9751811581866177,
+       "hollow_volume_over_start": 0.9973612225854928,
+       "hollow_area_over_start": 1.0014958376690948,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9586035521479107,
+         "least": 0.29023453846968456,
+         "most": 0.9879640547531572
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.20247401838039306,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 501668.0555747725,
+        "laid": 5524.100291866578,
+        "set_down": 480857.9689883271,
+        "gone": 15285.986294579277,
+        "slid": 9.667329028663888,
+        "held": 0.0,
+        "ground": -15286.010206289788
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -72.35641852565233,
+       "rms_change_m": 366.2078605066873,
+       "share_of_ground_moved_over_100_m": 0.16802978515625,
+       "forms_kept": 0.9286615792136264,
+       "forms_strength_over_start": 0.9084765420562165,
+       "relief_over_start": 0.9096372419502861,
+       "hollow_volume_over_start": 0.8224571811278695,
+       "hollow_area_over_start": 0.9418574401664932,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.8235831402893323,
+         "least": 0.27880211986050896,
+         "most": 0.9791218618659182
+        },
+        "roundness": {
+         "at_start": 0.19555620937931997,
+         "now": 0.20619757268585262,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 1448028.8092198214,
+        "laid": 12565.359576829203,
+        "set_down": 1364259.29317731,
+        "gone": 71204.15646568632,
+        "slid": 169.90328196708398,
+        "held": 0.0,
+        "ground": -71204.17899141266
+       }
+      }
+     },
+     "seconds": 163,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "worn_six_tenths": {
+     "rate": 2.71936757887486e-07,
+     "case": {
+      "rule": "worn",
+      "reach": 0.6
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -3.5372779134550627,
+       "rms_change_m": 173.00940021634656,
+       "share_of_ground_moved_over_100_m": 0.1199493408203125,
+       "forms_kept": 0.9595698637554498,
+       "forms_strength_over_start": 0.8942818032893932,
+       "relief_over_start": 0.9461416746557025,
+       "hollow_volume_over_start": 0.9884670129266061,
+       "hollow_area_over_start": 0.991306798473812,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.6085415195392376,
+         "least": 0.3182924665024904,
+         "most": 0.823547079746107
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.20818100229673953,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 48085.712527915704,
+        "laid": 16396.040857265816,
+        "set_down": 28647.290549230514,
+        "gone": 3042.381121419357,
+        "slid": 0.11274757948693134,
+        "held": 0.0,
+        "ground": -3042.376480114281
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -11.63480741321194,
+       "rms_change_m": 313.6107938128464,
+       "share_of_ground_moved_over_100_m": 0.5069427490234375,
+       "forms_kept": 0.867703581596947,
+       "forms_strength_over_start": 0.8156663542832777,
+       "relief_over_start": 0.927736551814029,
+       "hollow_volume_over_start": 0.9556050281103186,
+       "hollow_area_over_start": 0.9768687131460284,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.37978357682730435,
+         "least": 0.15106161664034828,
+         "most": 0.6238949982861656
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.19934987729691844,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 132709.5544887206,
+        "laid": 41372.85720160031,
+        "set_down": 77182.46647174681,
+        "gone": 14154.230815373514,
+        "slid": 7.051375443044317,
+        "held": 0.0,
+        "ground": -14154.254510923347
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -59.715178680253494,
+       "rms_change_m": 633.0699311942852,
+       "share_of_ground_moved_over_100_m": 0.887542724609375,
+       "forms_kept": 0.6145797964933319,
+       "forms_strength_over_start": 0.734360855627148,
+       "relief_over_start": 0.9451242169456241,
+       "hollow_volume_over_start": 0.7745727657661802,
+       "hollow_area_over_start": 0.9323404439819633,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.13988334522501922,
+         "least": 0.0895857299801948,
+         "most": 7.381551514339549
+        },
+        "roundness": {
+         "at_start": 0.19555620937931997,
+         "now": 0.2185791670548619,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 392257.1199563668,
+        "laid": 102742.20786414026,
+        "set_down": 218478.5298565126,
+        "gone": 71036.38223571342,
+        "slid": 47.84991335904342,
+        "held": 0.0,
+        "ground": -71036.32545349724
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -266.56040315474996,
+       "rms_change_m": 1370.6299747584937,
+       "share_of_ground_moved_over_100_m": 0.9564666748046875,
+       "forms_kept": 0.19663453373281478,
+       "forms_strength_over_start": 0.5732740813620677,
+       "relief_over_start": 0.854154469704078,
+       "hollow_volume_over_start": 0.13493847608978707,
+       "hollow_area_over_start": 0.8387963926465487,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.5923103635733461,
+         "least": 0.18570886539826792,
+         "most": 3.4775099513431975
+        },
+        "roundness": {
+         "at_start": 0.17742864960158272,
+         "now": 0.4150181773337478,
+         "counted": 10
+        }
+       },
+       "rock": {
+        "cut": 969619.3653712489,
+        "laid": 195221.49263752665,
+        "set_down": 518123.1740578192,
+        "gone": 256287.92021215014,
+        "slid": 144.45819322026858,
+        "held": 0.0,
+        "ground": -256287.7654144031
+       }
+      }
+     },
+     "seconds": 107,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "worn_by_district": {
+     "rate": 2.71936757887486e-07,
+     "case": {
+      "rule": "worn_by_district"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -2.0577320892596935,
+       "rms_change_m": 70.76329932623925,
+       "share_of_ground_moved_over_100_m": 0.1040802001953125,
+       "forms_kept": 0.9883923568049425,
+       "forms_strength_over_start": 1.0023771961145045,
+       "relief_over_start": 1.0187788233675454,
+       "hollow_volume_over_start": 1.0118739018187592,
+       "hollow_area_over_start": 1.0122702046479362,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9380971328018288,
+         "least": 0.9164405868135295,
+         "most": 1.0829859930274548
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.21086884602040712,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 51850.90674475215,
+        "laid": 0.0,
+        "set_down": 51850.834558598006,
+        "gone": 0.0721861541394468,
+        "slid": 4.7926392148880295,
+        "held": 0.0,
+        "ground": -0.07218615414192021
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -6.473966739098201,
+       "rms_change_m": 180.15171302538224,
+       "share_of_ground_moved_over_100_m": 0.3964385986328125,
+       "forms_kept": 0.928816490533424,
+       "forms_strength_over_start": 1.0161717391716965,
+       "relief_over_start": 1.0828590619050387,
+       "hollow_volume_over_start": 1.031494821912834,
+       "hollow_area_over_start": 1.0308272632674298,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.8402377946472264,
+         "least": 0.7193649549065405,
+         "most": 1.025865021658308
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.21032281020408694,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 157927.54345007328,
+        "laid": 0.0,
+        "set_down": 157925.92269901198,
+        "gone": 1.6207510613019835,
+        "slid": 95.70019690188022,
+        "held": 0.0,
+        "ground": -1.6207510613052587
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -20.520727817421616,
+       "rms_change_m": 400.2588026285697,
+       "share_of_ground_moved_over_100_m": 0.65118408203125,
+       "forms_kept": 0.6880516019697062,
+       "forms_strength_over_start": 1.03577094152542,
+       "relief_over_start": 1.1578990266124625,
+       "hollow_volume_over_start": 1.0076609151882896,
+       "hollow_area_over_start": 1.0346427332639612,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.5743426463888035,
+         "least": 0.25334633946777224,
+         "most": 2.5933468260377674
+        },
+        "roundness": {
+         "at_start": 0.19555620937931997,
+         "now": 0.19420745467147651,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 552751.7110192558,
+        "laid": 0.0,
+        "set_down": 552811.7859204941,
+        "gone": 13.31332963810386,
+        "slid": 1116.9161540800098,
+        "held": 0.3448240539776013,
+        "ground": -13.658153692078644
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -58.139616201030506,
+       "rms_change_m": 718.1905771129163,
+       "share_of_ground_moved_over_100_m": 0.788909912109375,
+       "forms_kept": 0.3328927336086285,
+       "forms_strength_over_start": 1.0545470540951631,
+       "relief_over_start": 0.8814281711585084,
+       "hollow_volume_over_start": 0.7131443095717013,
+       "hollow_area_over_start": 0.8540365938258758,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.3358844684702361,
+         "least": 0.04002498050540706,
+         "most": 2.3786217870415087
+        },
+        "roundness": {
+         "at_start": 0.15486657577438928,
+         "now": 0.21120336810425328,
+         "counted": 7
+        }
+       },
+       "rock": {
+        "cut": 1656420.4773750217,
+        "laid": 0.0,
+        "set_down": 1657252.5255329693,
+        "gone": 101.61836968998101,
+        "slid": 12089.908997627019,
+        "held": 0.9257089326027561,
+        "ground": -102.54407862257632
+       }
+      }
+     },
+     "seconds": 195,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "even": {
+     "rate": 2.71936757887486e-07,
+     "case": {
+      "rule": "even"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -1.868519668136605,
+       "rms_change_m": 84.71476517104654,
+       "share_of_ground_moved_over_100_m": 0.1306610107421875,
+       "forms_kept": 0.9841321436858445,
+       "forms_strength_over_start": 1.0145127434066248,
+       "relief_over_start": 1.0313229156801964,
+       "hollow_volume_over_start": 1.0276120784142708,
+       "hollow_area_over_start": 1.0163458203260494,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9250256805903252,
+         "least": 0.8781383997586294,
+         "most": 1.1324481812509122
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.21833561801325513,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 51918.2882289764,
+        "laid": 0.0,
+        "set_down": 51918.198561888916,
+        "gone": 0.08966708748314058,
+        "slid": 4.167820169415012,
+        "held": 0.0,
+        "ground": -0.08966708748660142
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -7.273275740753895,
+       "rms_change_m": 222.17498049252941,
+       "share_of_ground_moved_over_100_m": 0.535400390625,
+       "forms_kept": 0.896188826735893,
+       "forms_strength_over_start": 1.0412632964353608,
+       "relief_over_start": 1.1182215617429137,
+       "hollow_volume_over_start": 1.0406167797318493,
+       "hollow_area_over_start": 1.0363987166146376,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.7940845790625255,
+         "least": 0.6871167663673251,
+         "most": 1.382319120187542
+        },
+        "roundness": {
+         "at_start": 0.19555620937931997,
+         "now": 0.20787115652380894,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 158536.82592291324,
+        "laid": 0.0,
+        "set_down": 158536.70146451023,
+        "gone": 0.12445840300676697,
+        "slid": 84.65366015175502,
+        "held": 0.0,
+        "ground": -0.12445840301761221
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -29.760437841763363,
+       "rms_change_m": 525.3038291620738,
+       "share_of_ground_moved_over_100_m": 0.7965850830078125,
+       "forms_kept": 0.48939772086657796,
+       "forms_strength_over_start": 1.0554437962946994,
+       "relief_over_start": 1.2448053045371206,
+       "hollow_volume_over_start": 1.0165814028407008,
+       "hollow_area_over_start": 1.046674471037114,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.34250430104520424,
+         "least": 0.1765756895730095,
+         "most": 3.6938898710234365
+        },
+        "roundness": {
+         "at_start": 0.17742864960158272,
+         "now": 0.18902521468503264,
+         "counted": 10
+        }
+       },
+       "rock": {
+        "cut": 551294.3014052771,
+        "laid": 0.0,
+        "set_down": 551338.2005870872,
+        "gone": 45.089341703374906,
+        "slid": 841.5779952547044,
+        "held": 0.630928635152941,
+        "ground": -45.72027033859113
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -142.8165704804335,
+       "rms_change_m": 834.0375877405335,
+       "share_of_ground_moved_over_100_m": 0.856719970703125,
+       "forms_kept": 0.14339667391438504,
+       "forms_strength_over_start": 0.9709928257713238,
+       "relief_over_start": 1.0738713471713224,
+       "hollow_volume_over_start": 0.620138534152209,
+       "hollow_area_over_start": 0.8973074921956296,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.6059147941439246,
+         "least": 0.015485534219112116,
+         "most": 3.486849501362662
+        },
+        "roundness": {
+         "at_start": 0.28491373410476234,
+         "now": 0.4337442827473589,
+         "counted": 8
+        }
+       },
+       "rock": {
+        "cut": 1596770.1481263055,
+        "laid": 0.0,
+        "set_down": 1599194.5189968646,
+        "gone": 232.4699631260551,
+        "slid": 8478.708300805149,
+        "held": 5.916570118215383,
+        "ground": -238.38653324442498
+       }
+      }
+     },
+     "seconds": 184,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    },
+    "crest": {
+     "rate": 2.71936757887486e-07,
+     "case": {
+      "rule": "crest"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -1.816434501280615,
+       "rms_change_m": 195.63220774956633,
+       "share_of_ground_moved_over_100_m": 0.3613739013671875,
+       "forms_kept": 0.9529733624947521,
+       "forms_strength_over_start": 1.2577209589914315,
+       "relief_over_start": 1.349455018455723,
+       "hollow_volume_over_start": 1.011162219974564,
+       "hollow_area_over_start": 1.0157604925424906,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0591142546814682,
+         "least": 0.9423663383120349,
+         "most": 1.299636380525043
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.24425715033686823,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 56387.3433543551,
+        "laid": 0.0,
+        "set_down": 56390.740452295286,
+        "gone": 0.0,
+        "slid": 2377.736271724903,
+        "held": 0.46139933681479384,
+        "ground": -0.4613993368155523
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -4.850132565433463,
+       "rms_change_m": 436.84456595539757,
+       "share_of_ground_moved_over_100_m": 0.635162353515625,
+       "forms_kept": 0.8495807269046927,
+       "forms_strength_over_start": 1.6460627938706058,
+       "relief_over_start": 1.9762673561067543,
+       "hollow_volume_over_start": 1.0005133518912497,
+       "hollow_area_over_start": 1.0123352410683315,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0992958708062188,
+         "least": 0.7214326503396429,
+         "most": 1.530290854036019
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.3092769984861732,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 198535.08714552963,
+        "laid": 0.0,
+        "set_down": 198678.69147322534,
+        "gone": 0.7793966484852787,
+        "slid": 46185.07216784953,
+        "held": 2.9334097301309394,
+        "ground": -3.712806378622683
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -11.676207884364779,
+       "rms_change_m": 718.6593347780603,
+       "share_of_ground_moved_over_100_m": 0.848663330078125,
+       "forms_kept": 0.7023868379736032,
+       "forms_strength_over_start": 2.0809091108479554,
+       "relief_over_start": 2.625806855814322,
+       "hollow_volume_over_start": 0.8902413477606089,
+       "hollow_area_over_start": 0.9781044051335415,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.159983322121096,
+         "least": 0.5680274535542212,
+         "most": 3.644460077083946
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.34072934064855465,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 850137.0329949611,
+        "laid": 0.0,
+        "set_down": 851245.8138035807,
+        "gone": 5.304287302158243,
+        "slid": 417189.62188623444,
+        "held": 3.3230510014079426,
+        "ground": -8.627338303653353
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -20.473893621542448,
+       "rms_change_m": 988.3071410418539,
+       "share_of_ground_moved_over_100_m": 0.9068756103515625,
+       "forms_kept": 0.4478509152571652,
+       "forms_strength_over_start": 2.322465410793068,
+       "relief_over_start": 2.8955414454223916,
+       "hollow_volume_over_start": 0.7699164927722305,
+       "hollow_area_over_start": 0.9475156087408949,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.577088394896197,
+         "least": 0.7752420286267637,
+         "most": 4.677045044918199
+        },
+        "roundness": {
+         "at_start": 0.21607067268964106,
+         "now": 0.3394889694327801,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 3146684.6677133627,
+        "laid": 0.0,
+        "set_down": 3149842.523143294,
+        "gone": 32.83631327620488,
+        "slid": 1936398.2224002213,
+        "held": 2.5944240833506784,
+        "ground": -35.430737360030626
+       }
+      }
+     },
+     "seconds": 236,
+     "followed": {
+      "count": 12,
+      "cells": [
+       627,
+       251,
+       218,
+       182,
+       172,
+       131,
+       97,
+       87,
+       64,
+       57,
+       55,
+       39
+      ],
+      "depth_m": [
+       1943.3541015624996,
+       2175.790771484375,
+       1511.4839355468748,
+       456.0138671875002,
+       566.2481689453125,
+       513.657470703125,
+       2682.1199707031246,
+       3133.565234375,
+       281.8739746093752,
+       144.16289062499982,
+       286.14414062499964,
+       2025.6319824218754
+      ],
+      "roundness": [
+       0.09499959638682967,
+       0.06721921036057919,
+       0.1509556824654815,
+       0.4023677783353212,
+       0.4067771978332388,
+       0.3742712588302047,
+       0.15486657577438928,
+       0.19555620937931997,
+       0.24997040645632015,
+       0.3746565978500007,
+       0.1593010898238455,
+       0.23658513599996214
+      ]
+     }
+    }
+   }
+  },
+  "southern_highlands": {
+   "wet": {
+    "none": {
+     "rate": 6.094754418751499e-07,
+     "case": {
+      "rule": "none"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -5.6419659872571035,
+       "rms_change_m": 211.33320237037213,
+       "share_of_ground_moved_over_100_m": 0.44696044921875,
+       "forms_kept": 0.9393191901495392,
+       "forms_strength_over_start": 0.8271874000827127,
+       "relief_over_start": 0.8230477678850421,
+       "hollow_volume_over_start": 0.5706408075605378,
+       "hollow_area_over_start": 0.651555906522222,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.6128563508221987,
+         "least": 0.3664485110649821,
+         "most": 2.115700681698659
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.15454244821207502,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 35805.8759025679,
+        "laid": 18606.115102173128,
+        "set_down": 0.0,
+        "gone": 17200.450770041658,
+        "slid": 59.03062287986736,
+        "held": 0.0,
+        "ground": -17200.451958823458
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -96.5089524787503,
+       "rms_change_m": 536.9960115176675,
+       "share_of_ground_moved_over_100_m": 0.8398590087890625,
+       "forms_kept": 0.721092088390867,
+       "forms_strength_over_start": 0.7099399869797866,
+       "relief_over_start": 0.7388203579645135,
+       "hollow_volume_over_start": 0.28948187981383394,
+       "hollow_area_over_start": 0.3565135848777238,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.5739432620287228,
+         "least": 0.1735222246150973,
+         "most": 3.4167483999113966
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.34524620165855646,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 125417.54791246029,
+        "laid": 40800.79220593031,
+        "set_down": 0.0,
+        "gone": 84617.44567617688,
+        "slid": 218.4860136730607,
+        "held": 0.0,
+        "ground": -84617.45731699857
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -972.2090270663518,
+       "rms_change_m": 1414.2941779632342,
+       "share_of_ground_moved_over_100_m": 0.9569091796875,
+       "forms_kept": 0.3240187427904443,
+       "forms_strength_over_start": 0.6854053255115736,
+       "relief_over_start": 0.7545959988983744,
+       "hollow_volume_over_start": 0.022939014618410074,
+       "hollow_area_over_start": 0.034178121067048345,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.4568683882501264,
+         "least": 0.02786323022925057,
+         "most": 1.4588310167775844
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.406399790407452,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 463203.0103257177,
+        "laid": 53327.308221006264,
+        "set_down": 0.0,
+        "gone": 409876.3920743583,
+        "slid": 689.6924562719214,
+        "held": 0.0,
+        "ground": -409876.4274009514
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -2421.455676337172,
+       "rms_change_m": 2743.982811097504,
+       "share_of_ground_moved_over_100_m": 0.9513397216796875,
+       "forms_kept": 0.10707071011927576,
+       "forms_strength_over_start": 0.1250881577727034,
+       "relief_over_start": 0.1081873476428708,
+       "hollow_volume_over_start": 2.413529879428596e-10,
+       "hollow_area_over_start": 0.0,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.03575689651031582,
+         "least": 0.00046744825287019736,
+         "most": 0.2931516332195774
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.42607589569662596,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 911400.5693152235,
+        "laid": 53899.09831180549,
+        "set_down": 0.0,
+        "gone": 857502.1609730658,
+        "slid": 710.6589330704212,
+        "held": 0.0,
+        "ground": -857502.1952838968
+       }
+      }
+     },
+     "seconds": 74,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "worn": {
+     "rate": 6.094754418751499e-07,
+     "case": {
+      "rule": "worn"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -0.5551786054803243,
+       "rms_change_m": 14.794478529348535,
+       "share_of_ground_moved_over_100_m": 0.0034027099609375,
+       "forms_kept": 0.9995575424076173,
+       "forms_strength_over_start": 0.9965310394664451,
+       "relief_over_start": 0.9959399812409536,
+       "hollow_volume_over_start": 1.053208166709497,
+       "hollow_area_over_start": 1.025985242948449,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9997762280263272,
+         "least": 0.969775734720446,
+         "most": 1.064138726310703
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17713771119677915,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 27765.796292247283,
+        "laid": 0.0,
+        "set_down": 27766.682423296465,
+        "gone": 0.0,
+        "slid": 0.9071615749341743,
+        "held": 0.021030525754740282,
+        "ground": -0.021030525755220457
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -1.7198838005237662,
+       "rms_change_m": 36.712843746169455,
+       "share_of_ground_moved_over_100_m": 0.0290374755859375,
+       "forms_kept": 0.99736320240679,
+       "forms_strength_over_start": 0.9909897791261237,
+       "relief_over_start": 0.9900503731004765,
+       "hollow_volume_over_start": 1.0632206895245335,
+       "hollow_area_over_start": 1.0353132788786614,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0007369352253335,
+         "least": 0.9304705619417901,
+         "most": 1.1057573828300025
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17712402782888598,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 80508.61919748232,
+        "laid": 0.0,
+        "set_down": 80611.2416627607,
+        "gone": 0.0,
+        "slid": 108.60153454922795,
+        "held": 2.706660801208115,
+        "ground": -2.70666080120881
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -4.759858465653268,
+       "rms_change_m": 87.01127068477874,
+       "share_of_ground_moved_over_100_m": 0.123565673828125,
+       "forms_kept": 0.9854725874448117,
+       "forms_strength_over_start": 0.9822531412971702,
+       "relief_over_start": 0.9778469631528397,
+       "hollow_volume_over_start": 1.0483093292033492,
+       "hollow_area_over_start": 1.0194210695160772,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9952423933749104,
+         "least": 0.8560596954143022,
+         "most": 1.1863706531406546
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.20097329681231538,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 249418.4355848755,
+        "laid": 0.0,
+        "set_down": 253390.46752173518,
+        "gone": 0.0,
+        "slid": 4212.921794214486,
+        "held": 25.908830349283768,
+        "ground": -25.9088303493173
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -12.303489313138082,
+       "rms_change_m": 193.3536305790793,
+       "share_of_ground_moved_over_100_m": 0.2356719970703125,
+       "forms_kept": 0.9323518424247721,
+       "forms_strength_over_start": 0.9974609256537907,
+       "relief_over_start": 0.9879216871527068,
+       "hollow_volume_over_start": 0.9932148976873698,
+       "hollow_area_over_start": 1.0065641734323718,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9650721184333394,
+         "least": 0.6724197587686018,
+         "most": 1.088792756452067
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.20927713525153727,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 732042.7903946919,
+        "laid": 0.0,
+        "set_down": 791097.3342246034,
+        "gone": 0.0,
+        "slid": 64938.01229793475,
+        "held": 109.69331285850706,
+        "ground": -109.6933128589716
+       }
+      }
+     },
+     "seconds": 135,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "healed": {
+     "rate": 6.094754418751499e-07,
+     "case": {
+      "rule": "healed"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -0.641443389364111,
+       "rms_change_m": 8.536803538123229,
+       "share_of_ground_moved_over_100_m": 0.0009613037109375,
+       "forms_kept": 0.9998353370230518,
+       "forms_strength_over_start": 0.9970592108857299,
+       "relief_over_start": 0.9950617249840746,
+       "hollow_volume_over_start": 0.9967785171329498,
+       "hollow_area_over_start": 0.9895861609456358,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9993349877983128,
+         "least": 0.942040811532367,
+         "most": 1.0020027117906798
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17725112978564012,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 28933.272592712958,
+        "laid": 326.20673570148546,
+        "set_down": 27570.95749773676,
+        "gone": 1036.9311997536488,
+        "slid": 0.8233693085905525,
+        "held": 0.0005288296529029826,
+        "ground": -1036.9320880372966
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -2.4131553642125683,
+       "rms_change_m": 21.9017454695223,
+       "share_of_ground_moved_over_100_m": 0.0083770751953125,
+       "forms_kept": 0.9991188756539754,
+       "forms_strength_over_start": 0.9911342030658327,
+       "relief_over_start": 0.9884007336834812,
+       "hollow_volume_over_start": 0.9936284971742618,
+       "hollow_area_over_start": 0.9743849172075117,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9891430746408403,
+         "least": 0.8715244211492579,
+         "most": 1.0013646196722439
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17725112978564012,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 86954.63751699078,
+        "laid": 665.4966133350682,
+        "set_down": 82174.46635417185,
+        "gone": 4115.539559579703,
+        "slid": 3.44784043296209,
+        "held": 0.0005253777304956003,
+        "ground": -4115.537700306569
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -12.774214815061914,
+       "rms_change_m": 77.24615822812243,
+       "share_of_ground_moved_over_100_m": 0.050262451171875,
+       "forms_kept": 0.9932271746257472,
+       "forms_strength_over_start": 0.9724709286182409,
+       "relief_over_start": 0.967951722297602,
+       "hollow_volume_over_start": 0.9364201711810867,
+       "hollow_area_over_start": 0.8781679540014313,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9627939841273856,
+         "least": 0.7690296668314927,
+         "most": 0.9967778954295473
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.20013857471604368,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 295766.45732906245,
+        "laid": 1639.1858444822162,
+        "set_down": 273648.80163592054,
+        "gone": 20479.5325369427,
+        "slid": 38.51408338683674,
+        "held": 0.0007127278782184626,
+        "ground": -20479.543556814293
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -97.68438910879647,
+       "rms_change_m": 343.29079780237913,
+       "share_of_ground_moved_over_100_m": 0.191986083984375,
+       "forms_kept": 0.9415170399870963,
+       "forms_strength_over_start": 0.9363887099812283,
+       "relief_over_start": 0.929761314331652,
+       "hollow_volume_over_start": 0.7394885628228154,
+       "hollow_area_over_start": 0.7613947634676603,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9139584928390552,
+         "least": 0.5490722951492892,
+         "most": 0.9819964732951494
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.2091916139860286,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 936630.2024219763,
+        "laid": 3963.2789910743363,
+        "set_down": 864892.3160731738,
+        "gone": 67776.22164301238,
+        "slid": 186.02413229003693,
+        "held": 0.00047071360264196513,
+        "ground": -67776.21785744737
+       }
+      }
+     },
+     "seconds": 155,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "worn_far": {
+     "rate": 6.094754418751499e-07,
+     "case": {
+      "rule": "worn",
+      "range_m": 50000.0
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -2.0248654532900328,
+       "rms_change_m": 9.920480095503065,
+       "share_of_ground_moved_over_100_m": 0.0006256103515625,
+       "forms_kept": 0.9998374714495737,
+       "forms_strength_over_start": 0.9957640188491342,
+       "relief_over_start": 0.995998643623747,
+       "hollow_volume_over_start": 0.9662367043992861,
+       "hollow_area_over_start": 0.9633047898724182,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0002227169070932,
+         "least": 0.9841116522610415,
+         "most": 1.004640889799673
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1772067552737781,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 29160.99585940189,
+        "laid": 0.0,
+        "set_down": 29161.80831759571,
+        "gone": 0.0,
+        "slid": 0.8124581938210526,
+        "held": 0.0,
+        "ground": -5.5438417089046735e-14
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -5.766372195867461,
+       "rms_change_m": 26.444402207379515,
+       "share_of_ground_moved_over_100_m": 0.01544189453125,
+       "forms_kept": 0.9989392594110037,
+       "forms_strength_over_start": 0.9884534684754015,
+       "relief_over_start": 0.9895012630084776,
+       "hollow_volume_over_start": 0.9546636174808537,
+       "hollow_area_over_start": 0.9433161414505342,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9981247109999758,
+         "least": 0.9699288868132637,
+         "most": 1.0184685039628039
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17945399728591915,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 87412.35866611572,
+        "laid": 0.0,
+        "set_down": 87413.17112430953,
+        "gone": 0.0,
+        "slid": 1.01454090689226,
+        "held": 0.0,
+        "ground": -5.543841708904674e-13
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -16.340108392156917,
+       "rms_change_m": 75.14017687834377,
+       "share_of_ground_moved_over_100_m": 0.107269287109375,
+       "forms_kept": 0.9920246594694276,
+       "forms_strength_over_start": 0.9690863269087908,
+       "relief_over_start": 0.9705978358339719,
+       "hollow_volume_over_start": 0.9683241928353018,
+       "hollow_area_over_start": 0.9722626656466697,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9955431685145641,
+         "least": 0.9323403011766329,
+         "most": 1.0396251421426614
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.2008803994001069,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 285104.0872451841,
+        "laid": 0.0,
+        "set_down": 285315.0401915563,
+        "gone": 0.0,
+        "slid": 240.4809846695218,
+        "held": 2.350757880080916,
+        "ground": -2.350757880082424
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -37.71175356503413,
+       "rms_change_m": 184.2546847977233,
+       "share_of_ground_moved_over_100_m": 0.232757568359375,
+       "forms_kept": 0.9553678910793565,
+       "forms_strength_over_start": 0.9484969959395831,
+       "relief_over_start": 0.9348132306680399,
+       "hollow_volume_over_start": 0.945101769826664,
+       "hollow_area_over_start": 0.9511635367569035,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9875550656285509,
+         "least": 0.7999296588263605,
+         "most": 1.148902107000932
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.21045489439486703,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 815204.7957740084,
+        "laid": 0.0,
+        "set_down": 829242.4132903793,
+        "gone": 0.0,
+        "slid": 16052.229922573817,
+        "held": 42.54392009275801,
+        "ground": -42.543920092872185
+       }
+      }
+     },
+     "seconds": 153,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "worn_six_tenths": {
+     "rate": 6.094754418751499e-07,
+     "case": {
+      "rule": "worn",
+      "reach": 0.6
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -2.6221982580120233,
+       "rms_change_m": 103.46637807536226,
+       "share_of_ground_moved_over_100_m": 0.1369781494140625,
+       "forms_kept": 0.9837204306488716,
+       "forms_strength_over_start": 0.9168277079979482,
+       "relief_over_start": 0.9047029993261712,
+       "hollow_volume_over_start": 0.7868851033654284,
+       "hollow_area_over_start": 0.8182760407669718,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.7546775651473537,
+         "least": 0.3066463986915598,
+         "most": 0.9388073540002683
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.15975763657774428,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 31701.201378523565,
+        "laid": 7581.465071344463,
+        "set_down": 19021.16813055745,
+        "gone": 5099.3136823605055,
+        "slid": 3.0922915647935767,
+        "held": 0.0,
+        "ground": -5099.312461897038
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -16.3607647274128,
+       "rms_change_m": 232.86893100212575,
+       "share_of_ground_moved_over_100_m": 0.46368408203125,
+       "forms_kept": 0.9373899327304278,
+       "forms_strength_over_start": 0.8010874346470626,
+       "relief_over_start": 0.7926603082872454,
+       "hollow_volume_over_start": 0.689664430670651,
+       "hollow_area_over_start": 0.7813834118895442,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.552030894411918,
+         "least": 0.2683294181051384,
+         "most": 0.8404119259683622
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17176123887154213,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 97829.26212490934,
+        "laid": 19493.90148793649,
+        "set_down": 58698.20700081753,
+        "gone": 19638.236512608535,
+        "slid": 5.391099904888097,
+        "held": 0.0,
+        "ground": -19638.253449466647
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -104.97470852569019,
+       "rms_change_m": 579.3825991559847,
+       "share_of_ground_moved_over_100_m": 0.7773590087890625,
+       "forms_kept": 0.7241292232852277,
+       "forms_strength_over_start": 0.5477094281946522,
+       "relief_over_start": 0.533316791748458,
+       "hollow_volume_over_start": 0.2932283369426515,
+       "hollow_area_over_start": 0.5076623152283888,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.39163508398731994,
+         "least": 0.11133757095996383,
+         "most": 1.7854247476725946
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.30936252266785097,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 312584.81660185446,
+        "laid": 45508.807879998414,
+        "set_down": 187556.37798577492,
+        "gone": 79528.77744385142,
+        "slid": 23.04355270812819,
+        "held": 0.0,
+        "ground": -79528.7675219366
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -547.4911115599996,
+       "rms_change_m": 1181.2144282035215,
+       "share_of_ground_moved_over_100_m": 0.945953369140625,
+       "forms_kept": 0.2918715821180243,
+       "forms_strength_over_start": 0.29707435329598386,
+       "relief_over_start": 0.3105872079844782,
+       "hollow_volume_over_start": 0.0080135104148104,
+       "hollow_area_over_start": 0.10838289366532586,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.15286380158859428,
+         "least": 0.08074098536123471,
+         "most": 0.766283138578802
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.4519232321801572,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 845232.145235846,
+        "laid": 70715.49538438323,
+        "set_down": 507149.99610607716,
+        "gone": 267384.5020196683,
+        "slid": 55.42607365238845,
+        "held": 0.0,
+        "ground": -267384.4518617106
+       }
+      }
+     },
+     "seconds": 90,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "worn_by_district": {
+     "rate": 6.094754418751499e-07,
+     "case": {
+      "rule": "worn_by_district"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -2.546134179222586,
+       "rms_change_m": 64.7479284386079,
+       "share_of_ground_moved_over_100_m": 0.08697509765625,
+       "forms_kept": 0.9896665919332327,
+       "forms_strength_over_start": 1.0001555237052044,
+       "relief_over_start": 1.0280659315975427,
+       "hollow_volume_over_start": 0.7063443038015802,
+       "hollow_area_over_start": 0.7399995064531254,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.987728261132192,
+         "least": 0.9658958133416746,
+         "most": 1.5955010020381568
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.18132515327796905,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 36969.66835379346,
+        "laid": 0.0,
+        "set_down": 36973.219092019164,
+        "gone": 0.0,
+        "slid": 70.22029843633854,
+        "held": 0.6193318691084059,
+        "ground": -0.6193318691083206
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -10.570963263168126,
+       "rms_change_m": 178.73480632798143,
+       "share_of_ground_moved_over_100_m": 0.329010009765625,
+       "forms_kept": 0.9394832357446529,
+       "forms_strength_over_start": 1.0242506651160073,
+       "relief_over_start": 1.0979292883816187,
+       "hollow_volume_over_start": 0.6895809461575486,
+       "hollow_area_over_start": 0.6767514744712879,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9874978033115112,
+         "least": 0.8898979046472661,
+         "most": 1.8737906125151687
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.20843402379065323,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 133468.36293714773,
+        "laid": 0.0,
+        "set_down": 133816.59783273077,
+        "gone": 0.0,
+        "slid": 951.49033310273,
+        "held": 8.762456642784821,
+        "ground": -8.762456642786338
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -30.1670103198565,
+       "rms_change_m": 397.9907779713835,
+       "share_of_ground_moved_over_100_m": 0.48748779296875,
+       "forms_kept": 0.7997452159120687,
+       "forms_strength_over_start": 1.061032910507239,
+       "relief_over_start": 1.1363723101060512,
+       "hollow_volume_over_start": 0.5322547526072429,
+       "hollow_area_over_start": 0.6153789206129853,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9594192868812916,
+         "least": 0.4450899660006491,
+         "most": 1.7342518745216642
+        },
+        "roundness": {
+         "at_start": 0.14911113978434073,
+         "now": 0.22996761731240042,
+         "counted": 11
+        }
+       },
+       "rock": {
+        "cut": 501602.02589372854,
+        "laid": 0.0,
+        "set_down": 509344.11106234265,
+        "gone": 0.0,
+        "slid": 16245.965288226958,
+        "held": 44.897251792438006,
+        "ground": -44.89725179255432
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -83.94425151605051,
+       "rms_change_m": 700.6410195215049,
+       "share_of_ground_moved_over_100_m": 0.60601806640625,
+       "forms_kept": 0.606244300246908,
+       "forms_strength_over_start": 1.2762416831927248,
+       "relief_over_start": 1.2073044974785614,
+       "hollow_volume_over_start": 0.5646663289715761,
+       "hollow_area_over_start": 0.5374725464550996,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.8422311498763158,
+         "least": 0.19827518522015153,
+         "most": 1.496482874379732
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.3210651829583012,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 1720040.340595305,
+        "laid": 0.0,
+        "set_down": 1799198.088660522,
+        "gone": 0.0,
+        "slid": 180687.0166370021,
+        "held": 135.30954234305625,
+        "ground": -135.30954234416737
+       }
+      }
+     },
+     "seconds": 182,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "crest": {
+     "rate": 6.094754418751499e-07,
+     "case": {
+      "rule": "crest"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -3.556213847502613,
+       "rms_change_m": 161.4730033423595,
+       "share_of_ground_moved_over_100_m": 0.2519378662109375,
+       "forms_kept": 0.9482189435347418,
+       "forms_strength_over_start": 1.1342662630439118,
+       "relief_over_start": 1.2538891945547233,
+       "hollow_volume_over_start": 0.6685763254849879,
+       "hollow_area_over_start": 0.7022678478888532,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9881361060672869,
+         "least": 0.855731952954538,
+         "most": 2.0373421113405534
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17955324218101404,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 41677.01048329149,
+        "laid": 0.0,
+        "set_down": 42872.34384835603,
+        "gone": 0.0,
+        "slid": 5852.54529707158,
+        "held": 70.20009171137528,
+        "ground": -70.20009171137801
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -10.848979933863893,
+       "rms_change_m": 414.12885078738,
+       "share_of_ground_moved_over_100_m": 0.510894775390625,
+       "forms_kept": 0.7936274982428281,
+       "forms_strength_over_start": 1.4732450142804814,
+       "relief_over_start": 1.7743954757299394,
+       "hollow_volume_over_start": 0.6027282713524011,
+       "hollow_area_over_start": 0.642449966685586,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0171403158955759,
+         "least": 0.9306273964637172,
+         "most": 2.3527446032953727
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.2551629641124061,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 172453.60585846598,
+        "laid": 0.0,
+        "set_down": 184490.423103329,
+        "gone": 0.0,
+        "slid": 67988.85876101743,
+        "held": 179.54584410615095,
+        "ground": -179.5458441061833
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -18.11468811877939,
+       "rms_change_m": 671.1776337431066,
+       "share_of_ground_moved_over_100_m": 0.6016387939453125,
+       "forms_kept": 0.6332249995260649,
+       "forms_strength_over_start": 1.788131624209583,
+       "relief_over_start": 2.1763896959506672,
+       "hollow_volume_over_start": 0.46504705609979563,
+       "hollow_area_over_start": 0.6409940034054734,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0977986280994148,
+         "least": 0.8753967068231476,
+         "most": 4.233801846108576
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.3313149197507632,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 802713.0916736975,
+        "laid": 0.0,
+        "set_down": 889546.6201431043,
+        "gone": 0.0,
+        "slid": 522119.5112686831,
+        "held": 318.7008826268628,
+        "ground": -318.7008826272049
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -51.907063722364605,
+       "rms_change_m": 847.8069735084591,
+       "share_of_ground_moved_over_100_m": 0.67596435546875,
+       "forms_kept": 0.5099995480474357,
+       "forms_strength_over_start": 2.0009406331140407,
+       "relief_over_start": 2.485204108064526,
+       "hollow_volume_over_start": 0.32755352191904114,
+       "hollow_area_over_start": 0.5755003331441404,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0489779238651789,
+         "least": 0.8280760544036534,
+         "most": 2.9523303272390895
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.30129279741884196,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 3158114.5642189085,
+        "laid": 0.0,
+        "set_down": 3628859.271389353,
+        "gone": 0.0,
+        "slid": 2692663.3338282015,
+        "held": 590.3791053571289,
+        "ground": -590.3791053599638
+       }
+      }
+     },
+     "seconds": 192,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "even": {
+     "rate": 6.094754418751499e-07,
+     "case": {
+      "rule": "even"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -2.570881161403346,
+       "rms_change_m": 70.71445686961421,
+       "share_of_ground_moved_over_100_m": 0.09442138671875,
+       "forms_kept": 0.9880436511707423,
+       "forms_strength_over_start": 0.9983773047123665,
+       "relief_over_start": 1.0296796670798078,
+       "hollow_volume_over_start": 0.6928587050565115,
+       "hollow_area_over_start": 0.7385435431730129,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9854788190328998,
+         "least": 0.9692461254520255,
+         "most": 1.9402217914658255
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.18132515327796905,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 37266.60097740338,
+        "laid": 0.0,
+        "set_down": 37271.2601324114,
+        "gone": 0.0,
+        "slid": 56.18569249509261,
+        "held": 0.4133398748959463,
+        "ground": -0.41333987489699875
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -11.047268168774721,
+       "rms_change_m": 199.20811900591065,
+       "share_of_ground_moved_over_100_m": 0.37371826171875,
+       "forms_kept": 0.927054777593478,
+       "forms_strength_over_start": 1.03468104496576,
+       "relief_over_start": 1.1158173609190212,
+       "hollow_volume_over_start": 0.6450326210078411,
+       "hollow_area_over_start": 0.6402783604372825,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9930682420254862,
+         "least": 0.9206555912774008,
+         "most": 2.4712079525286823
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.20872763205162603,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 138525.84450011924,
+        "laid": 0.0,
+        "set_down": 138766.91119474507,
+        "gone": 0.0,
+        "slid": 482.00763016024564,
+        "held": 7.605976889497836,
+        "ground": -7.605976889504387
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -31.18447112690659,
+       "rms_change_m": 405.82459688959034,
+       "share_of_ground_moved_over_100_m": 0.50347900390625,
+       "forms_kept": 0.788932597740071,
+       "forms_strength_over_start": 1.0841444879289737,
+       "relief_over_start": 1.1605872126163137,
+       "hollow_volume_over_start": 0.6547885752483905,
+       "hollow_area_over_start": 0.6223132542013178,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.003520792275935,
+         "least": 0.48779812455458754,
+         "most": 2.295421335040735
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.23006542504165514,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 546461.2378975247,
+        "laid": 0.0,
+        "set_down": 553056.6137326639,
+        "gone": 0.0,
+        "slid": 9777.72205744889,
+        "held": 39.8984428217822,
+        "ground": -39.898442821918735
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -108.7023137288456,
+       "rms_change_m": 636.2869130662581,
+       "share_of_ground_moved_over_100_m": 0.60211181640625,
+       "forms_kept": 0.6557429741273317,
+       "forms_strength_over_start": 1.1888305367917453,
+       "relief_over_start": 1.1857730107370672,
+       "hollow_volume_over_start": 0.4713845965288541,
+       "hollow_area_over_start": 0.5307356316166127,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.8914107453999041,
+         "least": 0.501475690541517,
+         "most": 1.3336931143257558
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.2867104359807158,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 1840936.255209581,
+        "laid": 0.0,
+        "set_down": 1933202.0760379487,
+        "gone": 0.0,
+        "slid": 148811.8586617574,
+        "held": 160.31608778494038,
+        "ground": -160.31608778637155
+       }
+      }
+     },
+     "seconds": 174,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    }
+   },
+   "dry": {
+    "none": {
+     "rate": 1.653268261143175e-07,
+     "case": {
+      "rule": "none"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": 3.5645225167642285,
+       "rms_change_m": 165.36242074641086,
+       "share_of_ground_moved_over_100_m": 0.2570343017578125,
+       "forms_kept": 0.9570437167647322,
+       "forms_strength_over_start": 0.9182503363795096,
+       "relief_over_start": 0.8778717677539509,
+       "hollow_volume_over_start": 0.9418675226451882,
+       "hollow_area_over_start": 0.9818621523579202,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.6736540283789673,
+         "least": 0.29138047224927066,
+         "most": 0.8760536408344176
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1571583038088456,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 16225.32992455983,
+        "laid": 13444.558153891503,
+        "set_down": 0.0,
+        "gone": 2780.77177066833,
+        "slid": 0.7974642574868654,
+        "held": 0.0,
+        "ground": -2780.7744158820674
+       }
+      },
+      "3e+06": {
+       "mean_change_m": 6.517423899441027,
+       "rms_change_m": 336.61785893041804,
+       "share_of_ground_moved_over_100_m": 0.659088134765625,
+       "forms_kept": 0.8492682739459864,
+       "forms_strength_over_start": 0.8445897559027115,
+       "relief_over_start": 0.7752960376876936,
+       "hollow_volume_over_start": 0.8287257267367899,
+       "hollow_area_over_start": 0.9508427312884041,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.4501346825797712,
+         "least": 0.1527761278552838,
+         "most": 0.726932405706209
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.20983617843304972,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 44997.50361223157,
+        "laid": 34059.344268879955,
+        "set_down": 0.0,
+        "gone": 10938.15934335161,
+        "slid": 7.878757993174888,
+        "held": 0.0,
+        "ground": -10938.181477181128
+       }
+      },
+      "1e+07": {
+       "mean_change_m": 3.3437852295857695,
+       "rms_change_m": 728.0688342455652,
+       "share_of_ground_moved_over_100_m": 0.893310546875,
+       "forms_kept": 0.46335511735507867,
+       "forms_strength_over_start": 0.6671933559790361,
+       "relief_over_start": 0.5346358675419423,
+       "hollow_volume_over_start": 0.4416503362705153,
+       "hollow_area_over_start": 0.8152407274880932,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.21522885234694208,
+         "least": 0.000976546542266433,
+         "most": 3.4680927871844274
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.3316616355062818,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 131936.8543418878,
+        "laid": 81930.38657987383,
+        "set_down": 0.0,
+        "gone": 50006.46776201388,
+        "slid": 167.3885892921569,
+        "held": 0.0,
+        "ground": -50006.43571496342
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -230.29468331210552,
+       "rms_change_m": 1184.1644286618694,
+       "share_of_ground_moved_over_100_m": 0.947784423828125,
+       "forms_kept": 0.08554539323979725,
+       "forms_strength_over_start": 0.4650212079480695,
+       "relief_over_start": 0.3591852084766201,
+       "hollow_volume_over_start": 2.763342838240819e-07,
+       "hollow_area_over_start": 0.09140488117858994,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.24524860656296063,
+         "least": 2.319207311740576e-06,
+         "most": 0.9691623974159975
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.40931221199646656,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 327633.38466494484,
+        "laid": 115714.0982065139,
+        "set_down": 0.0,
+        "gone": 211919.28645843093,
+        "slid": 494.12443302444296,
+        "held": 0.0,
+        "ground": -211919.18670945126
+       }
+      }
+     },
+     "seconds": 107,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "worn": {
+     "rate": 1.653268261143175e-07,
+     "case": {
+      "rule": "worn"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -0.06696294092853608,
+       "rms_change_m": 8.10467198430572,
+       "share_of_ground_moved_over_100_m": 3.0517578125e-05,
+       "forms_kept": 0.9999007527097162,
+       "forms_strength_over_start": 0.9955144621950226,
+       "relief_over_start": 0.9962242749496963,
+       "hollow_volume_over_start": 0.9983847476416366,
+       "hollow_area_over_start": 0.9992843570318091,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9984734713095397,
+         "least": 0.986829430826057,
+         "most": 1.0131467635534852
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1786814534293257,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 17630.316114340338,
+        "laid": 0.0,
+        "set_down": 17630.12028120496,
+        "gone": 0.19583313537257144,
+        "slid": 0.7250020463236911,
+        "held": 0.0,
+        "ground": -0.19583313537273753
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -0.20342701225572668,
+       "rms_change_m": 23.725928920370915,
+       "share_of_ground_moved_over_100_m": 0.0067596435546875,
+       "forms_kept": 0.9991706099715058,
+       "forms_strength_over_start": 0.986705566020335,
+       "relief_over_start": 0.9892101563662371,
+       "hollow_volume_over_start": 0.9953092283170405,
+       "hollow_area_over_start": 0.9981738765639266,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9926987297444451,
+         "least": 0.9499182563512265,
+         "most": 1.0550770074383542
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17610702780552867,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 52547.37882106519,
+        "laid": 0.0,
+        "set_down": 52547.08081256016,
+        "gone": 0.298008505017096,
+        "slid": 0.841501739708029,
+        "held": 0.0,
+        "ground": -0.29800850501815745
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -0.7469538270842717,
+       "rms_change_m": 76.57839865427867,
+       "share_of_ground_moved_over_100_m": 0.133758544921875,
+       "forms_kept": 0.9914708507554522,
+       "forms_strength_over_start": 0.9572688528076775,
+       "relief_over_start": 0.9673136734408977,
+       "hollow_volume_over_start": 0.9856882291937622,
+       "hollow_area_over_start": 0.9983466179700416,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9793900467854171,
+         "least": 0.8629514479437029,
+         "most": 1.0922700274291937
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.18334099834020784,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 171693.44433496988,
+        "laid": 0.0,
+        "set_down": 171689.31798016117,
+        "gone": 4.126354808844878,
+        "slid": 7.054126411401432,
+        "held": 0.0,
+        "ground": -4.126354808845142
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -2.4748926929202204,
+       "rms_change_m": 210.7581052984947,
+       "share_of_ground_moved_over_100_m": 0.4415435791015625,
+       "forms_kept": 0.9351456625482223,
+       "forms_strength_over_start": 0.888395924645025,
+       "relief_over_start": 0.9135597485490969,
+       "hollow_volume_over_start": 0.9337099643628577,
+       "hollow_area_over_start": 0.9762603953310466,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9532990532792711,
+         "least": 0.593873173243294,
+         "most": 0.9913639894147167
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.18126276327788182,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 491545.41089659685,
+        "laid": 0.0,
+        "set_down": 491507.79903973313,
+        "gone": 40.89365252753989,
+        "slid": 95.17326723703187,
+        "held": 0.014703174951058358,
+        "ground": -40.90835570249146
+       }
+      }
+     },
+     "seconds": 116,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "healed": {
+     "rate": 1.653268261143175e-07,
+     "case": {
+      "rule": "healed"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -0.1345911225343045,
+       "rms_change_m": 7.447842385072335,
+       "share_of_ground_moved_over_100_m": 0.00079345703125,
+       "forms_kept": 0.999860223273153,
+       "forms_strength_over_start": 0.9972088860811718,
+       "relief_over_start": 0.9954131210740759,
+       "hollow_volume_over_start": 0.9992900367868373,
+       "hollow_area_over_start": 0.9996545171877699,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9989651424976136,
+         "least": 0.9887132518416161,
+         "most": 1.0001955930125377
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17725112978564012,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 17605.455320471418,
+        "laid": 151.68644244687528,
+        "set_down": 17173.97224055127,
+        "gone": 279.7966374732792,
+        "slid": 0.7256810292220642,
+        "held": 0.0,
+        "ground": -279.79352067610483
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -0.4069360253771554,
+       "rms_change_m": 16.329780734019714,
+       "share_of_ground_moved_over_100_m": 0.0024261474609375,
+       "forms_kept": 0.9993645915868941,
+       "forms_strength_over_start": 0.9923095320543055,
+       "relief_over_start": 0.9889354694681561,
+       "hollow_volume_over_start": 0.9978931081522937,
+       "hollow_area_over_start": 0.9988895195321176,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.99362917864095,
+         "least": 0.967299313193583,
+         "most": 1.0006441224205085
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1793921579132703,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 52610.019373764444,
+        "laid": 377.4292131373567,
+        "set_down": 51074.58470726572,
+        "gone": 1158.0054533613356,
+        "slid": 0.746441903508314,
+        "held": 0.0,
+        "ground": -1158.0069289803891
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -1.535754633906063,
+       "rms_change_m": 36.33826047598197,
+       "share_of_ground_moved_over_100_m": 0.01123046875,
+       "forms_kept": 0.9972408113462614,
+       "forms_strength_over_start": 0.9785894155024172,
+       "relief_over_start": 0.9709666992538685,
+       "hollow_volume_over_start": 0.9931689683697402,
+       "hollow_area_over_start": 0.9967179132838141,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.969212602932459,
+         "least": 0.8866083837575716,
+         "most": 0.9996717815806682
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17571513576762565,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 173966.65114439977,
+        "laid": 958.5454708523279,
+        "set_down": 167603.20393039272,
+        "gone": 5404.901743154614,
+        "slid": 9.540568895413193,
+        "held": 0.0,
+        "ground": -5404.924590988883
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -6.511339666087299,
+       "rms_change_m": 77.29269153013263,
+       "share_of_ground_moved_over_100_m": 0.0610809326171875,
+       "forms_kept": 0.9901178310871276,
+       "forms_strength_over_start": 0.9496389758711875,
+       "relief_over_start": 0.9325115779710635,
+       "hollow_volume_over_start": 0.9750790938883559,
+       "hollow_area_over_start": 0.9833181156380327,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.8928548765189441,
+         "least": 0.7677266806392943,
+         "most": 1.0027500989253761
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1698661789318024,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 513097.9250123766,
+        "laid": 2413.024925512194,
+        "set_down": 488070.6865219209,
+        "gone": 22614.213564942955,
+        "slid": 92.06732210670926,
+        "held": 0.0,
+        "ground": -22614.22078214252
+       }
+      }
+     },
+     "seconds": 187,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "worn_far": {
+     "rate": 1.653268261143175e-07,
+     "case": {
+      "rule": "worn",
+      "range_m": 50000.0
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -0.19075789583996416,
+       "rms_change_m": 4.276258634585589,
+       "share_of_ground_moved_over_100_m": 1.52587890625e-05,
+       "forms_kept": 0.9999784422720003,
+       "forms_strength_over_start": 0.9986178523152677,
+       "relief_over_start": 0.998272822614837,
+       "hollow_volume_over_start": 0.9996107566298424,
+       "hollow_area_over_start": 1.0004688695308837,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9989726287241191,
+         "least": 0.991155278085236,
+         "most": 1.0052008828409575
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1767114636979878,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 17657.640376813128,
+        "laid": 0.0,
+        "set_down": 17657.568373888094,
+        "gone": 0.0720029250391088,
+        "slid": 0.7407236676327953,
+        "held": 0.0,
+        "ground": -0.07200292503802247
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -0.557523284976519,
+       "rms_change_m": 12.599619362491087,
+       "share_of_ground_moved_over_100_m": 0.000274658203125,
+       "forms_kept": 0.9998211491925719,
+       "forms_strength_over_start": 0.9959098589634585,
+       "relief_over_start": 0.9950485860867622,
+       "hollow_volume_over_start": 0.9989013439188673,
+       "hollow_area_over_start": 1.0005182242183452,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9973036056220039,
+         "least": 0.9729840629011307,
+         "most": 1.0103860288210267
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1790986684951695,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 52905.321690727375,
+        "laid": 0.0,
+        "set_down": 52904.58034448021,
+        "gone": 0.7413462471682754,
+        "slid": 0.7683275560224454,
+        "held": 0.0,
+        "ground": -0.74134624716744
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -1.5923382168012736,
+       "rms_change_m": 40.723811497384496,
+       "share_of_ground_moved_over_100_m": 0.034149169921875,
+       "forms_kept": 0.9982193863450647,
+       "forms_strength_over_start": 0.9865899350834222,
+       "relief_over_start": 0.985459366601571,
+       "hollow_volume_over_start": 0.9990498772305807,
+       "hollow_area_over_start": 1.004589985933914,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9928768314472469,
+         "least": 0.9204457907127037,
+         "most": 1.0185700173360128
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17927052210578448,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 175295.9134865739,
+        "laid": 0.0,
+        "set_down": 175267.75875157584,
+        "gone": 28.154734998119896,
+        "slid": 1.6935215364585932,
+        "held": 0.0,
+        "ground": -28.15473499811835
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -3.4287554785912775,
+       "rms_change_m": 114.54461252007029,
+       "share_of_ground_moved_over_100_m": 0.2490997314453125,
+       "forms_kept": 0.9869760071330236,
+       "forms_strength_over_start": 0.9607778373854644,
+       "relief_over_start": 0.9645636146493535,
+       "hollow_volume_over_start": 0.9873780839421135,
+       "hollow_area_over_start": 1.0102904523357106,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9743726506173057,
+         "least": 0.8039899124499177,
+         "most": 1.0210048976874748
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.18094827592699253,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 516965.39437762654,
+        "laid": 0.0,
+        "set_down": 516847.5706096139,
+        "gone": 117.82376801352356,
+        "slid": 13.744079433994479,
+        "held": 0.0,
+        "ground": -117.82376801352243
+       }
+      }
+     },
+     "seconds": 131,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "worn_six_tenths": {
+     "rate": 1.653268261143175e-07,
+     "case": {
+      "rule": "worn",
+      "reach": 0.6
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": 1.6203605707727147,
+       "rms_change_m": 94.26756815286629,
+       "share_of_ground_moved_over_100_m": 0.0698394775390625,
+       "forms_kept": 0.9842922356868214,
+       "forms_strength_over_start": 0.9523210487814996,
+       "relief_over_start": 0.928611713446129,
+       "hollow_volume_over_start": 0.9764734563325869,
+       "hollow_area_over_start": 0.9921772820373616,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.8167768032103331,
+         "least": 0.5517945250963396,
+         "most": 0.9575597062077281
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.15319723705474522,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 16855.728017771253,
+        "laid": 5843.220143013074,
+        "set_down": 10037.60443280679,
+        "gone": 974.9034419513927,
+        "slid": 0.71776716623486,
+        "held": 0.0,
+        "ground": -974.900610811115
+       }
+      },
+      "3e+06": {
+       "mean_change_m": 3.325126600708768,
+       "rms_change_m": 184.71798286294893,
+       "share_of_ground_moved_over_100_m": 0.3207855224609375,
+       "forms_kept": 0.9483333925291552,
+       "forms_strength_over_start": 0.9020472319801712,
+       "relief_over_start": 0.8572356176420791,
+       "hollow_volume_over_start": 0.9282401618668042,
+       "hollow_area_over_start": 0.9770253929866989,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.6369886554211537,
+         "least": 0.27868618610807927,
+         "most": 0.8569117347637336
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.15197703415603997,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 47802.10403743492,
+        "laid": 15635.102784797815,
+        "set_down": 28015.807810527418,
+        "gone": 4151.193442109652,
+        "slid": 0.71776716623486,
+        "held": 0.0,
+        "ground": -4151.215468797877
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -0.6191119202218758,
+       "rms_change_m": 406.1196304022953,
+       "share_of_ground_moved_over_100_m": 0.7594451904296875,
+       "forms_kept": 0.7941298487230761,
+       "forms_strength_over_start": 0.7968555967807152,
+       "relief_over_start": 0.7163682187258925,
+       "hollow_volume_over_start": 0.7637046716525038,
+       "hollow_area_over_start": 0.939713249265849,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.351852330028796,
+         "least": 0.123942294144261,
+         "most": 0.6539741743471439
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.21652713886715275,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 142284.46423957637,
+        "laid": 41674.20568155049,
+        "set_down": 80703.25310237633,
+        "gone": 19907.005455649425,
+        "slid": 1.8112220558917835,
+        "held": 0.0,
+        "ground": -19906.982143821846
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -49.074938793573665,
+       "rms_change_m": 798.0093653406375,
+       "share_of_ground_moved_over_100_m": 0.895477294921875,
+       "forms_kept": 0.37877892848022515,
+       "forms_strength_over_start": 0.570063744784733,
+       "relief_over_start": 0.4421982175560138,
+       "hollow_volume_over_start": 0.35343642977675116,
+       "hollow_area_over_start": 0.6857833822767317,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.14701684797770992,
+         "least": 5.3824769996733534e-05,
+         "most": 1.084190962450221
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.3564540922166114,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 346534.5186781477,
+        "laid": 83741.19536606349,
+        "set_down": 184655.55949194398,
+        "gone": 78137.76382014035,
+        "slid": 18.413744430675653,
+        "held": 0.0,
+        "ground": -78137.66713066748
+       }
+      }
+     },
+     "seconds": 107,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "worn_by_district": {
+     "rate": 1.653268261143175e-07,
+     "case": {
+      "rule": "worn_by_district"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -0.014632276382483489,
+       "rms_change_m": 36.4756773191374,
+       "share_of_ground_moved_over_100_m": 0.02166748046875,
+       "forms_kept": 0.9963619224376967,
+       "forms_strength_over_start": 1.0018033215280073,
+       "relief_over_start": 1.0036552594582917,
+       "hollow_volume_over_start": 1.021288358175834,
+       "hollow_area_over_start": 1.018113170298349,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9824220026625731,
+         "least": 0.949056890585556,
+         "most": 1.0558648622390865
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17640840439004363,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 17581.821636171146,
+        "laid": 0.0,
+        "set_down": 17581.799150086816,
+        "gone": 0.02248608432817738,
+        "slid": 0.7096294416188814,
+        "held": 0.0,
+        "ground": -0.02248608432725543
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -0.06496434924391326,
+       "rms_change_m": 99.25212822708438,
+       "share_of_ground_moved_over_100_m": 0.2129669189453125,
+       "forms_kept": 0.9733121845536998,
+       "forms_strength_over_start": 1.0091056681646444,
+       "relief_over_start": 1.0289388037059042,
+       "hollow_volume_over_start": 1.0510060736479454,
+       "hollow_area_over_start": 1.0433334155911458,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9459024815020718,
+         "least": 0.8568916199678333,
+         "most": 1.0824204287918837
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17656991574320596,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 52838.33226223334,
+        "laid": 0.0,
+        "set_down": 52838.30977614901,
+        "gone": 0.02248608432817738,
+        "slid": 2.118898607477867,
+        "held": 0.0,
+        "ground": -0.02248608432744485
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -0.3073000241525221,
+       "rms_change_m": 250.81243595996287,
+       "share_of_ground_moved_over_100_m": 0.5511932373046875,
+       "forms_kept": 0.8367489648909839,
+       "forms_strength_over_start": 1.0406857194713806,
+       "relief_over_start": 1.1200781759453273,
+       "hollow_volume_over_start": 1.1077605349698727,
+       "hollow_area_over_start": 1.077881696814155,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.8081594454137944,
+         "least": 0.6493490914490658,
+         "most": 0.9633698090335451
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1974413123494215,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 182888.9734410715,
+        "laid": 0.0,
+        "set_down": 182871.65383120216,
+        "gone": 17.31960986932619,
+        "slid": 89.0349741791597,
+        "held": 0.0,
+        "ground": -17.319609869325138
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -6.5919898022033525,
+       "rms_change_m": 433.5480119401459,
+       "share_of_ground_moved_over_100_m": 0.719940185546875,
+       "forms_kept": 0.5558467574729418,
+       "forms_strength_over_start": 1.033057135312596,
+       "relief_over_start": 1.1625693474131997,
+       "hollow_volume_over_start": 1.0580313563752397,
+       "hollow_area_over_start": 1.0382498827826172,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.4873236693085349,
+         "least": 0.24657835269320522,
+         "most": 0.9025416984921442
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.17701260782383804,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 560701.9896132462,
+        "laid": 0.0,
+        "set_down": 560637.1346136859,
+        "gone": 84.93697894841043,
+        "slid": 900.5191579648607,
+        "held": 0.05420521703940214,
+        "ground": -84.99118416545174
+       }
+      }
+     },
+     "seconds": 160,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "even": {
+     "rate": 1.653268261143175e-07,
+     "case": {
+      "rule": "even"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -0.06173454259364776,
+       "rms_change_m": 43.87634321684171,
+       "share_of_ground_moved_over_100_m": 0.0357513427734375,
+       "forms_kept": 0.9951748103201792,
+       "forms_strength_over_start": 1.0061049932203843,
+       "relief_over_start": 1.0030903490542518,
+       "hollow_volume_over_start": 1.0263747920402408,
+       "hollow_area_over_start": 1.0186067171729636,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9794218812277968,
+         "least": 0.9248060990040595,
+         "most": 1.0431722368997955
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1762020480933948,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 17555.786862470428,
+        "laid": 0.0,
+        "set_down": 17555.784855278107,
+        "gone": 0.0020071923254138357,
+        "slid": 0.7271021522845598,
+        "held": 0.0,
+        "ground": -0.002007192327288997
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -0.24151116316364657,
+       "rms_change_m": 122.25391274596673,
+       "share_of_ground_moved_over_100_m": 0.2915191650390625,
+       "forms_kept": 0.9634799486009823,
+       "forms_strength_over_start": 1.0170620209300913,
+       "relief_over_start": 1.023878097733462,
+       "hollow_volume_over_start": 1.0667586862671703,
+       "hollow_area_over_start": 1.0442217999654517,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.9276476964742513,
+         "least": 0.8210487897751345,
+         "most": 1.089392596533977
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1711262925303838,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 52499.009489249256,
+        "laid": 0.0,
+        "set_down": 52498.99558324288,
+        "gone": 0.0139060063740243,
+        "slid": 2.6387468436785033,
+        "held": 0.0,
+        "ground": -0.01390600637994098
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -2.691233619473308,
+       "rms_change_m": 333.00913227079207,
+       "share_of_ground_moved_over_100_m": 0.73138427734375,
+       "forms_kept": 0.746996559820119,
+       "forms_strength_over_start": 1.0174865051035287,
+       "relief_over_start": 1.0693584091154555,
+       "hollow_volume_over_start": 1.1122905217167642,
+       "hollow_area_over_start": 1.0726994546307036,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.7265638100078513,
+         "least": 0.48562348825352686,
+         "most": 0.9163004689962647
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.20116811515562022,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 177822.8891597323,
+        "laid": 0.0,
+        "set_down": 177795.96266477337,
+        "gone": 26.92649495897526,
+        "slid": 82.59096782859605,
+        "held": 0.0,
+        "ground": -26.926494958998145
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -29.041753016837248,
+       "rms_change_m": 625.9171756552385,
+       "share_of_ground_moved_over_100_m": 0.8657379150390625,
+       "forms_kept": 0.21587910369814198,
+       "forms_strength_over_start": 0.8526490309899865,
+       "relief_over_start": 0.9501910373073292,
+       "hollow_volume_over_start": 0.8877648924083863,
+       "hollow_area_over_start": 1.0051082101522593,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 0.41975090425658673,
+         "least": 0.09696653552543806,
+         "most": 4.500811447797008
+        },
+        "roundness": {
+         "at_start": 0.13808496959598054,
+         "now": 0.2058376556861597,
+         "counted": 10
+        }
+       },
+       "rock": {
+        "cut": 517112.9778755508,
+        "laid": 0.0,
+        "set_down": 517209.0922742611,
+        "gone": 139.34398001263253,
+        "slid": 766.2375614577745,
+        "held": 0.7795599618848593,
+        "ground": -140.1235399746144
+       }
+      }
+     },
+     "seconds": 155,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    },
+    "crest": {
+     "rate": 1.653268261143175e-07,
+     "case": {
+      "rule": "crest"
+     },
+     "years": {
+      "1e+06": {
+       "mean_change_m": -0.05965636052495586,
+       "rms_change_m": 106.20703326426347,
+       "share_of_ground_moved_over_100_m": 0.2200775146484375,
+       "forms_kept": 0.982546662591798,
+       "forms_strength_over_start": 1.1440014916834134,
+       "relief_over_start": 1.1756890885436582,
+       "hollow_volume_over_start": 1.040130592628459,
+       "hollow_area_over_start": 1.0229252523258396,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0468949631117115,
+         "least": 0.965821348043338,
+         "most": 1.108517952957668
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.1982373814562405,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 18392.8733638238,
+        "laid": 0.0,
+        "set_down": 18392.8733638238,
+        "gone": 0.0,
+        "slid": 131.27279335706444,
+        "held": 0.029452090428176605,
+        "ground": -0.029452090427370146
+       }
+      },
+      "3e+06": {
+       "mean_change_m": -0.07420198466983938,
+       "rms_change_m": 292.42423993326867,
+       "share_of_ground_moved_over_100_m": 0.509674072265625,
+       "forms_kept": 0.907604653157636,
+       "forms_strength_over_start": 1.4427732964132973,
+       "relief_over_start": 1.6074763055688897,
+       "hollow_volume_over_start": 1.0708736600892856,
+       "hollow_area_over_start": 1.025985242948449,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.0944528145822634,
+         "least": 0.9110899896857315,
+         "most": 1.274394767169417
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.2495469826897952,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 61474.26409797903,
+        "laid": 0.0,
+        "set_down": 61509.24274034466,
+        "gone": 0.11632121458177078,
+        "slid": 6594.972811394495,
+        "held": 0.6029849082653589,
+        "ground": -0.7193061228454122
+       }
+      },
+      "1e+07": {
+       "mean_change_m": -1.4813061394363596,
+       "rms_change_m": 561.856682597151,
+       "share_of_ground_moved_over_100_m": 0.742279052734375,
+       "forms_kept": 0.7881949641437896,
+       "forms_strength_over_start": 1.9411488875627048,
+       "relief_over_start": 2.3025781553403717,
+       "hollow_volume_over_start": 1.0443732584146026,
+       "hollow_area_over_start": 0.9704612195543272,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.1755565529788001,
+         "least": 0.6513615385659486,
+         "most": 1.373469590123595
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.37049318617341676,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 262065.41637419618,
+        "laid": 0.0,
+        "set_down": 262333.6563562234,
+        "gone": 0.8657910851954249,
+        "slid": 107979.34002872232,
+        "held": 1.0952720232614992,
+        "ground": -1.9610631084534853
+       }
+      },
+      "3e+07": {
+       "mean_change_m": -6.168358878950304,
+       "rms_change_m": 816.9031525230124,
+       "share_of_ground_moved_over_100_m": 0.889190673828125,
+       "forms_kept": 0.6044806312618576,
+       "forms_strength_over_start": 2.3013466752754677,
+       "relief_over_start": 2.8879966488195903,
+       "hollow_volume_over_start": 0.8960689493381704,
+       "hollow_area_over_start": 0.8650149297929571,
+       "followed_hollows": {
+        "depth_over_start": {
+         "median": 1.2661000893858947,
+         "least": 0.9932133383899695,
+         "most": 4.50602003847481
+        },
+        "roundness": {
+         "at_start": 0.17712402782888598,
+         "now": 0.36961671315702516,
+         "counted": 12
+        }
+       },
+       "rock": {
+        "cut": 1011001.8517350765,
+        "laid": 0.0,
+        "set_down": 1011885.5951768096,
+        "gone": 18.61391307656121,
+        "slid": 632892.1143103547,
+        "held": 0.5856456823860047,
+        "ground": -19.199558758940302
+       }
+      }
+     },
+     "seconds": 215,
+     "followed": {
+      "count": 12,
+      "cells": [
+       3778,
+       1898,
+       1481,
+       713,
+       570,
+       423,
+       296,
+       225,
+       172,
+       140,
+       123,
+       120
+      ],
+      "depth_m": [
+       2119.6115978240964,
+       4366.643249511719,
+       2247.94921875,
+       1696.0204162597656,
+       1737.2638793945312,
+       2028.1377807617187,
+       298.5989532470703,
+       2528.828503417969,
+       676.0660694122314,
+       1140.2882995605469,
+       265.4454875946045,
+       419.36009674072267
+      ],
+      "roundness": [
+       0.20513691587343122,
+       0.03382665943520444,
+       0.09570804794366955,
+       0.4809040885710535,
+       0.12651743195256326,
+       0.14911113978434073,
+       0.3086998616461311,
+       0.12705879940762035,
+       0.12252692946718541,
+       0.21498397341618497,
+       0.4146941640499801,
+       0.40348191845491677
+      ]
+     }
+    }
+   }
+  }
+ },
+ "seconds": 873
+}

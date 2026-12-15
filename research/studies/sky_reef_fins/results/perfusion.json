@@ -1,0 +1,978 @@
+{
+  "schema": "terluna.research.reef-perfusion/1",
+  "producer": {
+    "directory": "research/studies/sky_reef_fins",
+    "inputs_sha256": {
+      "organ_scenarios.json": "1093079c0d263029fce10a56e2a830427e9577bf76fdc5ba0e747e20973c185a",
+      "results/fin_motion.json": "428e5e8e29e8abe5d5ec4cecc8770f7717dc80f0bafc8c9538e518092a21d27d",
+      "fin_scenarios.json": "52170f0da0451a7642edbeff08332b72045f9ced3d7f23f795c8cb403f72e2ee",
+      "../aerophytes/sail_biology_sources.json": "ecef12b6ae1ec67f008fdabba2edc953462ddabb74b1e188c350927bb74ee876",
+      "run_organs.py": "be5c2a25a9d3fb947995012569949516a89eb07f4738f4e080b68bcaa30264fa",
+      "stroke.py": "a8514364aa39dfaad8dec50ea33efa9433b96e40b332ca3aa77005db96c5564f",
+      "coordination.py": "8c73cdc2717d6ca22c9902a92c93a7356b1e0ce08f77806800d5790bacf57d81",
+      "colony_scenarios.json": "06b5345346b4ce37ff720fdf5e09a6f3077518ff3a07d09b1431cea43da30408",
+      "results/fin_organs.json": "98d0713dc14d86a081b3f5d99f53bea7f2270cadf4e44d23777c90e9860261cc",
+      "choice.py": "bd2af10245736cd1d2510d0e84d8db8437a1918e83251e5b87c659aaccb5ef79",
+      "renewal.py": "268a49df50499e188672746aaaf119a618ab808a8292146f6320e5b42e02c68e",
+      "run_colony.py": "b2f18f5ecd8f1bec603b20862b572fd93571cfaababf45c86c08835e607f7faa",
+      "circulation_scenarios.json": "5c8cff59eef80df7179134eff2970ab0f9feb14f6ebb8242a3b0844c4c0ac87b",
+      "results/colony.json": "1a97f6e93d92496158acb429a9db8836c5aef7c7dc17d79d64c23cc24d1ac895",
+      "../aerophytes/results/aerophytes.json": "3721a734cfc100c2d2070db9f7b56de94b03e227631cb56ac6a7b08801f096ca",
+      "../sky_ecology/results/sky_ecology.json": "16c6e70e051728833ac47fbb3ab3df61364dd0a1bedfbc371f095705124058af",
+      "circulation.py": "fcedaffa749fd1864a5cd83e95aad44927ef5c06b83ab4b0759c5b3ce25a2a95",
+      "run_circulation.py": "ea33eeb1331f7e9d396e5617536bad2a3305c91e90ede28a5f66ddece5bb1d78",
+      "perfusion_scenarios.json": "0af56ad05fbfcaf708dd0b3162fca4a71073926196aa4058bac6e80587cd033b",
+      "results/circulation.json": "3532f2ae716e1f1f47f8d7b13d213d0ba47da2337213a2a8229accc4408d5319",
+      "perfusion.py": "54eb4c9e1152d4442cb8242845cb7e7f695de1720664f40bb113cc9fd459d5d7"
+    },
+    "water_density_kg_m3": 997.0,
+    "gas_constant_j_mol_k": 8.314462618,
+    "day_s": 86400.0,
+    "year_days": 365.25
+  },
+  "evidence": "Full-load transport requirements in proposed conduits, with a separate trial charging circulation against local carbon. Solution composition, drag, pressure, strength and loading assumptions are unmeasured on Terluna.",
+  "reading_rule": "Cases price full transport capacity. Wet walls add mass. Water commitment reserves inventory from the free water allowance. Histories charge full pumping and loading per unit of departing solute in the drier trial. A null wall means pressure exceeds the stress limit. A negative water balance needs outside water.",
+  "reference": {
+    "area": 3141592.654,
+    "groups": 104,
+    "gravity": 1.605681949,
+    "surplus_kg_year": 2780037.535,
+    "surplus_w": 3523762.941,
+    "spare": 10626492.94,
+    "water": 5.0,
+    "temp_k": 287.35,
+    "spacing": 60.4152433,
+    "budget": {
+      "capacity_per_m2": [
+        43.6286898,
+        4.4295885,
+        1
+      ],
+      "daily_cost_per_m2": [
+        140.322584,
+        3.05294064,
+        0.380126915
+      ],
+      "units": [
+        "g water",
+        "g C",
+        "mg P"
+      ],
+      "reference_gross_c_g_m2_day": 5.47570157,
+      "reference_water_g_m2_day": 251.680162,
+      "inventory_hours": [
+        7.46201019,
+        34.8222047,
+        63.1368079
+      ]
+    }
+  },
+  "cases": {
+    "rim": {
+      "length_m": 60.4152433,
+      "hours": [
+        1.5,
+        108,
+        108
+      ],
+      "routes": {
+        "water": {
+          "bores_each_direction": 112,
+          "bore_m": 0.004987346666,
+          "volume_m3": 27.49519988,
+          "liquid_kg_m2": 0.00872573796,
+          "speed_m_s": 0.01118800802,
+          "flow_m3_s": 0.005091703681,
+          "reynolds": 46.35923255,
+          "loss_pa": 1043.80948,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 9048.133996,
+          "thickness_m": 0.0002493673333,
+          "stress_pa": 95220.83872,
+          "wall_kg_m2": 0.002205502473,
+          "pump_w": 26.57384286
+        },
+        "sugar": {
+          "bores_each_direction": 141,
+          "bore_m": 0.004999967752,
+          "volume_m3": 34.78990673,
+          "liquid_kg_m2": 0.01195988895,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 8.948021278e-05,
+          "reynolds": 0.4195475948,
+          "loss_pa": 24.0333077,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 8694.715832,
+          "thickness_m": 0.0002499983876,
+          "stress_pa": 91501.53328,
+          "wall_kg_m2": 0.002790640755,
+          "pump_w": 0.01075252743
+        },
+        "mineral": {
+          "bores_each_direction": 26,
+          "bore_m": 0.004948269988,
+          "volume_m3": 6.283185308,
+          "liquid_kg_m2": 0.001994,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 1.616045604e-05,
+          "reynolds": 0.6388333386,
+          "loss_pa": 14.72288859,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 8019.047404,
+          "thickness_m": 0.0002474134994,
+          "stress_pa": 84390.92745,
+          "wall_kg_m2": 0.000504,
+          "pump_w": 0.001189642969
+        }
+      },
+      "liquid_kg_m2": 0.02267962691,
+      "starch_credit_kg_m2": 0.001993314825,
+      "phosphorus_credit_kg_m2": 2e-07,
+      "water_in_motion_kg_m2": 0.00872573796,
+      "water_commitment_kg_m2": 0.02068611209,
+      "extra_carrier_kg_m2": 0.01196037413,
+      "remaining_free_water_kg_m2": 4.979313888,
+      "wet_wall_kg_m2": 0.005500143228,
+      "added_with_new_solvent_kg_m2": 0.01746051735,
+      "share_spare_lift": 0.001626050067,
+      "pump_w": 26.58578503,
+      "carbon_loading_w": 4581.386894,
+      "phosphorus_loading_w": 4.804347188,
+      "loading_w": 4586.191241,
+      "share_surplus": 0.001309048623
+    },
+    "narrow": {
+      "length_m": 60.4152433,
+      "hours": [
+        1.5,
+        108,
+        108
+      ],
+      "routes": {
+        "water": {
+          "bores_each_direction": 11144,
+          "bore_m": 0.0004999861984,
+          "volume_m3": 27.49519988,
+          "liquid_kg_m2": 0.00872573796,
+          "speed_m_s": 0.01118800802,
+          "flow_m3_s": 0.005091703681,
+          "reynolds": 4.647556707,
+          "loss_pa": 103828.3122,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 111832.6368,
+          "thickness_m": 2.5e-05,
+          "stress_pa": 1176874.569,
+          "wall_kg_m2": 0.002205566253,
+          "pump_w": 2643.314998
+        },
+        "sugar": {
+          "bores_each_direction": 14100,
+          "bore_m": 0.0004999967752,
+          "volume_m3": 34.78990673,
+          "liquid_kg_m2": 0.01195988895,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 8.948021278e-05,
+          "reynolds": 0.04195475948,
+          "loss_pa": 2403.324315,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 11074.00684,
+          "thickness_m": 2.5e-05,
+          "stress_pa": 116540.026,
+          "wall_kg_m2": 0.002790659611,
+          "pump_w": 1.075249856
+        },
+        "mineral": {
+          "bores_each_direction": 2547,
+          "bore_m": 0.0004999488678,
+          "volume_m3": 6.283185308,
+          "liquid_kg_m2": 0.001994,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 1.616045604e-05,
+          "reynolds": 0.06454457923,
+          "loss_pa": 1442.270981,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 9446.595497,
+          "thickness_m": 2.5e-05,
+          "stress_pa": 99404.53305,
+          "wall_kg_m2": 0.0005040540014,
+          "pump_w": 0.1165387839
+        }
+      },
+      "liquid_kg_m2": 0.02267962691,
+      "starch_credit_kg_m2": 0.001993314825,
+      "phosphorus_credit_kg_m2": 2e-07,
+      "water_in_motion_kg_m2": 0.00872573796,
+      "water_commitment_kg_m2": 0.02068611209,
+      "extra_carrier_kg_m2": 0.01196037413,
+      "remaining_free_water_kg_m2": 4.979313888,
+      "wet_wall_kg_m2": 0.005500279865,
+      "added_with_new_solvent_kg_m2": 0.01746065399,
+      "share_spare_lift": 0.001626090462,
+      "pump_w": 2644.506787,
+      "carbon_loading_w": 4581.386894,
+      "phosphorus_loading_w": 4.804347188,
+      "loading_w": 4586.191241,
+      "share_surplus": 0.002051981972
+    },
+    "micro": {
+      "length_m": 60.4152433,
+      "hours": [
+        1.5,
+        108,
+        108
+      ],
+      "routes": {
+        "water": {
+          "bores_each_direction": 278585,
+          "bore_m": 9.999993176e-05,
+          "volume_m3": 27.49519988,
+          "liquid_kg_m2": 0.00872573796,
+          "speed_m_s": 0.01118800802,
+          "flow_m3_s": 0.005091703681,
+          "reynolds": 0.9295363652,
+          "loss_pa": 2595560.564,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 2603564.889,
+          "thickness_m": null,
+          "stress_pa": null,
+          "wall_kg_m2": null,
+          "pump_w": 66079.12639
+        },
+        "sugar": {
+          "bores_each_direction": 352496,
+          "bore_m": 9.999992242e-05,
+          "volume_m3": 34.78990673,
+          "liquid_kg_m2": 0.01195988895,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 8.948021278e-05,
+          "reynolds": 0.008390999504,
+          "loss_pa": 60082.42453,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 68753.10705,
+          "thickness_m": 2.5e-05,
+          "stress_pa": 178757.9759,
+          "wall_kg_m2": 0.01661097234,
+          "pump_w": 26.88094066
+        },
+        "mineral": {
+          "bores_each_direction": 63662,
+          "bore_m": 9.999998216e-05,
+          "volume_m3": 6.283185308,
+          "liquid_kg_m2": 0.001994,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 1.616045604e-05,
+          "reynolds": 0.0129102338,
+          "loss_pa": 36049.41167,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 44053.73618,
+          "thickness_m": 2.5e-05,
+          "stress_pa": 114539.699,
+          "wall_kg_m2": 0.003000000642,
+          "pump_w": 2.912874663
+        }
+      },
+      "liquid_kg_m2": 0.02267962691,
+      "starch_credit_kg_m2": 0.001993314825,
+      "phosphorus_credit_kg_m2": 2e-07,
+      "water_in_motion_kg_m2": 0.00872573796,
+      "water_commitment_kg_m2": 0.02068611209,
+      "extra_carrier_kg_m2": 0.01196037413,
+      "remaining_free_water_kg_m2": 4.979313888,
+      "wet_wall_kg_m2": null,
+      "added_with_new_solvent_kg_m2": null,
+      "share_spare_lift": null,
+      "pump_w": 66108.92021,
+      "carbon_loading_w": 4581.386894,
+      "phosphorus_loading_w": 4.804347188,
+      "loading_w": 4586.191241,
+      "share_surplus": 0.02006239144
+    },
+    "dilute": {
+      "length_m": 60.4152433,
+      "hours": [
+        1.5,
+        108,
+        108
+      ],
+      "routes": {
+        "water": {
+          "bores_each_direction": 112,
+          "bore_m": 0.004987346666,
+          "volume_m3": 27.49519988,
+          "liquid_kg_m2": 0.00872573796,
+          "speed_m_s": 0.01118800802,
+          "flow_m3_s": 0.005091703681,
+          "reynolds": 46.35923255,
+          "loss_pa": 1043.80948,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 9048.133996,
+          "thickness_m": 0.0002493673333,
+          "stress_pa": 95220.83872,
+          "wall_kg_m2": 0.002205502473,
+          "pump_w": 26.57384286
+        },
+        "sugar": {
+          "bores_each_direction": 141,
+          "bore_m": 0.004999967752,
+          "volume_m3": 34.78990673,
+          "liquid_kg_m2": 0.01195988895,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 8.948021278e-05,
+          "reynolds": 0.4195475948,
+          "loss_pa": 24.0333077,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 8694.715832,
+          "thickness_m": 0.0002499983876,
+          "stress_pa": 91501.53328,
+          "wall_kg_m2": 0.002790640755,
+          "pump_w": 0.01075252743
+        },
+        "mineral": {
+          "bores_each_direction": 2547,
+          "bore_m": 0.004999488678,
+          "volume_m3": 628.3185308,
+          "liquid_kg_m2": 0.1994,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 0.001616045604,
+          "reynolds": 0.6454457923,
+          "loss_pa": 14.42276939,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 8018.747285,
+          "thickness_m": 0.0002499744339,
+          "stress_pa": 84387.76905,
+          "wall_kg_m2": 0.0504,
+          "pump_w": 0.1165392654
+        }
+      },
+      "liquid_kg_m2": 0.2200856269,
+      "starch_credit_kg_m2": 0.001993314825,
+      "phosphorus_credit_kg_m2": 2e-07,
+      "water_in_motion_kg_m2": 0.00872573796,
+      "water_commitment_kg_m2": 0.2180921121,
+      "extra_carrier_kg_m2": 0.2093663741,
+      "remaining_free_water_kg_m2": 4.781907888,
+      "wet_wall_kg_m2": 0.05539614323,
+      "added_with_new_solvent_kg_m2": 0.2647625174,
+      "share_spare_lift": 0.01637719214,
+      "pump_w": 26.70113465,
+      "carbon_loading_w": 4581.386894,
+      "phosphorus_loading_w": 4.804347188,
+      "loading_w": 4586.191241,
+      "share_surplus": 0.001309081358
+    },
+    "very_dilute": {
+      "length_m": 60.4152433,
+      "hours": [
+        1.5,
+        108,
+        108
+      ],
+      "routes": {
+        "water": {
+          "bores_each_direction": 112,
+          "bore_m": 0.004987346666,
+          "volume_m3": 27.49519988,
+          "liquid_kg_m2": 0.00872573796,
+          "speed_m_s": 0.01118800802,
+          "flow_m3_s": 0.005091703681,
+          "reynolds": 46.35923255,
+          "loss_pa": 1043.80948,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 9048.133996,
+          "thickness_m": 0.0002493673333,
+          "stress_pa": 95220.83872,
+          "wall_kg_m2": 0.002205502473,
+          "pump_w": 26.57384286
+        },
+        "sugar": {
+          "bores_each_direction": 141,
+          "bore_m": 0.004999967752,
+          "volume_m3": 34.78990673,
+          "liquid_kg_m2": 0.01195988895,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 8.948021278e-05,
+          "reynolds": 0.4195475948,
+          "loss_pa": 24.0333077,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 8694.715832,
+          "thickness_m": 0.0002499983876,
+          "stress_pa": 91501.53328,
+          "wall_kg_m2": 0.002790640755,
+          "pump_w": 0.01075252743
+        },
+        "mineral": {
+          "bores_each_direction": 50930,
+          "bore_m": 0.004999979473,
+          "volume_m3": 12566.37062,
+          "liquid_kg_m2": 3.988,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 0.03232091208,
+          "reynolds": 0.6455091552,
+          "loss_pa": 14.41993808,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 8018.744454,
+          "thickness_m": 0.0002499989737,
+          "stress_pa": 84387.73925,
+          "wall_kg_m2": 1.008,
+          "pump_w": 2.330327754
+        }
+      },
+      "liquid_kg_m2": 4.008685627,
+      "starch_credit_kg_m2": 0.001993314825,
+      "phosphorus_credit_kg_m2": 2e-07,
+      "water_in_motion_kg_m2": 0.00872573796,
+      "water_commitment_kg_m2": 4.006692112,
+      "extra_carrier_kg_m2": 3.997966374,
+      "remaining_free_water_kg_m2": 0.9933078879,
+      "wet_wall_kg_m2": 1.012996143,
+      "added_with_new_solvent_kg_m2": 5.010962517,
+      "share_spare_lift": 0.2994799187,
+      "pump_w": 28.91492314,
+      "carbon_loading_w": 4581.386894,
+      "phosphorus_loading_w": 4.804347188,
+      "loading_w": 4586.191241,
+      "share_surplus": 0.001309709603
+    },
+    "osmotic": {
+      "length_m": 60.4152433,
+      "hours": [
+        1.5,
+        108,
+        108
+      ],
+      "routes": {
+        "water": {
+          "bores_each_direction": 112,
+          "bore_m": 0.004987346666,
+          "volume_m3": 27.49519988,
+          "liquid_kg_m2": 0.00872573796,
+          "speed_m_s": 0.01118800802,
+          "flow_m3_s": 0.005091703681,
+          "reynolds": 46.35923255,
+          "loss_pa": 1043.80948,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 9048.133996,
+          "thickness_m": 0.0002493673333,
+          "stress_pa": 95220.83872,
+          "wall_kg_m2": 0.002205502473,
+          "pump_w": 26.57384286
+        },
+        "sugar": {
+          "bores_each_direction": 141,
+          "bore_m": 0.004999967752,
+          "volume_m3": 34.78990673,
+          "liquid_kg_m2": 0.01195988895,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 8.948021278e-05,
+          "reynolds": 0.4195475948,
+          "loss_pa": 24.0333077,
+          "osmotic_pa": 1327311.574,
+          "design_pressure_pa": 1336006.29,
+          "thickness_m": 0.003103635849,
+          "stress_pa": 2000000.0,
+          "wall_kg_m2": 0.05347603154,
+          "pump_w": 0.01075252743
+        },
+        "mineral": {
+          "bores_each_direction": 26,
+          "bore_m": 0.004948269988,
+          "volume_m3": 6.283185308,
+          "liquid_kg_m2": 0.001994,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 1.616045604e-05,
+          "reynolds": 0.6388333386,
+          "loss_pa": 14.72288859,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 8019.047404,
+          "thickness_m": 0.0002474134994,
+          "stress_pa": 84390.92745,
+          "wall_kg_m2": 0.000504,
+          "pump_w": 0.001189642969
+        }
+      },
+      "liquid_kg_m2": 0.02267962691,
+      "starch_credit_kg_m2": 0.001993314825,
+      "phosphorus_credit_kg_m2": 2e-07,
+      "water_in_motion_kg_m2": 0.00872573796,
+      "water_commitment_kg_m2": 0.02068611209,
+      "extra_carrier_kg_m2": 0.01196037413,
+      "remaining_free_water_kg_m2": 4.979313888,
+      "wet_wall_kg_m2": 0.05618553402,
+      "added_with_new_solvent_kg_m2": 0.06814590814,
+      "share_spare_lift": 0.01661056587,
+      "pump_w": 26.58578503,
+      "carbon_loading_w": 4581.386894,
+      "phosphorus_loading_w": 4.804347188,
+      "loading_w": 4586.191241,
+      "share_surplus": 0.001309048623
+    },
+    "via_rim": {
+      "length_m": 724.9829196,
+      "hours": [
+        1.5,
+        108,
+        108
+      ],
+      "routes": {
+        "water": {
+          "bores_each_direction": 10,
+          "bore_m": 0.004818234633,
+          "volume_m3": 27.49519988,
+          "liquid_kg_m2": 0.00872573796,
+          "speed_m_s": 0.1342560962,
+          "flow_m3_s": 0.005091703681,
+          "reynolds": 537.4472837,
+          "loss_pa": 161041.6822,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 169046.0067,
+          "thickness_m": 0.0002409117317,
+          "stress_pa": 1779007.975,
+          "wall_kg_m2": 0.002205502473,
+          "pump_w": 4099.882629
+        },
+        "sugar": {
+          "bores_each_direction": 12,
+          "bore_m": 0.004947610626,
+          "volume_m3": 34.78990673,
+          "liquid_kg_m2": 0.01195988895,
+          "speed_m_s": 0.001864668003,
+          "flow_m3_s": 8.948021278e-05,
+          "reynolds": 4.981851662,
+          "loss_pa": 3534.430073,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 12205.1126,
+          "thickness_m": 0.0002473805313,
+          "stress_pa": 128444.2802,
+          "wall_kg_m2": 0.002790640755,
+          "pump_w": 1.581307775
+        },
+        "mineral": {
+          "bores_each_direction": 3,
+          "bore_m": 0.004205220872,
+          "volume_m3": 6.283185308,
+          "liquid_kg_m2": 0.001994,
+          "speed_m_s": 0.001864668003,
+          "flow_m3_s": 1.616045604e-05,
+          "reynolds": 6.514847319,
+          "loss_pa": 2935.514145,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 10939.83866,
+          "thickness_m": 0.0002102610436,
+          "stress_pa": 115128.7783,
+          "wall_kg_m2": 0.000504,
+          "pump_w": 0.2371962365
+        }
+      },
+      "liquid_kg_m2": 0.02267962691,
+      "starch_credit_kg_m2": 0.001993314825,
+      "phosphorus_credit_kg_m2": 2e-07,
+      "water_in_motion_kg_m2": 0.00872573796,
+      "water_commitment_kg_m2": 0.02068611209,
+      "extra_carrier_kg_m2": 0.01196037413,
+      "remaining_free_water_kg_m2": 4.979313888,
+      "wet_wall_kg_m2": 0.005500143228,
+      "added_with_new_solvent_kg_m2": 0.01746051735,
+      "share_spare_lift": 0.001626050067,
+      "pump_w": 4101.701133,
+      "carbon_loading_w": 4581.386894,
+      "phosphorus_loading_w": 4.804347188,
+      "loading_w": 4586.191241,
+      "share_surplus": 0.002465515564
+    },
+    "via_rim_slow": {
+      "length_m": 724.9829196,
+      "hours": [
+        18.0,
+        1296,
+        1296
+      ],
+      "routes": {
+        "water": {
+          "bores_each_direction": 10,
+          "bore_m": 0.004818234633,
+          "volume_m3": 27.49519988,
+          "liquid_kg_m2": 0.00872573796,
+          "speed_m_s": 0.01118800802,
+          "flow_m3_s": 0.0004243086401,
+          "reynolds": 44.78727364,
+          "loss_pa": 13416.70829,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 21421.03281,
+          "thickness_m": 0.0002409117317,
+          "stress_pa": 225430.8691,
+          "wall_kg_m2": 0.002205502473,
+          "pump_w": 28.46412624
+        },
+        "sugar": {
+          "bores_each_direction": 12,
+          "bore_m": 0.004947610626,
+          "volume_m3": 34.78990673,
+          "liquid_kg_m2": 0.01195988895,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 7.456684398e-06,
+          "reynolds": 0.4151543052,
+          "loss_pa": 294.5351222,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 8965.217647,
+          "thickness_m": 0.0002473805313,
+          "stress_pa": 94348.24285,
+          "wall_kg_m2": 0.002790640755,
+          "pump_w": 0.01098127725
+        },
+        "mineral": {
+          "bores_each_direction": 3,
+          "bore_m": 0.004205220872,
+          "volume_m3": 6.283185308,
+          "liquid_kg_m2": 0.001994,
+          "speed_m_s": 0.0001553890003,
+          "flow_m3_s": 1.34670467e-06,
+          "reynolds": 0.5429039433,
+          "loss_pa": 244.6255167,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 8248.950032,
+          "thickness_m": 0.0002102610436,
+          "stress_pa": 86810.37891,
+          "wall_kg_m2": 0.000504,
+          "pump_w": 0.001647191629
+        }
+      },
+      "liquid_kg_m2": 0.02267962691,
+      "starch_credit_kg_m2": 0.001993314825,
+      "phosphorus_credit_kg_m2": 2e-07,
+      "water_in_motion_kg_m2": 0.00872573796,
+      "water_commitment_kg_m2": 0.02068611209,
+      "extra_carrier_kg_m2": 0.01196037413,
+      "remaining_free_water_kg_m2": 4.979313888,
+      "wet_wall_kg_m2": 0.005500143228,
+      "added_with_new_solvent_kg_m2": 0.01746051735,
+      "share_spare_lift": 0.001626050067,
+      "pump_w": 28.47675471,
+      "carbon_loading_w": 381.7822412,
+      "phosphorus_loading_w": 0.4003622657,
+      "loading_w": 382.1826034,
+      "share_surplus": 0.0001165400071
+    },
+    "one_hour": {
+      "length_m": 60.4152433,
+      "hours": [
+        1,
+        1,
+        1
+      ],
+      "routes": {
+        "water": {
+          "bores_each_direction": 112,
+          "bore_m": 0.004987346666,
+          "volume_m3": 27.49519988,
+          "liquid_kg_m2": 0.00872573796,
+          "speed_m_s": 0.01678201203,
+          "flow_m3_s": 0.007637555521,
+          "reynolds": 69.53884883,
+          "loss_pa": 1565.948213,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 9570.272728,
+          "thickness_m": 0.0002493673333,
+          "stress_pa": 100715.7273,
+          "wall_kg_m2": 0.002205502473,
+          "pump_w": 59.80008208
+        },
+        "sugar": {
+          "bores_each_direction": 141,
+          "bore_m": 0.004999967752,
+          "volume_m3": 34.78990673,
+          "liquid_kg_m2": 0.01195988895,
+          "speed_m_s": 0.01678201203,
+          "flow_m3_s": 0.00966386298,
+          "reynolds": 45.31114024,
+          "loss_pa": 2596.350607,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 11267.03313,
+          "thickness_m": 0.0002499983876,
+          "stress_pa": 118572.1106,
+          "wall_kg_m2": 0.002790640755,
+          "pump_w": 125.4538826
+        },
+        "mineral": {
+          "bores_each_direction": 26,
+          "bore_m": 0.004948269988,
+          "volume_m3": 6.283185308,
+          "liquid_kg_m2": 0.001994,
+          "speed_m_s": 0.01678201203,
+          "flow_m3_s": 0.001745329252,
+          "reynolds": 68.99400057,
+          "loss_pa": 1590.767445,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 9595.091961,
+          "thickness_m": 0.0002474134994,
+          "stress_pa": 100976.9202,
+          "wall_kg_m2": 0.000504,
+          "pump_w": 13.88206478
+        }
+      },
+      "liquid_kg_m2": 0.02267962691,
+      "starch_credit_kg_m2": 0.001993314825,
+      "phosphorus_credit_kg_m2": 2e-07,
+      "water_in_motion_kg_m2": 0.00872573796,
+      "water_commitment_kg_m2": 0.02068611209,
+      "extra_carrier_kg_m2": 0.01196037413,
+      "remaining_free_water_kg_m2": 4.979313888,
+      "wet_wall_kg_m2": 0.005500143228,
+      "added_with_new_solvent_kg_m2": 0.01746051735,
+      "share_spare_lift": 0.001626050067,
+      "pump_w": 199.1360295,
+      "carbon_loading_w": 494789.7845,
+      "phosphorus_loading_w": 518.8694963,
+      "loading_w": 495308.654,
+      "share_surplus": 0.1406189345
+    },
+    "six_minutes": {
+      "length_m": 60.4152433,
+      "hours": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "routes": {
+        "water": {
+          "bores_each_direction": 112,
+          "bore_m": 0.004987346666,
+          "volume_m3": 27.49519988,
+          "liquid_kg_m2": 0.00872573796,
+          "speed_m_s": 0.1678201203,
+          "flow_m3_s": 0.07637555521,
+          "reynolds": 695.3884883,
+          "loss_pa": 15722.66011,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 23726.98462,
+          "thickness_m": 0.0002493673333,
+          "stress_pa": 249698.2667,
+          "wall_kg_m2": 0.002205502473,
+          "pump_w": 6004.134475
+        },
+        "sugar": {
+          "bores_each_direction": 141,
+          "bore_m": 0.004999967752,
+          "volume_m3": 34.78990673,
+          "liquid_kg_m2": 0.01195988895,
+          "speed_m_s": 0.1678201203,
+          "flow_m3_s": 0.0966386298,
+          "reynolds": 453.1114024,
+          "loss_pa": 26031.9436,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 34702.62613,
+          "thickness_m": 0.0002499983876,
+          "stress_pa": 365203.8273,
+          "wall_kg_m2": 0.002790640755,
+          "pump_w": 12578.4568
+        },
+        "mineral": {
+          "bores_each_direction": 26,
+          "bore_m": 0.004948269988,
+          "volume_m3": 6.283185308,
+          "liquid_kg_m2": 0.001994,
+          "speed_m_s": 0.1678201203,
+          "flow_m3_s": 0.01745329252,
+          "reynolds": 689.9400057,
+          "loss_pa": 15970.85243,
+          "osmotic_pa": 0.0,
+          "design_pressure_pa": 23975.17695,
+          "thickness_m": 0.0002474134994,
+          "stress_pa": 252310.1955,
+          "wall_kg_m2": 0.000504,
+          "pump_w": 1393.719796
+        }
+      },
+      "liquid_kg_m2": 0.02267962691,
+      "starch_credit_kg_m2": 0.001993314825,
+      "phosphorus_credit_kg_m2": 2e-07,
+      "water_in_motion_kg_m2": 0.00872573796,
+      "water_commitment_kg_m2": 0.02068611209,
+      "extra_carrier_kg_m2": 0.01196037413,
+      "remaining_free_water_kg_m2": 4.979313888,
+      "wet_wall_kg_m2": 0.005500143228,
+      "added_with_new_solvent_kg_m2": 0.01746051735,
+      "share_spare_lift": 0.001626050067,
+      "pump_w": 19976.31108,
+      "carbon_loading_w": 4947897.845,
+      "phosphorus_loading_w": 5188.694963,
+      "loading_w": 4953086.54,
+      "share_surplus": 1.411293249
+    }
+  },
+  "histories": {
+    "rim": {
+      "phase_end_h": [
+        8.0,
+        24.0,
+        32.0,
+        56.0
+      ],
+      "water_support": [
+        104,
+        104,
+        0,
+        0
+      ],
+      "water_moment": [
+        0.0,
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "first_water_h": 9.9,
+      "first_light_h": 29.55,
+      "carbon_spent_g_m2": 0.004840637427,
+      "unmet": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "balance_error": 3.388742278e-14
+    },
+    "via_rim": {
+      "phase_end_h": [
+        8.0,
+        24.0,
+        32.0,
+        56.0
+      ],
+      "water_support": [
+        104,
+        104,
+        0,
+        0
+      ],
+      "water_moment": [
+        0.0,
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "first_water_h": 10.0,
+      "first_light_h": 29.55,
+      "carbon_spent_g_m2": 0.01137178455,
+      "unmet": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "balance_error": 2.849003085e-14
+    },
+    "via_rim_slow": {
+      "phase_end_h": [
+        8.0,
+        24.0,
+        32.0,
+        56.0
+      ],
+      "water_support": [
+        104,
+        104,
+        0,
+        0
+      ],
+      "water_moment": [
+        0.0,
+        0.0,
+        -1.0,
+        -1.0
+      ],
+      "first_water_h": null,
+      "first_light_h": 28.35,
+      "carbon_spent_g_m2": 0.0004447260396,
+      "unmet": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "balance_error": 7.159264634e-12
+    },
+    "one_hour": {
+      "phase_end_h": [
+        8.0,
+        24.0,
+        32.0,
+        56.0
+      ],
+      "water_support": [
+        104,
+        104,
+        0,
+        0
+      ],
+      "water_moment": [
+        0.0,
+        0.0,
+        -1.0,
+        -1.0
+      ],
+      "first_water_h": null,
+      "first_light_h": 29.25,
+      "carbon_spent_g_m2": 0.4799038307,
+      "unmet": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "balance_error": 3.552713679e-14
+    },
+    "six_minutes": {
+      "phase_end_h": [
+        8.0,
+        24.0,
+        32.0,
+        56.0
+      ],
+      "water_support": [
+        104,
+        0,
+        0,
+        0
+      ],
+      "water_moment": [
+        0.0,
+        0.0,
+        -1.0,
+        -1.0
+      ],
+      "first_water_h": null,
+      "first_light_h": 26.6,
+      "carbon_spent_g_m2": 2.425082866,
+      "unmet": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "balance_error": 2.814842376e-14
+    },
+    "rim_unpriced": {
+      "phase_end_h": [
+        8.0,
+        24.0,
+        32.0,
+        56.0
+      ],
+      "water_support": [
+        104,
+        104,
+        0,
+        0
+      ],
+      "water_moment": [
+        0.0,
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "first_water_h": 9.8,
+      "first_light_h": 29.55,
+      "carbon_spent_g_m2": 0.0,
+      "unmet": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "balance_error": 3.805502921e-14
+    }
+  }
+}

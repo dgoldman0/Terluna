@@ -1,0 +1,506 @@
+{
+  "schema": "terluna.research.sail-support/1",
+  "producer": {
+    "path": "research/studies/sky_reef_sails/sail_support.py",
+    "sha256": "7b66d09d4f666a412ea0d7b43f5b17b5da7ba56bc39c501966e6d67277bed421",
+    "inputs": {
+      "research/studies/aerophytes/results/aerophytes.json": "3721a734cfc100c2d2070db9f7b56de94b03e227631cb56ac6a7b08801f096ca",
+      "research/studies/aerophytes/results/sail_biology.json": "858b66ee9af54ecaf6a628b38cbb19122e878acb6ac35a99d70dc90499f7c709",
+      "research/studies/aerophytes/sail_biology_scenarios.json": "0c29d9ae9f8472e0b41993f3974ccdf1e1865c5a0f6e6e4fe8b17fe7ab565445",
+      "research/studies/sky_reef_sails/sail_support_inputs.json": "2b9b051942b994ed8ef89fdf962e62a663783c485fb719eaac2a9134ba89849a"
+    }
+  },
+  "constants": {
+    "gm": 4902800118000.0,
+    "radius_m": 1737400.0,
+    "year_days": 365.25
+  },
+  "evidence": "Static requirements on historical forces and hypothetical wet masses, material allowances and load sharing.",
+  "reading_rule": "Compare stresses with assembled working strengths. A pass is conditional. No wet cable life, reef anatomy, storm response, deposition rate or circulation is validated.",
+  "gravity_m_s2": 1.6056819491681482,
+  "inherited": [
+    {
+      "cd": 0.47,
+      "allowable_mpa": 28.0,
+      "horizontal_n": 181656.3950876379,
+      "diameter_m": 0.1592213820864939,
+      "state": {
+        "drop_m": 4999.999999999997,
+        "top_horizontal_n": 181656.3950876379,
+        "top_vertical_n": 526979.9604548981,
+        "top_n": 557410.9118032064,
+        "working_pa": 27995150.462343816,
+        "core_kg": 165924.8425166167,
+        "service_kg": 0.0,
+        "tip_kg": 162272.1336827541,
+        "total_kg": 328196.9761993708
+      },
+      "extra_kg_at_fixed_pull": 63.60779893636444,
+      "wet_tip_and_service_pa": 33204692.33229646
+    },
+    {
+      "cd": 0.05,
+      "allowable_mpa": 28.0,
+      "horizontal_n": 69461.95661301653,
+      "diameter_m": 0.09845766906301451,
+      "state": {
+        "drop_m": 5000.000000000001,
+        "top_horizontal_n": 69461.95661301653,
+        "top_vertical_n": 201507.13180996288,
+        "top_n": 213143.34985353483,
+        "working_pa": 27995150.462343846,
+        "core_kg": 63446.5095839346,
+        "service_kg": 0.0,
+        "tip_kg": 62049.783074992774,
+        "total_kg": 125496.29265892738
+      },
+      "extra_kg_at_fixed_pull": 24.32241467641025,
+      "wet_tip_and_service_pa": 57211152.94589126
+    },
+    {
+      "cd": 0.47,
+      "allowable_mpa": 92.0,
+      "horizontal_n": 181750.9636439611,
+      "diameter_m": 0.07870448957680759,
+      "state": {
+        "drop_m": 4999.999999999998,
+        "top_horizontal_n": 181750.9636439611,
+        "top_vertical_n": 408959.374857358,
+        "top_n": 447527.8573108377,
+        "working_pa": 91988000.57159618,
+        "core_kg": 40542.23146225446,
+        "service_kg": 0.0,
+        "tip_kg": 214152.89983023258,
+        "total_kg": 254695.13129248703
+      },
+      "extra_kg_at_fixed_pull": 39.78544687058246,
+      "wet_tip_and_service_pa": 95054589.38757996
+    },
+    {
+      "cd": 0.05,
+      "allowable_mpa": 92.0,
+      "horizontal_n": 69505.73998705644,
+      "diameter_m": 0.04867113582049139,
+      "state": {
+        "drop_m": 4999.999999999998,
+        "top_horizontal_n": 69505.73998705644,
+        "top_vertical_n": 156395.45124936744,
+        "top_n": 171144.92415097085,
+        "working_pa": 91988000.57159622,
+        "core_kg": 15504.279823410692,
+        "service_kg": 0.0,
+        "tip_kg": 81896.98406349472,
+        "total_kg": 97401.2638869054
+      },
+      "extra_kg_at_fixed_pull": 15.214868026015774,
+      "wet_tip_and_service_pa": 183251883.46085194
+    }
+  ],
+  "trial": {
+    "core_diameter_m": 0.25,
+    "service_mass_per_core_mass": 0.25,
+    "parallel_bundles": 8,
+    "bundles_offline": 1,
+    "finished_sail_kg_m2": 0.5,
+    "dry_sail_kg_m2": 0.1,
+    "line_drag_coefficient": 1.2,
+    "line_pressure_pa": 1.0,
+    "panel_sag_over_span": 0.05,
+    "growing_end_m": 100.0,
+    "deployment_years": [
+      10,
+      50,
+      100,
+      200
+    ],
+    "core_renewal_years": 100,
+    "blade_renewal_years": 1
+  },
+  "states": {
+    "growing_tip": {
+      "drop_m": 99.99974245124359,
+      "top_horizontal_n": 33.54101966249684,
+      "top_vertical_n": 14778.51156887225,
+      "top_n": 14778.54963084304,
+      "working_pa": 344075.5895555767,
+      "core_kg": 7363.107781851078,
+      "service_kg": 1840.7769454627694,
+      "tip_kg": 0,
+      "total_kg": 9203.884727313849
+    },
+    "tip_if_sail_already_open": {
+      "drop_m": 86.26899708091459,
+      "top_horizontal_n": 181740.41242618568,
+      "top_vertical_n": 317442.4284993759,
+      "top_n": 365785.8293051023,
+      "working_pa": 8516260.256457187,
+      "core_kg": 7363.107781851078,
+      "service_kg": 1840.7769454627694,
+      "tip_kg": 188495.55921538756,
+      "total_kg": 197699.44394270141
+    },
+    "bare_full_length": {
+      "drop_m": 5555.541247291311,
+      "top_horizontal_n": 1863.3899812498248,
+      "top_vertical_n": 821028.4204929027,
+      "top_n": 821030.5350468354,
+      "working_pa": 19115310.530865368,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 0,
+      "total_kg": 511326.9292952138
+    },
+    "folded": {
+      "drop_m": 5555.551231316631,
+      "top_horizontal_n": 1863.3899812498248,
+      "top_vertical_n": 1123692.3374234063,
+      "top_n": 1123693.882428084,
+      "working_pa": 26161947.196057986,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 188495.55921538756,
+      "total_kg": 699822.4885106013
+    },
+    "steering": {
+      "drop_m": 5312.143135264435,
+      "top_horizontal_n": 183570.261387773,
+      "top_vertical_n": 1123692.3374234063,
+      "top_n": 1138587.9456809885,
+      "working_pa": 26508712.184682168,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 188495.55921538756,
+      "total_kg": 699822.4885106013
+    },
+    "steering_lower_altitude_gravity": {
+      "drop_m": 5314.648338494657,
+      "top_horizontal_n": 183570.261387773,
+      "top_vertical_n": 1130150.6972379053,
+      "top_n": 1144962.2872974023,
+      "working_pa": 26657120.208776686,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 188495.55921538756,
+      "total_kg": 699822.4885106012
+    },
+    "all_bundles_in_service": {
+      "drop_m": 5312.143135264435,
+      "top_horizontal_n": 183570.261387773,
+      "top_vertical_n": 1123692.3374234063,
+      "top_n": 1138587.9456809885,
+      "working_pa": 23195123.161596894,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 188495.55921538756,
+      "total_kg": 699822.4885106013
+    },
+    "soaked": {
+      "drop_m": 5479.984415127704,
+      "top_horizontal_n": 183570.261387773,
+      "top_vertical_n": 1577688.2128191618,
+      "top_n": 1588331.8726684598,
+      "working_pa": 36979692.80813236,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 471238.8980384689,
+      "total_kg": 982565.8273336827
+    },
+    "exposed": {
+      "drop_m": 87.8690991925293,
+      "top_horizontal_n": 45191239.71365277,
+      "top_vertical_n": 1123692.3374234063,
+      "top_n": 45205208.01109106,
+      "working_pa": 1052471926.2665128,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 188495.55921538756,
+      "total_kg": 699822.4885106013
+    },
+    "furled_in_gust": {
+      "drop_m": 5469.769835304231,
+      "top_horizontal_n": 266464.76731872495,
+      "top_vertical_n": 1123692.3374234063,
+      "top_n": 1154854.0779710226,
+      "working_pa": 26887421.81433364,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 188495.55921538756,
+      "total_kg": 699822.4885106013
+    }
+  },
+  "limits": {
+    "working_capacity_n": 1202640.9377023426,
+    "max_horizontal_n": 428556.59585811035,
+    "gust_line_drag_n": 266464.76731872495,
+    "allowed_gust_face_fraction": 0.0036080721324261737,
+    "max_extra_water_kg_m2": 0.2285703592318692,
+    "max_load_if_all_fibres_reach_100mpa_n": 4908738.521234051,
+    "coupon_pa_at_assumed_knockdown": 86243497.2030874,
+    "bare_minimum_retained_fraction": 0.6826896618166203,
+    "wet_minimum_retained_fraction": 0.946739720881506,
+    "bare_uniform_self_weight_pa": 13380682.909734568,
+    "dressed_uniform_self_weight_pa": 19115261.29962081,
+    "weak_core_allowable_pa": 5333333.333333333,
+    "weak_plain_vertical_taper_area_ratio": 12.291132231497587,
+    "weak_dressed_vertical_taper_area_ratio": 36.02133830945955,
+    "weak_dressed_minimum_kg_with_wet_tip": 6789862.308328241,
+    "supply_head_pa": 8051448.111732158,
+    "peak_face_fraction_100mpa": 0.10043293849109788,
+    "gust_face_fraction_if_no_line_drag": 0.009539426660902649
+  },
+  "tapers": {
+    "mean": [
+      {
+        "strength_pa": 28000000.0,
+        "pull_n": 181706.8714065232,
+        "equal_stress_minimum_kg": 396180.57270436164,
+        "at_depth_minimum_kg": 396180.57270436164,
+        "geometry_alone_kg": 233656.32121095297
+      },
+      {
+        "strength_pa": 92000000.0,
+        "pull_n": 181706.8714065232,
+        "equal_stress_minimum_kg": 238588.89358605762,
+        "at_depth_minimum_kg": 238588.89358605762,
+        "geometry_alone_kg": 233656.32121095297
+      }
+    ],
+    "gust": [
+      {
+        "strength_pa": 28000000.0,
+        "pull_n": 44924774.94633404,
+        "equal_stress_minimum_kg": 20853937.079959996,
+        "at_depth_minimum_kg": 57768633.42556876,
+        "geometry_alone_kg": 57768633.42556876
+      },
+      {
+        "strength_pa": 92000000.0,
+        "pull_n": 44924774.94633404,
+        "equal_stress_minimum_kg": 6047876.031512265,
+        "at_depth_minimum_kg": 57768633.42556876,
+        "geometry_alone_kg": 57768633.42556876
+      }
+    ]
+  },
+  "panels": {
+    "mean": {
+      "strip_edge_n_m": 14.74613333458501,
+      "weight_n_m": 9.634091695008888,
+      "equivalent_fibre_kg_m2": 0.006313459169645731,
+      "edge_resultant_per_bay_n": 147.4613333458501,
+      "wind_resultant_n": 57.839093556223084,
+      "span_m": 10.0,
+      "pressure_pa": 0.5783909355622309,
+      "fraction_of_dry_mass": 0.06313459169645731,
+      "max_span_if_all_dry_mass_is_fibre_m": 158.3917743236333
+    },
+    "gust": {
+      "strip_edge_n_m": 3645.798952218841,
+      "weight_n_m": 9.634091695008888,
+      "equivalent_fibre_kg_m2": 0.9466043583318116,
+      "edge_resultant_per_bay_n": 36457.98952218841,
+      "wind_resultant_n": 14300.0,
+      "span_m": 10.0,
+      "pressure_pa": 143.0,
+      "fraction_of_dry_mass": 9.466043583318115,
+      "max_span_if_all_dry_mass_is_fibre_m": 1.0564075595027758
+    },
+    "unsplit": {
+      "strip_edge_n_m": 826.5194781618169,
+      "weight_n_m": 539.9899932849705,
+      "equivalent_fibre_kg_m2": 0.35386883190951285,
+      "edge_resultant_per_bay_n": 463263.44152787834,
+      "wind_resultant_n": 181706.8714065232,
+      "span_m": 560.4991216397929,
+      "pressure_pa": 0.5783909355622309,
+      "fraction_of_dry_mass": 3.538688319095128,
+      "max_span_if_all_dry_mass_is_fibre_m": 158.3917743236333
+    }
+  },
+  "attachment": {
+    "equal_n_per_live_bundle": 162655.42081156978,
+    "required_m2_per_live_bundle": 0.005809122171841778,
+    "vertical_kg_per_module": 10545.64671020228,
+    "minimum_supporting_modules": 67,
+    "minimum_supporting_modules_soaked": 94,
+    "share_reef_spare_lift": 0.06585639234201711,
+    "spare_kg_across_reef": 10626492.943557536
+  },
+  "growth": {
+    "reef_surplus_kg_c_year": 2780037.534833786,
+    "additional_lifting_gas_kg": 52212.62136501672,
+    "construction_kg_c": 426389.7826410172,
+    "annual_replacement_kg_c": 22357.176844195237,
+    "core_dry_kg": 368155.3890925539,
+    "service_dry_kg": 10226.538585904273,
+    "sail_dry_kg": 31415.926535897932,
+    "extension": [
+      {
+        "years": 10,
+        "required_mm_day": 1521.0282150733897,
+        "dry_cable_kg_day": 103.59532585310284,
+        "days_before_leaving_tip": 65.745,
+        "minimum_simultaneous_fronts_at_9mm_day": 170,
+        "construction_plus_full_turnover_share": 0.023379596244258255
+      },
+      {
+        "years": 50,
+        "required_mm_day": 304.20564301467795,
+        "dry_cable_kg_day": 20.71906517062057,
+        "days_before_leaving_tip": 328.72499999999997,
+        "minimum_simultaneous_fronts_at_9mm_day": 34,
+        "construction_plus_full_turnover_share": 0.011109552338782412
+      },
+      {
+        "years": 100,
+        "required_mm_day": 152.10282150733897,
+        "dry_cable_kg_day": 10.359532585310285,
+        "days_before_leaving_tip": 657.4499999999999,
+        "minimum_simultaneous_fronts_at_9mm_day": 17,
+        "construction_plus_full_turnover_share": 0.009575796850597932
+      },
+      {
+        "years": 200,
+        "required_mm_day": 76.05141075366949,
+        "dry_cable_kg_day": 5.179766292655143,
+        "days_before_leaving_tip": 1314.8999999999999,
+        "minimum_simultaneous_fronts_at_9mm_day": 9,
+        "construction_plus_full_turnover_share": 0.008808919106505693
+      }
+    ],
+    "years_extrapolated_at_mm_day": {
+      "9": 1690.0313500815441,
+      "23.3": 652.8018090443733,
+      "1145": 13.284089214614758
+    }
+  },
+  "stages": [
+    {
+      "length_fraction": 0.1,
+      "terminal_sail_fraction": 0.0,
+      "drop_m": 555.5541247291311,
+      "top_horizontal_n": 186.33899812498248,
+      "top_vertical_n": 82102.84204929028,
+      "top_n": 82103.05350468356,
+      "working_pa": 1911531.0530865372,
+      "core_kg": 40906.1543436171,
+      "service_kg": 10226.538585904274,
+      "tip_kg": 0,
+      "total_kg": 51132.69292952138
+    },
+    {
+      "length_fraction": 0.25,
+      "terminal_sail_fraction": 0.0,
+      "drop_m": 1388.8853118228278,
+      "top_horizontal_n": 465.8474953124562,
+      "top_vertical_n": 205257.1051232257,
+      "top_n": 205257.63376170886,
+      "working_pa": 4778827.632716342,
+      "core_kg": 102265.38585904274,
+      "service_kg": 25566.346464760685,
+      "tip_kg": 0,
+      "total_kg": 127831.73232380344
+    },
+    {
+      "length_fraction": 0.5,
+      "terminal_sail_fraction": 0.0,
+      "drop_m": 2777.7706236456556,
+      "top_horizontal_n": 931.6949906249124,
+      "top_vertical_n": 410514.2102464514,
+      "top_n": 410515.2675234177,
+      "working_pa": 9557655.265432684,
+      "core_kg": 204530.77171808548,
+      "service_kg": 51132.69292952137,
+      "tip_kg": 0,
+      "total_kg": 255663.4646476069
+    },
+    {
+      "length_fraction": 0.75,
+      "terminal_sail_fraction": 0.0,
+      "drop_m": 4166.655935468483,
+      "top_horizontal_n": 1397.5424859373686,
+      "top_vertical_n": 615771.3153696771,
+      "top_n": 615772.9012851267,
+      "working_pa": 14336482.898149028,
+      "core_kg": 306796.15757712827,
+      "service_kg": 76699.03939428207,
+      "tip_kg": 0,
+      "total_kg": 383495.19697141036
+    },
+    {
+      "length_fraction": 1.0,
+      "terminal_sail_fraction": 0.0,
+      "drop_m": 5555.541247291311,
+      "top_horizontal_n": 1863.3899812498248,
+      "top_vertical_n": 821028.4204929027,
+      "top_n": 821030.5350468354,
+      "working_pa": 19115310.530865368,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 0,
+      "total_kg": 511326.9292952138
+    },
+    {
+      "length_fraction": 1.0,
+      "terminal_sail_fraction": 0.25,
+      "drop_m": 5477.112617275201,
+      "top_horizontal_n": 47290.107832880625,
+      "top_vertical_n": 896694.3997255287,
+      "top_n": 897940.5329964628,
+      "working_pa": 20905936.373607602,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 47123.88980384689,
+      "total_kg": 558450.8190990607
+    },
+    {
+      "length_fraction": 1.0,
+      "terminal_sail_fraction": 0.5,
+      "drop_m": 5412.525907169659,
+      "top_horizontal_n": 92716.82568451142,
+      "top_vertical_n": 972360.3789581546,
+      "top_n": 976770.7593558778,
+      "working_pa": 22741269.155710116,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 94247.77960769378,
+      "total_kg": 605574.7089029076
+    },
+    {
+      "length_fraction": 1.0,
+      "terminal_sail_fraction": 0.75,
+      "drop_m": 5358.286737187698,
+      "top_horizontal_n": 138143.54353614218,
+      "top_vertical_n": 1048026.3581907805,
+      "top_n": 1057091.7112925218,
+      "working_pa": 24611309.151623398,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 141371.66941154067,
+      "total_kg": 652698.5987067545
+    },
+    {
+      "length_fraction": 1.0,
+      "terminal_sail_fraction": 1.0,
+      "drop_m": 5312.143135264435,
+      "top_horizontal_n": 183570.261387773,
+      "top_vertical_n": 1123692.3374234063,
+      "top_n": 1138587.9456809885,
+      "working_pa": 26508712.184682168,
+      "core_kg": 409061.54343617096,
+      "service_kg": 102265.38585904274,
+      "tip_kg": 188495.55921538756,
+      "total_kg": 699822.4885106013
+    }
+  ],
+  "replacement": {
+    "needed_bundles": 7,
+    "concurrent_whole_replacements": 1,
+    "days_per_replacement": 4565.625,
+    "serial_minimum_m_day": 1.2168225720587118,
+    "two_offline_pa": 30926830.882129196,
+    "joint_efficiency_at_100mpa": 0.6899479776246993,
+    "bare_tip_needed_fraction": 0.012288413912699168,
+    "loaded_tip_needed_fraction": 0.3041521520163281
+  }
+}

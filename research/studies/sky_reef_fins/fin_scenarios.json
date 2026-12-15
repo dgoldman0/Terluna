@@ -1,0 +1,69 @@
+{
+  "schema": "terluna.research.fin-scenarios/1",
+  "evidence": "Hypothetical organs. The earlier reef supplies reference drag, light and wind cases pending new climate work. No choice of anatomy, mechanism or weather is implied.",
+  "parents": {
+    "aerophytes/results/aerophytes.json": "3721a734cfc100c2d2070db9f7b56de94b03e227631cb56ac6a7b08801f096ca",
+    "aerophytes/sail_biology_scenarios.json": "0c29d9ae9f8472e0b41993f3974ccdf1e1865c5a0f6e6e4fe8b17fe7ab565445",
+    "sky_reef_sails/sail_support_inputs.json": "2b9b051942b994ed8ef89fdf962e62a663783c485fb719eaac2a9134ba89849a"
+  },
+  "conditions": {
+    "module_diameter_m": 60,
+    "comparison_diameters_m": [250, 500, 1000, 2000, 4000],
+    "targets_m_s": [0.1, 0.4],
+    "passive": [{"spacing_m": 20, "depth_m": 10}, {"spacing_m": 10, "depth_m": 50}],
+    "side_friction_per_face": 0.005,
+    "edge_drag_coefficient": 0.47,
+    "glide_horizontal_per_vertical": 5,
+    "glide_leg_height_m": 50,
+    "spacing_m": 20,
+    "sweep_one_way_m": 6,
+    "test_period_s": 20,
+    "chemical_to_positive_work": 0.20,
+    "extra_inertia_in_air_cubes": 0.5,
+    "drag_closed": 1.16,
+    "yaw_one_bank_thrust_cut": 0.2,
+    "delay_cycle_fractions": [0, 0.05, 0.10, 0.15, 0.20, 0.25]
+  },
+  "rowing": {
+    "paired": {"all_sites": false, "tiers": 1, "push": 0.5, "return": 0.1},
+    "clear": {"all_sites": false, "tiers": 1, "push": 1, "return": 0.1},
+    "all_clear": {"all_sites": true, "tiers": 1, "push": 1, "return": 0.1},
+    "leaky": {"all_sites": false, "tiers": 1, "push": 0.25, "return": 0.1},
+    "stiff": {"all_sites": false, "tiers": 1, "push": 0.5, "return": 0.25},
+    "five_tiers": {"all_sites": false, "tiers": 5, "push": 0.5, "return": 0.1}
+  },
+  "pitch": {
+    "water_fit": [3.91, -10.90, -0.97, 7.02, -64.31, 75.97],
+    "amplitude_over_chord": [0.2, 0.3, 0.4, 0.5],
+    "frequency_hz": [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
+    "flow_m_s": 0.15, "chord_m": 0.1,
+    "max_strouhal": 0.45,
+    "aspect_ratios": [1, 1.5, 2]
+  },
+  "sources": {
+    "pitch": {
+      "work": "Ayancik et al. 2019. Scaling laws for the propulsive performance of three-dimensional pitching propulsors. Journal of Fluid Mechanics 871, 1117–1138.",
+      "url": "https://bpb-us-w2.wpmucdn.com/wordpress.lehigh.edu/dist/a/171/files/2019/06/Ayancik_2019.pdf",
+      "read": "Methods, equations 2.5–2.7 and 4.1–4.11, tables 1–2 and section 5. Use the published experimental row. Cross-checked against https://arxiv.org/pdf/1810.11170 table 2, whose second and third terms reverse signs together with their coefficients.",
+      "limit": "Rigid isolated leading-edge pitch in water at Reynolds number 30000. Use combinations of reported inputs within the reported Strouhal range as fit queries, not individual observations. Their fit deviations of up to 24% are not error bars for a wet array in air."
+    },
+    "face": {
+      "work": "Nedić, Ganapathisubramani and Vassilicos. Drag and near wake characteristics of flat plates normal to the flow with fractal edge geometries.",
+      "url": "https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/turbulence-mixing-and-flow-control-group/FDR-Fractal_Plates.pdf",
+      "read": "Steady square reference in figure 5 and surrounding discussion. Round the drag coefficient to 1.16 for an isolated closed panel.",
+      "limit": "No porous return stroke, acceleration, close neighbours or compliance. The fractions of this coefficient during each stroke are trial parameters."
+    },
+    "flow": {
+      "work": "NASA Glenn Research Center. Propeller thrust.",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/propeller-thrust/",
+      "read": "Momentum and pressure jump across an ideal disk. The speed at the disk is the average of upstream and far downstream speeds.",
+      "limit": "The choice of the union of the fin projections as the area of a single steady disk is a sensitivity experiment. No measurement of inflow between moving fins."
+    },
+    "unsteady": {
+      "work": "Reijtenbagh, Tummers and Westerweel 2023. Drag Force on a Starting Plate Scales with the Square Root of Acceleration. Physical Review Letters 130, 174001.",
+      "url": "https://pure.tudelft.nl/ws/portalfiles/portal/152424220/PhysRevLett.130.174001.pdf",
+      "read": "Starting-plate methods, figures 2–3 and their discussion of the limits of a constant added mass.",
+      "limit": "A caution about peak forces. The extra moving air mass here tests sensitivity to unrecovered work and cannot predict real reversal loads."
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "terluna.research.fin-organs-input/1",
+  "parents": {
+    "results/fin_motion.json": "428e5e8e29e8abe5d5ec4cecc8770f7717dc80f0bafc8c9538e518092a21d27d",
+    "fin_scenarios.json": "52170f0da0451a7642edbeff08332b72045f9ced3d7f23f795c8cb403f72e2ee",
+    "../aerophytes/sail_biology_sources.json": "ecef12b6ae1ec67f008fdabba2edc953462ddabb74b1e188c350927bb74ee876"
+  },
+  "evidence": "Trial geometry and control in the previous forward flow. All working stresses, phases, delays and tissue allocations are hypothetical. Time and space scales derived from the saved reef do not validate a stroke.",
+  "mechanics": {
+    "arm_m": 10,
+    "arm_variants_m": [
+      5,
+      10,
+      15
+    ],
+    "lever_m": 0.5,
+    "pitch_fraction": 0.16666666666666666,
+    "louvre_chord_m": 0.2,
+    "stop_deg": 80,
+    "fixed_fraction": 0.1,
+    "working_stress_pa": 50000,
+    "tissue_density_kg_m3": 1000,
+    "shortening_fraction": 0.2,
+    "hydraulic_pressure_pa": 100000,
+    "tendon_allowable_pa": 28000000,
+    "passive_chords_m": [
+      0.05,
+      0.2,
+      0.5
+    ],
+    "passive_mass_fractions": [
+      1,
+      0.1
+    ],
+    "passive_cycles": 4,
+    "water_line_n_m": 0.07349,
+    "sticking_trials_n_m": [
+      0,
+      0.003,
+      0.004
+    ]
+  },
+  "control": {
+    "seed": 27261,
+    "trials": 64,
+    "phase_sd_deg": [
+      0,
+      5,
+      15,
+      30
+    ],
+    "free_rate_half_width": 0.02,
+    "cohort_sizes": [
+      1,
+      3,
+      6
+    ],
+    "signal_m_s": {
+      "plant_order": 0.005,
+      "epithelium_order": 0.3,
+      "slow_cord_trial": 3,
+      "giant_fibre_order": 30
+    },
+    "local_patches_m": [
+      0.1,
+      1,
+      10
+    ],
+    "command_turn_fraction": 0.2,
+    "max_rate_boost": 0.2,
+    "missing_groups": [
+      1,
+      2,
+      4
+    ],
+    "cycles": 32,
+    "kick_cycle": 16,
+    "gap_tolerance_deg": 15,
+    "gain": 1,
+    "rate_tolerance": 0.05
+  },
+  "sources": {
+    "muscle": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4968477/",
+      "title": "Force per cross-sectional area from molecules to muscles",
+      "read": "Review introduction and summary. Vertebrate striated muscle reaches about 200–300 kPa isometrically. No cyclic allowable inferred. The 50 kPa shortening stress is a trial value."
+    },
+    "surface": {
+      "url": "https://iapws.org/public/documents/CH-L9/Surf-H2O-2014.pdf",
+      "title": "IAPWS release on the surface tension of ordinary water substance, 2014",
+      "read": "Table 1 at 15 °C. A single clean contact line gives a force scale, without a model of adhesion, orientation, wetting area or mucus."
+    },
+    "nerve": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/624897/",
+      "title": "Giant nerve fibre activity in intact, freely moving earthworms",
+      "read": "Indexed abstract gives 32.2 and 12.5 m/s for the medial and lateral fibres. Trial uses 30 m/s as an order of magnitude. The direct PubMed page returned a browser check."
+    },
+    "coupling": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25073925/",
+      "title": "Brumley et al. 2014, Flagellar synchronization through direct hydrodynamic interactions",
+      "read": "Indexed abstract. Volvox cell pairs show synchrony and opposition through fluid coupling. No transfer of speed, coupling gain or sign to macroscopic organs. The publisher page returned a browser check."
+    },
+    "sponge": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10101111/",
+      "title": "Impulse conduction in a sponge",
+      "read": "Indexed abstract reports a propagated impulse at about 0.0027 m/s with an absolute refractory time of 29 s. Evidence of coordination without nerves at a different cadence."
+    },
+    "earlier": {
+      "local": "../aerophytes/sail_biology_sources.json",
+      "read": "Hagihara et al. (2022), Mimosa response around 0.005 m/s. Norekian and Meech (2020), Nanomia nectophore epithelium around 0.3 m/s. The latter belongs to an animal with nerves. Neither is a measured speed in this organism."
+    }
+  }
+}

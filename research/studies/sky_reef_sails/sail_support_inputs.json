@@ -1,0 +1,50 @@
+{
+  "schema": "terluna.research.sail-support-inputs/1",
+  "evidence": "Hypothetical changes to the suspended system only. The old climate supplies reference forces. The pressure cases are static probes, with no assigned frequency.",
+  "trial": {
+    "core_diameter_m": 0.25,
+    "service_mass_per_core_mass": 0.25,
+    "parallel_bundles": 8,
+    "bundles_offline": 1,
+    "finished_sail_kg_m2": 0.5,
+    "dry_sail_kg_m2": 0.1,
+    "line_drag_coefficient": 1.2,
+    "line_pressure_pa": 1.0,
+    "panel_sag_over_span": 0.05,
+    "growing_end_m": 100.0,
+    "deployment_years": [10, 50, 100, 200],
+    "core_renewal_years": 100,
+    "blade_renewal_years": 1
+  },
+  "sources": {
+    "ribeiro": {
+      "citation": "Ribeiro et al. (2019). Influence of section and moisture content on the tensile strength parallel to fibers of bamboo culms woody material. Pesquisa Agropecuária Tropical 49, e53562.",
+      "url": "https://revistas.ufg.br/pat/article/download/53562/32656/242921",
+      "access": "Read methods and results, checked Table 7 on p. 6 against the PDF. 48 h immersion, 120 min draining, pulled parallel to the fibres.",
+      "species_in_order": ["Phyllostachys aurea", "Phyllostachys pubescens", "Dendrocalamus asper"],
+      "saturated_no_node_mpa": [174.06, 182.93, 121.95],
+      "saturated_with_node_mpa": [53.31, 80.78, 91.70],
+      "limit": "Means for short culm specimens. Section, moisture and species matter. Neither a cable allowable nor a measurement of fatigue, wet creep or splice strength."
+    },
+    "patino": {
+      "citation": "Patiño, Gilbert, Zotz and Tyree (1999). Growth and survival of aerial roots of hemiepiphytes in a lower montane tropical moist forest in Panama. Journal of Tropical Ecology 15, 651–665.",
+      "url": "https://cpb-us-e1.wpmucdn.com/sites.ucsc.edu/dist/d/276/files/2015/09/Patino1999RootsJTE.pdf",
+      "access": "Growth observations and discussion. Wet-season Araceae rate, and the faster subset of 11 healthy roots reaching the ground without resprouting.",
+      "rates_mm_day": [9, 23.3],
+      "limit": "Individual root tips over forest distances. Neither material strength nor continuous growth for centuries was measured."
+    },
+    "moso": {
+      "citation": "Rapid growth of Moso bamboo (Phyllostachys edulis). The Plant Cell 34 (2022), 3577–3610.",
+      "url": "https://doi.org/10.1093/plcell/koac193",
+      "access": "Publisher abstract and growth excerpt. Rapid elongation of the whole shoot with multiple internodes, and a separate zone of wall thickening.",
+      "fast_shoot_mm_day": 1145,
+      "limit": "Short burst for a shoot. Extrapolation only compares lengths per day."
+    },
+    "bell": {
+      "citation": "Bell and Gosline (1996). Mechanical design of mussel byssus. Journal of Experimental Biology 199, 1005–1017.",
+      "url": "https://bdml.stanford.edu/twiki/pub/MiscProjects/GripperProject/Bell_MechanicalDesignMusselByssus_1996.pdf",
+      "access": "Methods, Table 2 and whole-thread results. Attachment plaques and proximal regions commonly fail before the distal thread.",
+      "limit": "Evidence for testing the whole load path. No strength is transferred from mussel to reef."
+    }
+  }
+}

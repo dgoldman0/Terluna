@@ -1,0 +1,89 @@
+{
+ "source_admission": "Sources beyond the project's own studies. Each entry says how far it was checked on 22 November 2026: a search summary confirms that the work exists and says what the entry uses; nothing here was read in full. Values the README marks as recalled have no entry and were not looked up.",
+ "sources": [
+  {
+   "key": "author_brief_2026_11_22",
+   "citation": "The author's brief, Oxygen capsules and a floating canopy colony for Terluna's seas, 22 November 2026 (15 pages)",
+   "doi_or_url": "research drive: conversation-exports/author-brief-oxygen-capsules-2026-11-22/ (sha256 985d34ee92caf671955ee73971b7e5c10f2f1b5010a3acec63169a0fc3d591d6)",
+   "use": "The design refined here: the capsules, the canopy, the trunk and the feeders, the delivery routes, the placeholder that 70% of capsules deliver, the reef carbonate rates of 10-100 mol per m2 a year, the alkalinity ceiling, the comparison of fresh and salt seas, and the open questions the README answers",
+   "access": "read in full"
+  },
+  {
+   "key": "marsay2015",
+   "citation": "Marsay CM, Sanders RJ, Henson SA, Pabortsava K, Achterberg EP, Lampitt RS 2015, Attenuation of sinking particulate organic carbon flux through the mesopelagic ocean, PNAS 112(4), 1089-1094",
+   "doi_or_url": "https://doi.org/10.1073/pnas.1415311112",
+   "use": "That the sinking flux is spent at shallower depths in warmer water, with the attenuation's exponent tied to the temperature of the upper 500 m: the direction the faster-decay case assumes. Its coefficients were not retrieved and are not used",
+   "access": "search summary of the abstract"
+  },
+  {
+   "key": "roder2013",
+   "citation": "Roder C, Berumen ML, Bouwmeester J, Papathanassiou E, Al-Suwailem A, Voolstra CR 2013, First biological measurements of deep-sea corals from the Red Sea, Scientific Reports 3, 2802",
+   "doi_or_url": "https://doi.org/10.1038/srep02802",
+   "use": "Corals without algae living at 200-1,000 m in the central Red Sea at more than 20 C (21.5 C in the dark zone) in water poor in food and oxygen, with low respiration, low calcification and little tissue: the reference for feeders in warm deep water",
+   "access": "search summary of the abstract"
+  },
+  {
+   "key": "stommel1956",
+   "citation": "Stommel H, Arons AB, Blanchard D 1956, An oceanographical curiosity: the perpetual salt fountain, Deep Sea Research 3, 152-153",
+   "doi_or_url": "https://ui.adsabs.harvard.edu/abs/1956DSR.....3..152S/abstract",
+   "use": "Water in a pipe that passes heat and no salt takes its surroundings' temperature, keeps its own salt and so keeps moving: upward in their case of fresher water below, downward here where the surface is the saltier",
+   "access": "search summary; the paper has no abstract"
+  },
+  {
+   "key": "westcott1983",
+   "citation": "Westcott MP, Mikkelsen DS 1983, The response of rice seedlings to O2 released from CaO2 in flooded soils, Plant and Soil 74, 31-39; and Mei J and colleagues 2017, Scientific Reports 7, 4878, on rice seed pelleted with calcium peroxide sown into flooded soil",
+   "doi_or_url": "https://doi.org/10.1007/BF02178737 ; https://doi.org/10.1038/s41598-017-04966-1",
+   "use": "Calcium peroxide as a seed coating that releases oxygen to rice sown straight into flooded soil: an existing use for a harvested share of the capsules",
+   "access": "search summaries"
+  },
+  {
+   "key": "siphonophore_lengths",
+   "citation": "Reports of the Schmidt Ocean Institute's 2020 sighting of an Apolemia siphonophore off Western Australia, its stem estimated at about 46 m; Guinness World Records on Praya dubia at 40-50 m",
+   "doi_or_url": "https://www.discovermagazine.com/does-the-spiral-siphonophore-reign-as-the-longest-animal-in-the-world-45322 ; https://www.guinnessworldrecords.com/world-records/675993-longest-bioluminescent-animal",
+   "use": "That colonial animals with specialised members reach tens of metres in length; popular reports, an estimate from video",
+   "access": "search summaries of news reports"
+  },
+  {
+   "key": "coral_peroxide",
+   "citation": "Armoza-Zvuloni R, Shaked Y 2014, Release of hydrogen peroxide and antioxidants by the coral Stylophora pistillata to its external milieu, Biogeosciences 11, 4587-4598; Suggett DJ and colleagues 2008, Photosynthesis and production of hydrogen peroxide by Symbiodinium, Journal of Phycology 44, 948-956",
+   "doi_or_url": "https://doi.org/10.5194/bg-11-4587-2014 ; https://doi.org/10.1111/j.1529-8817.2008.00537.x",
+   "use": "That corals release hydrogen peroxide to the water and that their algae make it in the light when electrons pass to oxygen (the Mehler reaction). No rate was retrieved and none is used",
+   "access": "search summaries"
+  },
+  {
+   "key": "giering2014",
+   "citation": "Giering SLC and colleagues 2014, Reconciliation of the carbon budget in the ocean's twilight zone, Nature 507, 480-483",
+   "doi_or_url": "https://doi.org/10.1038/nature13123",
+   "use": "At the Porcupine Abyssal Plain site zooplankton fragment and ingest about half of the fast-sinking particles, releasing over 30% of it again as suspended or slowly sinking matter",
+   "access": "search summary of the abstract"
+  },
+  {
+   "key": "katija2017",
+   "citation": "Katija K, Sherlock RE, Sherman AD, Robison BH 2017, New technology reveals the role of giant larvaceans in oceanic carbon cycling, Science Advances 3, e1602374",
+   "doi_or_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5415331",
+   "use": "Giant larvaceans (Bathochordaeus) filter more than 20 mL a second, about 80 litres an hour; at their greatest numbers in Monterey Bay they would clear the particles from their depths in about 13 days",
+   "access": "search summary and news reports"
+  },
+  {
+   "key": "stukel2019",
+   "citation": "Stukel MR, Ohman MD, Kelly TB, Biard T 2019, The roles of suspension-feeding and flux-feeding zooplankton as gatekeepers of particle flux into the mesopelagic ocean, Frontiers in Marine Science 6, 397",
+   "doi_or_url": "https://doi.org/10.3389/fmars.2019.00397",
+   "use": "Flux feeders can account for a substantial part of the flux lost in the shallow twilight zone, less deeper; suspension feeders act on slowly sinking particles",
+   "access": "search summary"
+  },
+  {
+   "key": "schmitz1979",
+   "citation": "Schmitz K, Srivastava LM 1979, Long distance transport in Macrocystis integrifolia, Plant Physiology 63, 995-1002; Drobnitch ST and colleagues 2015 on the Laminariales",
+   "doi_or_url": "https://doi.org/10.1104/pp.63.6.995 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC4614777",
+   "use": "Labelled carbon moves through giant kelp's sieve tubes at 35-72 cm an hour; kelps as a group at 50-780 mm an hour",
+   "access": "search summary"
+  },
+  {
+   "key": "sponge_pump",
+   "citation": "Larsen PS, Riisg\u00e5rd HU 1994, The sponge pump, Journal of Theoretical Biology 168, 53-63; Asadzadeh and colleagues 2024 on a calcareous sponge, Marine Biology; Riisg\u00e5rd and Larsen on pumping costs, Marine Ecology Progress Series 746",
+   "doi_or_url": "https://orbit.dtu.dk/en/publications/the-sponge-pump/ ; https://link.springer.com/article/10.1007/s00227-024-04532-0 ; https://int-res.com/abstracts/meps/v746/p141-151",
+   "use": "A choanocyte chamber raises about 5.5 Pa, a whole sponge up to about 2.4 mm of water (24 Pa); volume-specific pumping of 10-30 a minute; pumping power 1.3-22% of respiration",
+   "access": "search summaries; the authors of the 2024 paper are named from memory and unchecked"
+  }
+ ]
+}
