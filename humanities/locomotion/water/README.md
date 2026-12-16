@@ -2,7 +2,7 @@
 
 **A swimmer can get both feet clear in the model, even from a stationary tread in deep water.** In still freshwater a strong stroke lifts the 55 kg swimmer's centre of mass by 1.53 m. The feet leave the water travelling at 1.06 m/s, reach 35 cm above it and stay clear for 1.30 s. A quarter less stroke strength leaves them 5 cm underwater. The distinction matters for an observer on shore. In that second jump the swimmer's head still rises by 1.27 m.
 
-This is a test of what a stroke could accomplish. We infer its strength from a measured rise of a water polo cap on Earth. Several different movements could produce that rise. Some of them leave the swimmer submerged on the Moon. In a second Earth experiment the players rise more than twice as fast as the model predicts. The calculations give us a way to distinguish a leap from a high reach, while an ordinary swimmer's ability to perform either remains open.
+We inferred the strength of this straight finish from the height of a water polo cap in one Earth experiment. In a [second experiment with a timed jump](earth.md), a much faster kick followed by bending at the hips and knees can reproduce both the height and the time. Even with both measurements, different combinations of thrust and posture put the feet on opposite sides of the surface. The lunar trials below retain the first stroke as a test of what it could accomplish. A swimmer's ability to perform it remains open.
 
 ## What the legs do after the kick
 
@@ -48,11 +48,11 @@ Both weight and buoyancy fall in proportion to gravity. The upright, extended bo
 
 ### How much can the Earth measurements tell us?
 
-[Annino and colleagues](https://doi.org/10.3390/ijerph18052587) measured a 69 cm rise of a cap marker with the players' arms held at their shoulders. A separate leg thrust can reproduce that height in the calculation. The marker takes about 0.62 s to rise from its low point. The experiment reports 0.258 s from the start of upward movement. The height alone gives little confidence in the inferred force history.
+[Annino and colleagues](https://doi.org/10.3390/ijerph18052587) measured a 69 cm rise of a cap marker in 0.258 s with the players' hands at their shoulders. The straight finish takes 0.616 s from the marker's low point. In the [timed Earth study](earth.md) we fitted both height and time by allowing the head to stop rising as the swimmer draws the legs up. The centre of mass peaks at 0.422 s in that calculation. Shortening the stroke under load also reproduces the first day's times within 4 ms for 5 to 20 kg. With 25 kg attached, the cap rises 25 cm in the model and only 15 cm in the pool. The force required for the rapid kick remains unverified.
 
 [Băltean and colleagues](https://www.sportmont.ucg.ac.me/clanci/SM_June_2025_Baltean.pdf#page=1) recorded rises of 24 and 29 cm at the base of the neck before and after training. With a more upright starting posture and a separate fit to each height, an illustrative 80 kg swimmer on the Moon ends with feet 64 and 54 cm underwater. The measurement point and procedure differ between studies.
 
-Extra resistance concentrated around half immersion can erase the strong swimmer's clearance. Even after fitting each alternative to the same 65.3 cm Earth rise, the 55 kg swimmer's feet range from 35 cm clear under the main assumptions to 10 cm underwater in the strongest test of surface resistance. These are sensitivity tests. There is no measured probability attached to them.
+Extra resistance concentrated around half immersion can erase the strong swimmer's clearance. Even after fitting each alternative to the same 65.3 cm Earth rise, the 55 kg swimmer's feet range from 35 cm clear under the main assumptions to 10 cm underwater in the strongest test of surface resistance. The size of this effect depends on the assumed stroke. The Earth measurements give no basis for ranking resistance above the unknown posture and thrust.
 
 ## When the bottom is within reach
 

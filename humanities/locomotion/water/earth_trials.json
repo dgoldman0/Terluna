@@ -1,0 +1,1870 @@
+{
+  "schema": "terluna.humanities.water-earth/1",
+  "producer": {
+    "domain": "humanities",
+    "exporter": "python -m humanities.locomotion.water.earth",
+    "files": {
+      "humanities/locomotion/water/model.py": "d65fcfa4ef0ccda1eadf56c70a901f24bbb82efd0a156fc8708d7acd1e6c44f0",
+      "humanities/locomotion/water/study.py": "159e9cddb2bc085c407054ad0c15d3a59e40385392f9300d9967c709d009f058",
+      "humanities/locomotion/water/game.py": "45553fb73b5210e3817f317b757d8d6932fb4cafb2b85d6664c3b7808944455e",
+      "humanities/locomotion/water/__main__.py": "cbdb0cddab46d53134ce056c985525882929a13370d7d59ee449fc02b4b6b43a",
+      "humanities/locomotion/water/__init__.py": "2d4bc749f779a709e0d5ca8bc6b84462b5926eb6a740bee1f74788f11434fc17",
+      "humanities/locomotion/water/earth.py": "d426a36980038c0ec2f3d49f7102eeff969c0008c891c5dbb99c8800d1883ef1"
+    },
+    "inputs": {
+      "humanities/dance/body/body.json": "d3ad9784f806ecabc1ff8bbcba4926501fc280f80c0e1df13232c2ce515c5788",
+      "humanities/dance/worlds.json": "7dabf074da51c222f3cd5400bc13a1f29f57b972db0b4231fcd87c22335a0b6a",
+      "humanities/dance/results/envelope.json": "175452a0df3a13dddb2075b0b17182235a86545e2ec58f796f0c4deda40404b0",
+      "humanities/locomotion/water/water_inputs.json": "fc29fb4517498fff05f899d52593f33e00ffa91aae76ccd5222e2f8dc71b32f2",
+      "humanities/locomotion/water/game.json": "96fced57855b7b2187ff4901882ab67218d1e4392bdd089de958c91fcb9a3bb2",
+      "humanities/locomotion/water/earth_measurements.json": "0f0928ce24a4e2a22056b876b91c88522b83f510cbef0b72820fc03d9b3fcd37"
+    },
+    "constants": {
+      "MOON_SURFACE_GRAVITY": 1.6242188765608128,
+      "STANDARD_GRAVITY": 9.80665
+    }
+  },
+  "evidence": "Earth cap height and timing calibration and group comparisons. Prescribed postures, inferred forces and assumed load geometry. No transfer of the fitted recovery to the Moon.",
+  "reading_rule": "SI units. Vertical coordinates positive upwards. Cap and centre rise are changes from the initial posture. Feet use the waterline. A matching stationary point must also be the highest point.",
+  "dt_s": 0.002,
+  "tables": {
+    "earth_motion.csv": "a957902589b826f45f254d553ab08d95bef3a2561f6e0da08369cb30e7364440"
+  },
+  "primary": {
+    "water": {
+      "world": "earth",
+      "height": 1.789,
+      "mass": 72.9,
+      "density": 980.0,
+      "drag": 1.5,
+      "exponent": 1.0,
+      "surface": 0.0,
+      "added": 0.25,
+      "rho": 995.96
+    },
+    "stroke": {
+      "duration": 0.1834940044794422,
+      "strength": 7.069049059654916,
+      "thigh": -0.3,
+      "trunk": 0.55,
+      "shank": 0.9,
+      "arms": 0.1,
+      "recovery": 0.21,
+      "fold_area": 0.03,
+      "fold": 1.0,
+      "extension": 1.0,
+      "support": 1.2527556125922086,
+      "limit": 4.0,
+      "ramp": 0.5
+    },
+    "load_kg": 0.0,
+    "cap_rise_m": 0.6899999916179183,
+    "cap_peak_s": 0.257998666377003,
+    "centre_rise_m": 0.6252647910999704,
+    "centre_peak_s": 0.42198609023630046,
+    "feet_peak_m": -0.015055234296371183,
+    "feet_peak_s": 0.4219860902363036,
+    "cap_speed_m_s": 4.8177428360879215,
+    "foot_down_m_s": 2.8917363204632975,
+    "foot_up_m_s": 5.4463762095861075,
+    "thrust_peak_N": 3361.1078020257128,
+    "impulse_Ns_kg": 3.9508124750295983,
+    "drive_J_kg": 5.925121547564796,
+    "recovery_J_kg": 2.0544867913883933,
+    "residual_J_kg": 1.2852030550902782e-10,
+    "at_cap_peak_m_s": 1.933546497285595,
+    "at_cap_peak_m": 0.4795929335119777
+  },
+  "alternatives": {
+    "fast_partial_return": {
+      "matches_highest_point": true,
+      "result": {
+        "water": {
+          "world": "earth",
+          "height": 1.789,
+          "mass": 72.9,
+          "density": 980.0,
+          "drag": 1.5,
+          "exponent": 1.0,
+          "surface": 0.0,
+          "added": 0.25,
+          "rho": 995.96
+        },
+        "stroke": {
+          "duration": 0.20915073945655718,
+          "strength": 6.8996056787038285,
+          "thigh": -0.3,
+          "trunk": 0.55,
+          "shank": 0.9,
+          "arms": 0.1,
+          "recovery": 0.15,
+          "fold_area": 0.03,
+          "fold": 0.8,
+          "extension": 1.0,
+          "support": 1.2527556125922086,
+          "limit": 4.0,
+          "ramp": 0.5
+        },
+        "load_kg": 0.0,
+        "cap_rise_m": 0.6899999775281563,
+        "cap_peak_s": 0.25799845057829623,
+        "centre_rise_m": 0.6239799064030627,
+        "centre_peak_s": 0.4417120959521782,
+        "feet_peak_m": -0.12255412326539455,
+        "feet_peak_s": 0.4417120959521818,
+        "cap_speed_m_s": 4.487487086086604,
+        "foot_down_m_s": 2.4580977969344526,
+        "foot_up_m_s": 6.02201718434404,
+        "thrust_peak_N": 2921.645282957234,
+        "impulse_Ns_kg": 3.9509491558321455,
+        "drive_J_kg": 5.82023237307685,
+        "recovery_J_kg": 2.081559785425802,
+        "residual_J_kg": 9.032996572955199e-11,
+        "at_cap_peak_m_s": 2.0774991089687993,
+        "at_cap_peak_m": 0.45326840491665754
+      }
+    },
+    "broader_thrust": {
+      "matches_highest_point": true,
+      "result": {
+        "water": {
+          "world": "earth",
+          "height": 1.789,
+          "mass": 72.9,
+          "density": 980.0,
+          "drag": 1.5,
+          "exponent": 1.0,
+          "surface": 0.0,
+          "added": 0.25,
+          "rho": 995.96
+        },
+        "stroke": {
+          "duration": 0.18554230472333638,
+          "strength": 6.641950913351084,
+          "thigh": -0.3,
+          "trunk": 0.55,
+          "shank": 0.9,
+          "arms": 0.1,
+          "recovery": 0.21,
+          "fold_area": 0.03,
+          "fold": 1.0,
+          "extension": 1.0,
+          "support": 1.2527556125922086,
+          "limit": 4.0,
+          "ramp": 0.15
+        },
+        "load_kg": 0.0,
+        "cap_rise_m": 0.6899999931021515,
+        "cap_peak_s": 0.2579988048842738,
+        "centre_rise_m": 0.6177536228718056,
+        "centre_peak_s": 0.4195799916779127,
+        "feet_peak_m": -0.0225664025245359,
+        "feet_peak_s": 0.4195799916779127,
+        "cap_speed_m_s": 4.461944593653529,
+        "foot_down_m_s": 2.535972384978553,
+        "foot_up_m_s": 5.395843042470475,
+        "thrust_peak_N": 2821.4803364518784,
+        "impulse_Ns_kg": 3.900560227153466,
+        "drive_J_kg": 5.658735301804407,
+        "recovery_J_kg": 2.0257613220644988,
+        "residual_J_kg": 4.836087086346197e-11,
+        "at_cap_peak_m_s": 1.90881677345333,
+        "at_cap_peak_m": 0.4756581921136022
+      }
+    },
+    "bent_start": {
+      "matches_highest_point": true,
+      "result": {
+        "water": {
+          "world": "earth",
+          "height": 1.789,
+          "mass": 72.9,
+          "density": 980.0,
+          "drag": 1.5,
+          "exponent": 1.0,
+          "surface": 0.0,
+          "added": 0.25,
+          "rho": 995.96
+        },
+        "stroke": {
+          "duration": 0.19689259991999145,
+          "strength": 5.396498315683821,
+          "thigh": -0.4,
+          "trunk": 0.45,
+          "shank": 0.9,
+          "arms": 0.1,
+          "recovery": 0.23,
+          "fold_area": 0.03,
+          "fold": 1.0,
+          "extension": 1.0,
+          "support": 1.2527556125922086,
+          "limit": 4.0,
+          "ramp": 0.15
+        },
+        "load_kg": 0.0,
+        "cap_rise_m": 0.6899999788828615,
+        "cap_peak_s": 0.25799869701433387,
+        "centre_rise_m": 0.5281805915970399,
+        "centre_peak_s": 0.4027476825743122,
+        "feet_peak_m": -0.02517874326889814,
+        "feet_peak_s": 0.42376150672136004,
+        "cap_speed_m_s": 4.36924528903045,
+        "foot_down_m_s": 2.9336571207851954,
+        "foot_up_m_s": 5.022557076600958,
+        "thrust_peak_N": 2224.5743313768785,
+        "impulse_Ns_kg": 3.534234861924301,
+        "drive_J_kg": 4.51465558830526,
+        "recovery_J_kg": 1.9426057896285556,
+        "residual_J_kg": -5.948219694573709e-11,
+        "at_cap_peak_m_s": 1.7518015724800924,
+        "at_cap_peak_m": 0.4057661190611569
+      }
+    },
+    "small_area": {
+      "matches_highest_point": true,
+      "result": {
+        "water": {
+          "world": "earth",
+          "height": 1.789,
+          "mass": 72.9,
+          "density": 980.0,
+          "drag": 1.5,
+          "exponent": 1.0,
+          "surface": 0.0,
+          "added": 0.25,
+          "rho": 995.96
+        },
+        "stroke": {
+          "duration": 0.17661697913507923,
+          "strength": 7.229395653548705,
+          "thigh": -0.3,
+          "trunk": 0.55,
+          "shank": 0.9,
+          "arms": 0.1,
+          "recovery": 0.21,
+          "fold_area": 0.015,
+          "fold": 1.0,
+          "extension": 1.0,
+          "support": 1.2527556125922086,
+          "limit": 4.0,
+          "ramp": 0.5
+        },
+        "load_kg": 0.0,
+        "cap_rise_m": 0.6899999940139766,
+        "cap_peak_s": 0.25799957395062806,
+        "centre_rise_m": 0.6774425607884358,
+        "centre_peak_s": 0.44905792628801855,
+        "feet_peak_m": 0.03712253539209431,
+        "feet_peak_s": 0.44905792628801855,
+        "cap_speed_m_s": 4.943477267558945,
+        "foot_down_m_s": 3.019027506388877,
+        "foot_up_m_s": 5.623663651805982,
+        "thrust_peak_N": 3534.1245263269616,
+        "impulse_Ns_kg": 3.9782190458925,
+        "drive_J_kg": 6.040706418805066,
+        "recovery_J_kg": 1.083297808238128,
+        "residual_J_kg": 1.0514122905647127e-10,
+        "at_cap_peak_m_s": 2.004832507066977,
+        "at_cap_peak_m": 0.4931474535212064
+      }
+    },
+    "large_area": {
+      "matches_highest_point": true,
+      "result": {
+        "water": {
+          "world": "earth",
+          "height": 1.789,
+          "mass": 72.9,
+          "density": 980.0,
+          "drag": 1.5,
+          "exponent": 1.0,
+          "surface": 0.0,
+          "added": 0.25,
+          "rho": 995.96
+        },
+        "stroke": {
+          "duration": 0.19141221339492875,
+          "strength": 6.912011050742675,
+          "thigh": -0.3,
+          "trunk": 0.55,
+          "shank": 0.9,
+          "arms": 0.1,
+          "recovery": 0.21,
+          "fold_area": 0.06,
+          "fold": 1.0,
+          "extension": 1.0,
+          "support": 1.2527556125922086,
+          "limit": 4.0,
+          "ramp": 0.5
+        },
+        "load_kg": 0.0,
+        "cap_rise_m": 0.6899999864746234,
+        "cap_peak_s": 0.25799853034521597,
+        "centre_rise_m": 0.5627629119149992,
+        "centre_peak_s": 0.3750609448897558,
+        "feet_peak_m": -0.08059722022999269,
+        "feet_peak_s": 0.3982209263340022,
+        "cap_speed_m_s": 4.685834309911073,
+        "foot_down_m_s": 2.755410374582655,
+        "foot_up_m_s": 5.174803746522479,
+        "thrust_peak_N": 3185.1359487287186,
+        "impulse_Ns_kg": 3.9244769379964906,
+        "drive_J_kg": 5.8096155083591325,
+        "recovery_J_kg": 3.6827745633927904,
+        "residual_J_kg": 3.22617488279775e-11,
+        "at_cap_peak_m_s": 1.8290366249516197,
+        "at_cap_peak_m": 0.46467844285222354
+      }
+    },
+    "more_upright": {
+      "matches_highest_point": true,
+      "result": {
+        "water": {
+          "world": "earth",
+          "height": 1.789,
+          "mass": 72.9,
+          "density": 980.0,
+          "drag": 1.5,
+          "exponent": 1.0,
+          "surface": 0.0,
+          "added": 0.25,
+          "rho": 995.96
+        },
+        "stroke": {
+          "duration": 0.18942706836219625,
+          "strength": 12.776092082610905,
+          "thigh": -0.4,
+          "trunk": 0.9,
+          "shank": 0.8,
+          "arms": 0.1,
+          "recovery": 0.14,
+          "fold_area": 0.06,
+          "fold": 1.0,
+          "extension": 1.0,
+          "support": 1.2527556125922086,
+          "limit": 4.0,
+          "ramp": 0.5
+        },
+        "load_kg": 0.0,
+        "cap_rise_m": 0.6900000117091768,
+        "cap_peak_s": 0.2580013252704715,
+        "centre_rise_m": 0.6802111396194199,
+        "centre_peak_s": 0.37120855213017284,
+        "feet_peak_m": -0.0497463489781411,
+        "feet_peak_s": 0.37120855213017284,
+        "cap_speed_m_s": 4.587547213028115,
+        "foot_down_m_s": 2.310498317290667,
+        "foot_up_m_s": 7.6390663209744964,
+        "thrust_peak_N": 4500.850877878078,
+        "impulse_Ns_kg": 4.837598196012987,
+        "drive_J_kg": 9.06634080578659,
+        "recovery_J_kg": 8.35271068696562,
+        "residual_J_kg": -3.575628682028764e-11,
+        "at_cap_peak_m_s": 1.7982950880214472,
+        "at_cap_peak_m": 0.6034679561966626
+      }
+    },
+    "late_peak": {
+      "matches_highest_point": false,
+      "result": {
+        "water": {
+          "world": "earth",
+          "height": 1.789,
+          "mass": 72.9,
+          "density": 980.0,
+          "drag": 1.5,
+          "exponent": 1.0,
+          "surface": 0.0,
+          "added": 0.25,
+          "rho": 995.96
+        },
+        "stroke": {
+          "duration": 0.17399208295413945,
+          "strength": 9.23371130758936,
+          "thigh": -0.2,
+          "trunk": 0.65,
+          "shank": 0.9,
+          "arms": 0.1,
+          "recovery": 0.18,
+          "fold_area": 0.03,
+          "fold": 1.0,
+          "extension": 1.0,
+          "support": 1.2527556125922086,
+          "limit": 4.0,
+          "ramp": 0.5
+        },
+        "load_kg": 0.0,
+        "cap_rise_m": 0.7235942428534621,
+        "cap_peak_s": 0.439932997555991,
+        "centre_rise_m": 0.7235942428534621,
+        "centre_peak_s": 0.439932997555991,
+        "feet_peak_m": -0.006155710835562369,
+        "feet_peak_s": 0.439932997555991,
+        "cap_speed_m_s": 4.9403738760603515,
+        "foot_down_m_s": 2.5916304628101603,
+        "foot_up_m_s": 6.068655347235786,
+        "thrust_peak_N": 4118.732335127405,
+        "impulse_Ns_kg": 4.370680503406889,
+        "drive_J_kg": 7.383971032316872,
+        "recovery_J_kg": 2.2983135145860394,
+        "residual_J_kg": 1.25910393222739e-10,
+        "at_cap_peak_m_s": -3.5388358909926865e-14,
+        "at_cap_peak_m": 0.7235936821992693
+      }
+    }
+  },
+  "controls": {
+    "original_height_fit": {
+      "initial_com_m": -0.29133881671001866,
+      "initial_feet_m": -0.9085428318597562,
+      "min_feet_m": -1.059054220619638,
+      "initial_speed_m_s": 0.0,
+      "peak_speed_m_s": 1.7664444375664388,
+      "com_rise_m": 0.55689425093653,
+      "crown_rise_m": 0.6900000005770122,
+      "apex_s": 0.7008556848764425,
+      "crown_low_to_apex_s": 0.6158556848764425,
+      "peak_drive_N_kg": 16.666136222937954,
+      "peak_drive_power_W_kg": 19.611398599243522,
+      "feet_at_apex_m": -0.7498491599107927,
+      "shoulder_at_apex_m": 0.6682605961867684,
+      "exit_s": null,
+      "exit_speed_m_s": null,
+      "arm_Ns_kg": 0.0,
+      "leg_Ns_kg": 3.1389669625633325,
+      "impulse_Ns_kg": 3.1389669625633325,
+      "drive_J_kg": 2.98840228346385,
+      "initial_J_kg": 0.0,
+      "gravity_J_kg": 5.461267005946722,
+      "buoyancy_J_kg": 2.8319058613522885,
+      "drag_loss_J_kg": 0.2519009278855878,
+      "water_exchange_loss_J_kg": 0.10714021097923551,
+      "fold_extra_work_J_kg": 0.0,
+      "residual_J_kg": 4.593658786689048e-12
+    },
+    "shorter_only": {
+      "water": {
+        "world": "earth",
+        "height": 1.789,
+        "mass": 72.9,
+        "density": 980.0,
+        "drag": 1.5,
+        "exponent": 1.0,
+        "surface": 0.0,
+        "added": 0.25,
+        "rho": 995.96
+      },
+      "stroke": {
+        "duration": 0.1834940044794422,
+        "strength": 4.000263855896317,
+        "thigh": 0.55,
+        "trunk": 0.8,
+        "shank": 0.55,
+        "arms": 0.1,
+        "recovery": 0.21,
+        "fold_area": 0.03,
+        "fold": 0.0,
+        "extension": 1.0,
+        "support": 1.2527556125922104,
+        "limit": 4.0,
+        "ramp": 0.5
+      },
+      "load_kg": 0.0,
+      "cap_rise_m": 0.6900000000000003,
+      "cap_peak_s": 0.524201118312254,
+      "centre_rise_m": 0.556894250359518,
+      "centre_peak_s": 0.5242011183122302,
+      "feet_peak_m": -0.7498491604878046,
+      "feet_peak_s": 0.5242011183122302,
+      "cap_speed_m_s": 2.824632742368746,
+      "foot_down_m_s": 2.314732926864193,
+      "foot_up_m_s": 1.9367169590791213,
+      "thrust_peak_N": 2323.8674796538967,
+      "impulse_Ns_kg": 2.8962072452288603,
+      "drive_J_kg": 3.096079860603825,
+      "recovery_J_kg": 0.0,
+      "residual_J_kg": -5.675415692962815e-11,
+      "at_cap_peak_m_s": -8.809064588888305e-13,
+      "at_cap_peak_m": 0.5568913413476644
+    },
+    "straight_finish": {
+      "water": {
+        "world": "earth",
+        "height": 1.789,
+        "mass": 72.9,
+        "density": 980.0,
+        "drag": 1.5,
+        "exponent": 1.0,
+        "surface": 0.0,
+        "added": 0.25,
+        "rho": 995.96
+      },
+      "stroke": {
+        "duration": 0.1834940044794422,
+        "strength": 3.167543988572881,
+        "thigh": -0.3,
+        "trunk": 0.55,
+        "shank": 0.9,
+        "arms": 0.1,
+        "recovery": 0.21,
+        "fold_area": 0.03,
+        "fold": 0.0,
+        "extension": 1.0,
+        "support": 1.2527556125922086,
+        "limit": 4.0,
+        "ramp": 0.5
+      },
+      "load_kg": 0.0,
+      "cap_rise_m": 0.6900000000000516,
+      "cap_peak_s": 0.459419345511241,
+      "centre_rise_m": 0.39436663078136147,
+      "centre_peak_s": 0.459419345511241,
+      "feet_peak_m": -0.6403200253963415,
+      "feet_peak_s": 0.0,
+      "cap_speed_m_s": 3.695033697371147,
+      "foot_down_m_s": 3.482643469860677,
+      "foot_up_m_s": 1.567739563756814,
+      "thrust_peak_N": 1975.7442823254116,
+      "impulse_Ns_kg": 2.5001813913113162,
+      "drive_J_kg": 2.212078844010185,
+      "recovery_J_kg": 0.0,
+      "residual_J_kg": -8.952327767985935e-11,
+      "at_cap_peak_m_s": -1.3549578126159645e-13,
+      "at_cap_peak_m": 0.3943661896583334
+    }
+  },
+  "timing": {
+    "fps": 240,
+    "equivalent_frames": 61.92,
+    "mean_m_s": 2.6744186046511627,
+    "rest_to_rest_min_peak_acceleration_m_s2": 41.46385433567694
+  },
+  "observations": {
+    "annino": {
+      "source": "Annino et al. (2021). Sections 2.1\u20132.4 and Table 1. All 14 players returned. Group means and between-player SD, ordered by load. A marker at the centre of the headgear was tracked from the start of vertical movement to its highest position. Arms held at shoulders.",
+      "url": "https://doi.org/10.3390/ijerph18052587",
+      "pdf": "https://mdpi-res.com/d_attachment/ijerph/ijerph-18-02587/article_deploy/ijerph-18-02587.pdf",
+      "sha256": "6b98786693f59dab6069ad8ed0228ba1f9e08bb68f3b012624d2898f3d211d7c",
+      "rho_water_kg_m3": 995.96,
+      "camera_hz": 240,
+      "cm_per_pixel": 0.717,
+      "blur_pixels": 3,
+      "load_kg": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "days": [
+        {
+          "rise_m": [
+            0.69,
+            0.55,
+            0.49,
+            0.44,
+            0.35,
+            0.15
+          ],
+          "sd_m": [
+            0.02,
+            0.04,
+            0.05,
+            0.04,
+            0.03,
+            0.05
+          ],
+          "time_s": [
+            0.258,
+            0.244,
+            0.235,
+            0.225,
+            0.205,
+            0.141
+          ],
+          "sd_s": [
+            0.009,
+            0.008,
+            0.009,
+            0.01,
+            0.008,
+            0.023
+          ]
+        },
+        {
+          "rise_m": [
+            0.69,
+            0.57,
+            0.5,
+            0.43,
+            0.34,
+            0.15
+          ],
+          "sd_m": [
+            0.01,
+            0.05,
+            0.05,
+            0.04,
+            0.04,
+            0.05
+          ],
+          "time_s": [
+            0.257,
+            0.245,
+            0.237,
+            0.225,
+            0.206,
+            0.143
+          ],
+          "sd_s": [
+            0.01,
+            0.01,
+            0.013,
+            0.011,
+            0.011,
+            0.023
+          ]
+        }
+      ]
+    },
+    "kawai": {
+      "source": "Kawai, Tsunokawa and Takagi (2018), Table 1 and section 2.3. Net vertical load from a gauge for 12 water polo players at maximal inspiration, upper sternum at the waterline. Group means and between-player SD of net load.",
+      "url": "https://doi.org/10.1016/j.heliyon.2018.e01095",
+      "mass_kg": 75.53,
+      "height_m": 1.75,
+      "support_N": 65.61,
+      "sd_N": 6.79
+    },
+    "klauck": {
+      "source": "Klauck, Daniel and Bayat (2006), pp. 56\u201358, Figure 2. Single jump of one goalkeeper. Doppler head speed and its integral. Pixel centres read at two-column intervals in the original printed plot. The zero crossings at columns 84 and 124 were identified visually.",
+      "url": "https://rpcd.fade.up.pt/_arquivo/artigos_soltos/vol.6_supl.2/01.swimming_biomechanics.pdf#page=44",
+      "sha256": "1b7cb10af60831d219cbba13b948a6b646c3252a0d2b59290ce34d7c20e53fe4",
+      "figure_sha256": "1ab7db085e5925ec981cd1df7e0bee176f7bd1984c0efbd72031d56e27765521",
+      "mass_kg": 89,
+      "cols": [
+        84,
+        86,
+        88,
+        90,
+        92,
+        94,
+        96,
+        98,
+        100,
+        102,
+        104,
+        106,
+        108,
+        110,
+        112,
+        114,
+        116,
+        118,
+        120,
+        122,
+        124
+      ],
+      "speed_row": [
+        28.5,
+        25.7,
+        22.3,
+        19.2,
+        17.6,
+        16.7,
+        15.8,
+        15.4,
+        14.6,
+        13.5,
+        12.5,
+        12.2,
+        12.3,
+        12.4,
+        12.6,
+        13.6,
+        14.9,
+        17.9,
+        21.4,
+        25.1,
+        28.5
+      ],
+      "height_row": [
+        311.6,
+        311.4,
+        310.8,
+        310.4,
+        309.4,
+        308.5,
+        307.4,
+        306.4,
+        305.2,
+        303.9,
+        302.6,
+        301.5,
+        300,
+        298.6,
+        297.3,
+        296,
+        294.6,
+        293.6,
+        292.7,
+        292.5,
+        292.4
+      ],
+      "seconds_spanned": 3,
+      "axis_px": 221,
+      "zero_speed_row": 28.5,
+      "vertical_px_per_m_s": 11.5,
+      "vertical_px_per_m": 35
+    },
+    "xu": {
+      "source": "Xu (2020), Methods and results for foot speed. Thirteen club players, moving the marked heel down during jumping for a reach target. Pre1 mean and between-player SD. Independent comparison in a different exercise.",
+      "url": "https://digitalcommons.usu.edu/gradreports/1463",
+      "heel_peak_m_s": 3.28,
+      "heel_sd_m_s": 1.01,
+      "heel_mean_m_s": 1.96,
+      "heel_mean_sd_m_s": 0.65
+    },
+    "chang": {
+      "source": "Chang et al. (2019), Fig. 3 and section 2.4. Spring-driven prolate spheroids, approximate transition in U/sqrt(gL), with U at first surface crossing.",
+      "url": "https://doi.org/10.1098/rsif.2019.0014",
+      "transition_Fr": 1
+    }
+  },
+  "load_slope": 0.5712432861014243,
+  "series": [
+    {
+      "load_kg": 0,
+      "observed": [
+        {
+          "rise_m": 0.69,
+          "sd_m": 0.02,
+          "time_s": 0.258,
+          "sd_s": 0.009
+        },
+        {
+          "rise_m": 0.69,
+          "sd_m": 0.01,
+          "time_s": 0.257,
+          "sd_s": 0.01
+        }
+      ],
+      "day1_height_fitted": true,
+      "day1_time_fitted": true,
+      "fixed": {
+        "rise_m": 0.6899999916179183,
+        "time_s": 0.257998666377003,
+        "foot_down_m_s": 2.8917363204632975,
+        "residual_J_kg": 1.2852030550902782e-10
+      },
+      "shortened": {
+        "rise_m": 0.6899999916179183,
+        "time_s": 0.257998666377003,
+        "foot_down_m_s": 2.8917363204632975,
+        "residual_J_kg": 1.2852030550902782e-10
+      }
+    },
+    {
+      "load_kg": 5,
+      "observed": [
+        {
+          "rise_m": 0.55,
+          "sd_m": 0.04,
+          "time_s": 0.244,
+          "sd_s": 0.008
+        },
+        {
+          "rise_m": 0.57,
+          "sd_m": 0.05,
+          "time_s": 0.245,
+          "sd_s": 0.01
+        }
+      ],
+      "day1_height_fitted": false,
+      "day1_time_fitted": false,
+      "fixed": {
+        "rise_m": 0.6719229841702159,
+        "time_s": 0.25470411379877267,
+        "foot_down_m_s": 2.9366089818815597,
+        "residual_J_kg": 1.1217782258654552e-10
+      },
+      "shortened": {
+        "rise_m": 0.6018932554124996,
+        "time_s": 0.2478065036818538,
+        "foot_down_m_s": 2.730544341835412,
+        "residual_J_kg": 6.795408680204673e-11
+      }
+    },
+    {
+      "load_kg": 10,
+      "observed": [
+        {
+          "rise_m": 0.49,
+          "sd_m": 0.05,
+          "time_s": 0.235,
+          "sd_s": 0.009
+        },
+        {
+          "rise_m": 0.5,
+          "sd_m": 0.05,
+          "time_s": 0.237,
+          "sd_s": 0.013
+        }
+      ],
+      "day1_height_fitted": true,
+      "day1_time_fitted": false,
+      "fixed": {
+        "rise_m": 0.6558334472137501,
+        "time_s": 0.2518662407615985,
+        "foot_down_m_s": 2.9789515847235633,
+        "residual_J_kg": 8.86473117134301e-11
+      },
+      "shortened": {
+        "rise_m": 0.5138386844180798,
+        "time_s": 0.2362525451080394,
+        "foot_down_m_s": 2.549888522626405,
+        "residual_J_kg": 2.651789898777679e-11
+      }
+    },
+    {
+      "load_kg": 15,
+      "observed": [
+        {
+          "rise_m": 0.44,
+          "sd_m": 0.04,
+          "time_s": 0.225,
+          "sd_s": 0.01
+        },
+        {
+          "rise_m": 0.43,
+          "sd_m": 0.04,
+          "time_s": 0.225,
+          "sd_s": 0.011
+        }
+      ],
+      "day1_height_fitted": false,
+      "day1_time_fitted": false,
+      "fixed": {
+        "rise_m": 0.6408885104401709,
+        "time_s": 0.24918036916533473,
+        "foot_down_m_s": 3.018850318597629,
+        "residual_J_kg": 8.435296905418e-11
+      },
+      "shortened": {
+        "rise_m": 0.42569906802259666,
+        "time_s": 0.22242909035100145,
+        "foot_down_m_s": 2.3468505351320097,
+        "residual_J_kg": -3.1086244689504383e-13
+      }
+    },
+    {
+      "load_kg": 20,
+      "observed": [
+        {
+          "rise_m": 0.35,
+          "sd_m": 0.03,
+          "time_s": 0.205,
+          "sd_s": 0.008
+        },
+        {
+          "rise_m": 0.34,
+          "sd_m": 0.04,
+          "time_s": 0.206,
+          "sd_s": 0.011
+        }
+      ],
+      "day1_height_fitted": true,
+      "day1_time_fitted": false,
+      "fixed": {
+        "rise_m": 0.6269152224964516,
+        "time_s": 0.24661692804297144,
+        "foot_down_m_s": 3.0567021921582365,
+        "residual_J_kg": 6.998002177738272e-11
+      },
+      "shortened": {
+        "rise_m": 0.33846856473282705,
+        "time_s": 0.20519329078569662,
+        "foot_down_m_s": 2.118677100409041,
+        "residual_J_kg": -1.0809131367750524e-12
+      }
+    },
+    {
+      "load_kg": 25,
+      "observed": [
+        {
+          "rise_m": 0.15,
+          "sd_m": 0.05,
+          "time_s": 0.141,
+          "sd_s": 0.023
+        },
+        {
+          "rise_m": 0.15,
+          "sd_m": 0.05,
+          "time_s": 0.143,
+          "sd_s": 0.023
+        }
+      ],
+      "day1_height_fitted": false,
+      "day1_time_fitted": false,
+      "fixed": {
+        "rise_m": 0.613810586746173,
+        "time_s": 0.24416892771840557,
+        "foot_down_m_s": 3.0922176442268032,
+        "residual_J_kg": 5.616751508341622e-11
+      },
+      "shortened": {
+        "rise_m": 0.2537409156603989,
+        "time_s": 0.18460485274945168,
+        "foot_down_m_s": 1.8598809015583284,
+        "residual_J_kg": -6.526912343929325e-11
+      }
+    }
+  ],
+  "mean_absolute_error": {
+    "unfitted_loads_day1": {
+      "fixed": {
+        "rise_m": 0.26220736045218657,
+        "time_s": 0.04601780356083766
+      },
+      "shortened": {
+        "rise_m": 0.056645034350100605,
+        "time_s": 0.016660755360101354
+      }
+    },
+    "repeat_day2": {
+      "fixed": {
+        "rise_m": 0.20322845990814054,
+        "time_s": 0.03192254097734767
+      },
+      "shortened": {
+        "rise_m": 0.025884205186272727,
+        "time_s": 0.008255849427261841
+      }
+    },
+    "moderate_day2": {
+      "fixed": {
+        "rise_m": 0.18889004108014715,
+        "time_s": 0.022341912942169348
+      },
+      "shortened": {
+        "rise_m": 0.012891076768788937,
+        "time_s": 0.0017328943592790844
+      }
+    }
+  },
+  "goalkeeper": {
+    "observed_t_v_z": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0271493,
+        0.2434783,
+        0.0057143
+      ],
+      [
+        0.0542986,
+        0.5391304,
+        0.0228571
+      ],
+      [
+        0.081448,
+        0.8086957,
+        0.0342857
+      ],
+      [
+        0.1085973,
+        0.9478261,
+        0.0628571
+      ],
+      [
+        0.1357466,
+        1.026087,
+        0.0885714
+      ],
+      [
+        0.1628959,
+        1.1043478,
+        0.12
+      ],
+      [
+        0.1900452,
+        1.1391304,
+        0.1485714
+      ],
+      [
+        0.2171946,
+        1.2086957,
+        0.1828571
+      ],
+      [
+        0.2443439,
+        1.3043478,
+        0.22
+      ],
+      [
+        0.2714932,
+        1.3913043,
+        0.2571429
+      ],
+      [
+        0.2986425,
+        1.4173913,
+        0.2885714
+      ],
+      [
+        0.3257919,
+        1.4086957,
+        0.3314286
+      ],
+      [
+        0.3529412,
+        1.4,
+        0.3714286
+      ],
+      [
+        0.3800905,
+        1.3826087,
+        0.4085714
+      ],
+      [
+        0.4072398,
+        1.2956522,
+        0.4457143
+      ],
+      [
+        0.4343891,
+        1.1826087,
+        0.4857143
+      ],
+      [
+        0.4615385,
+        0.9217391,
+        0.5142857
+      ],
+      [
+        0.4886878,
+        0.6173913,
+        0.54
+      ],
+      [
+        0.5158371,
+        0.2956522,
+        0.5457143
+      ],
+      [
+        0.5429864,
+        0.0,
+        0.5485714
+      ]
+    ],
+    "duration_s": 0.5429864253393665,
+    "speed_peak_m_s": 1.4173913043478261,
+    "speed_peak_index": 11,
+    "rise_m": 0.5485714285714298,
+    "rise_integral_m": 0.5330710210505608,
+    "rise_after_peak_speed_m": 0.2600000000000006,
+    "after_peak_speed_s": 0.2443438914027149,
+    "passive": [
+      {
+        "height_m": 1.789,
+        "arm_projection": 0.1,
+        "rise_after_peak_speed_m": 0.2218244709574277,
+        "duration_s": 0.30151961460465454,
+        "endpoint_speed_m_s": 0.28898284997956336,
+        "speed_rmse_m_s": 0.24960075299902829
+      },
+      {
+        "height_m": 1.789,
+        "arm_projection": 1.0,
+        "rise_after_peak_speed_m": 0.23256703275437202,
+        "duration_s": 0.3126000520510052,
+        "endpoint_speed_m_s": 0.33968204843097655,
+        "speed_rmse_m_s": 0.2404160033899436
+      },
+      {
+        "height_m": 1.869,
+        "arm_projection": 0.1,
+        "rise_after_peak_speed_m": 0.22658075766025249,
+        "duration_s": 0.30820349436857813,
+        "endpoint_speed_m_s": 0.3151472675626735,
+        "speed_rmse_m_s": 0.24738752241527398
+      },
+      {
+        "height_m": 1.869,
+        "arm_projection": 1.0,
+        "rise_after_peak_speed_m": 0.2384433081779837,
+        "duration_s": 0.3206965807557492,
+        "endpoint_speed_m_s": 0.36946879642790414,
+        "speed_rmse_m_s": 0.24050997785626987,
+        "tail": [
+          [
+            0.2986425,
+            1.4173913,
+            0.2885714
+          ],
+          [
+            0.3026425,
+            1.4029864,
+            0.2942122
+          ],
+          [
+            0.3066425,
+            1.3884558,
+            0.2997951
+          ],
+          [
+            0.3106425,
+            1.3738111,
+            0.3053197
+          ],
+          [
+            0.3146425,
+            1.359054,
+            0.3107855
+          ],
+          [
+            0.3186425,
+            1.3441853,
+            0.316192
+          ],
+          [
+            0.3226425,
+            1.3292057,
+            0.3215388
+          ],
+          [
+            0.3266425,
+            1.3141162,
+            0.3268254
+          ],
+          [
+            0.3306425,
+            1.2989175,
+            0.3320515
+          ],
+          [
+            0.3346425,
+            1.2836106,
+            0.3372166
+          ],
+          [
+            0.3386425,
+            1.2681962,
+            0.3423203
+          ],
+          [
+            0.3426425,
+            1.2526781,
+            0.347362
+          ],
+          [
+            0.3466425,
+            1.2370588,
+            0.3523415
+          ],
+          [
+            0.3506425,
+            1.2213392,
+            0.3572583
+          ],
+          [
+            0.3546425,
+            1.2055204,
+            0.3621121
+          ],
+          [
+            0.3586425,
+            1.1896032,
+            0.3669024
+          ],
+          [
+            0.3626425,
+            1.1735886,
+            0.3716288
+          ],
+          [
+            0.3666425,
+            1.1574775,
+            0.3762909
+          ],
+          [
+            0.3706425,
+            1.1412709,
+            0.3808884
+          ],
+          [
+            0.3746425,
+            1.1249699,
+            0.385421
+          ],
+          [
+            0.3786425,
+            1.1085754,
+            0.3898881
+          ],
+          [
+            0.3826425,
+            1.0920885,
+            0.3942894
+          ],
+          [
+            0.3866425,
+            1.0755103,
+            0.3986246
+          ],
+          [
+            0.3906425,
+            1.0588419,
+            0.4028934
+          ],
+          [
+            0.3946425,
+            1.0420842,
+            0.4070952
+          ],
+          [
+            0.3986425,
+            1.0252386,
+            0.4112299
+          ],
+          [
+            0.4026425,
+            1.008306,
+            0.415297
+          ],
+          [
+            0.4066425,
+            0.9912877,
+            0.4192962
+          ],
+          [
+            0.4106425,
+            0.9741848,
+            0.4232272
+          ],
+          [
+            0.4146425,
+            0.9569986,
+            0.4270896
+          ],
+          [
+            0.4186425,
+            0.9397301,
+            0.4308831
+          ],
+          [
+            0.4226425,
+            0.9223808,
+            0.4346073
+          ],
+          [
+            0.4266425,
+            0.9049518,
+            0.438262
+          ],
+          [
+            0.4306425,
+            0.8874444,
+            0.4418468
+          ],
+          [
+            0.4346425,
+            0.8698598,
+            0.4453614
+          ],
+          [
+            0.4386425,
+            0.8521994,
+            0.4488056
+          ],
+          [
+            0.4426425,
+            0.8344646,
+            0.4521789
+          ],
+          [
+            0.4466425,
+            0.8166566,
+            0.4554812
+          ],
+          [
+            0.4506425,
+            0.7987768,
+            0.4587121
+          ],
+          [
+            0.4546425,
+            0.7808266,
+            0.4618713
+          ],
+          [
+            0.4586425,
+            0.7628074,
+            0.4649586
+          ],
+          [
+            0.4626425,
+            0.7447206,
+            0.4679736
+          ],
+          [
+            0.4666425,
+            0.7265677,
+            0.4709162
+          ],
+          [
+            0.4706425,
+            0.70835,
+            0.4737861
+          ],
+          [
+            0.4746425,
+            0.6900691,
+            0.4765829
+          ],
+          [
+            0.4786425,
+            0.6717264,
+            0.4793065
+          ],
+          [
+            0.4826425,
+            0.6533235,
+            0.4819567
+          ],
+          [
+            0.4866425,
+            0.6348618,
+            0.484533
+          ],
+          [
+            0.4906425,
+            0.6163429,
+            0.4870355
+          ],
+          [
+            0.4946425,
+            0.5977684,
+            0.4894637
+          ],
+          [
+            0.4986425,
+            0.5791397,
+            0.4918175
+          ],
+          [
+            0.5026425,
+            0.5604585,
+            0.4940967
+          ],
+          [
+            0.5066425,
+            0.5417264,
+            0.4963011
+          ],
+          [
+            0.5106425,
+            0.5229449,
+            0.4984305
+          ],
+          [
+            0.5146425,
+            0.5041157,
+            0.5004846
+          ],
+          [
+            0.5186425,
+            0.4852405,
+            0.5024633
+          ],
+          [
+            0.5226425,
+            0.4663208,
+            0.5043665
+          ],
+          [
+            0.5266425,
+            0.4473584,
+            0.5061938
+          ],
+          [
+            0.5306425,
+            0.4283548,
+            0.5079453
+          ],
+          [
+            0.5346425,
+            0.4093119,
+            0.5096206
+          ],
+          [
+            0.5386425,
+            0.3902312,
+            0.5112197
+          ],
+          [
+            0.5426425,
+            0.3711145,
+            0.5127424
+          ],
+          [
+            0.5466425,
+            0.3519636,
+            0.5141886
+          ],
+          [
+            0.5506425,
+            0.33278,
+            0.5155581
+          ],
+          [
+            0.5546425,
+            0.3135657,
+            0.5168508
+          ],
+          [
+            0.5586425,
+            0.2943222,
+            0.5180666
+          ],
+          [
+            0.5626425,
+            0.2750514,
+            0.5192053
+          ],
+          [
+            0.5666425,
+            0.2557551,
+            0.5202669
+          ],
+          [
+            0.5706425,
+            0.2364349,
+            0.5212513
+          ],
+          [
+            0.5746425,
+            0.2170928,
+            0.5221584
+          ],
+          [
+            0.5786425,
+            0.1977304,
+            0.522988
+          ],
+          [
+            0.5826425,
+            0.1783495,
+            0.5237402
+          ],
+          [
+            0.5866425,
+            0.1589521,
+            0.5244148
+          ],
+          [
+            0.5906425,
+            0.1395397,
+            0.5250118
+          ],
+          [
+            0.5946425,
+            0.1201144,
+            0.5255311
+          ],
+          [
+            0.5986425,
+            0.1006778,
+            0.5259727
+          ],
+          [
+            0.6026425,
+            0.0812318,
+            0.5263365
+          ],
+          [
+            0.6066425,
+            0.0617781,
+            0.5266225
+          ],
+          [
+            0.6106425,
+            0.0423187,
+            0.5268307
+          ],
+          [
+            0.6146425,
+            0.0228554,
+            0.5269611
+          ],
+          [
+            0.6186425,
+            0.0033899,
+            0.5270136
+          ],
+          [
+            0.6226425,
+            -0.0160758,
+            0.5269882
+          ],
+          [
+            0.6266425,
+            -0.0355387,
+            0.526885
+          ],
+          [
+            0.6306425,
+            -0.0549956,
+            0.5267039
+          ],
+          [
+            0.6346425,
+            -0.0744431,
+            0.526445
+          ],
+          [
+            0.6386425,
+            -0.0938779,
+            0.5261084
+          ],
+          [
+            0.6426425,
+            -0.1132966,
+            0.525694
+          ],
+          [
+            0.6466425,
+            -0.1326961,
+            0.525202
+          ],
+          [
+            0.6506425,
+            -0.1520729,
+            0.5246325
+          ],
+          [
+            0.6546425,
+            -0.1714238,
+            0.5239855
+          ],
+          [
+            0.6586425,
+            -0.1907455,
+            0.5232611
+          ],
+          [
+            0.6626425,
+            -0.2100347,
+            0.5224596
+          ],
+          [
+            0.6666425,
+            -0.2292881,
+            0.5215809
+          ],
+          [
+            0.6706425,
+            -0.2485025,
+            0.5206253
+          ],
+          [
+            0.6746425,
+            -0.2676747,
+            0.5195929
+          ],
+          [
+            0.6786425,
+            -0.2868013,
+            0.518484
+          ],
+          [
+            0.6826425,
+            -0.3058791,
+            0.5172986
+          ],
+          [
+            0.6866425,
+            -0.3249051,
+            0.516037
+          ],
+          [
+            0.6906425,
+            -0.3438758,
+            0.5146994
+          ],
+          [
+            0.6946425,
+            -0.3627883,
+            0.5132861
+          ]
+        ]
+      },
+      {
+        "height_m": 1.95,
+        "arm_projection": 0.1,
+        "rise_after_peak_speed_m": 0.23120528246764,
+        "duration_s": 0.3147143431150165,
+        "endpoint_speed_m_s": 0.3394371869686578,
+        "speed_rmse_m_s": 0.24620292824262607
+      },
+      {
+        "height_m": 1.95,
+        "arm_projection": 1.0,
+        "rise_after_peak_speed_m": 0.2442079826224503,
+        "duration_s": 0.32859086955671873,
+        "endpoint_speed_m_s": 0.39715459985548496,
+        "speed_rmse_m_s": 0.24174903825809635
+      }
+    ]
+  },
+  "coast": [
+    {
+      "world": "earth",
+      "drag_factor": 1.0,
+      "coast_m_s": 4.864113403246782,
+      "Fr": 1.2128900402686065,
+      "unit_Fr_m_s": 4.010349860049619
+    },
+    {
+      "world": "earth",
+      "drag_factor": 1.5,
+      "coast_m_s": 5.342484465400787,
+      "Fr": 1.3321741623147778,
+      "unit_Fr_m_s": 4.010349860049619
+    },
+    {
+      "world": "earth",
+      "drag_factor": 2.0,
+      "coast_m_s": 5.869862643925688,
+      "Fr": 1.463678444217598,
+      "unit_Fr_m_s": 4.010349860049619
+    },
+    {
+      "world": "earth",
+      "drag_factor": 3.0,
+      "coast_m_s": 7.092525478054693,
+      "Fr": 1.7685552945664793,
+      "unit_Fr_m_s": 4.010349860049619
+    },
+    {
+      "world": "moon",
+      "drag_factor": 1.0,
+      "coast_m_s": 1.9796839598149074,
+      "Fr": 1.2129744792320452,
+      "unit_Fr_m_s": 1.632090364397674
+    },
+    {
+      "world": "moon",
+      "drag_factor": 1.5,
+      "coast_m_s": 2.1743818288016343,
+      "Fr": 1.3322680387271901,
+      "unit_Fr_m_s": 1.632090364397674
+    },
+    {
+      "world": "moon",
+      "drag_factor": 2.0,
+      "coast_m_s": 2.389025432629473,
+      "Fr": 1.4637825727934783,
+      "unit_Fr_m_s": 1.632090364397674
+    },
+    {
+      "world": "moon",
+      "drag_factor": 3.0,
+      "coast_m_s": 2.8866518303440785,
+      "Fr": 1.7686838261614286,
+      "unit_Fr_m_s": 1.632090364397674
+    }
+  ],
+  "load_sensitivity": [
+    {
+      "density_kg_m3": 2700.0,
+      "cd": 0.25,
+      "rise_m": 0.2571844167679287,
+      "time_s": 0.18772576284921638
+    },
+    {
+      "density_kg_m3": 2700.0,
+      "cd": 0.5,
+      "rise_m": 0.25656919229897707,
+      "time_s": 0.18715878158770563
+    },
+    {
+      "density_kg_m3": 2700.0,
+      "cd": 1.0,
+      "rise_m": 0.2553751828457124,
+      "time_s": 0.1860817050188175
+    },
+    {
+      "density_kg_m3": 7800.0,
+      "cd": 0.25,
+      "rise_m": 0.25402427981532244,
+      "time_s": 0.18485060441118703
+    },
+    {
+      "density_kg_m3": 7800.0,
+      "cd": 0.5,
+      "rise_m": 0.2537409156603989,
+      "time_s": 0.18460485274945168
+    },
+    {
+      "density_kg_m3": 7800.0,
+      "cd": 1.0,
+      "rise_m": 0.25318208210909454,
+      "time_s": 0.18412428621582463
+    },
+    {
+      "density_kg_m3": 11500.0,
+      "cd": 0.25,
+      "rise_m": 0.25351341101655644,
+      "time_s": 0.18440125348374928
+    },
+    {
+      "density_kg_m3": 11500.0,
+      "cd": 0.5,
+      "rise_m": 0.25329696067020935,
+      "time_s": 0.18421500139951594
+    },
+    {
+      "density_kg_m3": 11500.0,
+      "cd": 1.0,
+      "rise_m": 0.25286869050654454,
+      "time_s": 0.18384898132132674
+    }
+  ],
+  "support_check": [
+    {
+      "density_kg_m3": 945.0,
+      "sternum_proxy": [
+        {
+          "shoulder_m": -0.02,
+          "support_N": 47.89207067020395
+        },
+        {
+          "shoulder_m": 0.0,
+          "support_N": 67.97410633820076
+        },
+        {
+          "shoulder_m": 0.02,
+          "support_N": 116.87140631336925
+        }
+      ],
+      "harness": [
+        {
+          "load_kg": 0.0,
+          "start_support_N": 68.230369311971,
+          "rise_m": 0.691283659621991,
+          "time_s": 0.2585724213895473
+        },
+        {
+          "load_kg": 25,
+          "start_support_N": 282.09203234402224,
+          "rise_m": 0.2546067945406711,
+          "time_s": 0.18537181012271042
+        }
+      ]
+    },
+    {
+      "density_kg_m3": 980.0,
+      "sternum_proxy": [
+        {
+          "shoulder_m": -0.02,
+          "support_N": 72.63507794983948
+        },
+        {
+          "shoulder_m": 0.0,
+          "support_N": 91.999898058265
+        },
+        {
+          "shoulder_m": 0.02,
+          "support_N": 139.15086589146324
+        }
+      ],
+      "harness": [
+        {
+          "load_kg": 0.0,
+          "start_support_N": 91.32588415797201,
+          "rise_m": 0.6899999916179183,
+          "time_s": 0.257998666377003
+        },
+        {
+          "load_kg": 25,
+          "start_support_N": 305.1875471900232,
+          "rise_m": 0.2537409156603989,
+          "time_s": 0.18460485274945168
+        }
+      ]
+    },
+    {
+      "density_kg_m3": 1010.0,
+      "sternum_proxy": [
+        {
+          "shoulder_m": -0.02,
+          "support_N": 92.47847982756709
+        },
+        {
+          "shoulder_m": 0.0,
+          "support_N": 111.26810725950463
+        },
+        {
+          "shoulder_m": 0.02,
+          "support_N": 157.0185512956772
+        }
+      ],
+      "harness": [
+        {
+          "load_kg": 0.0,
+          "start_support_N": 109.84802972753718,
+          "rise_m": 0.6889752704221824,
+          "time_s": 0.25754144741932683
+        },
+        {
+          "load_kg": 25,
+          "start_support_N": 323.7096927595884,
+          "rise_m": 0.25305384713196744,
+          "time_s": 0.18400360252837716
+        }
+      ]
+    }
+  ],
+  "convergence": [
+    {
+      "dt_s": 0.004,
+      "duration_s": 0.18348217003798023,
+      "strength_Ns_kg": 7.068835067652369,
+      "peak_N": 3362.0001396022926,
+      "centre_peak_s": 0.4219994688038291,
+      "fixed_height_m": 0.6900232303595891,
+      "fixed_time_s": 0.25800493012248743
+    },
+    {
+      "dt_s": 0.002,
+      "duration_s": 0.1834940044794422,
+      "strength_Ns_kg": 7.069049059654916,
+      "peak_N": 3361.1078020257128,
+      "centre_peak_s": 0.42198609023630046,
+      "fixed_height_m": 0.6899999916179183,
+      "fixed_time_s": 0.257998666377003
+    },
+    {
+      "dt_s": 0.001,
+      "duration_s": 0.1834970248533064,
+      "strength_Ns_kg": 7.069081310604559,
+      "peak_N": 3361.601491629005,
+      "centre_peak_s": 0.4219800099409879,
+      "fixed_height_m": 0.6899948612865061,
+      "fixed_time_s": 0.2579967588502654
+    },
+    {
+      "dt_s": 0.0005,
+      "duration_s": 0.18349777952378937,
+      "strength_Ns_kg": 7.06908710092085,
+      "peak_N": 3361.6070896691585,
+      "centre_peak_s": 0.4219789065064084,
+      "fixed_height_m": 0.6899936655227472,
+      "fixed_time_s": 0.2579965112737705
+    }
+  ]
+}

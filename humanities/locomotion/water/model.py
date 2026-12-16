@@ -99,7 +99,7 @@ class Shape:
 
 
 @lru_cache(maxsize=4096)
-def shape(height, legs=1., torso=1., arms=1.):
+def shape(height, legs=1., torso=1., arms=1., thigh=None):
     """Vertical projections of the limb chains. The neck and head stay upright."""
     scale = height / HEIGHT
     shoulder = torso * (SHOULDER-HIP)
@@ -107,7 +107,10 @@ def shape(height, legs=1., torso=1., arms=1.):
 
     def project(z, group):
         if group is LEGS:
-            return legs * (z-HIP)
+            if thigh is None:
+                return legs * (z-HIP)
+            knee = SEG["L_shank"]["origin"][2]
+            return thigh*(max(z, knee)-HIP) + legs*min(0., z-knee)
         if group is ARMS:
             return shoulder + arms * (z-SHOULDER)
         if group is HEAD:
@@ -132,6 +135,13 @@ def shape(height, legs=1., torso=1., arms=1.):
 
     bands = tuple((offset(lo, group), offset(hi, group), share)
                   for group in (LEGS, TRUNK, ARMS, HEAD) for lo, hi, share in group)
+    if thigh is not None:
+        # A nearly horizontal thigh still displaces a finite depth of water.
+        # Projected end points can change order when the knees rise above the hips.
+        lo, hi, share = bands[2]
+        middle = (lo+hi)/2
+        half = max(abs(hi-lo)/2, .05*scale)
+        bands = bands[:2]+((middle-half, middle+half, share),)+bands[3:]
     return Shape(offset(0., LEGS), offset(SHOULDER, TRUNK), offset(HEIGHT, HEAD),
                  offset(PALM, ARMS), bands)
 
@@ -204,9 +214,11 @@ class State:
     v: float
 
 
-def advance(water, stroke, state, dt):
+def advance(water, stroke, state, dt, *, load=None):
     """Implicit midpoint with water picked up at rest and shed at body speed.
 
+    Optional load is (inertia/body mass, apparent weight/body mass,
+    drag coefficient/body mass) for an immersed load moving with the centre.
     With positive mass change, momentum evolves as d(Mv) = F dt. With
     negative mass change, the departing water carries v dM, leaving M dv
     = F dt. Iterate only the scalar midpoint velocity.
@@ -220,7 +232,7 @@ def advance(water, stroke, state, dt):
     # Charge only the excess load over translation at the centre's speed.
     lift = max(0., (p1.foot-p0.foot)/dt) if stroke.fold and t >= stroke.duration else 0.
     mid = v
-    for _ in range(8):
+    for _ in range(18):
         zm = z + mid*.5*dt
         f = pm.wet(zm)
         f1 = p1.wet(z + mid*dt)
@@ -235,6 +247,12 @@ def advance(water, stroke, state, dt):
         force = arm + leg + buoy + drag - water.g
         delta = water.added*(f1-f0)
         inertia = 1 + .5*water.added*(f0+f1)
+        if load is not None:
+            mass_ratio, weight, resistance = load
+            inertia += mass_ratio
+            brake = -resistance*mid*abs(mid)
+            force += brake-weight
+            drag += brake
         change = (dt*force - max(0., delta)*mid) / inertia
         if abs(v+.5*change-mid) < 1e-10:
             break

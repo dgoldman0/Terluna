@@ -11,7 +11,7 @@ As the models mature, the immersion tools prepare their products for the explora
 |---|---|
 | [dance](dance/README.md) | A dancer's body, the physics of dancing at lunar gravity in dense air, a movement vocabulary and grammar, a whole-body motion engine and the garments, toward flowing dances that only the Moon allows |
 | [Everyday locomotion](locomotion/README.md) | Force treadmill observations and modelled strides distinguish a preferred walk–run transition from a limit on continuous contact. [Hopping, skipping and bounding](locomotion/bouncing/README.md) compares how the legs share work and how long a traveller must wait for ground contact. |
-| [Leaping from water](locomotion/water/README.md) | A swimmer pushes against water from a stationary tread or an upward swim. Separate trials start on the bed. Earth measurements constrain the rise of the head, while stroke timing and water resistance leave whole-body clearance uncertain. |
+| [Leaping from water](locomotion/water/README.md) | A swimmer pushes against water from a stationary tread or an upward swim. Separate trials start on the bed. [Timed Earth trials](locomotion/water/earth.md) show how the head can reach its peak before the centre of mass. Different motions match the same cap rise and time while leaving the feet above or below water. |
 | [sport](sport/README.md) | What an athlete's body can do at lunar gravity against Earth, from the dance's body model and a larger scaled body; what the dance's solved phrase did in its landings and take-offs; a vocabulary of 24 athletic moves, where players can be and when, and four contests between players across the floor's grips, with candidate forms of play; toward one sport that works on the Moon and as an e-sport |
 
 ## Cultural economics

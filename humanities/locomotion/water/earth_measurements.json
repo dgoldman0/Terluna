@@ -1,0 +1,192 @@
+{
+  "annino": {
+    "source": "Annino et al. (2021). Sections 2.1–2.4 and Table 1. All 14 players returned. Group means and between-player SD, ordered by load. A marker at the centre of the headgear was tracked from the start of vertical movement to its highest position. Arms held at shoulders.",
+    "url": "https://doi.org/10.3390/ijerph18052587",
+    "pdf": "https://mdpi-res.com/d_attachment/ijerph/ijerph-18-02587/article_deploy/ijerph-18-02587.pdf",
+    "sha256": "6b98786693f59dab6069ad8ed0228ba1f9e08bb68f3b012624d2898f3d211d7c",
+    "rho_water_kg_m3": 995.96,
+    "camera_hz": 240,
+    "cm_per_pixel": 0.717,
+    "blur_pixels": 3,
+    "load_kg": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "days": [
+      {
+        "rise_m": [
+          0.69,
+          0.55,
+          0.49,
+          0.44,
+          0.35,
+          0.15
+        ],
+        "sd_m": [
+          0.02,
+          0.04,
+          0.05,
+          0.04,
+          0.03,
+          0.05
+        ],
+        "time_s": [
+          0.258,
+          0.244,
+          0.235,
+          0.225,
+          0.205,
+          0.141
+        ],
+        "sd_s": [
+          0.009,
+          0.008,
+          0.009,
+          0.01,
+          0.008,
+          0.023
+        ]
+      },
+      {
+        "rise_m": [
+          0.69,
+          0.57,
+          0.5,
+          0.43,
+          0.34,
+          0.15
+        ],
+        "sd_m": [
+          0.01,
+          0.05,
+          0.05,
+          0.04,
+          0.04,
+          0.05
+        ],
+        "time_s": [
+          0.257,
+          0.245,
+          0.237,
+          0.225,
+          0.206,
+          0.143
+        ],
+        "sd_s": [
+          0.01,
+          0.01,
+          0.013,
+          0.011,
+          0.011,
+          0.023
+        ]
+      }
+    ]
+  },
+  "kawai": {
+    "source": "Kawai, Tsunokawa and Takagi (2018), Table 1 and section 2.3. Net vertical load from a gauge for 12 water polo players at maximal inspiration, upper sternum at the waterline. Group means and between-player SD of net load.",
+    "url": "https://doi.org/10.1016/j.heliyon.2018.e01095",
+    "mass_kg": 75.53,
+    "height_m": 1.75,
+    "support_N": 65.61,
+    "sd_N": 6.79
+  },
+  "klauck": {
+    "source": "Klauck, Daniel and Bayat (2006), pp. 56–58, Figure 2. Single jump of one goalkeeper. Doppler head speed and its integral. Pixel centres read at two-column intervals in the original printed plot. The zero crossings at columns 84 and 124 were identified visually.",
+    "url": "https://rpcd.fade.up.pt/_arquivo/artigos_soltos/vol.6_supl.2/01.swimming_biomechanics.pdf#page=44",
+    "sha256": "1b7cb10af60831d219cbba13b948a6b646c3252a0d2b59290ce34d7c20e53fe4",
+    "figure_sha256": "1ab7db085e5925ec981cd1df7e0bee176f7bd1984c0efbd72031d56e27765521",
+    "mass_kg": 89,
+    "cols": [
+      84,
+      86,
+      88,
+      90,
+      92,
+      94,
+      96,
+      98,
+      100,
+      102,
+      104,
+      106,
+      108,
+      110,
+      112,
+      114,
+      116,
+      118,
+      120,
+      122,
+      124
+    ],
+    "speed_row": [
+      28.5,
+      25.7,
+      22.3,
+      19.2,
+      17.6,
+      16.7,
+      15.8,
+      15.4,
+      14.6,
+      13.5,
+      12.5,
+      12.2,
+      12.3,
+      12.4,
+      12.6,
+      13.6,
+      14.9,
+      17.9,
+      21.4,
+      25.1,
+      28.5
+    ],
+    "height_row": [
+      311.6,
+      311.4,
+      310.8,
+      310.4,
+      309.4,
+      308.5,
+      307.4,
+      306.4,
+      305.2,
+      303.9,
+      302.6,
+      301.5,
+      300,
+      298.6,
+      297.3,
+      296,
+      294.6,
+      293.6,
+      292.7,
+      292.5,
+      292.4
+    ],
+    "seconds_spanned": 3,
+    "axis_px": 221,
+    "zero_speed_row": 28.5,
+    "vertical_px_per_m_s": 11.5,
+    "vertical_px_per_m": 35
+  },
+  "xu": {
+    "source": "Xu (2020), Methods and results for foot speed. Thirteen club players, moving the marked heel down during jumping for a reach target. Pre1 mean and between-player SD. Independent comparison in a different exercise.",
+    "url": "https://digitalcommons.usu.edu/gradreports/1463",
+    "heel_peak_m_s": 3.28,
+    "heel_sd_m_s": 1.01,
+    "heel_mean_m_s": 1.96,
+    "heel_mean_sd_m_s": 0.65
+  },
+  "chang": {
+    "source": "Chang et al. (2019), Fig. 3 and section 2.4. Spring-driven prolate spheroids, approximate transition in U/sqrt(gL), with U at first surface crossing.",
+    "url": "https://doi.org/10.1098/rsif.2019.0014",
+    "transition_Fr": 1
+  }
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How fast does a swimmer rise? · Terluna movement laboratory</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f7f5;color:#18353b;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1040px;margin:auto;padding:28px}
+header,nav,.legend,.line{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:#096867}
+h1{font:normal clamp(2.1rem,5vw,2.95rem)/1.12 Georgia,serif;letter-spacing:-.03em;margin:10px 0}
+p{margin:11px 0 18px;max-width:88ch}
+nav{justify-content:flex-start;border-bottom:1px solid #bacfcd;gap:4px 18px}
+button,select{font:inherit;color:inherit;border:0;cursor:pointer}
+button{padding:10px 0;border-bottom:3px solid transparent;font-weight:550;background:transparent}
+button[aria-pressed=true]{color:#006962;border-color:#006962}
+select{padding:5px 10px;border-radius:5px;border:1px solid #a7bfbe;background:#fff}
+.line{margin:18px 0 12px}label{display:flex;align-items:center;gap:8px;font-size:.86rem}
+#unit{font-weight:650;font-size:.95rem}article{background:#fff;border:1px solid #d1dfdd;border-radius:12px;padding:15px 17px}
+.legend{justify-content:flex-start;gap:7px 23px;font-size:.87rem;font-weight:550}
+.legend span{display:flex;gap:6px;align-items:center}
+i{width:13px;height:3px;background:currentColor}i.dot{width:10px;height:10px;border-radius:50%}
+svg{width:100%;display:block;margin:10px 0 2px}svg text{font:13px system-ui,sans-serif;fill:#41606a}
+#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding-top:12px;border-top:1px solid #e0eae9}
+#facts div{padding-left:10px;border-left:3px solid var(--c);font-size:.82rem;color:#435e65}
+#facts b{display:block;font:normal 1.65rem/1.4 Georgia,serif;color:var(--c)}
+small,details{color:#46606a;font-size:.85rem}summary{cursor:pointer}
+details{margin-top:10px;overflow-wrap:anywhere}a{color:#006962}
+[hidden]{display:none}
+@media(max-width:600px){main{padding:16px 10px}article{padding:12px 6px}header,p,nav,small{margin-left:5px;margin-right:5px}
+nav{gap:3px 13px;font-size:.9rem}#facts{grid-template-columns:1fr}#facts div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1px 7px}#facts b{font-size:1.27rem;white-space:nowrap}.line{margin-left:5px}}
+</style>
+<main>
+<header><span>Terluna &nbsp; / &nbsp; Movement laboratory</span><span>Earth &nbsp; · &nbsp; Pool trials</span></header>
+<h1>How fast does a swimmer rise?</h1>
+<p>A cap can reach its highest point while the swimmer’s centre of mass is still rising. Compare the model with measurements of water polo players on Earth.</p>
+<nav aria-label="Comparison">
+<button>Jump timing</button><button>Added weight</button><button>Goalkeeper</button>
+</nav>
+<div class="line">
+<strong id="unit"></strong>
+<label>Measure<select id="metric"></select></label>
+<label id="daylabel" hidden>Trial<select id="day"><option>Day 1</option><option>Day 2</option></select></label>
+</div>
+<article>
+<div class="legend" id="legend"></div>
+<svg id="plot" role="img" aria-label="Measured and calculated movement"></svg>
+<div id="facts" aria-live="polite"></div>
+</article>
+<p id="note"></p>
+<small id="source"></small>
+<details><summary>Source files and SHA-256 hashes</summary><div id="hashes"></div></details>
+</main>
+<script>
+"use strict";
+const data=/*EARTH*/null;
+const $=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('nav button')];
+const color=['#006962','#a34717','#6651a1','#162b42'];
+const modes=[['Cap and centre','Three motions','Foot speed'],['Cap rise','Time to peak'],['Head speed','Head rise']];
+let tab=0;
+const fix=(v,n)=>Number(v).toFixed(n);
+const ms=t=>Math.round(t*1000)+' ms';
+const cm=d=>fix(d*100,1)+' cm';
+const vel=v=>fix(v,2)+' m/s';
+const column=(rows,i,j=0)=>rows.map(r=>[r[j],r[i]]);
+function choose(index){
+  tab=index;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+  $('metric').replaceChildren(...modes[tab].map(label=>new Option(label)));
+  $('daylabel').hidden=tab!==1;
+  draw();
+}
+function draw(){
+  const mode=$('metric').selectedIndex, day=$('day').selectedIndex;
+  const lines=[], dots=[], facts=[];
+  const line=(name,points,i)=>lines.push({name,points,i});
+  const fact=(label,value,i)=>facts.push([label,value,i]);
+  let mark='',note='',unit='',xtitle='Time (s)',xmax=.8,dx=.1,ymax=.8,dy=.2,ymin=0;
+  let src='<a href="https://doi.org/10.3390/ijerph18052587">Annino and colleagues, Table 1</a>. Fourteen players repeated the tests on both days.';
+  const base=data.primary, a=data.tracks, record=data.series[0].observed[0];
+  if(tab===0){
+    unit='Rise from starting pose (m)';
+    if(mode<2){
+      dots.push([record.time_s,record.rise_m,record.sd_m,record.sd_s]);
+      mark='Measured cap peak';
+      line('Cap with recovery',column(a.recovery,1),0);
+      fact('Cap peak',ms(base.cap_peak_s),0);
+      if(mode===0){
+        line('Centre of mass',column(a.recovery,2),1);
+        fact('Centre peak',ms(base.centre_peak_s),1);
+        fact('Centre speed at cap peak',vel(base.at_cap_peak_m_s),3);
+        note='The dot shows the group average with one standard deviation in each direction. Only the cap endpoint was measured. In this fit, drawing the knees up and bending the trunk lowers the cap relative to the body. The players’ recovery motion is unknown.';
+      }else{
+        line('Finish straight',column(a.extended,1),1);
+        line('Original motion',column(a.original,1),2);
+        const peak=a.extended.reduce((r,s)=>s[1]>r[1]?s:r);
+        fact('Finish straight',ms(peak[0]),1);
+        fact('Original from release',ms(data.original.apex_s),2);
+        note='Each motion was fitted to the same rise. Only the recovery trial was also fitted to the time. The original motion starts with a small dip. Its rise from that low point takes '+ms(data.original.crown_low_to_apex_s)+'.';
+      }
+    }else{
+      line('Feet with recovery',column(a.recovery,6),0);
+      line('Finish straight',column(a.extended,6),1);
+      line('Original motion',column(a.original,6),2);
+      unit='Vertical speed of feet (m/s)'; ymax=6;ymin=-4;dy=2;
+      fact('Peak downward speed',vel(base.foot_down_m_s),0);
+      fact('Peak recovery speed',vel(base.foot_up_m_s),0);
+      fact('Inferred peak thrust',Math.round(base.thrust_peak_N)+' N',3);
+      note='Positive speed is upwards. A fast recovery helps the cap peak early. This experiment measured neither the feet nor the force that the legs exerted during the jump.';
+    }
+  }else if(tab===1){
+    xmax=25;dx=5;xtitle='Added mass (kg)';
+    const key=mode?'time_s':'rise_m',sd=mode?'sd_s':'sd_m',fmt=mode?ms:cm;
+    if(mode){ymin=.1;ymax=.3;dy=.05}
+    unit=mode?'Time to highest cap position (s)':'Rise of cap (m)';
+    line('Shorter stroke',data.series.map(r=>[r.load_kg,r.shortened[key]]),0);
+    line('Same stroke',data.series.map(r=>[r.load_kg,r.fixed[key]]),1);
+    data.series.forEach(r=>dots.push([r.load_kg,r.observed[day][key],r.observed[day][sd],0]));
+    mark='Measured mean ± SD';
+    const last=data.series.at(-1);
+    fact('Measured at 25 kg',fmt(last.observed[day][key]),3);
+    fact('Shorter stroke',fmt(last.shortened[key]),0);
+    fact('Same stroke',fmt(last.fixed[key]),1);
+    note='Both models use the unloaded jump from day 1. The shorter stroke also uses the heights at 10 and 20 kg on day 1. No loaded times entered the fit. The bars show one standard deviation among players. Both models overestimate the jump with 25 kg attached.';
+  }else{
+    const k=data.keeper, passive=k.passive.find(r=>r.tail);
+    unit=mode?'Head rise (m)':'Vertical head speed (m/s)';
+    xmax=.7;dx=.1;ymax=mode?.6:1.6;dy=mode?.15:.4;
+    if(!mode)ymin=-.4;
+    line('Passive glide',column(passive.tail,mode?2:1),0);
+    k.observed_t_v_z.forEach(r=>dots.push([r[0],r[mode?2:1],0,0]));mark='Published trace';
+    fact('Recorded time after peak speed',ms(k.after_peak_speed_s),3);
+    fact('Glide to highest point',ms(passive.duration_s),0);
+    fact('Recorded head rise',cm(k.rise_m),3);
+    note='One goalkeeper made a different jump. The dots come from a printed graph. The calculation starts at peak speed and holds the body straight with no more thrust. It assumes a height of 1.869 m and arms down. The player’s posture and stature are uncertain.';
+    src='<a href="https://rpcd.fade.up.pt/_arquivo/artigos_soltos/vol.6_supl.2/01.swimming_biomechanics.pdf#page=44">Klauck, Daniel and Bayat, Figure 2</a>. Head speed measured by Doppler ultrasound. The published rise is its integral.';
+  }
+  $('unit').textContent=unit;
+  $('note').textContent=note;
+  $('source').innerHTML=src;
+  $('legend').innerHTML=lines.map(l=>'<span><i style="color:'+color[l.i]+'"></i>'+l.name+'</span>').join('')+(mark?'<span><i class="dot" style="color:'+color[3]+'"></i>'+mark+'</span>':'');
+  $('facts').innerHTML=facts.map(([l,v,i])=>'<div style="--c:'+color[i]+'">'+l+'<b>'+v+'</b></div>').join('');
+  graph(lines,dots,{xtitle,xmax,dx,ymin,ymax,dy,unit});
+}
+function graph(lines,dots,{xtitle,xmax,dx,ymin,ymax,dy,unit}){
+  const svg=$('plot'),w=svg.clientWidth,h=w<530?260:315;
+  const left=42,right=w-14,top=10,bottom=h-40;
+  const X=x=>left+(right-left)*x/xmax,Y=y=>bottom-(bottom-top)*(y-ymin)/(ymax-ymin);
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.setAttribute('aria-label',unit+' by '+xtitle);
+  let g='';
+  const label=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
+  const path=(d,c)=>'<path stroke="'+c+'" fill="none" d="'+d+'"/>';
+  for(let y=ymin;y<=ymax+.0001;y+=dy){
+    g+=path('M'+left+' '+Y(y)+'H'+right,Math.abs(y)<.001?'#7a9099':'#d7e2e2');
+    g+=label(left-7,Y(y)+4,Number(fix(y,2)),'end');
+  }
+  for(let x=0;x<=xmax+.0001;x+=dx)g+=label(X(x),bottom+18,Number(fix(x,2)));
+  g+=label((left+right)/2,h-2,xtitle);
+  for(const {i,points} of lines){
+    const pts=points.map(([x,y])=>X(x).toFixed(2)+','+Y(y).toFixed(2)).join(' ');
+    g+='<polyline points="'+pts+'" stroke="'+color[i]+'" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="'+['','8 4','2 4'][i]+'" fill="none"/>';
+  }
+  for(const [x,y,sy,sx] of dots){
+    if(sy)g+=path('M'+X(x)+' '+Y(y+sy)+'V'+Y(y-sy),color[3]);
+    if(sx)g+=path('M'+X(x-sx)+' '+Y(y)+'H'+X(x+sx),color[3]);
+    g+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+(dots.length>10?3:4.2)+'" fill="'+color[3]+'" stroke="#fff" stroke-width="1"><title>'+fix(x,3)+', '+fix(y,3)+'</title></circle>';
+  }
+  svg.innerHTML=g;
+}
+for(const [f,d] of Object.entries(data.sha256)){
+  const p=document.createElement('p');p.textContent=f+' · '+d;$('hashes').append(p);
+}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+$('metric').onchange=draw;
+$('day').onchange=draw;
+window.addEventListener('resize',draw);
+choose(0);
+</script>
+</html>

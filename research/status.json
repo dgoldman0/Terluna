@@ -1923,7 +1923,7 @@
     },
     {
       "topic": "human_locomotion",
-      "condition": "Brief lunar-gravity experiments observed walking up to 1.70 m/s in one participant. Repeating strides of one articulated body screen continuous support and flight at lunar, Martian and Earth gravity. Under lunar gravity at 2 m/s the two landing orders in skipping score similarly, while repeating the order concentrates positive leg work on one side. In still freshwater, a model stroke fitted to a 65.3 cm rise of a water polo cap on Earth lifts the feet of a 55 kg lunar swimmer 35 cm clear from a stationary tread. A 25% reduction in stroke strength leaves the feet 5 cm underwater with legs straight or 12 cm clear with the legs drawn up.",
+      "condition": "Brief lunar-gravity experiments observed walking up to 1.70 m/s in one participant. Repeating strides of one articulated body screen continuous support and flight at lunar, Martian and Earth gravity. Under lunar gravity at 2 m/s the two landing orders in skipping score similarly, while repeating the order concentrates positive leg work on one side. In still freshwater, a model stroke fitted to a 65.3 cm rise of a water polo cap on Earth lifts the feet of a 55 kg lunar swimmer 35 cm clear from a stationary tread. A 25% reduction in stroke strength leaves the feet 5 cm underwater with legs straight or 12 cm clear with the legs drawn up. In a different Earth exercise a kick followed by rapid recovery fits a 69 cm cap rise in 0.258 s while the calculated centre of mass peaks at 0.422 s. Shortening the stroke with load gives times within 4 ms of the first-day group means at 5 to 20 kg.",
       "material": [
         "../humanities/locomotion/README.md",
         "../humanities/locomotion/methods.md",
@@ -1938,13 +1938,17 @@
         "../humanities/locomotion/water/water_leaps.json",
         "../humanities/locomotion/water/sensitivity.csv",
         "../humanities/locomotion/water/trajectories.csv",
+        "../humanities/locomotion/water/earth.md",
+        "../humanities/locomotion/water/earth_measurements.json",
+        "../humanities/locomotion/water/earth_trials.json",
+        "../humanities/locomotion/water/earth_motion.csv",
         "../visualization/locomotion/water.py"
       ],
       "unresolved": [
         "The grounded 2 m/s solution has little support reserve. Hopping is sensitive to contact duration and the time mesh changes the ranking of bouncing gaits. Preferred gait, fatigue, stability, maximum speed and transfer to other bodies remain open.",
-        "For swimming, extra resistance at the surface can prevent a complete exit. A separate fit reproduces a 69 cm rise of the head on Earth but takes 0.62 s against 0.258 s observed. Stroke forces, the cost of recovery and attainable upward swimming speeds need independent evidence."
+        "Matching the Earth cap measurements leaves the foot height and thrust uncertain. The fitted motions require peak forces of 2.22 to 4.50 kN without independent confirmation. At 25 kg the predicted rise is 25.4 cm in 185 ms against 15 cm in 141 ms observed on day one. Both the stroke and surface resistance can change whether the swimmer clears the water. The timed Earth fit has no lunar calibration."
       ],
-      "next_session_task": "Test changes of lead and recovery after a cue at different points in flight. Compare with measured force histories, joint work and metabolic costs across participants. For water leaps, seek simultaneous tracks of the head, trunk, hands and feet to constrain stroke timing and the resistance after the kick."
+      "next_session_task": "Test changes of lead and recovery after a cue at different points in flight. Compare with measured force histories, joint work and metabolic costs across participants. For water leaps, compare the feet and centre of mass at peak cap height using synchronized views above and below water. Measure the support force before the kick, thrust during it and the resistance after it."
     },
     {
       "topic": "cultural_economics_sport",
