@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long does the cold last? · Open Moon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#143345;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;padding:30px 28px 40px;margin:auto}
+h1,h2,p{margin:0}
+h1{font:normal clamp(30px,5vw,48px)/1.18 Georgia,serif;letter-spacing:-.03em;margin:6px 0 9px}
+h2{font-size:18px;margin-bottom:3px}
+.eyebrow, label{color:#40636a;font-size:12px;letter-spacing:.12em;font-weight:650;text-transform:uppercase}
+p,summary{color:#47606b;font-size:15px}
+label{display:block;margin:24px 0 6px}
+select{font:inherit;font-weight:550;border:1px solid #99b4b8;padding:10px;color:inherit;border-radius:5px;background:white;width:100%}
+section{padding:20px 22px;background:#fff;border:1px solid #d9e1df;border-radius:10px;margin-top:16px}
+#annual{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 0;gap:12px}
+.item{padding-top:8px;border-top:3px solid var(--tone);color:var(--tone);font-size:14px;font-weight:600}
+.item b{display:block;font-size:25px;letter-spacing:-.03em}
+svg{display:block;width:100%;height:276px;overflow:visible;margin-top:10px}
+text{font:13px system-ui,sans-serif;fill:#47606b}
+#early{font-size:14px;margin-top:7px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:7px 0 0}
+td,th{padding:6px 0;border-bottom:1px solid #e4e9e8}
+th{font-weight:550}
+th:first-child,td:first-child{text-align:left}
+td{white-space:nowrap}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.detail{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+summary{cursor:pointer;font-weight:600}
+details{margin-top:18px;overflow-wrap:anywhere}
+details p{margin:8px 0}
+code{font-size:12px}
+#caption{margin:12px 0 0;font-size:14px}
+@media(max-width:670px){
+main{padding:18px 12px}section{padding:13px}#annual{grid-template-columns:repeat(2,1fr)}
+.detail{display:block}.detail div+div{margin-top:20px}.item b{font-size:22px}table{font-size:13px}
+select{font-size:14px}svg{height:230px}text{font-size:11px}
+}
+</style>
+<main>
+<header>
+<div class="eyebrow">Open Moon &nbsp; / &nbsp; Rozhdestvenskiy &nbsp; / &nbsp; Year 20</div>
+<h1>How long does the cold last?</h1>
+<p>Six runs begin with the same weather and water temperatures. Only the starting ice on a northern freshwater lake and the snow on its shore change. After that, both can grow or melt freely.</p>
+</header>
+<label for="pair">Compare starting conditions</label>
+<select id="pair"></select>
+<p id="caption"></p>
+<section>
+<h2>Cooling over one model year</h2>
+<p>Positive values mean the first case was cooler. The four numbers give annual averages.</p>
+<div id="annual" aria-live="polite"></div>
+<svg id="plot" role="img" aria-label="Average cooling in degrees Celsius for each of twelve model months"></svg>
+<p>Each point averages one model month of 715 hours, about 29.8 Earth days. Lines join successive averages.</p>
+</section>
+<section class="detail">
+<div><h2>Does the cooling last?</h2>
+<p>Mean cooling in degrees Celsius</p>
+<table><thead><tr><th>Location</th><th>Month 1</th><th>Last 3 months</th></tr></thead><tbody id="thermal"></tbody></table></div>
+<div><h2>How much cover remains?</h2>
+<p>Snow is measured as depth of meltwater.</p>
+<table><thead><tr><th>Cover</th><th>Start</th><th>End</th></tr></thead><tbody id="reserves"></tbody></table><p id="early"></p></div>
+</section>
+<details><summary>Model limits and source records</summary>
+<p>This comparison uses one weather history per run, with the warmer cloud treatment. Regional air is the model’s estimate at surface pressure over the lake and adjacent land. The distant comparison uses other land at the same latitudes. Small air differences can arise as the weather diverges. One year cannot establish a stable climate.</p>
+<p>The lake surface includes exposed ice. The water measurement averages the upper four metres. The ice thickness averages all eleven lake cells. Shore snow averages ten neighbouring land cells. Two lie near 86° N on the model grid and eight near 80° N. The deeper snowpack was imposed once, with no further intervention.</p>
+<p id="hashes"></p>
+</details>
+</main>
+<script>
+const product=/*PRODUCT*/;
+const data=product.result;
+const el=id=>document.getElementById(id);
+const columns=[
+ ['lake_surface_C','Lake surface','#1462a2'],
+ ['shore_surface_C','Shore surface','#b04e19'],
+ ['region_air_C','Regional air','#097268'],
+ ['liquid_C','Lake water','#764887']
+];
+const titles={
+ natural_vs_bare:'Existing ice and snow vs bare',
+ ice_deep_vs_bare:'Ice and deep snow vs bare',
+ ice_vs_bare:'Ice alone vs bare',
+ natural_vs_snow:'Ice effect with existing snow',
+ ice_deep_vs_deep:'Ice effect with deep snow',
+ snow_vs_bare:'Existing snow alone vs bare',
+ natural_vs_ice:'Existing snow effect with ice',
+ deep_vs_bare:'Deep snow alone vs bare',
+ ice_deep_vs_ice:'Deep snow effect with ice'
+};
+const names={natural:'existing ice and snow',bare:'bare lake and shore',ice:'ice only',snow:'existing snow only',deep:'deep snow only',ice_deep:'ice and deep snow'};
+for(const key of Object.keys(data.cooling)) el('pair').add(new Option(titles[key],key));
+function num(x,n=2){
+  const v=x.toFixed(n);
+  return Number(v)===0 ? (0).toFixed(n) : v.replace('-','−');
+}
+function draw(){
+ const key=el('pair').value, comp=data.cooling[key], pair=key.split('_vs_');
+ el('caption').textContent='A · '+names[pair[0]]+'     /     B · '+names[pair[1]]+'. Cooling equals B minus A.';
+ el('annual').innerHTML=columns.map(([k,label,c])=>
+   '<div class="item" style="--tone:'+c+'">'+label+'<b>'+num(comp.year[k])+' °C</b></div>').join('');
+ const all=columns.concat([['distant_air_C','Distant air'],['poleward_surface_C','Shore near 86° N'],['equatorward_surface_C','Shore near 80° N']]);
+ el('thermal').innerHTML=all.map(([k,label])=>
+   '<tr><th>'+label+'</th><td>'+num(comp.first_cycle[k])+'</td><td>'+num(comp.last_three[k])+'</td></tr>').join('');
+ el('reserves').innerHTML=[['ice_m','Ice',' m'],['shore_snow_mm','Snow',' mm']].map(
+   ([k,label,unit])=>pair.map((name,i)=>{
+     const d=data.cases[name], places=k==='ice_m'?3:2;
+     return '<tr><th>'+label+' · '+(i?'B':'A')+'</th><td>'+num(d.start[k],places)+unit+'</td><td>'+num(d.end[k],places)+unit+'</td></tr>';
+   }).join('')).join('');
+ const early=pair.map(name=>num(data.cases[name].snow.fourth_interval_mm));
+ el('early').textContent='Around Earth days 9–12, snow averaged '+early[0]+' mm in A and '+early[1]+' mm in B.';
+ const svg=el('plot'), w=svg.clientWidth, h=svg.clientHeight;
+ const series=columns.flatMap(([k])=>comp.cycles[k]);
+ const range=Math.max(0,...series)-Math.min(0,...series);
+ const step=[.01,.02,.05,.1,.2,.25,.5,1,2,5,10].find(v=>v>=range/5) || 10;
+ const low=Math.floor(Math.min(0,...series)/step), high=Math.max(low+1,Math.ceil(Math.max(0,...series)/step));
+ const x=i=>48+(w-62)*i/11, y=v=>15+(h-48)*(high-v/step)/(high-low);
+ let scene='';
+ for(let i=low;i<=high;i++){
+   const at=y(i*step);
+   scene+='<path d="M42 '+at+' H'+(w-6)+'" stroke="'+(i?'#e2e9e9':'#839ca3')+'"/>';
+   scene+='<text x="37" y="'+(at+4)+'" text-anchor="end">'+num(i*step,step>=1?0:step<.1||step===.25?2:1)+'</text>';
+ }
+ for(let i=0;i<12;i++) scene+='<text x="'+x(i)+'" y="'+(h-9)+'" text-anchor="middle">'+(i+1)+'</text>';
+ for(const [k,label,color] of columns){
+   const values=comp.cycles[k];
+   scene+='<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+   scene+=values.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3.3" fill="'+color+'"><title>Month '+(i+1)+' · '+label+' · '+num(v,3)+' °C</title></circle>').join('');
+ }
+ svg.innerHTML=scene;
+}
+el('hashes').innerHTML='SHA-256 digests from the initial cover study<br>'+Object.entries(product.hashes).map(
+ ([k,v])=>k+'<br><code>'+v+'</code>').join('<br>');
+el('pair').addEventListener('change',draw);
+window.addEventListener('resize',draw);
+draw();
+</script>
+</html>
