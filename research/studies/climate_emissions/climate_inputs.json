@@ -1,0 +1,137 @@
+{
+  "schema": "terluna.research.emissions-extract/1",
+  "producer": "a2ab60847399085d33c0051e8b3b20387d2d83ab56375d252b00bafa96cf1ff9",
+  "parents": [
+    "3eaaa60d066788039956f94ef4bb660385964be0344404fd8d23a11a713d03fd",
+    "4cc4aefd7ca8fd613ca2d9d38ce64d0011bce5ace07765415efcdc18f1a6c4cd"
+  ],
+  "grid": {
+    "RF.data": "832b46e07c53b65c691f2a39f90781979f17e0e8eef33c599d7d3080a9d041a1",
+    "hFacC.data": "88e2ac11bd91623bd68626a3c64fe5c3c16a2980b7e84624cba7b6d099b481fb"
+  },
+  "map": "62a2c910752403d7e889f606a28501148c0e308e72ae100957e7f7ca83c762c3",
+  "years": [
+    {
+      "year": 20,
+      "archive": "terluna_cover_20261216_mS1pXlmB",
+      "file": "climate_20.npz",
+      "sha256": "f76536a16f8efaa6633c8941372fd8487ae0487d16fdb0b4228ab86dbc7b9cc1",
+      "settings": "a1e94aa5b356b3c53994f784b2326bd0e3e3fbdd4f24bb16100691231482fcd3",
+      "reduction": "c08ccf1729cbea1d627ba42f3baa7c64813e556c1e474f7afc691a74ee8ac5c5",
+      "weather": "1fbccc7c8e51d840b3aeb96d82dac71c824aab45052a868d6899e2f6ac1c48ac",
+      "ocean": "72c632badd393c2ad0fee819135c352056e554299f74b9c2eab262ef46f0e7c1",
+      "salt": "f82e21534952ddbf7e303c1713d1da06d2addc26c7a85a86ed551a66f103e52e",
+      "surface_K": 284.077379727745
+    },
+    {
+      "year": 21,
+      "archive": "terluna_persistence_20261216_FYbdzQBn",
+      "file": "climate_21.npz",
+      "sha256": "c879c217e569e165d75da686d64264bc507f87dcc9aecd23958ec301e05f7e43",
+      "settings": "a1e94aa5b356b3c53994f784b2326bd0e3e3fbdd4f24bb16100691231482fcd3",
+      "reduction": "140da043d37ecea1b2b05f4a4d6ab3561c70ac34fd6a02d516792f3087cb5cc1",
+      "weather": "6f9fc045e243668c6f90da75e219d252e94a49c3f5c256a37e52ef5e59055176",
+      "ocean": "fe0a423cc18b7287b6820d6665566834ac5a6f4f1aea322cb11c6228d50d3bcb",
+      "salt": "f4a4247d1a5811620325d8059171e0b797d6794c697c991bffaa71c43a5e8a94",
+      "surface_K": 284.153220073565
+    },
+    {
+      "year": 22,
+      "archive": "terluna_persistence_20261216_FYbdzQBn",
+      "file": "climate_22.npz",
+      "sha256": "d1d0017bfcb3b912b4eb9dc2720a9f09435c317ee491c78411f34aa0df6d853e",
+      "settings": "a1e94aa5b356b3c53994f784b2326bd0e3e3fbdd4f24bb16100691231482fcd3",
+      "reduction": "c4b0fc99de3dd256fa64a8132be393a216c27eb61982ca367380fa0f0830f4b2",
+      "weather": "9334f2f30c72ddc632c8ad045d346ab81143b1ee7281f215fc0a4a4244edebf9",
+      "ocean": "c607448110ca1709abcfa5c9c0843a89594ba59d51302bec2b727593124a8c50",
+      "salt": "e0c70f5ddb6fb99f1d16f29b7dc51307e47212f862c108887968ca7622b5fd13",
+      "surface_K": 284.2278884890859
+    },
+    {
+      "year": 23,
+      "archive": "terluna_persistence_20261216_FYbdzQBn",
+      "file": "climate_23.npz",
+      "sha256": "c87fd67d774f39cf26985fe251fd51642df08e7a8daffd7a24778508cfe00c7e",
+      "settings": "a1e94aa5b356b3c53994f784b2326bd0e3e3fbdd4f24bb16100691231482fcd3",
+      "reduction": "677147da405109c23da1b293e22c47e2d65b935b8a2d2b4530e2a5f496dceeeb",
+      "weather": "56980642e46a2d0a8481049bd80c408c026f0d46ba25e09c4c40e9cf8adcd87b",
+      "ocean": "a164532bb200edee7aaed61a2576dad7ce089decb2cd22f5806d081145182d4d",
+      "salt": "48b67e919494a5d59b582ce76261aaecbb3bae794be2d182c67f5077f8ef3917",
+      "surface_K": 284.25728473399136
+    },
+    {
+      "year": 24,
+      "archive": "terluna_persistence_20261216_FYbdzQBn",
+      "file": "climate_24.npz",
+      "sha256": "690c72b3ce7c617e224ece4a10d35fefbab85583cec2ecc6f840a762895dba98",
+      "settings": "a1e94aa5b356b3c53994f784b2326bd0e3e3fbdd4f24bb16100691231482fcd3",
+      "reduction": "7e4debad9f5b612422f4579d4adc316cda536c306f79b5beb27b6aa1babc3074",
+      "weather": "9fab9dc3733ebadfb44ef1869c5b6377fbc5604dad889f1ebe4e893062426287",
+      "ocean": "591c8ba041be2df9b4d6f9ea6b1634a88cf404a5f076325319fb28646941bd71",
+      "salt": "b39a69ba082d3bf86e0d1bedcb12fe0cbc7932ed89aec71037b16fb88fcb664a",
+      "surface_K": 284.3157237077652
+    },
+    {
+      "year": 25,
+      "archive": "terluna_persistence_20261216_FYbdzQBn",
+      "file": "climate_25.npz",
+      "sha256": "a9d69399f94e03ff1d7378577c119bc4a2819ded99228a938884a36ace0144bf",
+      "settings": "a1e94aa5b356b3c53994f784b2326bd0e3e3fbdd4f24bb16100691231482fcd3",
+      "reduction": "edecc9a23f9c18099de053263c636e079b6b2793d00e8b0d5ec8f5326189948f",
+      "weather": "1ccbfcfb273e7f727260630f765535828e19a65425be0f10c67f87d1d6bf235a",
+      "ocean": "b23a70347c0b3f4df9fae1a7f631eab85756fc1ba7f3a2ba9f1b8432af6dc489",
+      "salt": "ccb44a3067c75ad8971b68012fb48ff48d1a1cabf03352473b422261e202b093",
+      "surface_K": 284.4167949540833
+    },
+    {
+      "year": 26,
+      "archive": "terluna_persistence_20261216_FYbdzQBn",
+      "file": "climate_26.npz",
+      "sha256": "e02543503da24d6433931a899c61189e23ce17073fadcb838587d3e0359faaef",
+      "settings": "a1e94aa5b356b3c53994f784b2326bd0e3e3fbdd4f24bb16100691231482fcd3",
+      "reduction": "6be226535d59ee8d628161cbc2ab166f6b5c07f2b87b9a6b6cda290ca2bebdc1",
+      "weather": "ace7fd952d487ab460ee4e37226082bc089b00f7c7313e39961831168549a996",
+      "ocean": "279be13d820eb91ed279ef78861f176411e1b71c777dc597fff032d02d89f2ed",
+      "salt": "211553b446cdfea663a404d9b6408b4827a07f7b49db5462c9c3557d7a091182",
+      "surface_K": 284.44638400934434
+    },
+    {
+      "year": 27,
+      "archive": "terluna_persistence_20261216_FYbdzQBn",
+      "file": "climate_27.npz",
+      "sha256": "2298ce212a22f99fcb0b5f39d5d9108d1a0f244aacdade3ff55eca212eee1e37",
+      "settings": "a1e94aa5b356b3c53994f784b2326bd0e3e3fbdd4f24bb16100691231482fcd3",
+      "reduction": "12fc58d2be65b309169bfac3e45e406ee9e91a0bd131ae633128acd4dc0dce03",
+      "weather": "0ad2cc4219d3cb986603a476591f689404b6d3a0387aed09df289c74c3b4202c",
+      "ocean": "e0ce0a4a5968a4f6def0ec4a494434ec49f60598e5c5456fe4836aba482c3905",
+      "salt": "02654218c492403021b36488aacfb418e71289cb33a26590e21cc7727ee645b2",
+      "surface_K": 284.4960131655607
+    },
+    {
+      "year": 28,
+      "archive": "terluna_persistence_20261216_FYbdzQBn",
+      "file": "climate_28.npz",
+      "sha256": "02aececac3b0669a763e00592401fe8ef01cc995a4c391f9b245f2a8aa616f87",
+      "settings": "a1e94aa5b356b3c53994f784b2326bd0e3e3fbdd4f24bb16100691231482fcd3",
+      "reduction": "94b0b79b1b5fbca209710f8653706739b6612e104dfa847e91b2673c8aa2308c",
+      "weather": "44f67e6e9d344f3f197e139aa1a2fbc35ead039870bb4d7adab336e597abe519",
+      "ocean": "e48801b13439f70fbdda3d896dd8ef7450fb30e7a21c2f96b4a49c9b4983874d",
+      "salt": "3ea895d0d0211c5f4952410a662360767f8694439915fe959aeb9e273461d1d6",
+      "surface_K": 284.52774614411396
+    },
+    {
+      "year": 29,
+      "archive": "terluna_persistence_20261216_FYbdzQBn",
+      "file": "climate_29.npz",
+      "sha256": "4d048e555c3c1b2a9b40579b2a9a43dfd9f2b5f10c296579ad845e23b7cfe7ce",
+      "settings": "a1e94aa5b356b3c53994f784b2326bd0e3e3fbdd4f24bb16100691231482fcd3",
+      "reduction": "49f15c2c7912768182a2f5d808d51041b2769a87dfab3baaf396c47731cb8de7",
+      "weather": "ee92f2c070f8a1a2f33da2f61a1704af8b13b4bbb70d412b0e22b2b4e4019fdc",
+      "ocean": "2776e1ff510445e33770c30b6f11a49a070863ac631add98fdd6bd0fd26cc9da",
+      "salt": "9408529be6b431c7b9fb1d6ac50efc0d6274e5d24da7fbc2f45daccfebcf47c4",
+      "surface_K": 284.5179828000669
+    }
+  ],
+  "evidence": "Model output in 120 intervals per year. Water profiles are samples.",
+  "reading_rule": "Land cells have basin zero. Negative body means lake. Temperatures in Celsius."
+}

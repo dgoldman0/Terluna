@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terluna · Greenhouse gas budgets</title>
+<style>
+:root{color-scheme:light;--ink:#152f3c;--soft:#455d64;--sea:#006862;--sun:#984319;--edge:#d7dfda}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3ed;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:38px 26px;margin:auto}
+h1,h2,p{margin:0} h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;line-height:1.12}
+h1{font-size:clamp(34px,5.4vw,57px);margin:9px 0 14px} h2{font-size:clamp(25px,3.4vw,34px);margin:4px 0 12px}
+p{color:var(--soft);max-width:80ch} .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:750;color:var(--sea)}
+header{padding:0 4px 22px}
+section{padding:24px 28px;margin:16px 0;background:#fffefa;border:1px solid var(--edge);border-radius:12px}
+h2{margin-bottom:9px}p+p{margin-top:10px}
+label{display:block;font-size:14px;font-weight:650;min-width:0}
+select{margin-top:5px;display:block;padding:10px 8px;background:white;color:var(--ink);border:1px solid #88a29e;border-radius:5px;font:inherit;font-weight:500;width:100%}
+.controls,.stats{display:grid;grid-template-columns:1.25fr 1fr 2fr;gap:14px}
+.controls{background:var(--ink);padding:18px 24px;color:white;border-radius:12px}
+.stats{grid-template-columns:repeat(3,1fr);margin:16px 0}
+.stat{padding:12px 14px;background:#edf3ef;border-radius:7px;font-size:14px}
+.stat:last-child{background:#d6f0e8;color:#00554e}
+.stat.warn:last-child{background:#f9e8de;color:#813714}
+strong{font-size:clamp(22px,3.1vw,31px);display:block;line-height:1.4;margin-top:4px}
+.note,details{font-size:14px;color:var(--soft)}
+#detail{border-left:3px solid #93baba;padding:2px 0 2px 12px;font-size:15px}
+#plot{display:grid;gap:7px;margin:17px 0}
+.series{display:grid;grid-template-columns:110px 1fr 126px;align-items:center;gap:12px;padding:6px;font-size:14px}
+.series.active{background:#f0f3ec;border-radius:6px}
+.series em{font-style:normal;text-align:right}
+.track{position:relative;height:11px;background:#e0e7e3;border-radius:3px}
+.track span{position:absolute;inset:0 auto 0 0;border-radius:3px;background:#08877b}
+.track i{position:absolute;top:-4px;bottom:-4px;border-left:3px solid #9a411d}
+.key{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:14px}
+.key span:before{content:"";display:inline-block;margin-right:6px;border-radius:2px;background:#08877b;width:18px;height:9px}
+.key span+span:before{width:3px;height:14px;background:#9a411d;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+td,th{padding:8px 4px;border-bottom:1px solid var(--edge);text-align:right}
+th{text-align:left;font-weight:550}thead th{font-size:14px;color:var(--soft)}
+thead th+th{text-align:right}tbody tr:last-child{background:#f2f5ee}
+.split{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:center}
+details{padding:10px 5px}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){main{padding:20px 10px}.controls{grid-template-columns:1fr 1fr;padding:16px;gap:12px}
+.controls label:last-child{grid-column:span 2}.split,.stats{grid-template-columns:1fr;gap:7px}
+.stat{display:flex;justify-content:space-between;align-items:center;gap:5px}strong{margin:0;font-size:21px;white-space:nowrap}
+section{padding:17px 13px}table,thead th{font-size:13px}td,th{padding:7px 3px}
+.series{grid-template-columns:60px 1fr 95px;gap:6px;font-size:12px;padding:5px 3px}.key{font-size:13px;gap:5px}
+.key span{width:100%}label{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Terluna &nbsp; / &nbsp; Climate &nbsp; · &nbsp; Years 20–29</div>
+<h1>Can the soils keep up?</h1>
+<p>Compare methane entering the air with what upland soils could absorb. Warming changes both sides of this balance.</p>
+</header>
+<div class="controls">
+<label>Global surface mean<select id="temp"></select></label>
+<label>Methane ceiling<select id="cap"></select></label>
+<label>Methane assumptions<select id="scenario"></select></label>
+</div>
+<section aria-live="polite">
+<h2>Methane</h2>
+<p>Million tonnes of methane per year. The range covers two food production estimates for eight billion people.</p>
+<div class="stats">
+<div class="stat">Reaches the air<strong id="src"></strong></div>
+<div class="stat">Soil uptake at ceiling<strong id="soil"></strong></div>
+<div class="stat" id="remaining">Active removal needed<strong id="remove"></strong></div>
+</div>
+<p id="detail"></p>
+<div id="plot"></div>
+<div class="key"><span>Reaches the air, higher food estimate</span><span>Soil uptake at the selected ceiling</span></div>
+<table><thead><tr><th>Annual balance</th><th>Lower</th><th>Higher</th></tr></thead><tbody id="balance"></tbody></table>
+<p class="note">The break-even cut applies to wetland and food sources together. Water emissions enter in full. Without active removal, the century begins at 1.87 parts per million (ppm). The ceiling only limits excess methane.</p>
+</section>
+<section>
+<div class="split"><div><h2>Nitrous oxide</h2><p>Million tonnes of nitrogen emitted as nitrous oxide per year. This calculation shares the temperature setting.</p></div>
+<label>Nitrous oxide assumptions<select id="ncase"></select></label></div>
+<table><thead><tr><th>Annual emissions</th><th>Lower</th><th>Higher</th></tr></thead><tbody id="nitrogen"></tbody></table>
+<p class="note">The 95% cut is an assumption. The last row applies it only to land and food sources. Soil and freshwater temperature responses come from Earth studies. Rates on Terluna remain uncertain.</p>
+</section>
+<section>
+<h2>Water and oxygen</h2>
+<p>Oxygen at the surface if it equilibrates with air at local pressure. The saline sea holds less oxygen than fresh water at the same temperature.</p>
+<table><thead><tr><th>Water</th><th>Surface<br>°C</th><th>Bed<br>°C</th><th>Oxygen<br>mg/L</th><th>If fresh<br>mg/L</th></tr></thead>
+<tbody id="water"></tbody></table>
+<p class="note">These are saturation values. Deep oxygen also depends on how often water mixes and how much organic matter sinks.</p>
+</section>
+<details><summary>Assumptions and data sources</summary>
+<p>Each comparison uses the same 1,200 intervals. The two warmer cases shift temperatures while keeping water supply, winds, currents and ice history fixed. These are sensitivity calculations. Neither warmer case has been run as a coupled climate.</p>
+<p>The reference uses wet margins over 2.6% of the Moon and nutrient-poor water. The soil store holds up to 500 mm. The moisture tests vary uptake in the driest and wettest conditions. The soil store cannot determine pore oxygen or the area of wetlands.</p>
+<p>Read the methods in research/studies/climate_emissions/README.md. The page embeds the study product. The following SHA-256 values identify the version.</p><pre>%%HASHES%%</pre>
+</details>
+</main>
+<script id="payload" type="application/json">%%DATA%%</script>
+<script>
+"use strict";
+const byId = x => document.getElementById(x);
+const data = JSON.parse(byId("payload").textContent);
+const methane = {
+    temperature:"Temperature response alone",
+    half_activity:"Half uptake below 5 or at least 450 mm",
+    half_narrow:"Half uptake below 1 or at least 490 mm",
+    half_broad:"Half uptake below 25 or at least 400 mm",
+    inactive:"Zero uptake below 5 or at least 450 mm",
+    weak_soil:"Weak soil uptake",
+    strong_soil:"Strong soil uptake",
+    sink_at_15:"Soil uptake anchored at 15 °C",
+    smaller_margin:"Wetlands on 1.3% of the Moon",
+    larger_margin:"Wetlands on 5.3% of the Moon",
+    uniform_margin:"Wetlands spread evenly on land",
+    lower_flux:"Half the wetland flux",
+    higher_flux:"Twice the wetland flux",
+    moderate:"Moderate nutrient supply",
+    high_bed:"High methane share at the bed",
+    half_prevented:"Cut emissions by only 50%",
+    unchanged_water:"Keep earlier water emissions",
+    no_salt_flux:"Zero methane from the saline sea",
+    shallow_warming:"Deep water held at baseline",
+    combined:"High bed share and half uptake at extremes",
+    saline_margin:"Salt marshes along the southern sea",
+    half_saline:"Salt marshes and half uptake at extremes",
+    half_fixed_water:"Earlier water flux and half uptake at extremes"
+};
+const nitrous = {temperature:"Temperature response", limited_fit:"Limit land response to 10–20 °C",
+    land_at_10:"Anchor soil emissions at 10 °C",half_dry:"Half soil emissions when dry",
+    less_aerated:"Half at both moisture extremes",wet_pulse:"Double when very wet",
+    neutral_freshwater:"No net freshwater emissions",double_marine:"Double saline emissions"};
+const fmt = v => v.toFixed(2);
+const pair = p => p[0] === p[1] ? fmt(p[0]) : p.map(fmt).join("–");
+const tr = (label, items, unit="") => "<tr><th scope='row'>"+label+"</th>"+
+    items.map(v=>"<td>"+fmt(v)+unit+"</td>").join("")+"</tr>";
+const opt = (id, value, label) => byId(id).add(new Option(label, value));
+data.decadal.forEach((r,i) => opt("temp", i, fmt(r.surface_C)+" °C"+(i?" (+"+r.offset_C+")":"")));
+data.decadal[0].methane.cases.temperature.ceilings.forEach((r,i)=>opt("cap", i, fmt(r.ppm)+" ppm"));
+Object.entries(methane).forEach(([key,label])=>opt("scenario",key,label));
+Object.entries(nitrous).forEach(([key,label])=>opt("ncase",key,label));
+byId("cap").value = "1";
+byId("scenario").value = "half_activity";
+function update(){
+    const index = Number(byId("temp").value);
+    const cap = Number(byId("cap").value);
+    const group = byId("scenario").value;
+    const rows = data.decadal.map(r=>r.methane.cases[group]);
+    const m = rows[index], c = m.ceilings[cap], d = data.decadal[index];
+    byId("src").textContent = pair(m.net_sources_Tg);
+    byId("soil").textContent = fmt(c.soil_capacity_Tg);
+    byId("remove").textContent = pair(c.removal_Tg);
+    byId("remaining").classList.toggle("warn",c.removal_Tg[1]>0);
+    const head = c.margin_Tg[1];
+    byId("detail").textContent = "After a "+(m.prevent*100).toFixed(0)+"% cut at wetland and food sources, "+
+        (head>=0 ? "soils have "+fmt(head)+" million tonnes of annual capacity to spare" :
+        "sources exceed soil uptake by "+fmt(-head)+" million tonnes a year")+
+        " at "+fmt(c.ppm)+" ppm in the higher food estimate.";
+    const max = Math.max(...rows.flatMap(x=>[x.net_sources_Tg[1],x.ceilings[cap].soil_capacity_Tg]))*1.04;
+    byId("plot").innerHTML=rows.map((r,i)=>{
+        const source = r.net_sources_Tg[1], cutoff=r.ceilings[cap].soil_capacity_Tg;
+        return '<div class="series '+(i===index?'active':'')+'"><b>'+fmt(data.decadal[i].surface_C)+
+            ' °C</b><div class="track"><span style="width:'+100*source/max+
+            '%"></span><i style="left:'+100*cutoff/max+'%"></i></div><em>'+fmt(source)+' vs '+fmt(cutoff)+'</em></div>';
+    }).join("");
+    byId("balance").innerHTML = tr("Before prevention",m.before_Tg)+
+        tr("Break-even cut",c.prevention_pct,"%")+tr("After 100 years without removal (ppm)",m.after_100y_ppm)+
+        tr("Long run without removal (ppm)",m.no_removal_ppm)+tr("Long run with ceiling (ppm)",c.steady_ppm);
+    const n=d.nitrous.cases[byId("ncase").value];
+    byId("nitrogen").innerHTML = tr("Natural soils",n.soil)+tr("Fresh water",n.fresh)+tr("Salt water",n.salt)+
+        tr("Food production",d.nitrous.food_Tg_N)+tr("Before prevention",n.total)+
+        tr("95% cut everywhere",n.after_95pct)+tr("95% cut on land only",n.water_uncut);
+    byId("water").innerHTML = Object.entries({lake:"Lakes",fresh:"Fresh seas",saline:"South Pole–Aitken"}).map(([k,label])=>{
+        const w=d.water[k];
+        return tr(label,[w.surface_C,w.bed_C,w.saturation_mg_L,w.if_fresh_mg_L]);
+    }).join("");
+}
+document.querySelectorAll("select").forEach(x=>x.addEventListener("change",update));
+update();
+</script>
+</body>
+</html>
