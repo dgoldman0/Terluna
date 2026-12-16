@@ -17,6 +17,8 @@ Mild land was much more common. Under the warmer cloud treatment, about one fift
 
 The rows describe overlapping areas. The broad comparison asks where the warmer half receives less precipitation in total and has at least one month below 40 mm. It keeps the warm-summer temperature and aridity tests below and relaxes the required contrast between the driest and wettest months. About 0.72% of land meets this broader description in both experiments. The two treatments represent separate model assumptions. Their spread gives no probability for a particular outcome.
 
+All six grid cells in that shared area border water. On [these mild shores](shore_weather.md), the time of day gives a better guide to the rain than the time of year. The week from sunrise to noon averages about 1 mm of precipitation. The week from noon to sunset averages 34–38 mm.
+
 ## Why the first two years were misleading
 
 Classifying each year's weather separately gives an average Mediterranean share of **5.00% or 12.75%**. For the climate of a particular place, the question is whether the same part of the year usually dries out. We therefore averaged the weather for each month at each location before classifying it.
