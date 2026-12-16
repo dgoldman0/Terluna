@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methane on Terluna · Warming and removal</title>
+<style>
+:root{color-scheme:light;--ink:#152f3c;--soft:#455d64;--sea:#006862;--sun:#984319;--edge:#d7dfda}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3ed;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:38px 26px;margin:auto}
+h1,h2,p{margin:0} h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;line-height:1.12}
+h1{font-size:clamp(34px,5.4vw,57px);margin:9px 0 14px} h2{font-size:clamp(25px,3.4vw,34px);margin:4px 0 12px}
+p{color:var(--soft);max-width:80ch} .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:750;color:var(--sea)}
+header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:0 3px 26px}
+label{font-weight:650;font-size:14px;display:block} select{display:block;width:100%;margin-top:6px;padding:10px 30px 10px 11px;border:1px solid #9aafa9;background:white;border-radius:6px;color:var(--ink);font:inherit;font-weight:500}
+#level{font-size:20px;min-width:170px;background:var(--ink);color:white;border:0}
+section{background:#fffefa;border:1px solid var(--edge);border-radius:14px;padding:26px 30px;margin-bottom:17px}
+.row{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center}
+.impact{background:#e0f2eb;padding:16px 19px;border-left:4px solid var(--sea);margin:20px 0;color:#1f4d49}
+.impact b{font-size:21px;margin-right:6px;color:var(--sea)}
+.key{display:flex;gap:8px 24px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.key span:before{content:"";display:inline-block;margin-right:7px}
+.new:before{background:var(--sea);width:12px;height:12px;border-radius:50%}
+.old:before{background:var(--sun);width:25px;height:6px;border-radius:3px;vertical-align:middle}
+.goal:before{background:#e2e6d1;width:19px;height:13px;vertical-align:middle}
+.graph{margin:20px 8px 26px 0}
+.line{display:grid;grid-template-columns:120px 1fr;align-items:center;font-size:15px;font-weight:650}
+.track{height:39px;background:repeating-linear-gradient(to right,#bac9c3 0,#bac9c3 1px,transparent 1px,transparent 20%),linear-gradient(to right,transparent 40%,#edf0df 40%,#edf0df 60%,transparent 60%);position:relative;border-right:1px solid #bac9c3}
+.track:before{content:"";background:#c6d2cb;height:1px;position:absolute;width:100%;top:50%}
+.track i,.track b{position:absolute;top:50%;border-radius:12px}
+.track i{height:8px;background:var(--sun);transform:translateY(-50%)}
+.track b{width:16px;height:16px;background:var(--sea);border:2px solid white;transform:translate(-50%,-50%)}
+.axis{display:flex;justify-content:space-between;margin:6px -8px 0 115px;font-size:13px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin:16px 0 12px;font-size:15px}
+th,td{padding:9px 4px;border-bottom:1px solid var(--edge);text-align:right}
+th{font-weight:600}th:first-child{text-align:left}thead th{font-size:14px;color:var(--soft)}
+tbody tr:last-child{background:#f3f6f2}
+.note,details{font-size:14px;color:var(--soft)}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.cell{padding:16px 19px;background:#f1f4f3;border-radius:7px;font-size:14px}
+.cell:last-child{background:#e0f2eb;color:var(--sea)}
+strong{font-size:clamp(24px,4vw,33px);display:block;line-height:1.4}
+#sources{margin-top:15px}
+details{padding:8px 3px}summary{cursor:pointer;font-weight:600}details p{margin:10px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:720px){
+main{padding:24px 12px}header,.row{grid-template-columns:1fr;gap:14px}section{padding:20px 14px}
+#level{max-width:230px}.line{grid-template-columns:80px 1fr;font-size:13px}.axis{margin-left:75px}
+.key{font-size:13px}.impact{font-size:15px;padding:12px}
+table,thead th{font-size:13px}th,td{padding:7px 2px}th:first-child{width:40%}
+.cells{gap:7px}.cell{padding:10px;font-size:13px}strong{font-size:21px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<div class="eyebrow">Terluna &nbsp; / &nbsp; Open Moon &nbsp; · &nbsp; Year 29</div>
+<h1>How much would methane change?</h1>
+<p>Allowing more methane in the air could reduce the need to remove it. How warm would the world get if methane actually reached the limit?</p>
+</div>
+<label>Test a methane ceiling<select id="level"></select></label>
+</header>
+<section>
+<div class="row">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; Radiation</div>
+<h2>If the air reaches the ceiling</h2>
+<p>Both cases include 0.10 parts per million (ppm) of nitrous oxide. The comparison starts from the same atmosphere without either gas.</p></div>
+<label>Temperature and humidity<select id="profile"></select></label></div>
+<div class="impact" id="increment" aria-live="polite"></div>
+<div class="key"><span class="new">Recent climate response</span><span class="old">Earlier response range</span><span class="goal">2–3 °C of added warmth</span></div>
+<div class="graph" aria-hidden="true">
+<div class="line">Design<div class="track"><i></i><b></b></div></div>
+<div class="line">Test level<div class="track"><i></i><b></b></div></div>
+<div class="axis"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 °C</span></div>
+</div>
+<table aria-label="Warming relative to the same air without methane or nitrous oxide">
+<thead><tr><th>Gas effect</th><th>Design<br>1.87 ppm</th><th>Test level<br><span id="ppm"></span></th><th>Change</th></tr></thead>
+<tbody id="flux"></tbody></table>
+<p class="note">Only the clear-sky infrared change was calculated directly. Both temperature estimates scale it using Earth data. The green dot assumes heat loss continues to increase by 2.78 W/m² per degree, as it did over years 10–29. The ocean was still warming. Neither method predicts the settled temperature.</p>
+</section>
+<section>
+<div class="row">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; Removal</div>
+<h2>If we only enforce the ceiling</h2>
+<p>How much methane would we have to take out of the air each year once sources and sinks balance?</p></div>
+<label>Emissions and soil uptake<select id="source"></select></label>
+</div>
+<div class="cells" aria-live="polite">
+<div class="cell">At the design limit of 1.87 ppm<strong id="now"></strong>million tonnes per year</div>
+<div class="cell">At the test limit of <span id="limit"></span><strong id="test"></strong>million tonnes per year</div>
+</div>
+<p id="sources"></p>
+<table aria-label="Methane under the selected emissions and soil assumptions"><tbody id="budget"></tbody></table>
+<p class="note">The century starts at 1.87 ppm. A ceiling permits the air to hold less. No methane is added to reach it. Water scenarios use earlier emissions for a 301 K world with fresh seas and 90% cuts elsewhere. The current climate and salinity could change those emissions.</p>
+</section>
+<details><summary>Calculation and provenance</summary>
+<p>Year 29 averaged 11.37 °C, with 3.96 W/m² of net heat gain. The chart isolates the extra effect of the gases. Any further warming from that existing imbalance is separate. The 2.90 ppm option is a test, and the design still uses 1.87 ppm (1.8663 ppm in the radiation calculation).</p>
+<p>The earlier response assumes an extra 1.00–1.61 W/m² of heat loss per degree. This and the recent response are sensitivity tests. The ranges show different assumptions. They carry no probabilities.</p>
+<p>Study product and renderer SHA-256 hashes</p><pre>%%HASHES%%</pre>
+</details>
+</main>
+<script id="payload" type="application/json">%%DATA%%</script>
+<script>
+"use strict";
+const id = name => document.getElementById(name);
+const data = JSON.parse(id("payload").textContent);
+const methane = data.methane;
+const profiles = data.profiles.map(p => p.cases).concat([data.measured.power, data.measured.even]);
+const scenarios = {...methane.scenarios, ...methane.other_soil_rates};
+const fixed = n => n.toFixed(2);
+const span = pair => pair[0] === pair[1] ? fixed(pair[0]) : pair.map(fixed).join("–");
+const add = (name, text, value) => id(name).add(new Option(text, value));
+const tr = (name, cells) => "<tr><th scope='row'>" + name + "</th>" +
+    cells.map(x => "<td>" + x + "</td>").join("") + "</tr>";
+const labels = {
+    aggregate: "All sources · 90% cut",
+    nutrient_poor: "Nutrient-poor waters",
+    high_floor_share: "Nutrient-poor · high production",
+    alternate_mixing: "Nutrient-poor · different mixing",
+    moderate_nutrients: "Moderate nutrients",
+    half_cut: "All sources · 50% cut",
+    "1.07": "90% cut · weak soil uptake",
+    "4.77": "90% cut · strong soil uptake"
+};
+for (const [key, label] of Object.entries(labels)) add("source", label, key);
+for (const item of scenarios.aggregate.limits) add("level", fixed(item.ppm) + " ppm", item.ppm);
+id("level").value = "2.9";
+data.profiles.forEach((p, i) => add("profile", "Idealized · " + fixed(p.surface_K - 273.15) + " °C", i));
+add("profile", "Year 29 · graded humidity", 3);
+add("profile", "Year 29 · even within layers", 4);
+function update() {
+    const ppm = Number(id("level").value);
+    const profile = profiles[id("profile").value];
+    const find = value => profile.find(r => fixed(r.ch4_ppm) === fixed(value) && r.n2o_ppm === data.design_ppm[1]);
+    const held = find(data.design_ppm[0]), test = find(ppm);
+    const rows = [held, test, test.vs_held];
+    const label = fixed(ppm) + " ppm";
+    id("ppm").textContent = id("limit").textContent = label;
+    id("increment").innerHTML = "<b>+" + fixed(test.vs_held.recent_rate_K) +
+        " °C</b> of extra warming at " + label + " compared with the design, using the recent response.";
+    document.querySelectorAll(".track").forEach((line, i) => {
+        const [lo, hi] = rows[i].equivalent_K;
+        const bar = line.querySelector("i");
+        bar.style.left = 20*lo + "%";
+        bar.style.width = 20*(hi-lo) + "%";
+        line.querySelector("b").style.left = 20*rows[i].recent_rate_K + "%";
+    });
+    id("flux").innerHTML =
+        tr("Infrared retained, clear sky (W/m²)", rows.map(x => fixed(x.clear_W_m2))) +
+        tr("Earth scaling (W/m²)", rows.map(x => fixed(x.scaled_W_m2))) +
+        tr("Earlier response (°C)", rows.map(x => span(x.equivalent_K))) +
+        tr("Recent response (°C)", rows.map(x => fixed(x.recent_rate_K)));
+    const key = id("source").value;
+    const sc = scenarios[key], cap = sc.limits.find(row => row.ppm === ppm);
+    const soil = key in methane.other_soil_rates ? Number(key) : methane.soil_Tg_y_ppm;
+    id("now").textContent = span(sc.limits[0].atmospheric_removal_Tg_y);
+    id("test").textContent = span(cap.atmospheric_removal_Tg_y);
+    id("sources").textContent = "Remaining sources release " + span(sc.source_Tg_y) +
+        " million tonnes a year. Soils absorb " + fixed(soil) + " million tonnes a year per ppm.";
+    id("budget").innerHTML =
+        tr("After 100 years without active removal", [span(sc.after_100y_from_held_ppm) + " ppm"]) +
+        tr("Long run without active removal", [span(sc.equilibrium_ppm) + " ppm"]) +
+        tr("Long run with the test ceiling", [span(cap.steady_ppm) + " ppm"]);
+}
+document.querySelectorAll("select").forEach(el => el.addEventListener("change", update));
+update();
+</script>
+</body>
+</html>

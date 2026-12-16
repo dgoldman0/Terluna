@@ -1,0 +1,2359 @@
+{
+  "schema": "terluna.research.greenhouse-gases/1",
+  "producer": {
+    "summarize.py": "c36b66ce99a8b6a3af1445d086cd193e67fd03e74fd6ca08d1caa1daf8162440"
+  },
+  "inputs": {
+    "research/studies/mediterranean/coupled_seasons.json": "2e8164e708babdff3c74336e34bcf54aca0cde1efa2f65bc577831e42f36676b",
+    "atmosphere/radiative_convective/results/reduced_gases.json": "db883e4fa1cbac6d26526af5a979c30ce49e73af26c1b8c5ea39334ce61e3167",
+    "research/studies/domain_synthesis/results/ledgers.json": "bec6ff018a55b3d887a06be8cf1ff3ab87fd2d8ea6e36f4e5ae60b025aef7111",
+    "research/studies/lake_methane/results/lake_methane.json": "585fbca47a0d1807915fca9f8c6494e537a2587cf9db17ff41b61fac892d9585",
+    "research/studies/initial_cover/paired_sources.json": "3eaaa60d066788039956f94ef4bb660385964be0344404fd8d23a11a713d03fd",
+    "research/studies/greenhouse_gases/gas_columns.json": "822797cd552488b4009c029490cd28cc7a59658b352ba8662b3dcb2f86254bfd",
+    "research/studies/greenhouse_gases/annual.json": "b70571396f4ab5525444d0e0266014017b6089eb7c71065f26c00b9607b5d1d8",
+    "research/studies/greenhouse_gases/sunlight.json": "be47dee88890892194e8a5e29b388e82f436706301ec5338b0f333d8497c88a4"
+  },
+  "evidence": "Instantaneous longwave forcing and background clear-sky response. Earth scaling, temperature responses and methane sources are assumptions.",
+  "reading_rule": "Positive forcing reduces outgoing infrared. Temperature equivalents use two assumed response slopes. Emissions are alternative scenarios. Annual removals are steady fluxes to hold a ceiling, not drawdown rates.",
+  "design_ppm": [
+    1.8663,
+    0.1
+  ],
+  "response_W_m2_K": [
+    1.0032,
+    1.6104
+  ],
+  "earth_factors": {
+    "CH4": 0.5757131573276293,
+    "N2O": 0.6511997189979526
+  },
+  "old_295K": {
+    "clear_sky_toa_w_m2": 5.831707380895921,
+    "allsky_w_m2": 3.57749843829207,
+    "warming_k_clear_sky_response": 4.232433110760981,
+    "warming_k_heat_block": [
+      2.221496794766561,
+      3.5660869600200056
+    ],
+    "sum_of_parts_toa_w_m2": 6.7310593915606205
+  },
+  "profiles": [
+    {
+      "surface_K": 284.5179828000669,
+      "offset_K": 0.0,
+      "water_kg_m2": 85.6842176974093,
+      "absorbed_solar_W_m2": 229.16526194067947,
+      "outgoing_without_pair_W_m2": 219.5984326267645,
+      "extra_clear_loss_without_pair_W_m2": 0.0,
+      "clear_response_W_m2_K": null,
+      "cases": [
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.0,
+          "clear_W_m2": 0.0,
+          "scaled_W_m2": 0.0,
+          "equivalent_K": [
+            0.0,
+            0.0
+          ],
+          "extra_surface_down_W_m2": 0.0,
+          "tropopause_W_m2": 0.0,
+          "net_clear_gain_vs_start_W_m2": 0.0,
+          "scaled_balance_vs_start_W_m2": [
+            0.0,
+            0.0
+          ],
+          "recent_rate_K": 0.0
+        },
+        {
+          "ch4_ppm": 0.3,
+          "n2o_ppm": 0.03,
+          "clear_W_m2": 3.0274903500232995,
+          "scaled_W_m2": 1.8572334466975144,
+          "equivalent_K": [
+            1.1532746191613974,
+            1.8513092570748746
+          ],
+          "extra_surface_down_W_m2": 0.25450612674939066,
+          "tropopause_W_m2": 2.684523671353844,
+          "net_clear_gain_vs_start_W_m2": 3.0274903500232995,
+          "scaled_balance_vs_start_W_m2": [
+            1.8572334466975144,
+            1.8572334466975144
+          ],
+          "recent_rate_K": 0.6680740853378747
+        },
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 2.890676684170103,
+          "scaled_W_m2": 1.8824078444455044,
+          "equivalent_K": [
+            1.1689070072314358,
+            1.8764033537136207
+          ],
+          "extra_surface_down_W_m2": 0.3291557487600585,
+          "tropopause_W_m2": 2.609362707532256,
+          "net_clear_gain_vs_start_W_m2": 2.890676684170103,
+          "scaled_balance_vs_start_W_m2": [
+            1.8824078444455044,
+            1.8824078444455044
+          ],
+          "recent_rate_K": 0.677129685095313
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.0,
+          "clear_W_m2": 4.222668008662055,
+          "scaled_W_m2": 2.4310455316132047,
+          "equivalent_K": [
+            1.5095911150106835,
+            2.4232910004118864
+          ],
+          "extra_surface_down_W_m2": 0.4520671852037026,
+          "tropopause_W_m2": 3.9315517169526117,
+          "net_clear_gain_vs_start_W_m2": 4.222668008662055,
+          "scaled_balance_vs_start_W_m2": [
+            2.4310455316132047,
+            2.4310455316132047
+          ],
+          "recent_rate_K": 0.8744827005109055
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.0,
+          "clear_W_m2": 5.272918667950506,
+          "scaled_W_m2": 3.035688654657583,
+          "equivalent_K": [
+            1.8850525674724188,
+            3.0260054372583562
+          ],
+          "extra_surface_down_W_m2": 0.6368338324409137,
+          "tropopause_W_m2": 4.967075359936132,
+          "net_clear_gain_vs_start_W_m2": 5.272918667950506,
+          "scaled_balance_vs_start_W_m2": [
+            3.035688654657583,
+            3.035688654657583
+          ],
+          "recent_rate_K": 1.0919816918746441
+        },
+        {
+          "ch4_ppm": 1.01,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 5.264618490283368,
+          "scaled_W_m2": 3.229614107335205,
+          "equivalent_K": [
+            2.005473241017887,
+            3.219312307949765
+          ],
+          "extra_surface_down_W_m2": 0.6023858993567046,
+          "tropopause_W_m2": 4.911226005436731,
+          "vs_held": {
+            "clear_W_m2": -0.7225807695699302,
+            "scaled_W_m2": -0.4432718251852978,
+            "equivalent_K": [
+              -0.4418578799693957,
+              -0.2752557285055252
+            ],
+            "recent_rate_K": -0.15945137090509756
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": -0.7225807695699302,
+            "scaled_W_m2": -0.4159992562733327,
+            "equivalent_K": [
+              -0.4146723048976601,
+              -0.25832045223132927
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 5.264618490283368,
+          "scaled_balance_vs_start_W_m2": [
+            3.229614107335205,
+            3.229614107335205
+          ],
+          "recent_rate_K": 1.1617395188466435
+        },
+        {
+          "ch4_ppm": 1.75,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 5.904017521756174,
+          "scaled_W_m2": 3.6218575597472507,
+          "equivalent_K": [
+            2.2490422005385313,
+            3.6103045850750104
+          ],
+          "extra_surface_down_W_m2": 0.7168842258573704,
+          "tropopause_W_m2": 5.553687454978274,
+          "vs_held": {
+            "clear_W_m2": -0.08318173809712448,
+            "scaled_W_m2": -0.05102837277325212,
+            "equivalent_K": [
+              -0.05086560284415083,
+              -0.03168676898488085
+            ],
+            "recent_rate_K": -0.018355653419547122
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": -0.08318173809712448,
+            "scaled_W_m2": -0.04788882107189548,
+            "equivalent_K": [
+              -0.047736065661777786,
+              -0.02973722123192715
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 5.904017521756174,
+          "scaled_balance_vs_start_W_m2": [
+            3.6218575597472507,
+            3.6218575597472507
+          ],
+          "recent_rate_K": 1.302835236332194
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 5.987199259853298,
+          "scaled_W_m2": 3.6728859325205025,
+          "equivalent_K": [
+            2.2807289695234116,
+            3.661170187919161
+          ],
+          "extra_surface_down_W_m2": 0.7326117701308021,
+          "tropopause_W_m2": 5.637467747544235,
+          "vs_held": {
+            "clear_W_m2": 0.0,
+            "scaled_W_m2": 0.0,
+            "equivalent_K": [
+              0.0,
+              0.0
+            ],
+            "recent_rate_K": 0.0
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.0,
+            "scaled_W_m2": 0.0,
+            "equivalent_K": [
+              0.0,
+              0.0
+            ]
+          },
+          "overlap_W_m2": 1.1261454329788592,
+          "net_clear_gain_vs_start_W_m2": 5.987199259853298,
+          "scaled_balance_vs_start_W_m2": [
+            3.6728859325205025,
+            3.6728859325205025
+          ],
+          "recent_rate_K": 1.321190889751741
+        },
+        {
+          "ch4_ppm": 2.16,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.182867363284856,
+          "scaled_W_m2": 3.792919790313695,
+          "equivalent_K": [
+            2.355265642271296,
+            3.7808211625933956
+          ],
+          "extra_surface_down_W_m2": 0.7703565924230134,
+          "tropopause_W_m2": 5.834804642071333,
+          "vs_held": {
+            "clear_W_m2": 0.19566810343155794,
+            "scaled_W_m2": 0.1200338577931921,
+            "equivalent_K": [
+              0.07453667274788382,
+              0.11965097467423454
+            ],
+            "recent_rate_K": 0.0431779375378781
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.19566810343155794,
+            "scaled_W_m2": 0.11264870161489135,
+            "equivalent_K": [
+              0.06995075857854655,
+              0.11228937561292997
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 6.182867363284856,
+          "scaled_balance_vs_start_W_m2": [
+            3.792919790313695,
+            3.792919790313695
+          ],
+          "recent_rate_K": 1.3643688272896193
+        },
+        {
+          "ch4_ppm": 2.78,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.542930494408978,
+          "scaled_W_m2": 4.01380283624684,
+          "equivalent_K": [
+            2.4924260036306753,
+            4.000999637407137
+          ],
+          "extra_surface_down_W_m2": 0.8425737475608912,
+          "tropopause_W_m2": 6.199052642145631,
+          "vs_held": {
+            "clear_W_m2": 0.5557312345556795,
+            "scaled_W_m2": 0.3409169037263377,
+            "equivalent_K": [
+              0.21169703410726384,
+              0.33982944948797617
+            ],
+            "recent_rate_K": 0.12263280582103797
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.5557312345556795,
+            "scaled_W_m2": 0.31994178367163156,
+            "equivalent_K": [
+              0.19867224520096347,
+              0.31892123571733605
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 6.542930494408978,
+          "scaled_balance_vs_start_W_m2": [
+            4.01380283624684,
+            4.01380283624684
+          ],
+          "recent_rate_K": 1.443823695572779
+        },
+        {
+          "ch4_ppm": 2.9,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.605995134543292,
+          "scaled_W_m2": 4.052490245757655,
+          "equivalent_K": [
+            2.516449481965757,
+            4.039563642102925
+          ],
+          "extra_surface_down_W_m2": 0.8555937212494769,
+          "tropopause_W_m2": 6.263016690969465,
+          "vs_held": {
+            "clear_W_m2": 0.6187958746899938,
+            "scaled_W_m2": 0.37960431323715227,
+            "equivalent_K": [
+              0.23572051244234493,
+              0.3783934541837642
+            ],
+            "recent_rate_K": 0.1365492339195024
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.6187958746899938,
+            "scaled_W_m2": 0.35624892675908837,
+            "equivalent_K": [
+              0.22121766440579257,
+              0.3551125665461407
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 6.605995134543292,
+          "scaled_balance_vs_start_W_m2": [
+            4.052490245757655,
+            4.052490245757655
+          ],
+          "recent_rate_K": 1.4577401236712435
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.850464568291102,
+          "scaled_W_m2": 4.20246159382426,
+          "equivalent_K": [
+            2.609576250511836,
+            4.1890566126637365
+          ],
+          "extra_surface_down_W_m2": 0.9071252325624641,
+          "tropopause_W_m2": 6.51148807394685,
+          "vs_held": {
+            "clear_W_m2": 0.8632653084378035,
+            "scaled_W_m2": 0.529575661303758,
+            "equivalent_K": [
+              0.328847280988424,
+              0.5278864247445753
+            ],
+            "recent_rate_K": 0.1904961253911397
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.8632653084378035,
+            "scaled_W_m2": 0.49699319633213757,
+            "equivalent_K": [
+              0.3086147518207511,
+              0.49540789108067934
+            ]
+          },
+          "overlap_W_m2": 1.3131307838295072,
+          "net_clear_gain_vs_start_W_m2": 6.850464568291102,
+          "scaled_balance_vs_start_W_m2": [
+            4.20246159382426,
+            4.20246159382426
+          ],
+          "recent_rate_K": 1.5116870151428807
+        }
+      ]
+    },
+    {
+      "surface_K": 286.5179828000669,
+      "offset_K": 2.0,
+      "water_kg_m2": 101.69159258540323,
+      "absorbed_solar_W_m2": 229.59625829391817,
+      "outgoing_without_pair_W_m2": 222.59887047716632,
+      "extra_clear_loss_without_pair_W_m2": 2.569441497163126,
+      "clear_response_W_m2_K": 1.284720748581563,
+      "cases": [
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.0,
+          "clear_W_m2": 0.0,
+          "scaled_W_m2": 0.0,
+          "equivalent_K": [
+            0.0,
+            0.0
+          ],
+          "extra_surface_down_W_m2": 0.0,
+          "tropopause_W_m2": 0.0,
+          "net_clear_gain_vs_start_W_m2": -2.569441497163126,
+          "scaled_balance_vs_start_W_m2": [
+            -3.2208,
+            -2.0064
+          ],
+          "recent_rate_K": 0.0
+        },
+        {
+          "ch4_ppm": 0.3,
+          "n2o_ppm": 0.03,
+          "clear_W_m2": 3.0060358386056407,
+          "scaled_W_m2": 1.8440720385407146,
+          "equivalent_K": [
+            1.1451018619850437,
+            1.8381898310812543
+          ],
+          "extra_surface_down_W_m2": 0.20777655595617261,
+          "tropopause_W_m2": 2.6638619885836476,
+          "net_clear_gain_vs_start_W_m2": 0.43659434144251463,
+          "scaled_balance_vs_start_W_m2": [
+            -1.3767279614592856,
+            -0.16232796145928563
+          ],
+          "recent_rate_K": 0.6633397339660816
+        },
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 2.8676163169857602,
+          "scaled_W_m2": 1.8673909398150708,
+          "equivalent_K": [
+            1.1595820540332034,
+            1.8614343498954053
+          ],
+          "extra_surface_down_W_m2": 0.2843425045641652,
+          "tropopause_W_m2": 2.5867562135859714,
+          "net_clear_gain_vs_start_W_m2": 0.29817481982263416,
+          "scaled_balance_vs_start_W_m2": [
+            -1.3534090601849293,
+            -0.13900906018492942
+          ],
+          "recent_rate_K": 0.6717278844528454
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.0,
+          "clear_W_m2": 4.199529741035008,
+          "scaled_W_m2": 2.4177245265025458,
+          "equivalent_K": [
+            1.5013192539136524,
+            2.4100124865455994
+          ],
+          "extra_surface_down_W_m2": 0.3618549748700275,
+          "tropopause_W_m2": 3.9054088312627755,
+          "net_clear_gain_vs_start_W_m2": 1.6300882438718816,
+          "scaled_balance_vs_start_W_m2": [
+            -0.8030754734974543,
+            0.4113245265025456
+          ],
+          "recent_rate_K": 0.8696909397761904
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.0,
+          "clear_W_m2": 5.257076288689149,
+          "scaled_W_m2": 3.0265679884734453,
+          "equivalent_K": [
+            1.8793889645264812,
+            3.0169138641082984
+          ],
+          "extra_surface_down_W_m2": 0.5179707446277462,
+          "tropopause_W_m2": 4.944152530352341,
+          "net_clear_gain_vs_start_W_m2": 2.6876347915260226,
+          "scaled_balance_vs_start_W_m2": [
+            -0.19423201152655478,
+            1.0201679884734451
+          ],
+          "recent_rate_K": 1.088700854600539
+        },
+        {
+          "ch4_ppm": 1.01,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 5.251233747051629,
+          "scaled_W_m2": 3.2214031504265384,
+          "equivalent_K": [
+            2.000374534542063,
+            3.211127542291206
+          ],
+          "extra_surface_down_W_m2": 0.5047689027441606,
+          "tropopause_W_m2": 4.890166368027735,
+          "vs_held": {
+            "clear_W_m2": -0.7284484655374399,
+            "scaled_W_m2": -0.44687140105374845,
+            "equivalent_K": [
+              -0.4454459739371495,
+              -0.2774909345837981
+            ],
+            "recent_rate_K": -0.16074619109057053
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": -0.7284484655374399,
+            "scaled_W_m2": -0.4193773660450263,
+            "equivalent_K": [
+              -0.4180396391995876,
+              -0.26041813589482504
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 2.6817922498885025,
+          "scaled_balance_vs_start_W_m2": [
+            0.0006031504265382459,
+            1.2150031504265382
+          ],
+          "recent_rate_K": 1.1587859173291497
+        },
+        {
+          "ch4_ppm": 1.75,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 5.895718063057643,
+          "scaled_W_m2": 3.6167662033753705,
+          "equivalent_K": [
+            2.245880652865978,
+            3.6052294690743323
+          ],
+          "extra_surface_down_W_m2": 0.6006403404070966,
+          "tropopause_W_m2": 5.535187274202684,
+          "vs_held": {
+            "clear_W_m2": -0.08396414953142539,
+            "scaled_W_m2": -0.05150834810491619,
+            "equivalent_K": [
+              -0.05134404715402331,
+              -0.03198481625988338
+            ],
+            "recent_rate_K": -0.018528307579559374
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": -0.08396414953142539,
+            "scaled_W_m2": -0.0483392656290661,
+            "equivalent_K": [
+              -0.048185073394204636,
+              -0.03001693096688158
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 3.326276565894517,
+          "scaled_balance_vs_start_W_m2": [
+            0.39596620337537036,
+            1.6103662033753703
+          ],
+          "recent_rate_K": 1.3010038008401608
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 5.9796822125890685,
+          "scaled_W_m2": 3.668274551480287,
+          "equivalent_K": [
+            2.277865469125861,
+            3.656573516228356
+          ],
+          "extra_surface_down_W_m2": 0.6139040330822922,
+          "tropopause_W_m2": 5.619406792179774,
+          "vs_held": {
+            "clear_W_m2": 0.0,
+            "scaled_W_m2": 0.0,
+            "equivalent_K": [
+              0.0,
+              0.0
+            ],
+            "recent_rate_K": 0.0
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.0,
+            "scaled_W_m2": 0.0,
+            "equivalent_K": [
+              0.0,
+              0.0
+            ]
+          },
+          "overlap_W_m2": 1.0874638454316994,
+          "net_clear_gain_vs_start_W_m2": 3.4102407154259424,
+          "scaled_balance_vs_start_W_m2": [
+            0.4474745514802869,
+            1.6618745514802868
+          ],
+          "recent_rate_K": 1.3195321084197202
+        },
+        {
+          "ch4_ppm": 2.16,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.177312417314937,
+          "scaled_W_m2": 3.789512072944801,
+          "equivalent_K": [
+            2.353149573363637,
+            3.7774243151363645
+          ],
+          "extra_surface_down_W_m2": 0.6458170126202276,
+          "tropopause_W_m2": 5.817881338540161,
+          "vs_held": {
+            "clear_W_m2": 0.19763020472586845,
+            "scaled_W_m2": 0.12123752146451443,
+            "equivalent_K": [
+              0.07528410423777597,
+              0.12085079890800879
+            ],
+            "recent_rate_K": 0.04361091299807294
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.19763020472586845,
+            "scaled_W_m2": 0.11377830914603548,
+            "equivalent_K": [
+              0.0706522038909808,
+              0.11341537993025864
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 3.607870920151811,
+          "scaled_balance_vs_start_W_m2": [
+            0.568712072944801,
+            1.783112072944801
+          ],
+          "recent_rate_K": 1.363143021417793
+        },
+        {
+          "ch4_ppm": 2.78,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.541456257283926,
+          "scaled_W_m2": 4.012898455991099,
+          "equivalent_K": [
+            2.491864416288561,
+            4.000098141936901
+          ],
+          "extra_surface_down_W_m2": 0.7071679199376604,
+          "tropopause_W_m2": 6.184622928872528,
+          "vs_held": {
+            "clear_W_m2": 0.5617740446948574,
+            "scaled_W_m2": 0.3446239045108117,
+            "equivalent_K": [
+              0.21399894716269977,
+              0.3435246257085443
+            ],
+            "recent_rate_K": 0.12396626832293185
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.5617740446948574,
+            "scaled_W_m2": 0.32342070897598907,
+            "equivalent_K": [
+              0.2008325316542406,
+              0.3223890639712809
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 3.9720147601208,
+          "scaled_balance_vs_start_W_m2": [
+            0.7920984559910988,
+            2.0064984559910988
+          ],
+          "recent_rate_K": 1.4434983767426524
+        },
+        {
+          "ch4_ppm": 2.9,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.6053009834504905,
+          "scaled_W_m2": 4.052064414300718,
+          "equivalent_K": [
+            2.516185056073471,
+            4.0391391689600455
+          ],
+          "extra_surface_down_W_m2": 0.718266298732317,
+          "tropopause_W_m2": 6.2490790828201455,
+          "vs_held": {
+            "clear_W_m2": 0.625618770861422,
+            "scaled_W_m2": 0.3837898628204312,
+            "equivalent_K": [
+              0.23831958694761002,
+              0.38256565273168974
+            ],
+            "recent_rate_K": 0.1380548374366357
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.625618770861422,
+            "scaled_W_m2": 0.3601769578560599,
+            "equivalent_K": [
+              0.22365682926978384,
+              0.3590280680383372
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 4.0358594862873645,
+          "scaled_balance_vs_start_W_m2": [
+            0.8312644143007177,
+            2.0456644143007177
+          ],
+          "recent_rate_K": 1.457586945856356
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.852985037145089,
+          "scaled_W_m2": 4.204007791669928,
+          "equivalent_K": [
+            2.6105363833022404,
+            4.190597878458859
+          ],
+          "extra_surface_down_W_m2": 0.762295270445577,
+          "tropopause_W_m2": 6.499619466445097,
+          "vs_held": {
+            "clear_W_m2": 0.8733028245560206,
+            "scaled_W_m2": 0.5357332401896411,
+            "equivalent_K": [
+              0.3326709141763792,
+              0.5340243622305034
+            ],
+            "recent_rate_K": 0.19271109674511627
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.8733028245560206,
+            "scaled_W_m2": 0.5027719264282833,
+            "equivalent_K": [
+              0.3122031336489588,
+              0.5011681882259602
+            ]
+          },
+          "overlap_W_m2": 1.2717075685298198,
+          "net_clear_gain_vs_start_W_m2": 4.283543539981963,
+          "scaled_balance_vs_start_W_m2": [
+            0.9832077916699276,
+            2.1976077916699275
+          ],
+          "recent_rate_K": 1.5122432051648365
+        }
+      ]
+    },
+    {
+      "surface_K": 287.5179828000669,
+      "offset_K": 3.0,
+      "water_kg_m2": 110.70698347912831,
+      "absorbed_solar_W_m2": 229.81602702522844,
+      "outgoing_without_pair_W_m2": 224.09406799230817,
+      "extra_clear_loss_without_pair_W_m2": 3.844870280994712,
+      "clear_response_W_m2_K": 1.2816234269982374,
+      "cases": [
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.0,
+          "clear_W_m2": 0.0,
+          "scaled_W_m2": 0.0,
+          "equivalent_K": [
+            0.0,
+            0.0
+          ],
+          "extra_surface_down_W_m2": 0.0,
+          "tropopause_W_m2": 0.0,
+          "net_clear_gain_vs_start_W_m2": -3.844870280994712,
+          "scaled_balance_vs_start_W_m2": [
+            -4.8312,
+            -3.0096000000000003
+          ],
+          "recent_rate_K": 0.0
+        },
+        {
+          "ch4_ppm": 0.3,
+          "n2o_ppm": 0.03,
+          "clear_W_m2": 2.9933304461850128,
+          "scaled_W_m2": 1.8362778337608956,
+          "equivalent_K": [
+            1.1402619434680177,
+            1.8304204881986597
+          ],
+          "extra_surface_down_W_m2": 0.1872994628909055,
+          "tropopause_W_m2": 2.651921364741156,
+          "net_clear_gain_vs_start_W_m2": -0.8515398348096994,
+          "scaled_balance_vs_start_W_m2": [
+            -2.994922166239104,
+            -1.1733221662391047
+          ],
+          "recent_rate_K": 0.6605360442961197
+        },
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 2.8539586244121438,
+          "scaled_W_m2": 1.8584970542489714,
+          "equivalent_K": [
+            1.1540592736270314,
+            1.8525688339802344
+          ],
+          "extra_surface_down_W_m2": 0.26365975947703646,
+          "tropopause_W_m2": 2.573734678049533,
+          "net_clear_gain_vs_start_W_m2": -0.9909116565825684,
+          "scaled_balance_vs_start_W_m2": [
+            -2.9727029457510286,
+            -1.151102945751029
+          ],
+          "recent_rate_K": 0.6685286234901284
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.0,
+          "clear_W_m2": 4.185127922576356,
+          "scaled_W_m2": 2.409433210126456,
+          "equivalent_K": [
+            1.4961706471227372,
+            2.401747617749657
+          ],
+          "extra_surface_down_W_m2": 0.3217213316544303,
+          "tropopause_W_m2": 3.8898547958161487,
+          "net_clear_gain_vs_start_W_m2": 0.34025764158164407,
+          "scaled_balance_vs_start_W_m2": [
+            -2.4217667898735438,
+            -0.6001667898735441
+          ],
+          "recent_rate_K": 0.8667084317807348
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.0,
+          "clear_W_m2": 5.245515149390997,
+          "scaled_W_m2": 3.0199120884658015,
+          "equivalent_K": [
+            1.8752558919931703,
+            3.010279195041668
+          ],
+          "extra_surface_down_W_m2": 0.46422173103371733,
+          "tropopause_W_m2": 4.929472647201777,
+          "net_clear_gain_vs_start_W_m2": 1.4006448683962844,
+          "scaled_balance_vs_start_W_m2": [
+            -1.8112879115341984,
+            0.010312088465801228
+          ],
+          "recent_rate_K": 1.0863066298370263
+        },
+        {
+          "ch4_ppm": 1.01,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 5.2410096314035,
+          "scaled_W_m2": 3.215131100857673,
+          "equivalent_K": [
+            1.9964798192111728,
+            3.2048754992600403
+          ],
+          "extra_surface_down_W_m2": 0.46014455853145364,
+          "tropopause_W_m2": 4.876578404087667,
+          "vs_held": {
+            "clear_W_m2": -0.730912845416384,
+            "scaled_W_m2": -0.4483831907565656,
+            "equivalent_K": [
+              -0.4469529413442639,
+              -0.27842970116527915
+            ],
+            "recent_rate_K": -0.1612900039993509
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": -0.730912845416384,
+            "scaled_W_m2": -0.42079614196598786,
+            "equivalent_K": [
+              -0.41945388951952534,
+              -0.2612991442908519
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 1.396139350408788,
+          "scaled_balance_vs_start_W_m2": [
+            -1.616068899142327,
+            0.20553110085767257
+          ],
+          "recent_rate_K": 1.1565297691931335
+        },
+        {
+          "ch4_ppm": 1.75,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 5.8876226386077235,
+          "scaled_W_m2": 3.611800013126907,
+          "equivalent_K": [
+            2.242796828817006,
+            3.600279119943089
+          ],
+          "extra_surface_down_W_m2": 0.5472230275610741,
+          "tropopause_W_m2": 5.522471301176466,
+          "vs_held": {
+            "clear_W_m2": -0.0842998382121607,
+            "scaled_W_m2": -0.051714278487331636,
+            "equivalent_K": [
+              -0.05154932066121574,
+              -0.03211269155944587
+            ],
+            "recent_rate_K": -0.01860238375566966
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": -0.0842998382121607,
+            "scaled_W_m2": -0.04853252601933136,
+            "equivalent_K": [
+              -0.0483777173238949,
+              -0.030136938660786986
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 2.0427523576130113,
+          "scaled_balance_vs_start_W_m2": [
+            -1.2193999868730931,
+            0.6022000131269065
+          ],
+          "recent_rate_K": 1.2992173894368146
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 5.971922476819884,
+          "scaled_W_m2": 3.6635142916142387,
+          "equivalent_K": [
+            2.274909520376452,
+            3.6518284406043047
+          ],
+          "extra_surface_down_W_m2": 0.5593138642379927,
+          "tropopause_W_m2": 5.6068561177918355,
+          "vs_held": {
+            "clear_W_m2": 0.0,
+            "scaled_W_m2": 0.0,
+            "equivalent_K": [
+              0.0,
+              0.0
+            ],
+            "recent_rate_K": 0.0
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.0,
+            "scaled_W_m2": 0.0,
+            "equivalent_K": [
+              0.0,
+              0.0
+            ]
+          },
+          "overlap_W_m2": 1.0671640701686158,
+          "net_clear_gain_vs_start_W_m2": 2.127052195825172,
+          "scaled_balance_vs_start_W_m2": [
+            -1.1676857083857612,
+            0.6539142916142384
+          ],
+          "recent_rate_K": 1.3178197731924846
+        },
+        {
+          "ch4_ppm": 2.16,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.170401951044397,
+          "scaled_W_m2": 3.785272802920432,
+          "equivalent_K": [
+            2.350517140412588,
+            3.7731985675044175
+          ],
+          "extra_surface_down_W_m2": 0.5884419479562553,
+          "tropopause_W_m2": 5.805770771343305,
+          "vs_held": {
+            "clear_W_m2": 0.19847947422451284,
+            "scaled_W_m2": 0.12175851130619313,
+            "equivalent_K": [
+              0.07560762003613582,
+              0.12137012690011276
+            ],
+            "recent_rate_K": 0.04379832067833453
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.19847947422451284,
+            "scaled_W_m2": 0.11426724477052211,
+            "equivalent_K": [
+              0.07095581518288754,
+              0.11390275595147736
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 2.325531670049685,
+          "scaled_balance_vs_start_W_m2": [
+            -1.045927197079568,
+            0.7756728029204316
+          ],
+          "recent_rate_K": 1.3616180938708191
+        },
+        {
+          "ch4_ppm": 2.78,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.536340369710757,
+          "scaled_W_m2": 4.009760081822421,
+          "equivalent_K": [
+            2.4899155997406983,
+            3.996969778531121
+          ],
+          "extra_surface_down_W_m2": 0.6445716903011203,
+          "tropopause_W_m2": 6.1735193868520355,
+          "vs_held": {
+            "clear_W_m2": 0.564417892890873,
+            "scaled_W_m2": 0.3462457902081826,
+            "equivalent_K": [
+              0.2150060793642465,
+              0.3451413379268167
+            ],
+            "recent_rate_K": 0.12454968437422058
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.564417892890873,
+            "scaled_W_m2": 0.3249428071684122,
+            "equivalent_K": [
+              0.201777699433937,
+              0.32390630698605677
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 2.691470088716045,
+          "scaled_balance_vs_start_W_m2": [
+            -0.8214399181775791,
+            1.0001600818224206
+          ],
+          "recent_rate_K": 1.442369457566705
+        },
+        {
+          "ch4_ppm": 2.9,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.600531809160799,
+          "scaled_W_m2": 4.049138733627986,
+          "equivalent_K": [
+            2.514368314473414,
+            4.036222820602059
+          ],
+          "extra_surface_down_W_m2": 0.6547425030618115,
+          "tropopause_W_m2": 6.238179292311656,
+          "vs_held": {
+            "clear_W_m2": 0.6286093323409148,
+            "scaled_W_m2": 0.3856244420137477,
+            "equivalent_K": [
+              0.23945879409696205,
+              0.38439437999775483
+            ],
+            "recent_rate_K": 0.13871476245507333
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.6286093323409148,
+            "scaled_W_m2": 0.3618986634476011,
+            "equivalent_K": [
+              0.22472594600571352,
+              0.3607442817460138
+            ]
+          },
+          "net_clear_gain_vs_start_W_m2": 2.755661528166087,
+          "scaled_balance_vs_start_W_m2": [
+            -0.7820612663720139,
+            1.0395387336279858
+          ],
+          "recent_rate_K": 1.4565345356475576
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.1,
+          "clear_W_m2": 6.849654925458594,
+          "scaled_W_m2": 4.201964913216046,
+          "equivalent_K": [
+            2.6092678298659004,
+            4.188561516363682
+          ],
+          "extra_surface_down_W_m2": 0.6951380592209944,
+          "tropopause_W_m2": 6.4895895969521575,
+          "vs_held": {
+            "clear_W_m2": 0.8777324486387101,
+            "scaled_W_m2": 0.538450621601808,
+            "equivalent_K": [
+              0.33435830948944856,
+              0.5367330757593779
+            ],
+            "recent_rate_K": 0.19368857865762204
+          },
+          "vs_held_methane_scale": {
+            "clear_W_m2": 0.8777324486387101,
+            "scaled_W_m2": 0.505322119294703,
+            "equivalent_K": [
+              0.3137867109380918,
+              0.5037102465058841
+            ]
+          },
+          "overlap_W_m2": 1.249818848344546,
+          "net_clear_gain_vs_start_W_m2": 3.004784644463882,
+          "scaled_balance_vs_start_W_m2": [
+            -0.6292350867839538,
+            1.1923649132160459
+          ],
+          "recent_rate_K": 1.5115083518501062
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "power": [
+      {
+        "ch4_ppm": 0.0,
+        "n2o_ppm": 0.0,
+        "clear_W_m2": 0.0,
+        "scaled_W_m2": 0.0,
+        "equivalent_K": [
+          0.0,
+          0.0
+        ],
+        "extra_surface_down_W_m2": 0.0,
+        "recent_rate_K": 0.0
+      },
+      {
+        "ch4_ppm": 0.3,
+        "n2o_ppm": 0.03,
+        "clear_W_m2": 3.287909958272394,
+        "scaled_W_m2": 2.0169895320017535,
+        "equivalent_K": [
+          1.2524773546955745,
+          2.0105557535902645
+        ],
+        "extra_surface_down_W_m2": 0.3337225785380724,
+        "recent_rate_K": 0.7255406901723782
+      },
+      {
+        "ch4_ppm": 0.0,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 3.227532650913872,
+        "scaled_W_m2": 2.1017683553318305,
+        "equivalent_K": [
+          1.3051219295403815,
+          2.095064150051665
+        ],
+        "extra_surface_down_W_m2": 0.39990593837734423,
+        "recent_rate_K": 0.7560368752120004
+      },
+      {
+        "ch4_ppm": 1.8663,
+        "n2o_ppm": 0.0,
+        "clear_W_m2": 4.517298106758574,
+        "scaled_W_m2": 2.6006679556321006,
+        "equivalent_K": [
+          1.6149204890909714,
+          2.592372364067086
+        ],
+        "extra_surface_down_W_m2": 0.590542768891055,
+        "recent_rate_K": 0.9354983719552898
+      },
+      {
+        "ch4_ppm": 3.4,
+        "n2o_ppm": 0.0,
+        "clear_W_m2": 5.650600973883627,
+        "scaled_W_m2": 3.25312532747312,
+        "equivalent_K": [
+          2.020072856106011,
+          3.2427485321701752
+        ],
+        "extra_surface_down_W_m2": 0.8128502110492377,
+        "recent_rate_K": 1.1701968492467316
+      },
+      {
+        "ch4_ppm": 1.01,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 5.794786593612002,
+        "scaled_W_m2": 3.5548491436307113,
+        "equivalent_K": [
+          2.2074324041422697,
+          3.5435099119125906
+        ],
+        "extra_surface_down_W_m2": 0.7521935203332077,
+        "vs_held": {
+          "clear_W_m2": -0.7831410443448874,
+          "scaled_W_m2": -0.48042291564290296,
+          "equivalent_K": [
+            -0.478890466151219,
+            -0.2983252084220709
+          ],
+          "recent_rate_K": -0.1728151625280101
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": -0.7831410443448874,
+          "scaled_W_m2": -0.45086460327265204,
+          "equivalent_K": [
+            -0.44942643866891147,
+            -0.2799705683511252
+          ]
+        },
+        "recent_rate_K": 1.278731327162025
+      },
+      {
+        "ch4_ppm": 1.75,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 6.487770270344015,
+        "scaled_W_m2": 3.979964441663687,
+        "equivalent_K": [
+          2.4714135877196264,
+          3.9672691802867686
+        ],
+        "extra_surface_down_W_m2": 0.891095392394675,
+        "vs_held": {
+          "clear_W_m2": -0.09015736761287485,
+          "scaled_W_m2": -0.05530761760992757,
+          "equivalent_K": [
+            -0.055131197777041036,
+            -0.03434402484471409
+          ],
+          "recent_rate_K": -0.019894960492269895
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": -0.09015736761287485,
+          "scaled_W_m2": -0.05190478276475593,
+          "equivalent_K": [
+            -0.05173921726949354,
+            -0.03223098780722549
+          ]
+        },
+        "recent_rate_K": 1.4316515291977654
+      },
+      {
+        "ch4_ppm": 1.8663,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 6.57792763795689,
+        "scaled_W_m2": 4.035272059273614,
+        "equivalent_K": [
+          2.5057576125643406,
+          4.02240037806381
+        ],
+        "extra_surface_down_W_m2": 0.9100035812787723,
+        "vs_held": {
+          "clear_W_m2": 0.0,
+          "scaled_W_m2": 0.0,
+          "equivalent_K": [
+            0.0,
+            0.0
+          ],
+          "recent_rate_K": 0.0
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": 0.0,
+          "scaled_W_m2": 0.0,
+          "equivalent_K": [
+            0.0,
+            0.0
+          ]
+        },
+        "overlap_W_m2": 1.1669031197155562,
+        "recent_rate_K": 1.4515464896900352
+      },
+      {
+        "ch4_ppm": 2.16,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 6.7900389236254455,
+        "scaled_W_m2": 4.165393093073977,
+        "equivalent_K": [
+          2.58655805580848,
+          4.152106352745192
+        ],
+        "extra_surface_down_W_m2": 0.9552451861088684,
+        "vs_held": {
+          "clear_W_m2": 0.21211128566855564,
+          "scaled_W_m2": 0.13012103380036238,
+          "equivalent_K": [
+            0.08080044324413958,
+            0.12970597468138195
+          ],
+          "recent_rate_K": 0.04680644255786659
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": 0.21211128566855564,
+          "scaled_W_m2": 0.12211525797706689,
+          "equivalent_K": [
+            0.07582914678158649,
+            0.12172573562307304
+          ]
+        },
+        "recent_rate_K": 1.498352932247902
+      },
+      {
+        "ch4_ppm": 2.78,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 7.18055438475659,
+        "scaled_W_m2": 4.404957316906988,
+        "equivalent_K": [
+          2.7353187511841703,
+          4.390906416374589
+        ],
+        "extra_surface_down_W_m2": 1.0413344798089952,
+        "vs_held": {
+          "clear_W_m2": 0.6026267467997002,
+          "scaled_W_m2": 0.3696852576333742,
+          "equivalent_K": [
+            0.22956113861982996,
+            0.36850603831077966
+          ],
+          "recent_rate_K": 0.13298120427212937
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": 0.6026267467997002,
+          "scaled_W_m2": 0.3469401470901332,
+          "equivalent_K": [
+            0.21543724980758394,
+            0.3458334799542795
+          ]
+        },
+        "recent_rate_K": 1.5845276939621644
+      },
+      {
+        "ch4_ppm": 2.9,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 7.2489867047834196,
+        "scaled_W_m2": 4.4469375642058635,
+        "equivalent_K": [
+          2.7613869623732383,
+          4.43275275538862
+        ],
+        "extra_surface_down_W_m2": 1.0567969661623806,
+        "vs_held": {
+          "clear_W_m2": 0.6710590668265297,
+          "scaled_W_m2": 0.41166550493224924,
+          "equivalent_K": [
+            0.25562934980889795,
+            0.41035237732480984
+          ],
+          "recent_rate_K": 0.1480821143738316
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": 0.6710590668265297,
+          "scaled_W_m2": 0.386337534116034,
+          "equivalent_K": [
+            0.23990159843270864,
+            0.3851051974840849
+          ]
+        },
+        "recent_rate_K": 1.5996286040638668
+      },
+      {
+        "ch4_ppm": 3.4,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 7.5143820696889065,
+        "scaled_W_m2": 4.609746059465698,
+        "equivalent_K": [
+          2.8624851337963846,
+          4.595041925304722
+        ],
+        "extra_surface_down_W_m2": 1.117839971314197,
+        "vs_held": {
+          "clear_W_m2": 0.9364544317320167,
+          "scaled_W_m2": 0.5744740001920834,
+          "equivalent_K": [
+            0.3567275212320438,
+            0.5726415472409124
+          ],
+          "recent_rate_K": 0.20664671579717886
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": 0.9364544317320167,
+          "scaled_W_m2": 0.5391291375858902,
+          "equivalent_K": [
+            0.33477964330966853,
+            0.5374094274181521
+          ]
+        },
+        "overlap_W_m2": 1.3637515551085926,
+        "recent_rate_K": 1.658193205487214
+      }
+    ],
+    "even": [
+      {
+        "ch4_ppm": 0.0,
+        "n2o_ppm": 0.0,
+        "clear_W_m2": 0.0,
+        "scaled_W_m2": 0.0,
+        "equivalent_K": [
+          0.0,
+          0.0
+        ],
+        "extra_surface_down_W_m2": 0.0,
+        "recent_rate_K": 0.0
+      },
+      {
+        "ch4_ppm": 0.3,
+        "n2o_ppm": 0.03,
+        "clear_W_m2": 3.2400743838635435,
+        "scaled_W_m2": 1.987644490907429,
+        "equivalent_K": [
+          1.2342551483528494,
+          1.981304317092732
+        ],
+        "extra_surface_down_W_m2": 0.33557530742899644,
+        "recent_rate_K": 0.7149848488896609
+      },
+      {
+        "ch4_ppm": 0.0,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 3.1908674638985417,
+        "scaled_W_m2": 2.07789199585044,
+        "equivalent_K": [
+          1.2902955761614754,
+          2.071263951206579
+        ],
+        "extra_surface_down_W_m2": 0.40162665557289756,
+        "recent_rate_K": 0.7474481988395755
+      },
+      {
+        "ch4_ppm": 1.8663,
+        "n2o_ppm": 0.0,
+        "clear_W_m2": 4.443660569431557,
+        "scaled_W_m2": 2.558273856519733,
+        "equivalent_K": [
+          1.5885952909337637,
+          2.5501134933410414
+        ],
+        "extra_surface_down_W_m2": 0.5939291752574718,
+        "recent_rate_K": 0.920248593291988
+      },
+      {
+        "ch4_ppm": 3.4,
+        "n2o_ppm": 0.0,
+        "clear_W_m2": 5.559734132077153,
+        "scaled_W_m2": 3.2008120910803246,
+        "equivalent_K": [
+          1.9875882334080506,
+          3.1906021641550284
+        ],
+        "extra_surface_down_W_m2": 0.817236604554239,
+        "recent_rate_K": 1.151379011555769
+      },
+      {
+        "ch4_ppm": 1.01,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 5.714330514480821,
+        "scaled_W_m2": 3.5054928438983533,
+        "equivalent_K": [
+          2.1767839318792555,
+          3.494311048543015
+        ],
+        "extra_surface_down_W_m2": 0.7558386772378753,
+        "vs_held": {
+          "clear_W_m2": -0.7706664012640942,
+          "scaled_W_m2": -0.4727702655312075,
+          "equivalent_K": [
+            -0.471262226406706,
+            -0.29357319022057093
+          ],
+          "recent_rate_K": -0.1700623921464123
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": -0.7706664012640942,
+          "scaled_W_m2": -0.44368278711807335,
+          "equivalent_K": [
+            -0.4422675310188131,
+            -0.2755109209625393
+          ]
+        },
+        "recent_rate_K": 1.2609771429166412
+      },
+      {
+        "ch4_ppm": 1.75,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 6.396254263561161,
+        "scaled_W_m2": 3.9238233581077955,
+        "equivalent_K": [
+          2.4365520107475134,
+          3.9113071751473236
+        ],
+        "extra_surface_down_W_m2": 0.8953858835523647,
+        "vs_held": {
+          "clear_W_m2": -0.08874265218375399,
+          "scaled_W_m2": -0.054439751321765144,
+          "equivalent_K": [
+            -0.054266099802397466,
+            -0.03380511135231318
+          ],
+          "recent_rate_K": -0.019582776271330586
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": -0.08874265218375399,
+          "scaled_W_m2": -0.05109031247833665,
+          "equivalent_K": [
+            -0.050927344974418504,
+            -0.0317252312955394
+          ]
+        },
+        "recent_rate_K": 1.4114567587917228
+      },
+      {
+        "ch4_ppm": 1.8663,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 6.484996915744915,
+        "scaled_W_m2": 3.9782631094295606,
+        "equivalent_K": [
+          2.4703571220998266,
+          3.9655732749497212
+        ],
+        "extra_surface_down_W_m2": 0.9143789868368231,
+        "vs_held": {
+          "clear_W_m2": 0.0,
+          "scaled_W_m2": 0.0,
+          "equivalent_K": [
+            0.0,
+            0.0
+          ],
+          "recent_rate_K": 0.0
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": 0.0,
+          "scaled_W_m2": 0.0,
+          "equivalent_K": [
+            0.0,
+            0.0
+          ]
+        },
+        "overlap_W_m2": 1.149531117585184,
+        "recent_rate_K": 1.4310395350630534
+      },
+      {
+        "ch4_ppm": 2.16,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 6.693803212193018,
+        "scaled_W_m2": 4.106356676314578,
+        "equivalent_K": [
+          2.5498985819141686,
+          4.093258249914849
+        ],
+        "extra_surface_down_W_m2": 0.9598211828971444,
+        "vs_held": {
+          "clear_W_m2": 0.20880629644810256,
+          "scaled_W_m2": 0.12809356688501683,
+          "equivalent_K": [
+            0.0795414598143423,
+            0.1276849749651284
+          ],
+          "recent_rate_K": 0.046077132999377414
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": 0.20880629644810256,
+          "scaled_W_m2": 0.12021253219802606,
+          "equivalent_K": [
+            0.07464762307378668,
+            0.11982907914476282
+          ]
+        },
+        "recent_rate_K": 1.4771166680624308
+      },
+      {
+        "ch4_ppm": 2.78,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 7.078323055977279,
+        "scaled_W_m2": 4.342242850085383,
+        "equivalent_K": [
+          2.6963753415830745,
+          4.328391995699145
+        ],
+        "extra_surface_down_W_m2": 1.04628271937122,
+        "vs_held": {
+          "clear_W_m2": 0.5933261402323637,
+          "scaled_W_m2": 0.36397974065582245,
+          "equivalent_K": [
+            0.2260182194832479,
+            0.3628187207494243
+          ],
+          "recent_rate_K": 0.13092884621076908
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": 0.5933261402323637,
+          "scaled_W_m2": 0.34158566551818986,
+          "equivalent_K": [
+            0.21211231092783772,
+            0.34049607806837107
+          ]
+        },
+        "recent_rate_K": 1.5619683812738225
+      },
+      {
+        "ch4_ppm": 2.9,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 7.145717055035817,
+        "scaled_W_m2": 4.383586132701381,
+        "equivalent_K": [
+          2.7220480208031423,
+          4.369603401815571
+        ],
+        "extra_surface_down_W_m2": 1.0618108246015936,
+        "vs_held": {
+          "clear_W_m2": 0.6607201392909019,
+          "scaled_W_m2": 0.4053230232718198,
+          "equivalent_K": [
+            0.2516908987033158,
+            0.40403012686584905
+          ],
+          "recent_rate_K": 0.14580063078241867
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": 0.6607201392909019,
+          "scaled_W_m2": 0.3803852775011161,
+          "equivalent_K": [
+            0.23620546292915803,
+            0.3791719273336484
+          ]
+        },
+        "recent_rate_K": 1.5768401658454723
+      },
+      {
+        "ch4_ppm": 3.4,
+        "n2o_ppm": 0.1,
+        "clear_W_m2": 7.407121670235057,
+        "scaled_W_m2": 4.543946476860821,
+        "equivalent_K": [
+          2.821625979173386,
+          4.529452229725698
+        ],
+        "extra_surface_down_W_m2": 1.1231094117669613,
+        "vs_held": {
+          "clear_W_m2": 0.9221247544901416,
+          "scaled_W_m2": 0.5656833674312604,
+          "equivalent_K": [
+            0.3512688570735596,
+            0.5638789547759772
+          ],
+          "recent_rate_K": 0.20348459638151203
+        },
+        "vs_held_methane_scale": {
+          "clear_W_m2": 0.9221247544901416,
+          "scaled_W_m2": 0.5308793538574844,
+          "equivalent_K": [
+            0.32965682678681346,
+            0.5291859587893584
+          ]
+        },
+        "overlap_W_m2": 1.3434799257406382,
+        "recent_rate_K": 1.6345241314445655
+      }
+    ]
+  },
+  "adjustment": {
+    "windows": [
+      {
+        "first": 1,
+        "last": 20,
+        "span_K": 1.5267741916643445,
+        "loss_W_m2_K": 2.7730395913653076,
+        "r_squared": 0.9674484649895877
+      },
+      {
+        "first": 1,
+        "last": 29,
+        "span_K": 1.9771406080333236,
+        "loss_W_m2_K": 2.8442723308469584,
+        "r_squared": 0.9793925031629677
+      },
+      {
+        "first": 6,
+        "last": 29,
+        "span_K": 1.9223469407946823,
+        "loss_W_m2_K": 2.8570907917759776,
+        "r_squared": 0.9752826215611766
+      },
+      {
+        "first": 10,
+        "last": 29,
+        "span_K": 1.4031976643098005,
+        "loss_W_m2_K": 2.779981273720906,
+        "r_squared": 0.9498772768828846
+      },
+      {
+        "first": 15,
+        "last": 29,
+        "span_K": 0.8477983999726462,
+        "loss_W_m2_K": 2.9107775734112327,
+        "r_squared": 0.8984561494899548
+      },
+      {
+        "first": 20,
+        "last": 29,
+        "span_K": 0.4503664163689791,
+        "loss_W_m2_K": 3.268760453533473,
+        "r_squared": 0.7767560572421385
+      }
+    ],
+    "reference_clouds": {
+      "first": 1,
+      "last": 20,
+      "span_K": 2.175964214131227,
+      "loss_W_m2_K": 3.074629569116938,
+      "r_squared": 0.9759391727384097
+    },
+    "recent_W_m2_K": 2.779981273720906,
+    "year_29_net_W_m2": 3.960931508895328,
+    "extra_for_2K_W_m2": 5.559962547441812,
+    "extra_for_3K_W_m2": 8.339943821162718,
+    "remaining_if_rate_constant_K": 1.4248051043861032,
+    "interpretation": "Sensitivity to the observed adjustment rate over coupled years 10\u201329. This includes ocean adjustment and weather. It is not a measurement of the equilibrium response to methane or a projection of temperature."
+  },
+  "methane": {
+    "soil_Tg_y_ppm": 2.92,
+    "stock_Tg_ppm": 1760.0,
+    "relaxation_y": 602.7397260273973,
+    "years_for_90pct": 1387.8595081060002,
+    "water_study_K": 301.0,
+    "n2o_95pct_cut": {
+      "sources_left_tg_n_yr": [
+        0.0547,
+        0.084
+      ],
+      "years_to_reach_from_none": [
+        5610.0,
+        3650.0
+      ],
+      "atmosphere_share_per_year": [
+        0.000178,
+        0.000274
+      ],
+      "decomposition_tw": [
+        0.288,
+        0.442
+      ],
+      "decomposition_dimming_percent": [
+        0.00344,
+        0.00844
+      ]
+    },
+    "scenarios": {
+      "aggregate": {
+        "source_Tg_y": [
+          6.3,
+          8.46
+        ],
+        "equilibrium_ppm": [
+          2.1575342465753424,
+          2.897260273972603
+        ],
+        "after_100y_from_held_ppm": [
+          1.9139573034612334,
+          2.0270442204172405
+        ],
+        "limits": [
+          {
+            "ppm": 1.87,
+            "soil_capacity_Tg_y": 5.4604,
+            "atmospheric_removal_Tg_y": [
+              0.8395999999999999,
+              2.999600000000001
+            ],
+            "steady_ppm": [
+              1.87,
+              1.87
+            ]
+          },
+          {
+            "ppm": 2.16,
+            "soil_capacity_Tg_y": 6.3072,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              2.152800000000001
+            ],
+            "steady_ppm": [
+              2.1575342465753424,
+              2.16
+            ]
+          },
+          {
+            "ppm": 2.78,
+            "soil_capacity_Tg_y": 8.1176,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.34240000000000137
+            ],
+            "steady_ppm": [
+              2.1575342465753424,
+              2.78
+            ]
+          },
+          {
+            "ppm": 2.9,
+            "soil_capacity_Tg_y": 8.468,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              2.1575342465753424,
+              2.897260273972603
+            ]
+          },
+          {
+            "ppm": 3.4,
+            "soil_capacity_Tg_y": 9.927999999999999,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              2.1575342465753424,
+              2.897260273972603
+            ]
+          }
+        ]
+      },
+      "half_cut": {
+        "source_Tg_y": [
+          31.5,
+          42.3
+        ],
+        "equilibrium_ppm": [
+          10.787671232876713,
+          14.486301369863012
+        ],
+        "after_100y_from_held_ppm": [
+          3.233304667947986,
+          3.7987392527280224
+        ],
+        "limits": [
+          {
+            "ppm": 1.87,
+            "soil_capacity_Tg_y": 5.4604,
+            "atmospheric_removal_Tg_y": [
+              26.0396,
+              36.8396
+            ],
+            "steady_ppm": [
+              1.87,
+              1.87
+            ]
+          },
+          {
+            "ppm": 2.16,
+            "soil_capacity_Tg_y": 6.3072,
+            "atmospheric_removal_Tg_y": [
+              25.1928,
+              35.992799999999995
+            ],
+            "steady_ppm": [
+              2.16,
+              2.16
+            ]
+          },
+          {
+            "ppm": 2.78,
+            "soil_capacity_Tg_y": 8.1176,
+            "atmospheric_removal_Tg_y": [
+              23.3824,
+              34.1824
+            ],
+            "steady_ppm": [
+              2.78,
+              2.78
+            ]
+          },
+          {
+            "ppm": 2.9,
+            "soil_capacity_Tg_y": 8.468,
+            "atmospheric_removal_Tg_y": [
+              23.032,
+              33.831999999999994
+            ],
+            "steady_ppm": [
+              2.9,
+              2.9
+            ]
+          },
+          {
+            "ppm": 3.4,
+            "soil_capacity_Tg_y": 9.927999999999999,
+            "atmospheric_removal_Tg_y": [
+              21.572000000000003,
+              32.372
+            ],
+            "steady_ppm": [
+              3.4,
+              3.4
+            ]
+          }
+        ]
+      },
+      "nutrient_poor": {
+        "source_Tg_y": [
+          2.949,
+          5.109
+        ],
+        "equilibrium_ppm": [
+          1.009931506849315,
+          1.7496575342465754
+        ],
+        "after_100y_from_held_ppm": [
+          1.738515517016983,
+          1.8516024339729904
+        ],
+        "limits": [
+          {
+            "ppm": 1.87,
+            "soil_capacity_Tg_y": 5.4604,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.009931506849315,
+              1.7496575342465754
+            ]
+          },
+          {
+            "ppm": 2.16,
+            "soil_capacity_Tg_y": 6.3072,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.009931506849315,
+              1.7496575342465754
+            ]
+          },
+          {
+            "ppm": 2.78,
+            "soil_capacity_Tg_y": 8.1176,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.009931506849315,
+              1.7496575342465754
+            ]
+          },
+          {
+            "ppm": 2.9,
+            "soil_capacity_Tg_y": 8.468,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.009931506849315,
+              1.7496575342465754
+            ]
+          },
+          {
+            "ppm": 3.4,
+            "soil_capacity_Tg_y": 9.927999999999999,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.009931506849315,
+              1.7496575342465754
+            ]
+          }
+        ]
+      },
+      "high_floor_share": {
+        "source_Tg_y": [
+          5.946,
+          8.106
+        ],
+        "equilibrium_ppm": [
+          2.0363013698630135,
+          2.776027397260274
+        ],
+        "after_100y_from_held_ppm": [
+          1.895423614293443,
+          2.0085105312494504
+        ],
+        "limits": [
+          {
+            "ppm": 1.87,
+            "soil_capacity_Tg_y": 5.4604,
+            "atmospheric_removal_Tg_y": [
+              0.4855999999999998,
+              2.6456
+            ],
+            "steady_ppm": [
+              1.87,
+              1.87
+            ]
+          },
+          {
+            "ppm": 2.16,
+            "soil_capacity_Tg_y": 6.3072,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              1.7988
+            ],
+            "steady_ppm": [
+              2.0363013698630135,
+              2.16
+            ]
+          },
+          {
+            "ppm": 2.78,
+            "soil_capacity_Tg_y": 8.1176,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              2.0363013698630135,
+              2.776027397260274
+            ]
+          },
+          {
+            "ppm": 2.9,
+            "soil_capacity_Tg_y": 8.468,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              2.0363013698630135,
+              2.776027397260274
+            ]
+          },
+          {
+            "ppm": 3.4,
+            "soil_capacity_Tg_y": 9.927999999999999,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              2.0363013698630135,
+              2.776027397260274
+            ]
+          }
+        ]
+      },
+      "alternate_mixing": {
+        "source_Tg_y": [
+          4.071,
+          6.231
+        ],
+        "equilibrium_ppm": [
+          1.3941780821917809,
+          2.133904109589041
+        ],
+        "after_100y_from_held_ppm": [
+          1.7972578877691312,
+          1.9103448047251386
+        ],
+        "limits": [
+          {
+            "ppm": 1.87,
+            "soil_capacity_Tg_y": 5.4604,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.7706
+            ],
+            "steady_ppm": [
+              1.3941780821917809,
+              1.87
+            ]
+          },
+          {
+            "ppm": 2.16,
+            "soil_capacity_Tg_y": 6.3072,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.3941780821917809,
+              2.133904109589041
+            ]
+          },
+          {
+            "ppm": 2.78,
+            "soil_capacity_Tg_y": 8.1176,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.3941780821917809,
+              2.133904109589041
+            ]
+          },
+          {
+            "ppm": 2.9,
+            "soil_capacity_Tg_y": 8.468,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.3941780821917809,
+              2.133904109589041
+            ]
+          },
+          {
+            "ppm": 3.4,
+            "soil_capacity_Tg_y": 9.927999999999999,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.3941780821917809,
+              2.133904109589041
+            ]
+          }
+        ]
+      },
+      "moderate_nutrients": {
+        "source_Tg_y": [
+          10.18,
+          12.34
+        ],
+        "equilibrium_ppm": [
+          3.4863013698630136,
+          4.226027397260274
+        ],
+        "after_100y_from_held_ppm": [
+          2.1170949135488764,
+          2.2301818305048835
+        ],
+        "limits": [
+          {
+            "ppm": 1.87,
+            "soil_capacity_Tg_y": 5.4604,
+            "atmospheric_removal_Tg_y": [
+              4.7196,
+              6.8796
+            ],
+            "steady_ppm": [
+              1.87,
+              1.87
+            ]
+          },
+          {
+            "ppm": 2.16,
+            "soil_capacity_Tg_y": 6.3072,
+            "atmospheric_removal_Tg_y": [
+              3.8728,
+              6.0328
+            ],
+            "steady_ppm": [
+              2.16,
+              2.16
+            ]
+          },
+          {
+            "ppm": 2.78,
+            "soil_capacity_Tg_y": 8.1176,
+            "atmospheric_removal_Tg_y": [
+              2.0624000000000002,
+              4.2224
+            ],
+            "steady_ppm": [
+              2.78,
+              2.78
+            ]
+          },
+          {
+            "ppm": 2.9,
+            "soil_capacity_Tg_y": 8.468,
+            "atmospheric_removal_Tg_y": [
+              1.7119999999999997,
+              3.872
+            ],
+            "steady_ppm": [
+              2.9,
+              2.9
+            ]
+          },
+          {
+            "ppm": 3.4,
+            "soil_capacity_Tg_y": 9.927999999999999,
+            "atmospheric_removal_Tg_y": [
+              0.25200000000000067,
+              2.412000000000001
+            ],
+            "steady_ppm": [
+              3.4,
+              3.4
+            ]
+          }
+        ]
+      }
+    },
+    "min_source_cuts_pct": [
+      {
+        "ppm": 1.87,
+        "cuts": [
+          91.3326984126984,
+          93.54562647754136
+        ]
+      },
+      {
+        "ppm": 2.16,
+        "cuts": [
+          89.98857142857143,
+          92.54468085106383
+        ]
+      },
+      {
+        "ppm": 2.78,
+        "cuts": [
+          87.11492063492064,
+          90.40472813238772
+        ]
+      },
+      {
+        "ppm": 2.9,
+        "cuts": [
+          86.55873015873016,
+          89.99054373522458
+        ]
+      },
+      {
+        "ppm": 3.4,
+        "cuts": [
+          84.24126984126984,
+          88.26477541371159
+        ]
+      }
+    ],
+    "other_soil_rates": {
+      "1.07": {
+        "source_Tg_y": [
+          6.3,
+          8.46
+        ],
+        "equilibrium_ppm": [
+          5.887850467289719,
+          7.906542056074767
+        ],
+        "after_100y_from_held_ppm": [
+          2.106990095003248,
+          2.2260612041207417
+        ],
+        "limits": [
+          {
+            "ppm": 1.87,
+            "soil_capacity_Tg_y": 2.0009,
+            "atmospheric_removal_Tg_y": [
+              4.299099999999999,
+              6.459100000000001
+            ],
+            "steady_ppm": [
+              1.87,
+              1.87
+            ]
+          },
+          {
+            "ppm": 2.16,
+            "soil_capacity_Tg_y": 2.3112000000000004,
+            "atmospheric_removal_Tg_y": [
+              3.9887999999999995,
+              6.1488000000000005
+            ],
+            "steady_ppm": [
+              2.16,
+              2.16
+            ]
+          },
+          {
+            "ppm": 2.78,
+            "soil_capacity_Tg_y": 2.9746,
+            "atmospheric_removal_Tg_y": [
+              3.3253999999999997,
+              5.4854
+            ],
+            "steady_ppm": [
+              2.78,
+              2.78
+            ]
+          },
+          {
+            "ppm": 2.9,
+            "soil_capacity_Tg_y": 3.103,
+            "atmospheric_removal_Tg_y": [
+              3.1969999999999996,
+              5.357000000000001
+            ],
+            "steady_ppm": [
+              2.9,
+              2.9
+            ]
+          },
+          {
+            "ppm": 3.4,
+            "soil_capacity_Tg_y": 3.638,
+            "atmospheric_removal_Tg_y": [
+              2.662,
+              4.822000000000001
+            ],
+            "steady_ppm": [
+              3.4,
+              3.4
+            ]
+          }
+        ]
+      },
+      "4.77": {
+        "source_Tg_y": [
+          6.3,
+          8.46
+        ],
+        "equilibrium_ppm": [
+          1.3207547169811322,
+          1.7735849056603776
+        ],
+        "after_100y_from_held_ppm": [
+          1.7396087108668619,
+          1.847110976040181
+        ],
+        "limits": [
+          {
+            "ppm": 1.87,
+            "soil_capacity_Tg_y": 8.9199,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.3207547169811322,
+              1.7735849056603776
+            ]
+          },
+          {
+            "ppm": 2.16,
+            "soil_capacity_Tg_y": 10.3032,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.3207547169811322,
+              1.7735849056603776
+            ]
+          },
+          {
+            "ppm": 2.78,
+            "soil_capacity_Tg_y": 13.260599999999998,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.3207547169811322,
+              1.7735849056603776
+            ]
+          },
+          {
+            "ppm": 2.9,
+            "soil_capacity_Tg_y": 13.832999999999998,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.3207547169811322,
+              1.7735849056603776
+            ]
+          },
+          {
+            "ppm": 3.4,
+            "soil_capacity_Tg_y": 16.217999999999996,
+            "atmospheric_removal_Tg_y": [
+              0.0,
+              0.0
+            ],
+            "steady_ppm": [
+              1.3207547169811322,
+              1.7735849056603776
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

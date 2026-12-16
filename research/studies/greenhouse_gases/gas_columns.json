@@ -1,0 +1,454 @@
+{
+  "schema": "terluna.research.trace-gas-columns/1",
+  "sources": {
+    "files": {
+      "research/studies/initial_cover/paired_sources.json": "3eaaa60d066788039956f94ef4bb660385964be0344404fd8d23a11a713d03fd",
+      "atmosphere/radiative_convective/results/reduced_gases.json": "db883e4fa1cbac6d26526af5a979c30ce49e73af26c1b8c5ea39334ce61e3167",
+      "atmosphere/radiative_convective/reduced_gases.py": "cf59defa86f35b742560b2c038829fdbd522e8e53799f71c7abe446329b9fa58",
+      "atmosphere/radiative_convective/optics.py": "e4167418b3c759ff2603044ba0abec2848e185a639fae5a41543ec170dbdeabb",
+      "atmosphere/radiative_convective/spectroscopy.py": "42df50591383ce4eb4769511de0654c8255fc08c2bf6abbaaf1ec00b14d98efc",
+      "atmosphere/radiative_convective/longwave.py": "87a40a93f2e82dab85908b9a44607dd05f604250f8c91ae66f7d0e60505ad468",
+      "atmosphere/radiative_convective/climate.py": "a74bf6fada62a9dc26e2e9edecc2c469d4f46fc3ff0eb1529fb43c5cfc46545f",
+      "atmosphere/radiative_convective/thermodynamics.py": "0200e9dd64e130cfaa5d132f73ae87067efcc4a7b038784bbdd8152cdabbcc8f",
+      "atmosphere/radiative_convective/fetch_added_inputs.py": "443ca9bde2d8dd9bfa5c3d7aa04f376329b14beec298c8cfc6f06fa55e71e257",
+      "atmosphere/radiative_convective/shortwave.py": "c72e84955bdb6ab7c097f6db5dad8b6d1bc8bf63411c61dcffd2e6a5520cd102",
+      "atmosphere/radiative_convective/fetch_inputs.py": "a8c5f9a7e70293aa5ae28c95dfed28ecae429a457f4626b5cdb7c466455695fb",
+      "shared/external_inputs.py": "5b3fdf8291091761a66c8340248155946d431ad3eb77d397c1e13a362d104057",
+      "shared/constants.py": "d06f1ac00fa52b080a3d78eba7c10f7572c217d6607aa1f3d04842e18c6fccd4",
+      "shared/constants.json": "40e0efed795ed079810c8fcda113f01f14e554b35c2a10282e1817daffafdd72",
+      "atmosphere/radiative_convective/inputs.json": "65f81b5a6d2c3f3045737712dad46f474efa8174f00e6ac43fe0ca1191688eea",
+      "atmosphere/radiative_convective/inputs_added.json": "ac524acf3182ce59d2c513f5ab57ef17d3f436c5f37d2dbe167e7cb2f4b957c3",
+      "research/studies/greenhouse_gases/columns.py": "0e700ff87eb2c5cb0f202395829a0b85b2e779aa5c883daa43cfc317a65b4977"
+    },
+    "spectra": {
+      "hitran_h2o_0-3500.par": "3242a9e09b6a35c4487347a463cc2fbec138bbffdba0903ab68c30e49b202d84",
+      "hitran_co2_0-3500.par": "5a6de6295a6b1e206353639234f68ddb6cbc350ce974b147a9cab24a6ed293ee",
+      "hitran_h2o_3500-25000.par": "a8e5409faffdc06dbbbeedd556643d17aaa6c44081456c1d310703c04dceb1fd",
+      "hitran_co2_3500-10000.par": "2c90730ffa0959ee4166482a3d6aff99fa0edc8102690413361d7bc1e42aa923",
+      "hitran_o2_0-20000.par": "299f5e0feb34455436c707ec35e3e48d08e4c8a31739d7c980247a6891333e47",
+      "hitran_q1.txt": "3d6812b28d411597564006e8c51dd3e3b0bf4f5a47c8c055d1ed25cbff9375a2",
+      "hitran_q2.txt": "08efeff76e4b1d8adab23f1c6a38331aeb3462d6cac806383dbd42979a7383d5",
+      "hitran_q3.txt": "99c9f4d901ca95a5510fd5f21e3b4e294d14aeabe51dcb6c4bd9f4991234c9ad",
+      "hitran_q4.txt": "1de5c3a00b51323f6d101dc70c92543be5e205a2a08991b051c7e8e4225d7a04",
+      "hitran_q5.txt": "14c3947f11224894a1155027555e79a3e491e24e95d3641da25351cee1d0ba7d",
+      "hitran_q6.txt": "6b395529aa081598de1ec582b1f4bfd259aab5d2027e82912ea14c3deae90444",
+      "hitran_q129.txt": "e1a8849f275ee060581749b76abbd84c0b6709fb7e84d9f67f83fc733fc06fb7",
+      "hitran_q7.txt": "ad1c625eea7377331b829fcf51e1aa68dfa4a84f0c7c8f7b324b516535c0d480",
+      "hitran_q8.txt": "eb3ea36542f22e24ce2acc84e7d16f5efb02104d12046f82e49651d529ffed4d",
+      "hitran_q9.txt": "5df8544e44060891173a2869da1ebdd2486201e21491c2a8b67a7f75aae3080b",
+      "hitran_q10.txt": "7f574c6efa3193f542189d3117731c72f5abd82e364e653542d2afac4691e40c",
+      "hitran_q11.txt": "016bb0a3b559a3f58b5332e43d9ffd70d63b42f80e41034ebe83110c8b01d84c",
+      "hitran_q12.txt": "7f4e1feb88d25d26a2bab4919698ab22546bdc700f5cee9367b3679ffe7c2787",
+      "hitran_q13.txt": "3d547c39cf2b6612c3bd53be01df640e0e7b77644b58d8ac41dd042a0fdca1be",
+      "hitran_q14.txt": "5aaf3063bb88043ac456b840892df85da7dfb78771ec393f3d50507d5e626ca9",
+      "hitran_q121.txt": "b8f4bd520416e0e03bf1d7ece87b15a7d89625ec9fed43a61df8c8f9b7a10b63",
+      "hitran_q15.txt": "72a1f6c17aa837f75480e41cdee1fd7903768a3bb4d5b1c8cb808f1f9e7aa3d4",
+      "hitran_q120.txt": "08c824fe37eeff445f06b1d8144e1288104dbcd8b0b1eb960bb04ee9931150ee",
+      "hitran_q122.txt": "d170223c6fad23f9ee2a254cbb420514219b8ec732a7ee5f9d39ab85f9c2c79c",
+      "hitran_q36.txt": "cfee961a1ed969799d451c609993d8266f3362ee45210a1c2627cfc1c6018166",
+      "hitran_q37.txt": "06e902498613e3e01d3c42f4603d03a43b837b4333dd13e00fca036d5d25455c",
+      "hitran_q38.txt": "e4b62e3b8dec5095f226562721c302a18ee297fd180c3b81bfa65c7be15b4476",
+      "hitran_cia_N2-N2_2021.cia": "f0525f75c667802e8dbbfd7054a0a7e07863d8a4ffdb449fe80666bc658c849d",
+      "hitran_cia_O2-N2_2024.cia": "90851fbfae226d7ecda93efc0de16105f72966a532adc7f1bc234cb13833799f",
+      "hitran_cia_O2-O2_2024.cia": "0146acfe5c1414b8deaa56be9a63159154479d5804d1615855888a2e1efd4961",
+      "hitran_cia_N2-H2O_2018.cia": "ded770acfde8b2b144e03979eba442d1b81089018dc2a68dce34f8196bf89903",
+      "mt_ckd_4.3_absco-ref_wv-mt-ckd.nc": "69944eb8b045c268e2daeb2cddf536b99f9e9efe7e91c425067b46a5b287ddb3",
+      "TSIS1_HSRS_stride100.csv": "0ae235c6912f26773c0e9b71ea3924aaf8856c74a511dc07e86b60b3c1b88172",
+      "hitran_o3_0-3500.par": "d009495344aa2e097d5a2dec5db7172794619838d61d00b42e9ff2df343dfbce",
+      "hitran_q16.txt": "c30dd2fa2c621e3c907bf67d290f693fa2279d10bb1bcd36db6ec7b22d8a8bb5",
+      "hitran_q17.txt": "9328bfa878b79a907d9e14d04bb39aa8775fe5193ffed20b275c8f017d00d910",
+      "hitran_q18.txt": "f80e926a2ad75c963f048337991ab3f7594923cf65e17468f2b935c5c17ab42f",
+      "hitran_q19.txt": "b1b3cf3bf0563297c172ab6ec9b0c7d2f52f0bf0ab90040fb2a55b1caefd345b",
+      "hitran_q20.txt": "bb61492649b428b0397bbddc21cef29e72fff2757a9807357acde92176f123f6",
+      "aer_xs_SF6AT1": "4c0be3570fe47ac75c0d84a0a64a45ebea72dc7f1f9d2fefd1676784ecb58294",
+      "aer_xs_SF6AT2": "d176e051ae98100a9d05355690a4cd7e005bb11c9f69085a196563dec90591e3",
+      "aer_xs_SF6AT3": "82937de574c275be0133f77f59925c3caf0d59343608eaf6302cf8480bc78f1c",
+      "aer_xs_NF3AT1": "a0e9c5a7722407d1269702bc951620bddac4c0b01ab6ffe0f97476494d4fed17",
+      "aer_xs_NF3AT2": "6fc5537fa5608b14080a56c70461684c51a88cb3f2185bee74ff21fd601340be",
+      "aer_xs_NF3AT3": "7e6fb13e7592e572ab7574eb3515bb9670e351e6f5f322ee62062da0d85ba6eb",
+      "aer_xs_F14AT1": "9bfdeb6fbe874d87977f397db344818fe4263ab0ddd27b78e4f826729a886d21",
+      "aer_xs_F14AT2": "9cbc4ce63b628f0e4f8558cc544426804a548ce13eace86a26340bdc9d46f629",
+      "aer_xs_F14AT3": "72a26f8818824fb46494d1296c0ff586e1e37460349f9bb666d9d94e311d6555",
+      "aer_xs_F14AT4": "50701646bd74977c029293f66cb8afba00202fab70a5e0166b7424868d845c69",
+      "aer_xs_F14AT5": "d00ebc2ea60e8f817fbc89e4769603792c360b8032889f7d74a56d8adc53f804",
+      "aer_xs_F14AT6": "1b0c8ba547b4fdc2509ab13fde88ada7b829c6abdb3b8f9d24da65d2c647c0ae",
+      "hitran_ch4_0-3500.par": "8861a943655bde8dcde2acba3a12f6462d441649e5b2e32a7ce66be3b1d8f2b8",
+      "hitran_n2o_0-3500.par": "a41e40f22e9fd15526168362018f6c0e853b2617b6d98f67fca9b15974bd9f61",
+      "hitran_q21.txt": "9afea5328b9639ebd9b7876953cb14c5bef3022de0d623a14470416faf78b1c8",
+      "hitran_q22.txt": "3267f62650f1861bbde625c1ecb56249c1785d1a08d3927d8d015205f7552287",
+      "hitran_q23.txt": "9c75047a296eca59a5060776d96f5c44993a64744ac207e651f4db86869358df",
+      "hitran_q24.txt": "c5a669535f0fbb967e8f3f5913acf99a639309ec0891d0252fb095b91f8ab06c",
+      "hitran_q25.txt": "84b0d7e5ecd3c541a2fd7ad3eb07065206ffe726656062d7c98ad9aa46a9397e",
+      "hitran_q32.txt": "114694a9c8f5faa79880bb016eff165dabe020b1d96f089d6ef585ca4fb9bc76",
+      "hitran_q33.txt": "cfb5aefa40cf49345aa773e355eb8fcfafc6c28c968168d049daa3f52a2d50a5",
+      "hitran_q34.txt": "541cf1e8dc6b7a14c5efea5d8eb3d0aacd2e51145f226c9d3f083352fe439ba2",
+      "hitran_q35.txt": "2feaf85b3c25578f1cec0c891f9790f0f058d13f08c73535c98005df313dae3c"
+    },
+    "year": 29,
+    "raw": "ee92f2c070f8a1a2f33da2f61a1704af8b13b4bbb70d412b0e22b2b4e4019fdc",
+    "start_K": 284.5179828000669,
+    "archive": "terluna_persistence_20261216_FYbdzQBn"
+  },
+  "processes": 6,
+  "software": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "units": "Dry volume ppm, longwave fluxes in W/m2. Tropopause down is net downward.",
+  "evidence": "Prescribed profiles. Instantaneous clear-sky radiation at fixed temperatures. No gas shortwave absorption, chemistry, cloud response or ocean adjustment.",
+  "profiles": [
+    {
+      "surface_K": 284.5179828000669,
+      "pressure_Pa": 122625.91110290433,
+      "reference_Pa": 28067.615306243926,
+      "layers": 91,
+      "cases": [
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.0,
+          "outgoing": 219.5984326267645,
+          "tropopause_down": -199.14230848964547,
+          "surface_down": 332.4125077886528,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 0.3,
+          "n2o_ppm": 0.03,
+          "outgoing": 216.5709422767412,
+          "tropopause_down": -196.45778481829163,
+          "surface_down": 332.6670139154022,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.1,
+          "outgoing": 216.7077559425944,
+          "tropopause_down": -196.53294578211322,
+          "surface_down": 332.7416635374129,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.0,
+          "outgoing": 215.37576461810244,
+          "tropopause_down": -195.21075677269286,
+          "surface_down": 332.8645749738565,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.0,
+          "outgoing": 214.32551395881399,
+          "tropopause_down": -194.17523312970934,
+          "surface_down": 333.04934162109373,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 1.01,
+          "n2o_ppm": 0.1,
+          "outgoing": 214.33381413648112,
+          "tropopause_down": -194.23108248420874,
+          "surface_down": 333.0148936880095,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 1.75,
+          "n2o_ppm": 0.1,
+          "outgoing": 213.69441510500832,
+          "tropopause_down": -193.5886210346672,
+          "surface_down": 333.1293920145102,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.1,
+          "outgoing": 213.6112333669112,
+          "tropopause_down": -193.50484074210124,
+          "surface_down": 333.1451195587836,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 2.16,
+          "n2o_ppm": 0.1,
+          "outgoing": 213.41556526347964,
+          "tropopause_down": -193.30750384757414,
+          "surface_down": 333.18286438107583,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 2.78,
+          "n2o_ppm": 0.1,
+          "outgoing": 213.0555021323555,
+          "tropopause_down": -192.94325584749984,
+          "surface_down": 333.2550815362137,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 2.9,
+          "n2o_ppm": 0.1,
+          "outgoing": 212.9924374922212,
+          "tropopause_down": -192.879291798676,
+          "surface_down": 333.2681015099023,
+          "surface_up": 371.5153889363066
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.1,
+          "outgoing": 212.7479680584734,
+          "tropopause_down": -192.63082041569862,
+          "surface_down": 333.3196330212153,
+          "surface_up": 371.5153889363066
+        }
+      ],
+      "offset_K": 0.0,
+      "seconds": 189.24353251699358
+    },
+    {
+      "surface_K": 286.5179828000669,
+      "pressure_Pa": 122771.52052877248,
+      "reference_Pa": 26591.374125809914,
+      "layers": 91,
+      "cases": [
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.0,
+          "outgoing": 222.59887047716632,
+          "tropopause_down": -202.77745868260197,
+          "surface_down": 348.34748188390927,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 0.3,
+          "n2o_ppm": 0.03,
+          "outgoing": 219.59283463856067,
+          "tropopause_down": -200.11359669401833,
+          "surface_down": 348.55525843986544,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.1,
+          "outgoing": 219.73125416018055,
+          "tropopause_down": -200.190702469016,
+          "surface_down": 348.63182438847343,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.0,
+          "outgoing": 218.3993407361313,
+          "tropopause_down": -198.8720498513392,
+          "surface_down": 348.7093368587793,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.0,
+          "outgoing": 217.34179418847717,
+          "tropopause_down": -197.83330615224963,
+          "surface_down": 348.865452628537,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 1.01,
+          "n2o_ppm": 0.1,
+          "outgoing": 217.3476367301147,
+          "tropopause_down": -197.88729231457424,
+          "surface_down": 348.8522507866534,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 1.75,
+          "n2o_ppm": 0.1,
+          "outgoing": 216.70315241410867,
+          "tropopause_down": -197.2422714083993,
+          "surface_down": 348.94812222431636,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.1,
+          "outgoing": 216.61918826457725,
+          "tropopause_down": -197.1580518904222,
+          "surface_down": 348.96138591699156,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 2.16,
+          "n2o_ppm": 0.1,
+          "outgoing": 216.42155805985138,
+          "tropopause_down": -196.9595773440618,
+          "surface_down": 348.9932988965295,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 2.78,
+          "n2o_ppm": 0.1,
+          "outgoing": 216.0574142198824,
+          "tropopause_down": -196.59283575372945,
+          "surface_down": 349.0546498038469,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 2.9,
+          "n2o_ppm": 0.1,
+          "outgoing": 215.99356949371582,
+          "tropopause_down": -196.52837959978183,
+          "surface_down": 349.0657481826416,
+          "surface_up": 382.0663652113319
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.1,
+          "outgoing": 215.74588544002123,
+          "tropopause_down": -196.27783921615688,
+          "surface_down": 349.10977715435484,
+          "surface_up": 382.0663652113319
+        }
+      ],
+      "offset_K": 2.0,
+      "seconds": 34.722967931069434
+    },
+    {
+      "surface_K": 287.5179828000669,
+      "pressure_Pa": 122850.85240779923,
+      "reference_Pa": 25851.44083826117,
+      "layers": 91,
+      "cases": [
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.0,
+          "outgoing": 224.09406799230817,
+          "tropopause_down": -204.5994221413406,
+          "surface_down": 356.400403507494,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 0.3,
+          "n2o_ppm": 0.03,
+          "outgoing": 221.10073754612316,
+          "tropopause_down": -201.94750077659944,
+          "surface_down": 356.5877029703849,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 0.0,
+          "n2o_ppm": 0.1,
+          "outgoing": 221.24010936789603,
+          "tropopause_down": -202.02568746329106,
+          "surface_down": 356.664063266971,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.0,
+          "outgoing": 219.9089400697318,
+          "tropopause_down": -200.70956734552445,
+          "surface_down": 356.7221248391484,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.0,
+          "outgoing": 218.84855284291717,
+          "tropopause_down": -199.66994949413882,
+          "surface_down": 356.8646252385277,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 1.01,
+          "n2o_ppm": 0.1,
+          "outgoing": 218.85305836090467,
+          "tropopause_down": -199.72284373725293,
+          "surface_down": 356.86054806602544,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 1.75,
+          "n2o_ppm": 0.1,
+          "outgoing": 218.20644535370045,
+          "tropopause_down": -199.07695084016413,
+          "surface_down": 356.94762653505506,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 1.8663,
+          "n2o_ppm": 0.1,
+          "outgoing": 218.12214551548828,
+          "tropopause_down": -198.99256602354876,
+          "surface_down": 356.959717371732,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 2.16,
+          "n2o_ppm": 0.1,
+          "outgoing": 217.92366604126377,
+          "tropopause_down": -198.7936513699973,
+          "surface_down": 356.98884545545025,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 2.78,
+          "n2o_ppm": 0.1,
+          "outgoing": 217.5577276225974,
+          "tropopause_down": -198.42590275448856,
+          "surface_down": 357.0449751977951,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 2.9,
+          "n2o_ppm": 0.1,
+          "outgoing": 217.49353618314737,
+          "tropopause_down": -198.36124284902894,
+          "surface_down": 357.0551460105558,
+          "surface_up": 387.425149960562
+        },
+        {
+          "ch4_ppm": 3.4,
+          "n2o_ppm": 0.1,
+          "outgoing": 217.24441306684957,
+          "tropopause_down": -198.10983254438844,
+          "surface_down": 357.095541566715,
+          "surface_up": 387.425149960562
+        }
+      ],
+      "offset_K": 3.0,
+      "seconds": 32.5476186091546
+    }
+  ],
+  "method": "Original moist adiabat, prescribed humidity, 200 K upper atmosphere.",
+  "control": {
+    "surface_K": 290.0,
+    "pressure_Pa": 123068.30544003284,
+    "reference_Pa": 24017.36352007417,
+    "layers": 91,
+    "cases": [
+      {
+        "ch4_ppm": 0.0,
+        "n2o_ppm": 0.0,
+        "outgoing": 227.79922262416224,
+        "tropopause_down": -209.13610328436656,
+        "surface_down": 376.4197297931062,
+        "surface_up": 400.9687230215511
+      },
+      {
+        "ch4_ppm": 1.8663,
+        "n2o_ppm": 0.1,
+        "outgoing": 221.85750231107403,
+        "tropopause_down": -203.5699756674813,
+        "surface_down": 376.8575054493282,
+        "surface_up": 400.9687230215511
+      },
+      {
+        "ch4_ppm": 3.4,
+        "n2o_ppm": 0.1,
+        "outgoing": 220.9704498073189,
+        "tropopause_down": -202.68257897528918,
+        "surface_down": 376.9641887749694,
+        "surface_up": 400.9687230215511
+      }
+    ],
+    "max_error_W_m2": 2.8421709430404007e-13
+  }
+}
