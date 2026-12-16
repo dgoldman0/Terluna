@@ -1,0 +1,68 @@
+{
+  "freshwater_kg_m3": 1000,
+  "air_drag_area_m2": 0.1,
+  "tow": {
+    "source": "Lyttle, Blanksby, Elliott and Lloyd (1998), Journal of Swimming Research 13, 15–22, Tables 1 and 2. Forty men towed prone in streamline. One point supplies a scale. The vertical law is assumed.",
+    "url": "https://cdn.ymaws.com/swimmingcoach.org/resource/resmgr/swimresearch/jsr1998.pdf#page=19",
+    "mass_kg": 76.9,
+    "depth_m": 0.6,
+    "speed_m_s": 1.9,
+    "drag_N": 80.4,
+    "surface_drag_N": 93.2
+  },
+  "inertia": {
+    "source": "Caspersen et al. (2010), Added mass in human swimmers, abstract. Extended glide.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20546755/",
+    "fraction": 0.25
+  },
+  "boost": {
+    "source": "Platanou (2006), Kinesiology 38, 57–62, Table 1, video method and results. Seventeen premier league players. Rise of the top of the cap from flotation. The reaching test is separate.",
+    "url": "https://hrcak.srce.hr/en/file/6715",
+    "height_m": 1.869,
+    "mass_kg": 87.3,
+    "cap_rise_m": 0.653,
+    "sd_m": 0.059
+  },
+  "arms_held": {
+    "source": "Annino et al. (2021), sections 2.2–2.3 and Table 1, unloaded day one. Fourteen men, arms at shoulders. Displacement of a marker on the cap and rise time.",
+    "url": "https://doi.org/10.3390/ijerph18052587",
+    "height_m": 1.789,
+    "mass_kg": 72.9,
+    "cap_rise_m": 0.69,
+    "rise_s": 0.258
+  },
+  "game_kick": {
+    "source": "Bratuša et al. (2015), Physical Culture 69, 119–128, protocol and Table 1. In-place 10 s breaststroke kicking by 29 juniors. Mass rounded as in the game.",
+    "url": "https://scindeks-clanci.ceon.rs/data/pdf/0350-3828/2015/0350-38281502119B.pdf#page=14",
+    "impulse_Ns": 55.99,
+    "peak_N": 227.18,
+    "mass_kg": 81.7
+  },
+  "neck": {
+    "source": "Băltean, de Hillerin and Geantă (2025), procedure and Tables 2–3. Fourteen water polo players. Vertical movement at the base of the neck. The arm instructions differ within Methods. The harness measured a separate task.",
+    "url": "https://www.sportmont.ucg.ac.me/clanci/SM_June_2025_Baltean.pdf",
+    "before_m": 0.24,
+    "after_m": 0.29
+  },
+  "game": {
+    "commit": "69f0f2608f025a8604f7b3e6aaaefa50bbb0d62b",
+    "repository": "https://github.com/dgoldman0/terluna-games",
+    "source_blobs": {
+      "common/core/movement.gd": "bb3c1179c64496463d864827afe03c053a731bc8",
+      "common/core/swimming.gd": "444653c1f1e8964a666719f83104df993b285700",
+      "common/core/player.gd": "ec6543caddea7c8ebe470b6bb9102a402c7e5da2",
+      "jura-explore/tools/check_water_jumps.gd": "62b295c84254d83f5bcccf09e65ba9781ded5ff2",
+      "jura-explore/docs/liberties.md": "1d99dba9a73377823a096639b383bfd8c92bd0c0",
+      "common/core/body.gd": "7bef51cc1519b3aec907248317dd9d1050424b89"
+    },
+    "study": "water-jump-20261216",
+    "sha256": {
+      "jumps.gd": "b95146ab18e5a41a731a5c0ef66b8e03df798e588142e5492094ebe3a15f5f54",
+      "logs/town-jumps.csv": "076fec58419d5770c9161de6112ccd04673fb409bf28f8c6515e7acb63e4e7bb",
+      "logs/coast-jumps.csv": "dff6338286437ea689483cac4ee80ebac0d8010ea409b1b9d90ef9993b281d67"
+    },
+    "height_m": 1.64,
+    "depth_m": 1.12,
+    "tick_hz": 60
+  }
+}

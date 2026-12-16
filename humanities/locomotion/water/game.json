@@ -1,0 +1,86 @@
+{
+  "quay_stand": {
+    "peak_feet_m": 5.2954163,
+    "peak_speed_m_s": 3.0440762,
+    "peak_s": 2.8666667,
+    "kicks": 0,
+    "bottom_jumps": 1,
+    "rise_m": 2.885418
+  },
+  "landing_stand": {
+    "peak_feet_m": 1.852877,
+    "peak_speed_m_s": 2.9009955,
+    "peak_s": 2.7666667,
+    "kicks": 0,
+    "bottom_jumps": 1,
+    "rise_m": 2.6018409
+  },
+  "lake_still": {
+    "peak_feet_m": -0.963739,
+    "peak_speed_m_s": 0.3918684,
+    "peak_s": 0.8166667,
+    "kicks": 1,
+    "bottom_jumps": 0,
+    "rise_m": 0.156261
+  },
+  "lake_hold": {
+    "peak_feet_m": -0.963739,
+    "peak_speed_m_s": 0.3918684,
+    "peak_s": 0.8166667,
+    "kicks": 1,
+    "bottom_jumps": 0,
+    "rise_m": 0.156261
+  },
+  "lake_rise": {
+    "peak_feet_m": -1.0124603,
+    "peak_speed_m_s": 2.0890625,
+    "peak_s": 2.4,
+    "kicks": 0,
+    "bottom_jumps": 0,
+    "crown": {
+      "tick": 68,
+      "feet_m": -1.6392761,
+      "speed_m_s": 1.0641482
+    },
+    "swim": {
+      "tick": 79,
+      "feet_m": -1.4802605,
+      "speed_m_s": 0.7457576
+    },
+    "tread": {
+      "tick": 113,
+      "feet_m": -1.1143738,
+      "speed_m_s": 0.4391715
+    }
+  },
+  "coast_still": {
+    "peak_feet_m": -0.963739,
+    "peak_speed_m_s": 0.3918684,
+    "peak_s": 0.8166667,
+    "kicks": 1,
+    "bottom_jumps": 0,
+    "rise_m": 0.156261
+  },
+  "coast_rise": {
+    "peak_feet_m": -1.0124603,
+    "peak_speed_m_s": 2.0890625,
+    "peak_s": 2.4,
+    "kicks": 0,
+    "bottom_jumps": 0,
+    "crown": {
+      "tick": 68,
+      "feet_m": -1.6392761,
+      "speed_m_s": 1.0641482
+    },
+    "swim": {
+      "tick": 79,
+      "feet_m": -1.4802605,
+      "speed_m_s": 0.7457576
+    },
+    "tread": {
+      "tick": 113,
+      "feet_m": -1.1143738,
+      "speed_m_s": 0.4391715
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "base_commit": "b0537b83a070354e799085f9cb4918fae94698ab",
   "next_manuscript": "cef466e6-d9f8",
   "principle": "Each topic spans the open Moon; the root opening scene is one illustration",
@@ -1923,7 +1923,7 @@
     },
     {
       "topic": "human_locomotion",
-      "condition": "Brief lunar-gravity experiments observed walking up to 1.70 m/s in one participant. Repeating strides of one articulated body screen continuous support and flight at lunar, Martian and Earth gravity. Under lunar gravity at 2 m/s the two landing orders in skipping score similarly, while repeating the order concentrates positive leg work on one side.",
+      "condition": "Brief lunar-gravity experiments observed walking up to 1.70 m/s in one participant. Repeating strides of one articulated body screen continuous support and flight at lunar, Martian and Earth gravity. Under lunar gravity at 2 m/s the two landing orders in skipping score similarly, while repeating the order concentrates positive leg work on one side. In still freshwater, a model stroke fitted to a 65.3 cm rise of a water polo cap on Earth lifts the feet of a 55 kg lunar swimmer 35 cm clear from a stationary tread. A 25% reduction in stroke strength leaves the feet 5 cm underwater with legs straight or 12 cm clear with the legs drawn up.",
       "material": [
         "../humanities/locomotion/README.md",
         "../humanities/locomotion/methods.md",
@@ -1932,12 +1932,19 @@
         "../humanities/locomotion/bouncing/README.md",
         "../humanities/locomotion/bouncing/results.json",
         "../humanities/locomotion/bouncing/results.csv",
-        "../visualization/locomotion/build.py"
+        "../visualization/locomotion/build.py",
+        "../humanities/locomotion/water/README.md",
+        "../humanities/locomotion/water/methods.md",
+        "../humanities/locomotion/water/water_leaps.json",
+        "../humanities/locomotion/water/sensitivity.csv",
+        "../humanities/locomotion/water/trajectories.csv",
+        "../visualization/locomotion/water.py"
       ],
       "unresolved": [
-        "The grounded 2 m/s solution has little support reserve. Hopping is sensitive to contact duration and the time mesh changes the ranking of bouncing gaits. Preferred gait, fatigue, stability, maximum speed and transfer to other bodies remain open."
+        "The grounded 2 m/s solution has little support reserve. Hopping is sensitive to contact duration and the time mesh changes the ranking of bouncing gaits. Preferred gait, fatigue, stability, maximum speed and transfer to other bodies remain open.",
+        "For swimming, extra resistance at the surface can prevent a complete exit. A separate fit reproduces a 69 cm rise of the head on Earth but takes 0.62 s against 0.258 s observed. Stroke forces, the cost of recovery and attainable upward swimming speeds need independent evidence."
       ],
-      "next_session_task": "Test changes of lead and recovery after a cue at different points in flight. Compare with measured force histories, joint work and metabolic costs across participants."
+      "next_session_task": "Test changes of lead and recovery after a cue at different points in flight. Compare with measured force histories, joint work and metabolic costs across participants. For water leaps, seek simultaneous tracks of the head, trunk, hands and feet to constrain stroke timing and the resistance after the kick."
     },
     {
       "topic": "cultural_economics_sport",

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaping from water · Terluna movement laboratory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f5;color:#18353b;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;padding:30px 28px 24px;margin:auto}
+header,.controls,.legend,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,footer,.hint{font-size:.83rem;color:#46606a}
+header small{text-transform:uppercase;font-weight:700;letter-spacing:.13em;color:#096867}
+h1{font:normal clamp(2.1rem,5vw,3rem)/1.14 Georgia,serif;letter-spacing:-.03em;margin:7px 0 0}
+p{margin:12px 0 20px;max-width:84ch}
+select{color:inherit;font:inherit;font-size:.95rem;background:white;border:1px solid #a5b8ba;
+padding:7px;border-radius:6px;max-width:100%}
+label{font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:10px;max-width:100%}
+article{background:white;border:1px solid #d3dfdf;border-radius:12px;padding:18px 20px 8px}
+#description{margin-bottom:17px;min-height:3em}
+svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+svg text{font:13px system-ui,sans-serif;fill:#43606b}
+.legend{justify-content:flex-start;gap:9px 22px;margin:0 0 8px 4px;font-size:.91rem;font-weight:600}
+.key{display:inline-block;width:.85em;height:.85em;border-radius:50%;margin-right:.48em;vertical-align:-.03em}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 11px;white-space:nowrap;border-top:1px solid #e1e8e8}
+th{text-align:left;font-weight:550}
+thead th{text-align:right;color:#41606a;font-size:.82rem;line-height:1.25}thead th:first-child{text-align:left}
+td.em{font-weight:650;color:#005856}
+.hint{margin:4px 0 10px}
+footer{align-items:start;margin-top:15px}
+footer span{max-width:83ch}summary{cursor:pointer}
+details{margin-top:8px;color:#41606a;font-size:.8rem;overflow-wrap:anywhere}
+code{font-size:.8rem}
+@media(max-width:640px){main{padding:18px 10px}article{padding:12px 6px}header,p,.controls,footer{padding:0 6px}label{display:block;width:100%}select{display:block;width:100%;margin-top:3px}table{font-size:.85rem}th,td{padding:7px 6px}.legend{font-size:.82rem}table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden;width:1px}
+tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin:0 4px 10px}
+tbody th{grid-column:1/-1;font-weight:650;font-size:.94rem}
+tbody td{display:flex;align-items:baseline;justify-content:space-between;padding:3px 5px;border:0}
+td[data-name]::before{content:attr(data-name);text-align:left;white-space:normal;color:#46606a;font-weight:400;font-size:.76rem;margin-right:6px}
+td.em{grid-column:1/-1;background:#edf6f5}}
+</style>
+<main>
+<header><div><small>Terluna &nbsp; / &nbsp; Movement laboratory</small><h1>Leaping from water</h1></div><small>Open Moon &nbsp; · &nbsp; Still freshwater</small></header>
+<p>Compare model trials on the Moon and Earth. On the height plots, blue marks the water. Watch the feet to see when the whole swimmer is clear. The head can rise well above the surface while the feet stay submerged.</p>
+<div class="controls">
+<label>Comparison<select id="group"></select></label>
+<label>Measure<select id="metric">
+<option value="4">Feet above water (m)</option>
+<option value="1">Centre of mass above water (m)</option>
+<option value="3">Shoulders above water (m)</option>
+<option value="2">Crown above water (m)</option>
+<option value="5">Vertical speed (m/s)</option>
+<option value="6">Submerged volume (%)</option>
+</select></label>
+</div>
+<p id="description" aria-live="polite"></p>
+<article>
+<div id="legend" class="legend"></div>
+<svg id="plot" role="img" aria-label="Height of feet over time"></svg>
+<div class="hint">Move across the plot or use the time slider to read the nearest saved samples.</div>
+<label style="display:flex;align-items:center;margin:0 5px 14px"><input id="time" style="width:100%;accent-color:#067371" aria-label="Time in seconds" type="range" min="0" step=".01" value="0"><output id="at" style="min-width:4em;font-variant-numeric:tabular-nums"></output></label>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">Trial</th><th id="selected" scope="col">Feet</th><th scope="col">Feet at<br>apex</th><th scope="col">Centre of<br>mass rise</th><th scope="col">Head<br>rise</th><th scope="col">Time fully<br>clear</th></tr></thead>
+<tbody id="values"></tbody>
+</table>
+</div>
+</article>
+<footer><span>Forces are inferred from Earth measurements or specified for comparison. Leg and arm positions are prescribed. The water stays level. Waves, spray and individual skill could change the outcome.</span></footer>
+<details><summary>Source files and SHA-256 hashes</summary><div id="sources"></div></details>
+</main>
+<script>
+"use strict";
+const data=/*WATER*/null;
+const $=id=>document.getElementById(id);
+const groups=[
+  ["From treading water",
+   "On the Moon a 55 kg swimmer starts at rest with shoulders at the surface. Compare a strong coordinated stroke, a stroke at 75% strength and the original kick with no thrust from the arms.",
+   ["tread","Strong stroke"],["tread_75","Reduced stroke"],["no_arm_drive","No arm thrust"]],
+  ["Drawing the feet up",
+   "Both swimmers start with the same reduced stroke. One draws the feet up after the kick. Compare the feet and centre of mass to see how a lower jump can clear the water.",
+   ["tread_75","Legs extended"],["fold_0.75_0.015","Legs drawn up"]],
+  ["Earth and Moon",
+   "A model scaled to the water polo group matches their average cap rise on Earth. The same body and stroke go to the Moon. The third curve uses the smaller 55 kg body there.",
+   ["earth_fit","Earth · 87 kg"],["moon_same_body","Moon · 87 kg"],["tread","Moon · 55 kg"]],
+  ["Work against water",
+   "On the Moon the same stroke can do more work as the swimmer moves faster. The second lunar trial limits the work on the centre of mass to the Earth value. All three use the same 55 kg body.",
+   ["earth_lab","Earth"],["tread","Moon · same stroke"],["equal_work","Moon · same work"]],
+  ["Resistance at the surface",
+   "The second trial adds resistance during emergence, strongest at half immersion. It tests how much the unknown flow near the surface could change the result.",
+   ["tread","Usual drag"],["surface_1.0","Extra resistance"]],
+  ["Pushing off the bottom",
+   "Time starts as the feet leave a level floor. Each trial assumes the same work by the legs. In deeper water the calculation assumes the swimmer can hold the crouch long enough to push.",
+   ["bottom_0.0","Dry floor"],["bottom_0.75","Depth 0.75 m"],["bottom_1.13","Depth 1.13 m"]],
+  ["Different starting postures",
+   "Both swimmers start at rest with shoulders at the waterline. One starts with the feet at the 1.12 m depth used by the game. Both use the same model stroke.",
+   ["tread","Bent legs"],["game_depth","Feet 1.12 m deep"]],
+  ["Smaller Earth rises",
+   "These lunar trials use separate fits to 24 cm and 29 cm rises at the neck in another Earth study. The body here is a 1.80 m, 80 kg example. Arm motion is held fixed.",
+   ["neck_before_moon","24 cm fit"],["neck_after_moon","29 cm fit"]],
+  ["Finishing the ascent",
+   "All three swimmers start in the same bent posture at the speed recorded as the head surfaced in the game. One straightens without thrust. The next uses the impulse of one game kick, shared between arms and legs. The last uses the work of the strong leap from rest.",
+   ["extend_game","No thrust"],["finish_budget","One kick’s impulse"],["same_work_game","Same work as from rest"]]
+];
+for(const key of ["game","1.5","2.0","2.5"]){
+  const v=data.runs["glide_"+key].initial_speed_m_s.toFixed(2);
+  groups.push(["Upward swim at "+v+" m/s",
+   "Time starts when the crown reaches the waterline at "+v+" m/s. The glider is straight. The two others start gathered for a final stroke. One limits that stroke to the work done from a stationary tread."+(key==="game"?" The speed comes from the saved game ascent.":""),
+   ["glide_"+key,"Coast"],["same_work_"+key,"Limited work"],["finish_"+key,"Full stroke"]]);
+}
+const colors=["#006962","#a34717","#6151a2"], dash=["","8 4","2 4"];
+const keys=["","Centre","Crown","Shoulders","Feet","Speed","Submerged"];
+const badge=i=>'<span class="key" style="background:'+colors[i]+'"></span>';
+const fmt=x=>(Math.abs(x)<.005?0:x).toFixed(2).replace("-","−");
+let active, field, endTime, X, Y, left, right, width, topY, bottom;
+for(let i=0;i<groups.length;i++) $("group").add(new Option(groups[i][0],i));
+for(const [file,hash] of Object.entries(data.sha256)){
+  const p=document.createElement("p");p.textContent=file+" · "+hash;$("sources").appendChild(p);
+}
+const svg=$("plot");
+function read(t){
+  $("time").value=t;
+  const time=Number($("time").value);
+  $("at").textContent=fmt(time)+" s";
+  const x=X(time);
+  let cursor='<path stroke="#597380" stroke-dasharray="3 4" d="M'+x+' '+topY+'V'+bottom+'"/>';
+  $("values").innerHTML=active.map(([id,name],i)=>{
+    const rows=data.tracks[id], summary=data.runs[id];
+    const r=rows.reduce((a,b)=>Math.abs(a[0]-time)<=Math.abs(b[0]-time)?a:b);
+    const past=time>rows[rows.length-1][0]+.005;
+    if(!past)cursor+='<circle cx="'+X(r[0])+'" cy="'+Y(r[field])+'" r="5" fill="'+colors[i]+'" stroke="#fff" stroke-width="2"/>';
+    const now=field===6?Math.round(r[field]*100)+"%":fmt(r[field])+(field===5?" m/s":" m");
+    return '<tr><th scope="row">'+badge(i)+name+'</th><td class="em" data-name="'+keys[field]+' at cursor">'+(past?"—":now)+'</td><td data-name="Feet at apex">'+
+      fmt(summary.feet_at_apex_m)+' m</td><td data-name="Centre rise">'+fmt(summary.com_rise_m)+' m</td><td data-name="Head rise">'+fmt(summary.crown_rise_m)+
+      ' m</td><td data-name="Fully clear">'+(summary.airtime_s?fmt(summary.airtime_s)+" s":"—")+'</td></tr>';
+  }).join("");
+  $("cursor").innerHTML=cursor;
+}
+function draw(reset){
+  const [title,description,...trials]=groups[Number($("group").value)];
+  active=trials;field=Number($("metric").value);
+  $("description").textContent=description;
+  $("legend").innerHTML=trials.map(([,label],i)=>'<span>'+badge(i)+label+'</span>').join("");
+  $("selected").innerHTML=keys[field]+"<br>at cursor";
+  const all=trials.flatMap(([id])=>data.tracks[id]);
+  width=svg.clientWidth;
+  const height=width>600?326:266;
+  left=width>600?48:41;right=width-13;topY=14;bottom=height-37;
+  endTime=Math.ceil(2*Math.max(...all.map(r=>r[0])))/2;
+  const values=all.map(r=>r[field]);
+  const step=field===6?.25:Math.max(...values)-Math.min(...values)>3.3?1:.5;
+  const lo=Math.min(0,Math.floor((Math.min(...values)+1e-6)/step))*step;
+  const hi=Math.max(1,Math.ceil((Math.max(...values)-1e-6)/step))*step;
+  X=t=>left+(right-left)*t/endTime;
+  Y=y=>bottom-(bottom-topY)*(y-lo)/(hi-lo);
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);
+  svg.setAttribute("aria-label",title+". "+$("metric").selectedOptions[0].text+" by time in seconds");
+  let g='';
+  if(field<5)g+='<rect x="'+left+'" y="'+Y(0)+'" width="'+(right-left)+'" height="'+(bottom-Y(0))+'" fill="#e5f3f8"/>';
+  for(let y=lo;y<=hi+.001;y+=step){
+    g+='<path stroke="'+(y===0?"#628696":"#d3e0e2")+'" d="M'+left+' '+Y(y)+'H'+right+'"/>';
+    g+='<text x="'+(left-8)+'" y="'+(Y(y)+4)+'" text-anchor="end">'+(field===6?y*100+"%":String(y).replace("-","−"))+'</text>';
+  }
+  const tick=width>550?.5:1;
+  for(let t=0;t<=endTime;t+=tick){
+    g+='<text x="'+X(t)+'" y="'+(bottom+18)+'" text-anchor="middle">'+t+'</text>';
+  }
+  g+='<text x="'+((left+right)/2)+'" y="'+(height-2)+'" text-anchor="middle">Time (s)</text>';
+  for(const [i,[id]] of trials.entries()){
+    const points=data.tracks[id].map(r=>X(r[0]).toFixed(2)+","+Y(r[field]).toFixed(2)).join(" ");
+    g+='<polyline fill="none" stroke="'+colors[i]+'" stroke-linecap="round" stroke-width="2.7" stroke-dasharray="'+dash[i]+'" points="'+points+'"/>';
+  }
+  svg.innerHTML=g+'<g id="cursor"></g>';
+  $("time").max=endTime;
+  read(reset?data.runs[active[0][0]].apex_s:Number($("time").value));
+}
+svg.addEventListener("pointermove",e=>{
+  const x=e.clientX-svg.getBoundingClientRect().left;
+  read(Math.min(endTime,Math.max(0,(x-left)/(right-left)*endTime)));
+});
+$("group").onchange=()=>draw(true);
+$("metric").onchange=()=>draw(false);
+$("time").oninput=e=>read(Number(e.target.value));
+window.addEventListener("resize",()=>draw(false));
+draw(true);
+</script>
+</html>

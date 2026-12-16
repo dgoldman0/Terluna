@@ -6,6 +6,8 @@ Our strongest mechanical candidate for fast grounded travel is a step that rolls
 
 This study concerns unsuited adults on level ground. It joins measurements, an exact calculation with massless legs and a numerical search with the [movement laboratory's articulated body](../dance/body/body.json). Each answers a different question. The numerical work ranks possible motions. The experiments are the evidence for human choices. Neither establishes the maximum strictly flightless speed or what a population raised on the Moon would prefer.
 
+The [water study](water/README.md) follows the same body into still freshwater. It asks how far a swimmer can rise by kicking and sweeping the arms, how drawing up the feet affects clearance and what changes when the feet can push on the bed.
+
 ## What people did
 
 [De Witt and colleagues (2014), Tables 1 and 2 and Methods](https://doi.org/10.1242/jeb.105684), used a force treadmill during lunar-gravity parabolas. Their mean leg length was 0.91 m. A bout counted as running when total vertical force was near zero for at least 2% of a stride. A shorter flight could therefore count as walking. Different speeds were tested on successive parabolas. The investigators bracketed the transition by the fastest observed walk and slowest run and took their midpoint. Short exposures and the 1.94 m overhead clearance matter when interpreting the result.
