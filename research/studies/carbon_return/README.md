@@ -6,6 +6,8 @@
 
 The [earlier carbon study](../carbon_cycle/README.md) estimated 293 years in its central case. Most of the revision comes from changing the estimate of what lakes bury. That study applied a global average for natural lakes and reservoirs to every square metre of lake. Using the individual sizes of the 27,865 rain-fed lakes and the new climate reduces the central annual burial estimate from **131 to 31 million tonnes of carbon**. An alternative published relationship gives 54 million. Neither is a measurement on Terluna.
 
+The [100,000-year comparison](../starting_atmosphere/README.md) also starts near the methane level that the soils can sustain. It tests whether that removes the need for a methane ceiling and how much carbon and nitrous oxide still require management.
+
 ## Leaving the gases alone
 
 Each comparison starts after the first thousand years of growth. The population of eight billion keeps the same food system. The shield and light stay in place. The air begins at 400 ppm CO₂, 1.87 ppm methane and 0.10 ppm nitrous oxide. All three gases can then change. There is no deliberate suppression of methane or nitrous oxide and no removal from open air. The first case also ends carbon replenishment, carbonate processing and the return of dredged sediment.

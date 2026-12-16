@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terluna · Starting atmospheres</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3ef;color:#183336;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:38px 28px}
+h1,h2,p{margin:0 0 12px}h1,h2{font:normal 28px/1.13 Georgia,serif}h1{font-size:clamp(34px,5.3vw,58px);letter-spacing:-1px}
+header p{max-width:810px}.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#296a64}
+section{background:#fff;padding:23px 26px;border:1px solid #d6e0db;border-radius:14px;margin:20px 0}
+.tools,.stats,.budgets{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tools{grid-template-columns:1.3fr 1.35fr .8fr}
+label,th{font-size:14px;font-weight:650}
+select{display:block;width:100%;margin:6px 0;font:inherit;font-weight:500;min-height:43px;padding:8px 4px;border-radius:5px;border:1px solid #93aaa7;color:inherit;background:#fff}
+.stats{grid-template-columns:repeat(4,1fr);margin:18px 0;border-block:1px solid #dae3df;padding:16px 0}
+.stats span,.small{font-size:14px;color:#48615e}
+.stats b{display:block;font:bold 26px/1.4 Georgia,serif}
+.key{display:flex;gap:6px 20px;flex-wrap:wrap;font-weight:600;font-size:14px;margin-top:6px}
+.key span:before{content:"";display:inline-block;width:15px;margin:0 6px 3px 0;border-top:3px solid currentColor}
+svg{width:100%;display:block;overflow:visible}
+td,th{padding:10px 8px;border-bottom:1px solid #dce5e2;text-align:right}
+thead{background:#f0f5f3}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 16px}
+.budgets{gap:25px}article{min-width:0}article strong{font-weight:680;color:#195a51}
+aside{font-size:14px;background:#f9f4e9;border-left:3px solid #c58d41;padding:10px 13px;margin-top:15px}
+details{font-size:14px}summary{cursor:pointer}pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:770px){.tools,.budgets{grid-template-columns:1fr;gap:8px}.stats{grid-template-columns:1fr 1fr;gap:8px}section{padding:16px}main{padding:23px 12px}.stats b{font-size:21px}.key{font-size:13px}}
+@media(max-width:640px){table,tbody,tr,th,td{display:block}thead{display:none}td{display:flex;justify-content:space-between;font-size:14px;padding:6px 3px}td:before{content:attr(data-title);font-weight:400;color:#546b66}td:first-child{display:block;background:#f0f5f3;padding:8px;margin-top:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="tag">Terluna climate &nbsp; / &nbsp; Starting atmospheres</p>
+<h1>How long can the warmth last?</h1>
+<p>Start with enough methane for soil uptake to balance emissions. Hold carbon dioxide steady and compare different ways of limiting nitrous oxide. The green band marks the desired 2–3°C of extra warmth.</p></header>
+<section>
+<div class="tools">
+<label>Measure warming from<select id="basis">
+<option value="design">Planned air with both trace gases</option>
+<option selected value="coupled">Coupled run with CO₂ alone</option></select></label>
+<label>Starting mixture<select id="case"></select></label>
+<label>Show the first<select id="span"><option value="100000">100,000 years</option><option value="10000">10,000 years</option></select></label>
+</div>
+<p id="explain" class="small"></p>
+<div class="stats" id="stats" aria-live="polite"></div>
+<p class="small" id="equivalent"></p>
+<h2 id="chartTitle">Extra warmth from the gases</h2>
+<div id="key" class="key"></div><svg id="chart" role="img" aria-labelledby="chartTitle"></svg>
+<p class="small">Lines connect saved estimates. The table uses the full calculation to time the first crossing of +3°C. Years are Earth years since the end of the initial millennium of growth.</p>
+<table><thead><tr><th>Nitrous oxide offset</th><th id="until">Warming</th><th>N₂O (ppm)</th><th>Year above +3°C</th><th>Mean N offset<br>(Mt per year)</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="small">Both right-hand columns cover 100,000 years. An offset is the share prevented or removed. Mt means million tonnes of nitrogen in nitrous oxide. The minimum constant share keeps the model in the band for the full period.</p>
+<aside id="warning"></aside>
+</section>
+<section>
+<div class="budgets">
+<article><h2>Holding the starting mixture</h2><p id="stock"></p><p id="source"></p></article>
+<article><h2>How much can drift save?</h2><p id="limit"></p><p id="finite"></p></article>
+</div>
+</section>
+<details><summary>Model limits and file fingerprints</summary>
+<p>The calculation estimates the immediate response to gases. It holds light, rainfall, geography, the food supply for eight billion people and the heat loss per degree fixed. The two baselines also set the reference for biological rates. A change of baseline solves for a new mixture. Soil uptake of methane grows linearly here. A lower capacity can invalidate the balance. The study establishes neither lifetime exposure safety nor a settled ocean temperature.</p>
+<pre>%%SOURCE%%</pre></details>
+</main>
+<script>
+const [data,bound]=%%DATA%%;
+const $=s=>document.getElementById(s), f=(x,n=2)=>x.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+const labels={no_control:'None',land_95:'95% on land',all_95:'95% everywhere',minimum:'Minimum constant share',balance:'Full balance'};
+const colors={no_control:'#a1422b',land_95:'#915e06',all_95:'#316ca1',minimum:'#805291',balance:'#14695c'};
+const names={centre:'Midpoint',lower:'Cooler start',plant_cool:'43 Pa of CO₂, cooler start',plant_limit:'43 Pa of CO₂, midpoint',plant_high:'60 Pa of CO₂',same_nitrous:'Keep the planned N₂O level'};
+function mixtures(){
+ const old=$('case').value||'lower', v=data.comparisons[$('basis').value].runs;
+ $('case').innerHTML=Object.entries(names).map(([k,t])=>'<option value="'+k+'">'+t+' · '+f(v[k].start.co2,0)+' ppm CO₂</option>').join('');
+ $('case').value=old;
+ draw()
+}
+function draw(){
+ const b=$('basis').value, k=$('case').value, end=Number($('span').value);
+ const r=data.comparisons[b].runs[k], s=r.start, p=r.policies, u=bound.cases[b][k];
+ const names=Object.keys(labels).filter(j=>p[j]);
+ const label=j=>j==='minimum'?labels[j]+' ('+f(100*r.minimum,2)+'%)':labels[j];
+ $('explain').textContent=(b==='design'?'The reference contains 400 ppm CO₂, 1.87 ppm methane and 0.10 ppm nitrous oxide.':'The reference contains 400 ppm CO₂ and omits methane and nitrous oxide absorption.')+' Changing the reference also changes the mixture and the temperatures used for emissions. All concentrations are parts per million (ppm).';
+ $('stats').innerHTML=[['Starting warmth','+'+f(s.target)+'°C'],['Carbon dioxide',f(s.co2,1)+' ppm'],['Methane',f(s.methane)+' ppm'],['Nitrous oxide',f(s.nitrous,3)+' ppm']].map(([l,v])=>'<div><span>'+l+'</span><b>'+v+'</b></div>').join('');
+ $('key').innerHTML=names.map(j=>'<span style="color:'+colors[j]+'">'+label(j)+'</span>').join('');
+ $('equivalent').textContent='This same starting mixture gives +'+f(s.vs_coupled)+'°C over the coupled run and +'+f(s.vs_design)+'°C over planned air. The methane concentration comes from the balance with soils. It is free to change as the climate warms.';
+ const svg=$('chart'), w=Math.max(270,svg.clientWidth), h=w<500?250:305, xx=t=>46+(w-66)*t/end;
+ const top=Math.ceil(Math.max(3.25,...names.map(j=>p[j].series[end].change_C))*2)/2;
+ const yy=t=>14+(h-53)*(top-t)/(top-1.75);
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ let plot='<rect x="46" width="'+(w-66)+'" y="'+yy(3)+'" height="'+(yy(2)-yy(3))+'" fill="#e0f1e7"/>';
+ const txt=(x,y,l,a='end')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="#49635f" font-size="12">'+l+'</text>';
+ for(let j=2;j<=top;j+=.5){
+   plot+='<path d="M46 '+yy(j)+'H'+(w-20)+'" fill="none" stroke="#cfded8"/>'+txt(40,yy(j)+4,j+'°')
+ }
+ const step=w<540?2:5;
+ for(let i=0;i<=step;i++){
+   const t=end*i/step;
+   plot+=txt(xx(t),h-11,f(t,0)+(i===step?' yr':''),i===step?'end':(i?'middle':'start'))
+ }
+ for(const j of names){
+   const line=Object.entries(p[j].series).filter(([t])=>+t<=end).map(([t,a])=>[xx(+t),yy(a.change_C)]);
+   plot+='<polyline data-policy="'+j+'" points="'+line.map(q=>q.join(',')).join(' ')+'" fill="none" stroke="'+colors[j]+'" stroke-width="2.8" stroke-linejoin="round" '+(j==='minimum'?'stroke-dasharray="6 4"':'')+'/>';
+   for(const [x,y] of line)plot+='<circle cx="'+x+'" cy="'+y+'" r="2.1" fill="'+colors[j]+'"/>';
+ }
+ svg.innerHTML=plot;
+ $('until').textContent='At year '+f(end,0);
+ $('rows').innerHTML=names.map(j=>{
+   const a=p[j],v=a.series[end];
+   return '<tr data-policy="'+j+'"><td style="color:'+colors[j]+'">'+label(j)+'</td><td data-title="Warming">+'+f(v.change_C,3)+'°C</td><td data-title="N₂O (ppm)">'+f(v.nitrous,3)+'</td><td data-title="Year above +3°C">'+(a.crossing===null?'None by 100,000':f(a.crossing,0))+'</td><td data-title="Mean offset (Mt N/yr)">'+f(a.annual_offset_N,3)+'</td></tr>'
+ }).join('');
+ $('warning').textContent='These are gas effects. The ocean’s remaining warming is excluded. Above +3°C the biological rates stay at their highest tested temperature. The model cannot tell whether that extrapolation would hold.';
+ $('stock').innerHTML='Maintaining this CO₂ level and the starting warmth takes <strong>'+f(p.balance.carbon.annual,1)+' million tonnes of carbon a year</strong> on average. Soil uptake balances '+f(s.source,1)+' million tonnes of methane a year.';
+ $('source').textContent='A steady nitrous oxide concentration requires a total offset of '+f(s.nitrogen,3)+' million tonnes of nitrogen a year. If 95% is prevented at all sources, the remaining annual removal is '+f(u.annual_N_after_95_all*1e6,0)+' tonnes of nitrogen.';
+ $('limit').innerHTML='At this starting mixture, any schedule that only offsets current emissions and stays inside the band must handle at least <strong>'+f(u.absolute_lower,3)+' million tonnes of nitrogen a year</strong> on average.';
+ $('finite').textContent='Balancing emissions until the last '+f(u.last_years_free,0)+' years and then allowing accumulation averages '+f(u.late_release,3)+' million tonnes a year. It ends at the upper limit and would need control again.';
+}
+$('case').onchange=$('span').onchange=draw;
+$('basis').onchange=mixtures;
+window.addEventListener('resize',draw);
+mixtures()
+</script>
+</body></html>

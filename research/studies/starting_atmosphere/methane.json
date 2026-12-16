@@ -1,0 +1,338 @@
+{
+  "schema": "terluna.research.methane-balance/1",
+  "producer": "2206ff40d423ac3920be25e6927f19d6c2d982e6257e61f947041e3fc9506318",
+  "input": "ee16c42137634dff08e0208eba3757be053f88acaf7539089a39d666f0c886d0",
+  "cases": {
+    "reference": {
+      "case": {},
+      "at_prepared_Mt": 0.0,
+      "at_upper_Mt": -124.81613585633184,
+      "max_warming_in_table": 2.996911850368482,
+      "status": "attracting in test",
+      "methane": 22.561926413611236,
+      "source": 47.87619240134306,
+      "nitrogen": 1.2446395677663593,
+      "vs_coupled": 2.319791116861191,
+      "vs_design": 0.9979712177825806,
+      "outside": false,
+      "end": 22.56192641361124,
+      "residual": 0.0
+    },
+    "low_food": {
+      "case": {
+        "food": 0.0
+      },
+      "at_prepared_Mt": -10.799999999999997,
+      "at_upper_Mt": -135.61613585633185,
+      "max_warming_in_table": 2.996911850368482,
+      "status": "attracting in test",
+      "methane": 17.381128445719643,
+      "source": 36.67764403236798,
+      "nitrogen": 0.8791295339394298,
+      "vs_coupled": 2.1940328763865966,
+      "vs_design": 0.8722129773079863,
+      "outside": false,
+      "end": 17.381128445719543,
+      "residual": 1.6503248394131712e-15
+    },
+    "high_food": {
+      "case": {
+        "food": 1.0
+      },
+      "at_prepared_Mt": 10.800000000000004,
+      "at_upper_Mt": -114.01613585633184,
+      "max_warming_in_table": 2.996911850368482,
+      "status": "attracting in test",
+      "methane": 27.679281238878715,
+      "source": 59.00186263429175,
+      "nitrogen": 1.6127069730958095,
+      "vs_coupled": 2.4225533376071957,
+      "vs_design": 1.1007334385285854,
+      "outside": false,
+      "end": 27.67928123887857,
+      "residual": 2.367798162060185e-15
+    },
+    "dry_or_wet": {
+      "case": {
+        "soil": "half_broad"
+      },
+      "at_prepared_Mt": 9.10220377322866,
+      "at_upper_Mt": -91.67297429392801,
+      "max_warming_in_table": 2.996911850368482,
+      "status": "attracting in test",
+      "methane": 27.92061711153626,
+      "source": 48.215693028024425,
+      "nitrogen": 1.2554995320596598,
+      "vs_coupled": 2.426917390044207,
+      "vs_design": 1.1050974909655968,
+      "outside": false,
+      "end": 27.920617111536078,
+      "residual": 7.34049472699802e-15
+    },
+    "full_soil": {
+      "case": {
+        "soil": "temperature"
+      },
+      "at_prepared_Mt": -16.097694890994013,
+      "at_upper_Mt": -183.6549822475808,
+      "max_warming_in_table": 2.996911850368482,
+      "status": "attracting in test",
+      "methane": 16.83271545415725,
+      "source": 47.42888891234069,
+      "nitrogen": 1.2303311997190927,
+      "vs_coupled": 2.178648650565957,
+      "vs_design": 0.8568287514873467,
+      "outside": false,
+      "end": 16.832715454157153,
+      "residual": 1.1780960710836088e-15
+    },
+    "slower_heat_loss": {
+      "case": {
+        "loss": 1.6
+      },
+      "at_prepared_Mt": 0.7167603060042396,
+      "at_upper_Mt": -124.8295128320007,
+      "max_warming_in_table": 5.207099264385406,
+      "status": "attracting in test",
+      "methane": 22.889847985244188,
+      "source": 50.03188526023051,
+      "nitrogen": 1.313595986797694,
+      "vs_coupled": 4.043213320605216,
+      "vs_design": 1.746566716436344,
+      "outside": true,
+      "end": 22.889847985244046,
+      "residual": 5.584374263159578e-15
+    },
+    "faster_heat_loss": {
+      "case": {
+        "loss": 3.27
+      },
+      "at_prepared_Mt": -0.35252980943295853,
+      "at_upper_Mt": -122.87078251454079,
+      "max_warming_in_table": 2.547816153827722,
+      "status": "attracting in test",
+      "methane": 22.392307278817274,
+      "source": 46.77720963624769,
+      "nitrogen": 1.2095258997462595,
+      "vs_coupled": 1.9689387980687387,
+      "vs_design": 0.8451973403714315,
+      "outside": false,
+      "end": 22.39230727881742,
+      "residual": 3.3846521228474628e-15
+    },
+    "saturation_200": {
+      "case": {
+        "half": 200.0
+      },
+      "at_prepared_Mt": 4.455425912056931,
+      "at_upper_Mt": -76.0175358279217,
+      "max_warming_in_table": 2.996911850368482,
+      "status": "attracting in test",
+      "methane": 25.202977046230803,
+      "source": 48.052550306124864,
+      "nitrogen": 1.2502809139031639,
+      "vs_coupled": 2.3754392176329495,
+      "vs_design": 1.0536193185543392,
+      "outside": false,
+      "end": 25.202977046230618,
+      "residual": 2.4576454587680717e-13
+    },
+    "saturation_50": {
+      "case": {
+        "half": 50.0
+      },
+      "at_prepared_Mt": 13.665681480508546,
+      "at_upper_Mt": -19.71145887206385,
+      "max_warming_in_table": 2.996911850368482,
+      "status": "attracting in test",
+      "methane": 38.93311760478392,
+      "source": 48.761010550490184,
+      "nitrogen": 1.272943178277278,
+      "vs_coupled": 2.598987275317147,
+      "vs_design": 1.2771673762385367,
+      "outside": false,
+      "end": 38.933117604783014,
+      "residual": 1.70051386468001e-14
+    },
+    "saturation_20": {
+      "case": {
+        "half": 20.0
+      },
+      "at_prepared_Mt": 23.29800968932168,
+      "at_upper_Mt": 11.819944223216545,
+      "max_warming_in_table": 2.996911850368482,
+      "status": "no balance through 80 ppm"
+    }
+  },
+  "starting_at_design": {
+    "series": {
+      "0": {
+        "methane": 1.87,
+        "nitrous": 0.1,
+        "change_C": 1.3218198990786103,
+        "avoided_N": 0.0,
+        "released_N": 0.0,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 0.0,
+        "released_CH4": 0.0
+      },
+      "100": {
+        "methane": 4.104886970998209,
+        "nitrous": 0.1,
+        "change_C": 1.5821079318953242,
+        "avoided_N": 116.48089207004438,
+        "released_N": 116.48089207004438,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 613.3598430064537,
+        "released_CH4": 4535.819352330688
+      },
+      "500": {
+        "methane": 10.979287142556855,
+        "nitrous": 0.1,
+        "change_C": 1.9814410198031636,
+        "avoided_N": 595.0017460863324,
+        "released_N": 595.0017460863324,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 7091.101748645074,
+        "released_CH4": 23078.8498715526
+      },
+      "1000": {
+        "methane": 16.1416730856402,
+        "nitrous": 0.1,
+        "change_C": 2.158533462414878,
+        "avoided_N": 1205.248564661415,
+        "released_N": 1205.248564661415,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 21591.23470783738,
+        "released_CH4": 46639.508081471424
+      },
+      "2000": {
+        "methane": 20.60887734700889,
+        "nitrous": 0.1,
+        "change_C": 2.2757684786091428,
+        "avoided_N": 2440.7975685870874,
+        "released_N": 2440.7975685870874,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 61342.83193525725,
+        "released_CH4": 94231.51427027742
+      },
+      "5000": {
+        "methane": 22.50773514784319,
+        "nitrous": 0.1,
+        "change_C": 2.318582233063721,
+        "avoided_N": 6171.082291503838,
+        "released_N": 6171.082291503838,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 201525.11154008753,
+        "released_CH4": 237746.4871765549
+      },
+      "9000": {
+        "methane": 22.561472451569532,
+        "nitrous": 0.1,
+        "change_C": 2.3197810020661964,
+        "avoided_N": 11149.538366280225,
+        "released_N": 11149.538366280225,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 392932.3717512665,
+        "released_CH4": 429248.06195520045
+      },
+      "10000": {
+        "methane": 22.561789077431623,
+        "nitrous": 0.1,
+        "change_C": 2.3197880568750526,
+        "avoided_N": 12394.177332278532,
+        "released_N": 12394.177332278532,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 440807.9896289546,
+        "released_CH4": 477124.2355442688
+      },
+      "20000": {
+        "methane": 22.5619264127293,
+        "nitrous": 0.1,
+        "change_C": 2.3197911168415404,
+        "avoided_N": 24840.572748928833,
+        "released_N": 24840.572748928833,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 919569.6644449165,
+        "released_CH4": 955886.151397989
+      },
+      "50000": {
+        "methane": 22.56192641361109,
+        "nitrous": 0.1,
+        "change_C": 2.3197911168611878,
+        "avoided_N": 62179.75978192647,
+        "released_N": 62179.75978192647,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 2355855.43648377,
+        "released_CH4": 2392171.9234384126
+      },
+      "90000": {
+        "methane": 22.56192641361109,
+        "nitrous": 0.1,
+        "change_C": 2.3197911168611878,
+        "avoided_N": 111965.342492568,
+        "released_N": 111965.342492568,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 4270903.132537751,
+        "released_CH4": 4307219.619492394
+      },
+      "99000": {
+        "methane": 22.56192641361109,
+        "nitrous": 0.1,
+        "change_C": 2.3197911168611878,
+        "avoided_N": 123167.0986024619,
+        "released_N": 123167.0986024619,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 4701788.864149897,
+        "released_CH4": 4738105.35110454
+      },
+      "100000": {
+        "methane": 22.56192641361109,
+        "nitrous": 0.1,
+        "change_C": 2.3197911168611878,
+        "avoided_N": 124411.7381702279,
+        "released_N": 124411.7381702279,
+        "lost_N": 0.0,
+        "avoided_CH4": 0.0,
+        "oxidized_CH4": 4749665.056551247,
+        "released_CH4": 4785981.543505889
+      }
+    },
+    "low": 1.3218198990786103,
+    "high": 2.3197911168611878,
+    "crossing": null,
+    "outside_yr": 0,
+    "above_band_yr": 0,
+    "check": {
+      "nitrogen": 0.0,
+      "methane": 4.670252400179148e-15
+    },
+    "annual_N": 1.244117381702279,
+    "annual_offset_N": 1.244117381702279,
+    "annual_loss_N": 0.0
+  },
+  "free_to_benchmark": [
+    {
+      "to_43_Pa_yr": 793.9876020864971,
+      "max_error": 3.380174643870657e-15
+    },
+    {
+      "to_43_Pa_yr": 794.242831093508,
+      "max_error": 3.3774271993863434e-15
+    }
+  ],
+  "evidence": "Zero methane intervention at 400 ppm CO2 and 0.10 ppm N2O. The latter two are kept constant except in the short control with all three gases free to the plant benchmark. Soil capacities and the thermal response remain assumptions.",
+  "reading_rule": "Methane in dry ppm, excess emissions in Mt CH4 per year, nitrogen in Mt N per year. Temperature in degrees C. Beyond +3 biological rates are held fixed. All complete paths run for 100,000 Earth years."
+}

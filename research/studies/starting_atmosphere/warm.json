@@ -1,0 +1,89 @@
+{
+  "schema": "terluna.research.starting-warm-check/1",
+  "temperature_K": 287.0179828000669,
+  "cases": [
+    {
+      "basis": "design",
+      "co2": 400.0,
+      "methane": 22.650707406988285,
+      "nitrous": 3.297831512953339,
+      "clear": 223.34724065397748,
+      "design": 217.3682852304053,
+      "outgoing": 205.8412850901571,
+      "direct_pair_W_m2": 11.527000140248191,
+      "grid_pair_W_m2": 11.329171481379065,
+      "corrected_C": 2.543654705728985
+    },
+    {
+      "basis": "coupled",
+      "co2": 400.0,
+      "methane": 22.650707406988285,
+      "nitrous": 0.22548705509825143,
+      "clear": 223.34724065397748,
+      "design": 217.3682852304053,
+      "outgoing": 211.92205116040466,
+      "direct_pair_W_m2": 11.425189493572816,
+      "grid_pair_W_m2": 11.329171481379417,
+      "corrected_C": 2.521188224653325
+    },
+    {
+      "basis": "design",
+      "co2": 760.8187192661992,
+      "methane": 25.740380368312927,
+      "nitrous": 0.1,
+      "clear": 219.62509114508381,
+      "design": 213.8242553686867,
+      "outgoing": 208.92645060681008,
+      "direct_pair_W_m2": 4.719685114701548,
+      "grid_pair_W_m2": 4.822718290855395,
+      "corrected_C": 2.477263744236903
+    },
+    {
+      "basis": "design",
+      "co2": 353.6475039065713,
+      "methane": 20.994271878502936,
+      "nitrous": 4.842157659113426,
+      "clear": 224.02492951915738,
+      "design": 218.0140255121115,
+      "outgoing": 205.18635989029798,
+      "direct_pair_W_m2": 12.859614205287215,
+      "grid_pair_W_m2": 12.475314933916897,
+      "corrected_C": 2.5848030396578348
+    },
+    {
+      "basis": "coupled",
+      "co2": 353.6475039065713,
+      "methane": 20.994271878502936,
+      "nitrous": 0.52880503617147,
+      "clear": 224.02492951915738,
+      "design": 218.0140255121115,
+      "outgoing": 211.3907748332694,
+      "direct_pair_W_m2": 12.634154685887978,
+      "grid_pair_W_m2": 12.475314933916845,
+      "corrected_C": 2.5350510521074305
+    },
+    {
+      "basis": "coupled",
+      "co2": 430.6730561929105,
+      "methane": 23.255084264094776,
+      "nitrous": 0.1,
+      "clear": 222.93601303456066,
+      "design": 216.97652063725184,
+      "outgoing": 212.27470507303036,
+      "direct_pair_W_m2": 10.661307961530298,
+      "grid_pair_W_m2": 10.58145894943555,
+      "corrected_C": 2.5176202232056397
+    }
+  ],
+  "producer": {
+    "balance.py": "6724554e030dbd3396d57f773e521e6543362fe95744eba4ec9426b26bdda104",
+    "spectrum.py": "894e08c3b3936a8f94c6bbb75a7a4b0e7220f2c711400aa8931784456d6dc3d3",
+    "warm.py": "eabc4489cd4e2aa403b59a6a1341d485cfe8769a0d6fcbf7221f84f3cda8320e"
+  },
+  "inputs": {
+    "research/studies/starting_atmosphere/extended.json": "57261a12a3619c11aa6d00d691e6b47d1b7314e7abb238865ce35a5c2abae790",
+    "research/studies/carbon_return/response.json": "cb5f313b56b09f332fb7f5ad8cacacdbcedb086cb7af9b44e7151b0d048a211d"
+  },
+  "evidence": "Prescribed profile at year 29 plus 2.5 K. Same linewidths and spectral inputs. Does not validate a temperature response or recompute CO2 forcing.",
+  "reading_rule": "Gas levels in ppm. Clear is outgoing W/m\u00b2 without the pair at this CO2. Design uses 1.87 and 0.10. The difference tests the joint infrared contribution."
+}
