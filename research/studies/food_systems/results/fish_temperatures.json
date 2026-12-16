@@ -1,0 +1,155 @@
+{
+  "schema": "terluna.research.fish-temperatures/1",
+  "producer": {
+    "fish_temperatures.py": "f99bc4234b908e420cf1d3c355e878869e564f52a99bb355cf3804f7efbc3c69",
+    "coupled_seasons.json": "2e8164e708babdff3c74336e34bcf54aca0cde1efa2f65bc577831e42f36676b",
+    "shore_weather.json": "d5546f681da6d9fd4f301cb93fef82517855076ec396c858b563f074ec05d2b5"
+  },
+  "evidence": "Two adjusting coupled runs. No fish, river or farm simulation.",
+  "reading_rule": "Coupled years 11\u201320. Area and time weighted over each mask. Surface is a 71.5 h mean over 0\u20134 m. Deeper layers are snapshots. Southern profiles include columns at least 1210 m deep. Temperature percentages describe samples, not habitat or biological success.",
+  "shore_water_cells": [
+    759,
+    822,
+    843,
+    845,
+    848,
+    887,
+    911,
+    1211,
+    1276
+  ],
+  "cases": {
+    "reference": {
+      "near_surface": {
+        "cells": 241,
+        "mean_C": 15.8259,
+        "min_C": 11.145,
+        "max_C": 22.9089,
+        "pct_12_to_17_C": 79.478,
+        "pct_at_least_20_C": 1.0447
+      },
+      "all_fresh_surface": {
+        "cells": 512,
+        "mean_C": 14.5883,
+        "min_C": 0.0,
+        "max_C": 22.9089,
+        "pct_12_to_17_C": 70.5739,
+        "pct_at_least_20_C": 0.8395
+      },
+      "mild_shore_surface": {
+        "cells": 9,
+        "mean_C": 16.7735,
+        "min_C": 12.0162,
+        "max_C": 21.7246,
+        "pct_12_to_17_C": 56.909,
+        "pct_at_least_20_C": 3.1943
+      },
+      "south_surface": {
+        "cells": 155,
+        "mean_C": 11.8114,
+        "min_C": 7.5164,
+        "max_C": 18.3766,
+        "pct_12_to_17_C": 41.2216,
+        "pct_at_least_20_C": 0.0
+      },
+      "near_98_153": {
+        "cells": 232,
+        "mean_C": 15.0038,
+        "min_C": 11.2792,
+        "max_C": 17.91,
+        "pct_12_to_17_C": 98.4617,
+        "pct_at_least_20_C": 0.0
+      },
+      "south_623_1003": {
+        "cells": 122,
+        "mean_C": 6.3821,
+        "min_C": 5.2514,
+        "max_C": 7.529,
+        "pct_12_to_17_C": 0.0,
+        "pct_at_least_20_C": 0.0
+      },
+      "south_1003_1618": {
+        "cells": 122,
+        "mean_C": 5.696,
+        "min_C": 4.8181,
+        "max_C": 6.9895,
+        "pct_12_to_17_C": 0.0,
+        "pct_at_least_20_C": 0.0
+      },
+      "near_surface_final_year": {
+        "cells": 241,
+        "mean_C": 16.3812,
+        "min_C": 13.1815,
+        "max_C": 22.5815,
+        "pct_12_to_17_C": 70.5076,
+        "pct_at_least_20_C": 1.576
+      }
+    },
+    "ascent": {
+      "near_surface": {
+        "cells": 241,
+        "mean_C": 17.2137,
+        "min_C": 12.3486,
+        "max_C": 23.9336,
+        "pct_12_to_17_C": 43.9235,
+        "pct_at_least_20_C": 4.6314
+      },
+      "all_fresh_surface": {
+        "cells": 512,
+        "mean_C": 16.3187,
+        "min_C": 0.0,
+        "max_C": 24.0922,
+        "pct_12_to_17_C": 52.1292,
+        "pct_at_least_20_C": 5.0282
+      },
+      "mild_shore_surface": {
+        "cells": 9,
+        "mean_C": 18.1225,
+        "min_C": 13.2213,
+        "max_C": 23.2515,
+        "pct_12_to_17_C": 23.8152,
+        "pct_at_least_20_C": 11.9501
+      },
+      "south_surface": {
+        "cells": 155,
+        "mean_C": 13.3656,
+        "min_C": 9.058,
+        "max_C": 19.9262,
+        "pct_12_to_17_C": 80.846,
+        "pct_at_least_20_C": 0.0
+      },
+      "near_98_153": {
+        "cells": 232,
+        "mean_C": 16.2225,
+        "min_C": 12.4754,
+        "max_C": 19.5071,
+        "pct_12_to_17_C": 71.7035,
+        "pct_at_least_20_C": 0.0
+      },
+      "south_623_1003": {
+        "cells": 122,
+        "mean_C": 6.2978,
+        "min_C": 5.1455,
+        "max_C": 7.5164,
+        "pct_12_to_17_C": 0.0,
+        "pct_at_least_20_C": 0.0
+      },
+      "south_1003_1618": {
+        "cells": 122,
+        "mean_C": 5.4523,
+        "min_C": 4.609,
+        "max_C": 6.6326,
+        "pct_12_to_17_C": 0.0,
+        "pct_at_least_20_C": 0.0
+      },
+      "near_surface_final_year": {
+        "cells": 241,
+        "mean_C": 17.7829,
+        "min_C": 14.5085,
+        "max_C": 23.6661,
+        "pct_12_to_17_C": 28.6319,
+        "pct_at_least_20_C": 6.4285
+      }
+    }
+  }
+}
