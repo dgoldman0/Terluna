@@ -6,6 +6,8 @@
 
 Compared with the run that began bare, keeping the existing ice and shore snow cooled the combined surface by **0.37 °C** over the year. This average covers 65,622 km², about 35% of it lake. The lake surface was 1.21 °C cooler, the shore surface 0.08 °C warmer and the air over the whole area 0.01 °C warmer. At that scale the air difference is hard to distinguish from weather variability.
 
+**[The ten-year follow-up](persistence.md) found a temporary advantage.** The lake that retained its original ice kept a patch through year 27. When both shores began with the same snow, that lake cleared completely about 2.8 model years after the one that rebuilt its ice from open water. Both ended year 29 ice-free, though thin ice still formed and snow accumulated on shore. The six starting conditions below cover year 20 alone.
+
 ## How much ice survived?
 
 The existing ice averaged **1.30 m** across the lake. At the end of the year the three runs that kept it averaged **1.05–1.09 m**. Five of eleven cells met the ice-cover threshold at the start. Five cells retained some ice at every observation in all three runs. The runs that began with open water also formed ice. Their lake means peaked at 12.6–13.7 cm and ended at **1.8–2.5 cm**. None of their cells reached the model’s ice-cover threshold in the interval records. The same climate could therefore sustain much of the existing ice for a year while rebuilding very little from open water.
@@ -45,7 +47,7 @@ The two more northerly cells still held 37–44 mm around days 9–12. They lost
 
 ## Limits on a warmer design
 
-The undisturbed run averaged 10.93 °C globally in year 20. Water below 243 m was still gaining 11.24 W/m² of water area. A single year of persistence leaves open whether the icy and open-water starts eventually converge. These runs do not test an additional 2–3 °C of global warming, a permanent ice cap or an effort to manufacture ice. They give no basis for counting on an initial snowpack to keep the surrounding region several degrees cooler.
+The undisturbed run averaged 10.93 °C globally in year 20. Water below 243 m was still gaining 11.24 W/m² of water area. The [continuation](persistence.md#why-the-comparison-ended-at-year-29) found that the lake ice in the two cases with the same natural shore snow converged while the wider climate was still warming. These runs do not test an additional 2–3 °C of global warming, a permanent ice cap or an effort to manufacture ice. They give no basis for counting on an initial snowpack to keep the surrounding region several degrees cooler.
 
 ## How the comparison works
 

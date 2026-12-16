@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long does established ice last? · Open Moon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f4;color:#143345;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;padding:30px 28px 40px;margin:auto}
+h1,h2,p{margin:0}
+h1{font:normal clamp(30px,5vw,47px)/1.16 Georgia,serif;letter-spacing:-.03em;margin:8px 0}
+h2{font-size:18px}
+#dates{white-space:nowrap}
+.eyebrow,label{color:#40636a;font-size:12px;letter-spacing:.1em;font-weight:650;text-transform:uppercase}
+p,summary{color:#47606b;font-size:15px}
+a{color:#165881}
+section{padding:19px 22px;background:white;border:1px solid #d9e1df;border-radius:10px;margin-top:16px}
+.controls,.legend,.year{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.controls,.legend{justify-content:space-between}
+select{font:inherit;border:1px solid #91aeb1;padding:8px;color:inherit;border-radius:5px;background:white;}
+.legend{gap:18px;justify-content:flex-start;font-size:14px;font-weight:600;margin:10px 0}
+.icy{color:#11669e}
+.open{color:#a14a18}
+.legend span:before{content:"";display:inline-block;width:24px;border-bottom:3px solid;vertical-align:middle;margin-right:7px}
+.legend .open:before{border-bottom-style:dashed}
+svg{display:block;width:100%;height:264px;overflow:visible;cursor:crosshair}
+text{font:12px system-ui,sans-serif;fill:#48616d}
+.year{margin:8px 0 0;flex-wrap:nowrap;background:#edf4f3;border-radius:6px;padding:10px 13px}
+.year input{flex:1;min-width:0;accent-color:#18698a}
+output{font-weight:700}
+.year label{white-space:nowrap}
+#guide{margin-top:10px;font-size:14px}
+.panel{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+#cells{margin:12px 0 4px;table-layout:fixed;border-collapse:separate;border-spacing:3px}
+#cells *{text-align:center}
+#cells th,#cells td{padding:7px 0;border:0}
+#cells th:first-child{width:80px;text-align:left}
+#cells td{border-radius:3px;font-weight:650}
+#cells td.kept{box-shadow:inset 0 -4px 0 #ed9c33}
+.survived{font-weight:600;border-bottom:3px solid #ed9c33;color:#243f50}
+@media(max-width:580px){#cells{font-size:11px;border-spacing:1px}#cells th:first-child{width:40px}#cells td{letter-spacing:-.05em}}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;margin:8px 0}
+td,th{font-weight:500;border-bottom:1px solid #e4e9e8;padding:7px 2px 7px 0}
+td{white-space:nowrap}
+th:first-child{text-align:left}
+tr:last-child>*{border-bottom:0}
+thead th{font-weight:650}
+.details{margin-top:14px}
+details{margin:18px 0;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0}
+code{font-size:12px}
+@media(max-width:800px){.panel{display:block}}
+@media(max-width:640px){.eyebrow{font-size:10px;letter-spacing:.06em}main{padding:16px 11px}section{padding:12px}.controls{gap:6px}
+select{width:100%;font-size:14px}.legend{gap:10px;font-size:12px}
+.legend span:before{width:15px}.year{gap:6px;padding:9px 8px}.year label{font-size:10px}
+svg{height:224px}table{font-size:13px}text{font-size:11px}}
+</style>
+<main>
+<header>
+<div class="eyebrow">Open Moon &nbsp; / &nbsp; Rozhdestvenskiy &nbsp; / &nbsp; <span id="dates"></span></div>
+<h1>How long does established ice last?</h1>
+<p>The same lake started year 20 twice, once with its existing ice and once with the water exposed. Both runs began with the same shore snow, water temperatures and weather. Ice could grow or melt freely.</p>
+</header>
+<section>
+<div class="controls"><label for="metric">Compare the two runs</label>
+<select id="metric">
+<optgroup label="Ice and snow">
+<option value="end_m">Mean ice thickness at year end (m)</option>
+<option value="ice_m">Annual mean ice thickness (m)</option>
+<option value="covered_pct">Area classed as ice-covered (%)</option>
+<option value="snow_mm">Shore snow as water (mm)</option>
+</optgroup>
+<optgroup label="Temperature">
+<option value="lake_C">Lake surface temperature (°C)</option>
+<option value="liquid_C">Top four metres of water (°C)</option>
+<option value="shore_C">Shore surface temperature (°C)</option>
+<option value="region_air_C">Regional air temperature (°C)</option>
+<option value="global_C">Global surface temperature (°C)</option>
+</optgroup>
+<optgroup label="Energy">
+<option value="region_W_m2.net_to_space">Regional net loss to space (W/m²)</option>
+<option value="region_W_m2.reflected">Regional reflected sunlight (W/m²)</option>
+<option value="water_input_W_m2">Heat from water (W/m²)</option>
+<option value="air_loss_W_m2">Net heat lost at surface (W/m²)</option>
+<option value="melt_W_m2">Net heat of melting (W/m²)</option>
+<option value="deep_W_m2">Deep ocean heat uptake (W/m²)</option>
+</optgroup>
+</select></div>
+<div class="legend"><span class="icy">Initially icy</span><span class="open">Initially open</span></div>
+<svg id="chart" role="img" aria-label="Annual comparison of the two lake histories"></svg>
+<div class="year"><label for="slider">Coupled year</label><input type="range" min="0" step="1" id="slider"><output id="picked" for="slider"></output></div>
+<p id="guide"></p>
+</section>
+<section>
+<h2 id="cellYear"></h2>
+<p>Each column shows one of the eleven lake cells in order around the pole. The numbers are ice thickness in centimetres. An <span class="survived">orange line</span> marks ice present at every sample that year.</p>
+<table id="cells"></table>
+</section>
+<div class="panel">
+<section>
+<h2 id="level"></h2>
+<table><thead><tr><th>Basin average</th><th class="icy">Icy start</th><th class="open">Open start</th></tr></thead><tbody id="annual"></tbody></table>
+<p>Thickness includes open water. An ice-free interval means all eleven cells were ice-free for the full 71.5 hours. Shore snow is the annual mean depth of water it would yield on melting.</p>
+</section>
+<section>
+<h2>Where the heat went</h2>
+<table><thead><tr><th>Lake, W/m²</th><th class="icy">Icy start</th><th class="open">Open start</th></tr></thead><tbody id="heat"></tbody></table>
+<p>Surface loss includes radiation, evaporation and direct heat exchange with the air. A negative loss means the surface gained heat. Negative net melt means ice grew.</p>
+</section>
+</div>
+<section><h2>What changed over the whole region?</h2>
+<p>Lake and shore together cover 65,622 km². Energy differences show the icy start minus the open start. Positive cooling means colder with the icy start.</p>
+<table><tbody id="energy"></tbody></table>
+<p>Net loss equals reflected sunlight plus outgoing infrared minus incoming sunlight. The model’s treatment of twilight depends on cloud cover. Changes at the top of the atmosphere alone cannot tell us how much heat winds brought in.</p>
+</section>
+<details><summary>How to read the comparison and verify the data</summary>
+<p>The coupled years each last 357.5 Earth days. The model holds ice in each of eleven lake cells and lets water circulate beneath. It counts a cell as covered once ice occupies at least half its area. A trace can persist below that threshold.</p>
+<p>For the stopping check, two successive years must have the same persistent cells and less than 0.10 m between the two means both over the year and at the end. Passing this check does not establish that the oceans have finished warming. These runs have no added warming or seasonal array modulation.</p>
+<p id="sources"></p>
+</details>
+<a href="comparison.html">Compare all six starting conditions in year 20</a>
+</main>
+<script>
+const product=/*PRODUCT*/;
+const data=product.result, years=data.years;
+const $=id=>document.getElementById(id);
+const range=$('slider');
+const histories=['natural','snow'];
+const colors=['#11669e','#a14a18'];
+const styles=['','stroke-dasharray="6 4"'];
+const guides={
+ end_m:'Start shows the original ice. The remaining points show lake averages at the end of each year.',
+ snow_mm:'The depth of water the snow on the shore would yield if it melted, averaged across the land and the year.',
+ 'region_W_m2.net_to_space':'Lake and shore together. Positive values mean the region sent more energy to space than it received in sunlight. Winds can bring in heat.',
+ 'region_W_m2.reflected':'Sunlight returned to space by the surface and atmosphere above the lake and shore, averaged across the year.',
+ global_C:'Global surface temperatures evolved under the same external light. The ocean was still absorbing heat.',
+ covered_pct:'The annual average uses the model’s half-cell threshold. A thin layer of ice can be present below it.',
+ deep_W_m2:'Heat uptake below 243 m is a global measure per square metre of water. Positive numbers mean the deep ocean gained heat.',
+ melt_W_m2:'Positive means net melting. Negative means net growth. Both cases can freeze and thaw within a year.'
+};
+const num=(x,d=2)=>Number(x.toFixed(d))===0?(0).toFixed(d):x.toFixed(d).replace('-','−');
+$('dates').textContent='Years '+years[0].year+'–'+years.at(-1).year;
+range.max=years.length-1;
+range.value=range.max;
+let selectAt;
+function draw(){
+ const metric=$('metric').value, initial=metric==='end_m'?1:0, selected=Number(range.value);
+ const svg=$('chart'), w=svg.clientWidth, h=svg.clientHeight;
+ const series=histories.map(k=>{
+   const values=years.map(y=>metric.split('.').reduce((v,key)=>v[key],y[k]));
+   if(initial) values.unshift(years[0][k].start_m);
+   return values;
+ });
+ const vals=series.flat(), n=series[0].length;
+ const base=['ice_m','end_m','covered_pct','snow_mm','melt_W_m2'].includes(metric);
+ const lower=base?Math.min(0,...vals):Math.min(...vals), upper=base?Math.max(0,...vals):Math.max(...vals);
+ const est=Math.max((upper-lower)/5,.00001);
+ const power=Math.pow(10,Math.floor(Math.log10(est)));
+ const step=power*[1,2,2.5,5,10].find(v=>v*power>=est);
+ const lo=Math.floor(lower/step), hi=Math.max(lo+1,Math.ceil(upper/step));
+ const precision=Math.max(0,Math.ceil(-Math.log10(step)))+(step===power*2.5 && power<=1?1:0);
+ const x=i=>53+(w-74)*i/(n-1), y=v=>14+(h-46)*(hi-v/step)/(hi-lo);
+ const stride=Math.ceil(n/Math.max(3,Math.floor((w-64)/36)));
+ let scene='';
+ for(let i=lo;i<=hi;i++){
+   const y0=y(i*step);
+   scene+='<path d="M46 '+y0+' H'+(w-8)+'" stroke="'+(i?'#dde5e6':'#799da4')+'"/>';
+   scene+='<text x="41" y="'+(y0+4)+'" text-anchor="end">'+num(i*step,precision)+'</text>';
+ }
+ const active=x(selected+initial);
+ scene+='<line x1="'+active+'" x2="'+active+'" y1="6" y2="'+(h-25)+'" stroke="#67838f" stroke-width="1.4"/>';
+ for(let i=0;i<n;i++){
+    if(i!==0 && (n-1-i)%stride!==0)continue;
+    if(i!==0 && x(i)-x(0)<30)continue;
+    const label=i<initial?'Start':years[i-initial].year;
+    scene+='<text x="'+x(i)+'" y="'+(h-6)+'" text-anchor="middle">'+label+'</text>';
+ }
+ for(const [j,values] of series.entries()){
+   scene+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" '+styles[j]+' points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+   scene+=values.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===selected+initial?5:n>28?1.7:3.1)+'" fill="'+colors[j]+'" stroke="white"><title>'+(j?'Open':'Icy')+' start · '+(i<initial?'Start':'Year '+years[i-initial].year)+' · '+num(v,3)+'</title></circle>').join('');
+ }
+ svg.innerHTML=scene;
+ svg.setAttribute('aria-label',$('metric').selectedOptions[0].textContent+' by coupled year');
+ selectAt=pos=>Math.max(0,Math.min(years.length-1,Math.round((pos-53)*(n-1)/(w-74))-initial));
+ $('guide').textContent=guides[metric]||'Each point is an annual mean. Select a year on the chart or use the slider to see the measured values.';
+ const r=years[selected], diff=r.difference, net=diff.region_W_m2;
+ $('picked').textContent=r.year;
+ range.setAttribute('aria-valuetext','Year '+r.year);
+ $('level').textContent='Lake ice and temperature in year '+r.year;
+ $('cellYear').textContent='Where ice remained at the end of year '+r.year;
+ const ids=data.lake_cells.map((id,i)=>({id,i})).sort((a,b)=>(a.id+32)%64-(b.id+32)%64);
+ $('cells').innerHTML='<thead><tr><th>Cell</th>'+ids.map(({id})=>'<th>'+id+'</th>').join('')+'</tr></thead><tbody>'+
+   histories.map((k,j)=>'<tr><th class="'+(j?'open':'icy')+'">'+(j?'Open':'Icy')+'</th>'+ids.map(({id,i})=>{
+     const cm=100*r[k].end_by_cell_m[i], held=r[k].retained.includes(id);
+     const shade=cm===0?'#eef1ef':cm<10?'#def1f3':cm<50?'#add8e2':cm<100?'#73b6ce':cm<200?'#246991':'#123e63';
+     const val=cm>0&&cm<1?'&lt;1':Math.round(cm);
+     return '<td class="'+(held?'kept':'')+'" style="background:'+shade+';color:'+(cm<100?'#15394b':'white')+
+      '" title="Cell '+id+' · '+num(cm,2)+' cm · '+(held?'Persistent':'Intermittent or absent')+'">'+val+'</td>';
+   }).join('')+'</tr>').join('')+'</tbody>';
+ const rows=list=>list.map(([k,label,d,unit])=>'<tr><th>'+label+'</th>'+histories.map(s=>
+   '<td>'+(k==='retained'?r[s][k].length+' / 11':num(r[s][k],d)+(unit||''))+'</td>').join('')+'</tr>').join('');
+ $('annual').innerHTML=rows([['end_m','End thickness',3,' m'],['ice_m','Mean thickness',3,' m'],
+   ['retained','Persistent cells'],['covered_pct','Mean cover',1,'%'],['ice_free_intervals','Ice-free intervals',0,' / 120'],
+   ['lake_C','Surface',2,' °C'],['liquid_C','Water',3,' °C'],['snow_mm','Shore snow',2,' mm']]);
+ $('heat').innerHTML=rows([['water_input_W_m2','From water'],['air_loss_W_m2','Surface loss'],['skin_W_m2','Surface warming'],
+   ['snow_melt_W_m2','Snow melt'],['melt_W_m2','Net ice melt']]);
+ $('energy').innerHTML=[['Extra incoming sunlight',net.incoming,'W/m²'],['Extra reflected sunlight',net.reflected,'W/m²'],['Extra infrared to space',net.infrared_out,'W/m²'],
+   ['Extra net loss to space',net.net_to_space,'W/m²'],['Shore cooling',diff.cooling.shore_C,'°C'],['Regional air cooling',diff.cooling.region_air_C,'°C']].map(
+   ([label,v,u])=>'<tr><th>'+label+'</th><td>'+num(v)+' '+u+'</td></tr>').join('');
+}
+$('sources').innerHTML='SHA-256 digests<br>'+Object.entries(product.hashes).map(([k,v])=>k+'<br><code>'+v+'</code>').join('<br>');
+range.addEventListener('input',draw);
+$('metric').addEventListener('change',draw);
+$('chart').addEventListener('click',e=>{range.value=selectAt(e.clientX-$('chart').getBoundingClientRect().left);draw()});
+window.addEventListener('resize',draw);
+draw();
+</script>
+</html>

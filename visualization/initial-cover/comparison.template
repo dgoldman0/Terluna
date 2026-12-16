@@ -68,6 +68,7 @@ select{font-size:14px}svg{height:230px}text{font-size:11px}
 <p>The lake surface includes exposed ice. The water measurement averages the upper four metres. The ice thickness averages all eleven lake cells. Shore snow averages ten neighbouring land cells. Two lie near 86° N on the model grid and eight near 80° N. The deeper snowpack was imposed once, with no further intervention.</p>
 <p id="hashes"></p>
 </details>
+<p style="margin-top:16px"><a style="color:#165881" href="persistence.html">Follow the two matched lakes across later years</a></p>
 </main>
 <script>
 const product=/*PRODUCT*/;

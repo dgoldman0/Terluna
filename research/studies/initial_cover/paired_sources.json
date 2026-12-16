@@ -1,0 +1,707 @@
+{
+  "schema": "terluna.research.paired-cover-fields/1",
+  "run": "terluna_persistence_20261216_FYbdzQBn",
+  "parent": "4cc4aefd7ca8fd613ca2d9d38ce64d0011bce5ace07765415efcdc18f1a6c4cd",
+  "producer": {
+    "continue_pair.py": "6caeae62c2d99a39b0a4ef9d347b6abcd360a9df541693e827ee4bf5404dc405",
+    "continue_pair.sh": "81787cb16f904cc536c6fab7e6be5ee69a0af79a2d34a8a26920f1f355d81b97",
+    "pair_fields.py": "fc09c1fb71467e7f9b4b76b68e7add333400a278ba8d132230901cbbd38f84c9",
+    "experiment.py": "59582eb944be9be5a66c724cfe2b4024fdc9f75697498b92858d7098f86c8f88",
+    "persistence_plan.md": "db16dda3975c878ebc09ac16f869d08822741114fe6d25499748431d258a620e"
+  },
+  "sha256": "8671f278f773511998f47911a1c13b2de4dbd0190452f1ef78abbc9ef1b84131",
+  "evidence": "Paired continuations of one state. Each time series has one weather history.",
+  "reading_rule": "Output year minus 60 gives coupled year. Lake ice arrays include all eleven equal-area cells. Monthly inputs have 120 equal 71.5 h means per year. Fluxes in W/m2 are positive downward except reflected sunlight and heat from water. Ice storage terms are positive for warming or melting.",
+  "cases": {
+    "bare": [
+      {
+        "year": 80,
+        "start": "2887ab2ee5914628e5e073ec2590882e8213966cad6ed92da88a41a33947f825",
+        "end": "4ffd9833c06271a38e620e87e93af7c4b4be4c016bac60fed2d62912e143207c",
+        "raw": "fdf580731122f834363d2f0fccb86adefa84484c7e023cb6821ac93966e04ea6",
+        "ice": "90d99ec337a24c1eb3742611f65b1a243d031c5f5ee5cbbd415e4e8cf38a526b",
+        "series": "a255b4e0289efe6affb17562e08192c0a500ee53fedb773d91cb207bb60fd96e",
+        "weather": "3a58ac9fe58111a0540f7a1755566b98a355f062d0d0d56bd75ed0476fa969f8",
+        "ocean": "d91f68d5b3759d6b15d405a3f9a032057c69bc916050ad7b70c969fb76d77319",
+        "salt": "6d51dac7afde3ea7cba64cd3d5be2ffcef2e839d065ed566223e3eeba08a29cc",
+        "ocean_at_start": {
+          "pickup.0000326040.data": "2d1383d7dfe4633550b75ca2b3ae9621bd6672c80b6a954f019e50038db9b5af",
+          "pickup.0000326040.meta": "7002e29b13b2705c92ba72424a1345fce9657ec86f1650b7ed21a6e5d7da6e52",
+          "pickup_ggl90.0000326040.data": "9c2ad687ef9faa99614ede771e78e7c0dfa111cf585155adfae7ea37d194de81",
+          "pickup_ggl90.0000326040.meta": "73d8f4b39c600e0bc94a585158e28644a49468dcdca709a8fcc5d1a295cb9d26"
+        },
+        "ocean_at_end": {
+          "pickup.0000343200.data": "5a26a411464ea69e4860a7ec3f5099411225227184762013894da718c5064fd1",
+          "pickup.0000343200.meta": "ab7f592c401977a4441caf237b6ab7637df917676e0f395c098da3b7502fffc1",
+          "pickup_ggl90.0000343200.data": "3e91fe37e2a83dd995d35674ba16ebe9cc28fd59ff46d6c147fc2aa76e1ede40",
+          "pickup_ggl90.0000343200.meta": "00c4b969d92d79c4cf658c6432421cc757ad31f8595aa0d421e79e079471ae53"
+        },
+        "global_K": 284.08558583697686,
+        "net_W_m2": 5.9864209554185095,
+        "storage_W_m2": 14.087536783013514,
+        "deep_W_m2": 11.530729775916408,
+        "heat_error_W_m2": 6.308134090485106e-05,
+        "water_error_m_s": 8.360532938275648e-20,
+        "relative_salt_error": 8.026468378830032e-12,
+        "seconds": 336.0308431030717
+      }
+    ],
+    "ice_deep": [
+      {
+        "year": 80,
+        "start": "0fa3ab2c1e13cdf2e82648c4454e2ec0b6d19c66b3950d455ad96e921421b552",
+        "end": "721af9de8e98c91c061a54d40eedfd06c3aefd64f56e96e20204823a30626907",
+        "raw": "73e0e88dc3d8adeb0ca1334d47c3a18e2ef6ea9fedaadbf7aa99a577e7605072",
+        "ice": "41f49038a47742786abb191a837afd3b3bd98ef3c4d78e386eaffa59f890e326",
+        "series": "3ac6f0e938be9dfc8fdb6e6e89463a6eaf8a9a6d31b6d53118ae443c61d48513",
+        "weather": "57dfca82387a16abbef48d178522ecd14eb7907416b2c707e49e60f7b0da4424",
+        "ocean": "d62bd0ac94730a901f5960e3bc19ced7df6e96972cb2238b621a8cf2ce6fa73d",
+        "salt": "7ae2c1299424fae643b986d3bffd2cc1436210d2905e87aed2267fb427052321",
+        "ocean_at_start": {
+          "pickup.0000326040.data": "2d1383d7dfe4633550b75ca2b3ae9621bd6672c80b6a954f019e50038db9b5af",
+          "pickup.0000326040.meta": "7002e29b13b2705c92ba72424a1345fce9657ec86f1650b7ed21a6e5d7da6e52",
+          "pickup_ggl90.0000326040.data": "9c2ad687ef9faa99614ede771e78e7c0dfa111cf585155adfae7ea37d194de81",
+          "pickup_ggl90.0000326040.meta": "73d8f4b39c600e0bc94a585158e28644a49468dcdca709a8fcc5d1a295cb9d26"
+        },
+        "ocean_at_end": {
+          "pickup.0000343200.data": "52eb16bd08e6b82ab0a42befa131c9827c19304d3bd1d7f539e61d121661b010",
+          "pickup.0000343200.meta": "ab7f592c401977a4441caf237b6ab7637df917676e0f395c098da3b7502fffc1",
+          "pickup_ggl90.0000343200.data": "8c3101eb27a1f23bbda0f71436528e6ee413d2ff36765fde6e0e6c4e93712d0e",
+          "pickup_ggl90.0000343200.meta": "00c4b969d92d79c4cf658c6432421cc757ad31f8595aa0d421e79e079471ae53"
+        },
+        "global_K": 284.072403894657,
+        "net_W_m2": 5.774603617055988,
+        "storage_W_m2": 13.778683934143912,
+        "deep_W_m2": 11.323405046761685,
+        "heat_error_W_m2": 4.6750308778084154e-05,
+        "water_error_m_s": 7.90321531929288e-20,
+        "relative_salt_error": 7.530642776032437e-12,
+        "seconds": 349.0895446538925
+      }
+    ],
+    "natural": [
+      {
+        "year": 80,
+        "start": "bd9a232a396ef927c55496deceddc1c872a161f1ef6c7dbe00a7e2db15e490e8",
+        "end": "203c1113e1cb64b3acdeaa536e5b605d2c81d86b0a55c4d8ac0b9d549e280b6e",
+        "raw": "1fbccc7c8e51d840b3aeb96d82dac71c824aab45052a868d6899e2f6ac1c48ac",
+        "ice": "026df4fe07e7d9ab4a009ca3c25a8cccdf396db49a8eb3b4cdf6e5b83680e514",
+        "series": "72c632badd393c2ad0fee819135c352056e554299f74b9c2eab262ef46f0e7c1",
+        "weather": "a27d24d02c5bd3111eeb45f314de36a389fa2bc0702e3d3f44cb18293b167857",
+        "ocean": "33f4d22dc66bd621ca51f0a43426af24ce12cc215ae007e891868b6a0b6cfcd8",
+        "salt": "f82e21534952ddbf7e303c1713d1da06d2addc26c7a85a86ed551a66f103e52e",
+        "ocean_at_start": {
+          "pickup.0000326040.data": "2d1383d7dfe4633550b75ca2b3ae9621bd6672c80b6a954f019e50038db9b5af",
+          "pickup.0000326040.meta": "7002e29b13b2705c92ba72424a1345fce9657ec86f1650b7ed21a6e5d7da6e52",
+          "pickup_ggl90.0000326040.data": "9c2ad687ef9faa99614ede771e78e7c0dfa111cf585155adfae7ea37d194de81",
+          "pickup_ggl90.0000326040.meta": "73d8f4b39c600e0bc94a585158e28644a49468dcdca709a8fcc5d1a295cb9d26"
+        },
+        "ocean_at_end": {
+          "pickup.0000343200.data": "51738b1b35c6f3705e37a8148c69404526739ef3a612656876ebcec4b3305264",
+          "pickup.0000343200.meta": "ab7f592c401977a4441caf237b6ab7637df917676e0f395c098da3b7502fffc1",
+          "pickup_ggl90.0000343200.data": "ca751fe77f1575c87b7ab4ff6a48d0a6bae8e28f969ea03f28659999052ff792",
+          "pickup_ggl90.0000343200.meta": "00c4b969d92d79c4cf658c6432421cc757ad31f8595aa0d421e79e079471ae53"
+        },
+        "global_K": 284.077379727745,
+        "net_W_m2": 5.804314099563527,
+        "storage_W_m2": 13.670200354893753,
+        "deep_W_m2": 11.23542833323904,
+        "heat_error_W_m2": 3.4213481841051965e-06,
+        "water_error_m_s": 6.810435158624211e-20,
+        "relative_salt_error": 7.904343846121265e-12,
+        "seconds": 345.7361990248319
+      },
+      {
+        "year": 81,
+        "start": "203c1113e1cb64b3acdeaa536e5b605d2c81d86b0a55c4d8ac0b9d549e280b6e",
+        "end": "033b2707279eba320154186a67e571b87cf03c8f56038de218b7c3bf09f00824",
+        "raw": "6f9fc045e243668c6f90da75e219d252e94a49c3f5c256a37e52ef5e59055176",
+        "ice": "23b3bbcdee93269271cbe15435a1fa819b0de85d5b2352686777d993aa654569",
+        "series": "fe0a423cc18b7287b6820d6665566834ac5a6f4f1aea322cb11c6228d50d3bcb",
+        "weather": "29e0f964669e24b6207028fe7e18f24b256f565da29ccc88074cccc0a3b0cab9",
+        "ocean": "d4d60811455c806a5d8c1137e552ffae8760454cb22e57bd493e09fd39db14f6",
+        "salt": "f4a4247d1a5811620325d8059171e0b797d6794c697c991bffaa71c43a5e8a94",
+        "ocean_at_start": {
+          "pickup.0000343200.data": "51738b1b35c6f3705e37a8148c69404526739ef3a612656876ebcec4b3305264",
+          "pickup.0000343200.meta": "ab7f592c401977a4441caf237b6ab7637df917676e0f395c098da3b7502fffc1",
+          "pickup_ggl90.0000343200.data": "ca751fe77f1575c87b7ab4ff6a48d0a6bae8e28f969ea03f28659999052ff792",
+          "pickup_ggl90.0000343200.meta": "00c4b969d92d79c4cf658c6432421cc757ad31f8595aa0d421e79e079471ae53"
+        },
+        "ocean_at_end": {
+          "pickup.0000360360.data": "b7cd5215422151391a4c6aea482260ba7f278118a1a73ea84d974efe80439d97",
+          "pickup.0000360360.meta": "ddd621b5b07a263972c7242a610ea99082742cd8da60f0fd4475cc544605166f",
+          "pickup_ggl90.0000360360.data": "ae024b5dbd395bf96474879bd001791dd906f76be14b337cdfee485f7c8f01fb",
+          "pickup_ggl90.0000360360.meta": "34ccb812fd782182bb034752bec6b0ffd316166c338e6d439b9746a936fd28e5"
+        },
+        "global_K": 284.153220073565,
+        "net_W_m2": 5.64440252898973,
+        "storage_W_m2": 13.622170840308854,
+        "deep_W_m2": 11.199748695991076,
+        "heat_error_W_m2": 4.073882787418732e-05,
+        "water_error_m_s": 6.88647525259544e-20,
+        "relative_salt_error": 8.130163209330021e-12,
+        "seconds": 266.3713414820377
+      },
+      {
+        "year": 82,
+        "start": "033b2707279eba320154186a67e571b87cf03c8f56038de218b7c3bf09f00824",
+        "end": "b576c29702e154cbdd1d2ab886cdf2c9883cfebc0aeaa43257345c1d68c512c1",
+        "raw": "9334f2f30c72ddc632c8ad045d346ab81143b1ee7281f215fc0a4a4244edebf9",
+        "ice": "374179c699f85ecfb91791f52590a773623b89589e3370c8fd5bb18ae61082d9",
+        "series": "c607448110ca1709abcfa5c9c0843a89594ba59d51302bec2b727593124a8c50",
+        "weather": "f1b8b1d9ba8e8683130f170a5d466a6ec1e1ebfa97197631c8c20ca55a45f18c",
+        "ocean": "ddc46dce6ea63ace981b0e4e15a7041bdcb834a410ffeb056aec0b27ba99de5a",
+        "salt": "e0c70f5ddb6fb99f1d16f29b7dc51307e47212f862c108887968ca7622b5fd13",
+        "ocean_at_start": {
+          "pickup.0000360360.data": "b7cd5215422151391a4c6aea482260ba7f278118a1a73ea84d974efe80439d97",
+          "pickup.0000360360.meta": "ddd621b5b07a263972c7242a610ea99082742cd8da60f0fd4475cc544605166f",
+          "pickup_ggl90.0000360360.data": "ae024b5dbd395bf96474879bd001791dd906f76be14b337cdfee485f7c8f01fb",
+          "pickup_ggl90.0000360360.meta": "34ccb812fd782182bb034752bec6b0ffd316166c338e6d439b9746a936fd28e5"
+        },
+        "ocean_at_end": {
+          "pickup.0000377520.data": "547556b176afff76b458bbe4ee48dcd92d670a157dc79e7f6d80badd8743fb97",
+          "pickup.0000377520.meta": "caab20be41dbc2f88216fff4311f0db965ba85a88b08ab3c97a23718e916959b",
+          "pickup_ggl90.0000377520.data": "a5989892a0fabcc5babfbbb8edfddd762c4a9e12a2668f1e74c57f44d9da6ae6",
+          "pickup_ggl90.0000377520.meta": "a80ee6a879741b160409451a98cd80d85066419177b4f19e9bf169e5c9f4c865"
+        },
+        "global_K": 284.2278884890859,
+        "net_W_m2": 5.608303737047777,
+        "storage_W_m2": 13.848933263371764,
+        "deep_W_m2": 11.24186631903105,
+        "heat_error_W_m2": -9.727443356593975e-05,
+        "water_error_m_s": 6.727932733720584e-20,
+        "relative_salt_error": 8.382627925129782e-12,
+        "seconds": 268.192139927065
+      },
+      {
+        "year": 83,
+        "start": "b576c29702e154cbdd1d2ab886cdf2c9883cfebc0aeaa43257345c1d68c512c1",
+        "end": "e44ad4f85dd174a64e0910229910e22209f674984cb79466cbff2204ead56bcd",
+        "raw": "56980642e46a2d0a8481049bd80c408c026f0d46ba25e09c4c40e9cf8adcd87b",
+        "ice": "296de11d79152916322503e44efe808f6ebc2e1afee9ccbf776f315facb168a0",
+        "series": "a164532bb200edee7aaed61a2576dad7ce089decb2cd22f5806d081145182d4d",
+        "weather": "ea9e23a33e0a202693a95826374dbc86caefb52387dc8dd2087d74f9ad7da831",
+        "ocean": "a9dc4c0c0ad6987ae4640b5b0a09e8633200be31dc4b074fe833c8074fa3dc56",
+        "salt": "48b67e919494a5d59b582ce76261aaecbb3bae794be2d182c67f5077f8ef3917",
+        "ocean_at_start": {
+          "pickup.0000377520.data": "547556b176afff76b458bbe4ee48dcd92d670a157dc79e7f6d80badd8743fb97",
+          "pickup.0000377520.meta": "caab20be41dbc2f88216fff4311f0db965ba85a88b08ab3c97a23718e916959b",
+          "pickup_ggl90.0000377520.data": "a5989892a0fabcc5babfbbb8edfddd762c4a9e12a2668f1e74c57f44d9da6ae6",
+          "pickup_ggl90.0000377520.meta": "a80ee6a879741b160409451a98cd80d85066419177b4f19e9bf169e5c9f4c865"
+        },
+        "ocean_at_end": {
+          "pickup.0000394680.data": "22abcca9fe8ca14fd6b4aa899161bdd4443efefbfec077283367d4597f6b1eb4",
+          "pickup.0000394680.meta": "9fbdb45ce2578c72d2b59323be57dfe7e238e2ada5ceea177fc79928558781d8",
+          "pickup_ggl90.0000394680.data": "be44ec596851eeada791f18357ebf9234f9125da573730326ed2c35596b9db74",
+          "pickup_ggl90.0000394680.meta": "75844a12d185f51f46adb6d864bdae5f24e35863edef34b8b7f4e53cde4eedae"
+        },
+        "global_K": 284.25728473399136,
+        "net_W_m2": 5.448143453818943,
+        "storage_W_m2": 13.256273570552404,
+        "deep_W_m2": 10.646595460539505,
+        "heat_error_W_m2": 7.010391596770464e-05,
+        "water_error_m_s": 6.666109767800634e-20,
+        "relative_salt_error": 9.070078021977679e-12,
+        "seconds": 267.1726049107965
+      },
+      {
+        "year": 84,
+        "start": "e44ad4f85dd174a64e0910229910e22209f674984cb79466cbff2204ead56bcd",
+        "end": "2dd8b0867602aa97bfbccbd523feaf0cf1381d114b0af65b8d293cfa24e603b9",
+        "raw": "9fab9dc3733ebadfb44ef1869c5b6377fbc5604dad889f1ebe4e893062426287",
+        "ice": "69560f59bfadf2963eec1102675031a937b9e2ad0bb57f7fa9153d60b6f6ac87",
+        "series": "591c8ba041be2df9b4d6f9ea6b1634a88cf404a5f076325319fb28646941bd71",
+        "weather": "44985443b6a4ac75fefbb1b680c33695fb5370399df463c43a798aaab91795cc",
+        "ocean": "d36dfb735c2f2195d3eba5910afcab5c2b54ae7cc8c273fc02f310b53c6e1d9e",
+        "salt": "b39a69ba082d3bf86e0d1bedcb12fe0cbc7932ed89aec71037b16fb88fcb664a",
+        "ocean_at_start": {
+          "pickup.0000394680.data": "22abcca9fe8ca14fd6b4aa899161bdd4443efefbfec077283367d4597f6b1eb4",
+          "pickup.0000394680.meta": "9fbdb45ce2578c72d2b59323be57dfe7e238e2ada5ceea177fc79928558781d8",
+          "pickup_ggl90.0000394680.data": "be44ec596851eeada791f18357ebf9234f9125da573730326ed2c35596b9db74",
+          "pickup_ggl90.0000394680.meta": "75844a12d185f51f46adb6d864bdae5f24e35863edef34b8b7f4e53cde4eedae"
+        },
+        "ocean_at_end": {
+          "pickup.0000411840.data": "17f381378f9a37559cf93e595f732b9e82fec659365803133972f12dfbe42494",
+          "pickup.0000411840.meta": "6827f4e6c266d70888cdf8c0e9d5ee209abae20c2e0d0ca8346a516834e0d30d",
+          "pickup_ggl90.0000411840.data": "661406967747af264fd2922b6d48a7e80311682aab3c2941d707d9060310da9b",
+          "pickup_ggl90.0000411840.meta": "7e4b321c3d5dbaa8cda51dae343945ffe4963730589c5eaf05967943fa374852"
+        },
+        "global_K": 284.3157237077652,
+        "net_W_m2": 5.3946947447412015,
+        "storage_W_m2": 12.915191471544103,
+        "deep_W_m2": 10.152374364731914,
+        "heat_error_W_m2": 4.93692652731978e-05,
+        "water_error_m_s": 6.467069975082745e-20,
+        "relative_salt_error": 9.301004411099711e-12,
+        "seconds": 272.8872533850372
+      },
+      {
+        "year": 85,
+        "start": "2dd8b0867602aa97bfbccbd523feaf0cf1381d114b0af65b8d293cfa24e603b9",
+        "end": "20d5981b31549485373b7a43d4c75058ba5830a784732305b8c0d2b905ca4398",
+        "raw": "1ccbfcfb273e7f727260630f765535828e19a65425be0f10c67f87d1d6bf235a",
+        "ice": "125e048ea1764a721bf29dd991106bfb58f520264fb7a21194ce859ae55d4975",
+        "series": "b23a70347c0b3f4df9fae1a7f631eab85756fc1ba7f3a2ba9f1b8432af6dc489",
+        "weather": "d6714af942d812713a32d8e594bdce45e7bfd4872c54f8304643bc037b5faecf",
+        "ocean": "02c59ba496c8989c7b2801ab34a233d12e09147ddba3dec5c177d8a30c5dacc6",
+        "salt": "ccb44a3067c75ad8971b68012fb48ff48d1a1cabf03352473b422261e202b093",
+        "ocean_at_start": {
+          "pickup.0000411840.data": "17f381378f9a37559cf93e595f732b9e82fec659365803133972f12dfbe42494",
+          "pickup.0000411840.meta": "6827f4e6c266d70888cdf8c0e9d5ee209abae20c2e0d0ca8346a516834e0d30d",
+          "pickup_ggl90.0000411840.data": "661406967747af264fd2922b6d48a7e80311682aab3c2941d707d9060310da9b",
+          "pickup_ggl90.0000411840.meta": "7e4b321c3d5dbaa8cda51dae343945ffe4963730589c5eaf05967943fa374852"
+        },
+        "ocean_at_end": {
+          "pickup.0000429000.data": "27ce709d63ef24a3ce5a9b7d7362586865dc41d47aa25d54cdd2378d6e9d6fa4",
+          "pickup.0000429000.meta": "692f1801efa93a71268c427d211e025ffee39a64a3b74635120c721860d3aa62",
+          "pickup_ggl90.0000429000.data": "d3565bfa7ae3f249d9a22b6dd4455a4726706a5b76b30eadd3b4288397fbfbf4",
+          "pickup_ggl90.0000429000.meta": "46e40095b5640219563e6a8863c20f1a707c4b6d69d3e08f99486fbcae17a63e"
+        },
+        "global_K": 284.4167949540833,
+        "net_W_m2": 5.3692178267850466,
+        "storage_W_m2": 12.627462326273449,
+        "deep_W_m2": 9.714341471422758,
+        "heat_error_W_m2": -3.598838693368196e-05,
+        "water_error_m_s": 7.171464046714236e-20,
+        "relative_salt_error": 9.276801549162883e-12,
+        "seconds": 268.38317944086157
+      },
+      {
+        "year": 86,
+        "start": "20d5981b31549485373b7a43d4c75058ba5830a784732305b8c0d2b905ca4398",
+        "end": "67b8e8ad010905203f794d65fc1bcd13106453fdde7684557c5e7468f2825dad",
+        "raw": "ace7fd952d487ab460ee4e37226082bc089b00f7c7313e39961831168549a996",
+        "ice": "67cf8d5e179d73d788b7939ccad0b64b582f95734b8acacbc15f9313af58562c",
+        "series": "279be13d820eb91ed279ef78861f176411e1b71c777dc597fff032d02d89f2ed",
+        "weather": "1464f710c9ab77ac9379400a73628c21c611a71e07b3f58438e2353e7319ac0d",
+        "ocean": "e992e738611dc56eb4f54d6bcb60e87fdddbdc8966e0cf41cb34af88e44a6d10",
+        "salt": "211553b446cdfea663a404d9b6408b4827a07f7b49db5462c9c3557d7a091182",
+        "ocean_at_start": {
+          "pickup.0000429000.data": "27ce709d63ef24a3ce5a9b7d7362586865dc41d47aa25d54cdd2378d6e9d6fa4",
+          "pickup.0000429000.meta": "692f1801efa93a71268c427d211e025ffee39a64a3b74635120c721860d3aa62",
+          "pickup_ggl90.0000429000.data": "d3565bfa7ae3f249d9a22b6dd4455a4726706a5b76b30eadd3b4288397fbfbf4",
+          "pickup_ggl90.0000429000.meta": "46e40095b5640219563e6a8863c20f1a707c4b6d69d3e08f99486fbcae17a63e"
+        },
+        "ocean_at_end": {
+          "pickup.0000446160.data": "e6c11b4902a0d37c9d6ae1844afd1998552118a5900985bd618c552f1d5945a2",
+          "pickup.0000446160.meta": "85d4e03f43637f110d97733b0d77f96827d35306c72b915836dc9289609a680e",
+          "pickup_ggl90.0000446160.data": "72861daeaa17da3ec16fdf932051c5e565400d7ae7327bcdad11a958f9343b5b",
+          "pickup_ggl90.0000446160.meta": "c18a1b097be1e699e2d1c08775228dcb87adba4f27995e62600e9a3074832181"
+        },
+        "global_K": 284.44638400934434,
+        "net_W_m2": 4.901792090672615,
+        "storage_W_m2": 11.947011643573072,
+        "deep_W_m2": 9.528687964291391,
+        "heat_error_W_m2": -1.5297231613969434e-05,
+        "water_error_m_s": 9.107578394060971e-20,
+        "relative_salt_error": 9.68491953301509e-12,
+        "seconds": 262.63474420807324
+      },
+      {
+        "year": 87,
+        "start": "67b8e8ad010905203f794d65fc1bcd13106453fdde7684557c5e7468f2825dad",
+        "end": "203061564eea18ec3bb4360d37396142d4dc9f3fde9118efd69c1030f5e7e2aa",
+        "raw": "0ad2cc4219d3cb986603a476591f689404b6d3a0387aed09df289c74c3b4202c",
+        "ice": "67b5defd2e74531c159c24b2fef44570a90aec53adeffc8422fa0151f5784354",
+        "series": "e0ce0a4a5968a4f6def0ec4a494434ec49f60598e5c5456fe4836aba482c3905",
+        "weather": "3b6a4529af7b1882425e4056c85295d7e56294ba50aa9d2abb4db7323ef231b1",
+        "ocean": "eb7eda4e2b49ada9fcb7780512ff46af8503b64fa7eb367a85d72ea22798debd",
+        "salt": "02654218c492403021b36488aacfb418e71289cb33a26590e21cc7727ee645b2",
+        "ocean_at_start": {
+          "pickup.0000446160.data": "e6c11b4902a0d37c9d6ae1844afd1998552118a5900985bd618c552f1d5945a2",
+          "pickup.0000446160.meta": "85d4e03f43637f110d97733b0d77f96827d35306c72b915836dc9289609a680e",
+          "pickup_ggl90.0000446160.data": "72861daeaa17da3ec16fdf932051c5e565400d7ae7327bcdad11a958f9343b5b",
+          "pickup_ggl90.0000446160.meta": "c18a1b097be1e699e2d1c08775228dcb87adba4f27995e62600e9a3074832181"
+        },
+        "ocean_at_end": {
+          "pickup.0000463320.data": "6585c0f066cb15351a857ddfae3093f0e5a77a02062753959e35a8d7a6e9119c",
+          "pickup.0000463320.meta": "f4a8e362271350b520579cfa9d5d0ca5fc8491fd8badb60da481b2dda4a61345",
+          "pickup_ggl90.0000463320.data": "290bbab2e1eaa81726860289fa8cdc09c1a9e297949064b85e329ab78961a9ce",
+          "pickup_ggl90.0000463320.meta": "8dbec81d2be394d23752f9b92e092f66ec0bea4156d6965861e0bf455c537d05"
+        },
+        "global_K": 284.4960131655607,
+        "net_W_m2": 4.759702747957874,
+        "storage_W_m2": 11.449710732896373,
+        "deep_W_m2": 9.414788588091604,
+        "heat_error_W_m2": 1.1703738158738086e-05,
+        "water_error_m_s": 5.028555109530731e-20,
+        "relative_salt_error": 1.1860734616675472e-11,
+        "seconds": 266.36996945692226
+      },
+      {
+        "year": 88,
+        "start": "203061564eea18ec3bb4360d37396142d4dc9f3fde9118efd69c1030f5e7e2aa",
+        "end": "48b74a6bf30270f4269b49aef50e44786f4a5bc5a8da2e9ab4314622c28f9fae",
+        "raw": "44f67e6e9d344f3f197e139aa1a2fbc35ead039870bb4d7adab336e597abe519",
+        "ice": "f7c72ca8a397c04256836d6e6809e867fbde0489b999f8ae521f02b5acd16520",
+        "series": "e48801b13439f70fbdda3d896dd8ef7450fb30e7a21c2f96b4a49c9b4983874d",
+        "weather": "ab57ff50138fa832fe1541e47b533e5b8668c152768340fdf3781d14ffb4012a",
+        "ocean": "f62569d79aa2619162499d8c58be5780294102d0d2d4e87e562f9802e7d6080a",
+        "salt": "3ea895d0d0211c5f4952410a662360767f8694439915fe959aeb9e273461d1d6",
+        "ocean_at_start": {
+          "pickup.0000463320.data": "6585c0f066cb15351a857ddfae3093f0e5a77a02062753959e35a8d7a6e9119c",
+          "pickup.0000463320.meta": "f4a8e362271350b520579cfa9d5d0ca5fc8491fd8badb60da481b2dda4a61345",
+          "pickup_ggl90.0000463320.data": "290bbab2e1eaa81726860289fa8cdc09c1a9e297949064b85e329ab78961a9ce",
+          "pickup_ggl90.0000463320.meta": "8dbec81d2be394d23752f9b92e092f66ec0bea4156d6965861e0bf455c537d05"
+        },
+        "ocean_at_end": {
+          "pickup.0000480480.data": "d03980859abdb49e2d4666b2290d75d9ef6f9713d95b85a5e38c126d4ff9e7b6",
+          "pickup.0000480480.meta": "c034a103d2c28c4e0b7adc77f55e371582e70b44309a52513d22d5bacdcd66b1",
+          "pickup_ggl90.0000480480.data": "5701be150b36d82aff289c1c7c66f0596ed39593d31f4e9fc6a10c84b9265e9b",
+          "pickup_ggl90.0000480480.meta": "06dda6398e066a020e44830d8df5523915a670bc1120a00f65564325d252fd00"
+        },
+        "global_K": 284.52774614411396,
+        "net_W_m2": 4.450436909484523,
+        "storage_W_m2": 10.483712522661616,
+        "deep_W_m2": 9.094733855656814,
+        "heat_error_W_m2": -2.016737081728446e-05,
+        "water_error_m_s": 6.644137842630477e-20,
+        "relative_salt_error": 1.0265788219498972e-11,
+        "seconds": 267.51787160895765
+      },
+      {
+        "year": 89,
+        "start": "48b74a6bf30270f4269b49aef50e44786f4a5bc5a8da2e9ab4314622c28f9fae",
+        "end": "d87158e4721f6929b22ce247c40e73768c33a3780813a5a276867524f96a10bd",
+        "raw": "ee92f2c070f8a1a2f33da2f61a1704af8b13b4bbb70d412b0e22b2b4e4019fdc",
+        "ice": "e2230ef6844ce9cb239a9b5a358954c9fdc8b963f922e31989629f5adc8d0a6a",
+        "series": "2776e1ff510445e33770c30b6f11a49a070863ac631add98fdd6bd0fd26cc9da",
+        "weather": "cbd03efeadcefac646ddbb3f086be6d68adf0967e75420662afde90a908f2e6d",
+        "ocean": "0f537cd531ef42fb887902ec0b4c41491d176f7bd98a46e1c28d89e78e9687f6",
+        "salt": "9408529be6b431c7b9fb1d6ac50efc0d6274e5d24da7fbc2f45daccfebcf47c4",
+        "ocean_at_start": {
+          "pickup.0000480480.data": "d03980859abdb49e2d4666b2290d75d9ef6f9713d95b85a5e38c126d4ff9e7b6",
+          "pickup.0000480480.meta": "c034a103d2c28c4e0b7adc77f55e371582e70b44309a52513d22d5bacdcd66b1",
+          "pickup_ggl90.0000480480.data": "5701be150b36d82aff289c1c7c66f0596ed39593d31f4e9fc6a10c84b9265e9b",
+          "pickup_ggl90.0000480480.meta": "06dda6398e066a020e44830d8df5523915a670bc1120a00f65564325d252fd00"
+        },
+        "ocean_at_end": {
+          "pickup.0000497640.data": "7f7c17e2b5101af604f06339b5071db974972ae9211490bc6323d2d259b432b9",
+          "pickup.0000497640.meta": "01203ebe1d3b879c2132f483e0e4071fc555f093d726c741860a2d2fd853bc16",
+          "pickup_ggl90.0000497640.data": "73c195be74614890e800fbc38b6f0c50495013cb34727b774ffc76c818ef0f39",
+          "pickup_ggl90.0000497640.meta": "2d1f5db56686b73d4ac523d2857e09cf26d5e30424bdf3697e4b8ccf2aa2a050"
+        },
+        "global_K": 284.5179828000669,
+        "net_W_m2": 3.960931508895328,
+        "storage_W_m2": 9.72792637769477,
+        "deep_W_m2": 8.468969420340963,
+        "heat_error_W_m2": 1.7024949332059088e-05,
+        "water_error_m_s": 6.059512304279449e-20,
+        "relative_salt_error": 1.0978773445913248e-11,
+        "seconds": 272.563858198002
+      }
+    ],
+    "snow": [
+      {
+        "year": 80,
+        "start": "c48df70f9759dcec520204afac957f07b33b4c5d2612443d41099d80a06f411c",
+        "end": "a17b199a198af8653795f20b2d77feac6679dc79e4f7b94046e43924d79f544e",
+        "raw": "3122607b012823d40e5aa31105b37c2c25c8e261fba983ec092a59c4bcbd761c",
+        "ice": "a4abbef2edfd931587c700f705faef8c4876618b67b8de6df71f8f3e16d1fcb6",
+        "series": "f6aa07bccbb3c8b0886724879199b6530ab3cf1a1133be3bc379f72191594cc6",
+        "weather": "6a2239d8c4135e28c8187a2477342d0d51787e4419b73ffa4bee7ba038b2af75",
+        "ocean": "8e2c611daf64f05d2e3bf230e14c54c9ec90a22195d234f494e87880e0c4e24e",
+        "salt": "5aff751e336905d96a12c6b23385fd0d820a599868d238f9e8618766f4bb899c",
+        "ocean_at_start": {
+          "pickup.0000326040.data": "2d1383d7dfe4633550b75ca2b3ae9621bd6672c80b6a954f019e50038db9b5af",
+          "pickup.0000326040.meta": "7002e29b13b2705c92ba72424a1345fce9657ec86f1650b7ed21a6e5d7da6e52",
+          "pickup_ggl90.0000326040.data": "9c2ad687ef9faa99614ede771e78e7c0dfa111cf585155adfae7ea37d194de81",
+          "pickup_ggl90.0000326040.meta": "73d8f4b39c600e0bc94a585158e28644a49468dcdca709a8fcc5d1a295cb9d26"
+        },
+        "ocean_at_end": {
+          "pickup.0000343200.data": "6352382931de9cc62cf92bc9d2c450577c72c9261605c083cd0a661d8798cabd",
+          "pickup.0000343200.meta": "ab7f592c401977a4441caf237b6ab7637df917676e0f395c098da3b7502fffc1",
+          "pickup_ggl90.0000343200.data": "d35e6c9ca9afad08ec12cd9b28d22f515e9d7883c02ca53d1827e6a013f0d30f",
+          "pickup_ggl90.0000343200.meta": "00c4b969d92d79c4cf658c6432421cc757ad31f8595aa0d421e79e079471ae53"
+        },
+        "global_K": 284.07726490108183,
+        "net_W_m2": 5.797633453637616,
+        "storage_W_m2": 13.863476936226558,
+        "deep_W_m2": 11.207632543415889,
+        "heat_error_W_m2": 5.3289921733043594e-05,
+        "water_error_m_s": 8.72953203451563e-20,
+        "relative_salt_error": 7.539302515624513e-12,
+        "seconds": 350.7262283079326
+      },
+      {
+        "year": 81,
+        "start": "a17b199a198af8653795f20b2d77feac6679dc79e4f7b94046e43924d79f544e",
+        "end": "0e8d07a0fccc28671bbbc8b100b499e42cf5b64369efe57961e285561cb43461",
+        "raw": "8efab617774dd642928b97625108eea53988c36aa0e9ae9965b89e8ded49de6a",
+        "ice": "bf92a93fc6e1640d8678ef0d9479025b8183059fb69abe16a8f67476bf9629af",
+        "series": "8d5f70e07a8bdd528f6f5498d9585826da38088e454fbdc32beb135f708da173",
+        "weather": "307ae5e65d47c809cb871c864a3a6814d1c2cedeec69cbb382d7addfe9e5cd25",
+        "ocean": "3067e0b9286e969fb93381b47e2223b6408f9e5fe1fb28f40da020634736abe4",
+        "salt": "b1523c9c5e1b2697e9fb5eba7dd313980108dd42194659dd3ca6c0df70a98f37",
+        "ocean_at_start": {
+          "pickup.0000343200.data": "6352382931de9cc62cf92bc9d2c450577c72c9261605c083cd0a661d8798cabd",
+          "pickup.0000343200.meta": "ab7f592c401977a4441caf237b6ab7637df917676e0f395c098da3b7502fffc1",
+          "pickup_ggl90.0000343200.data": "d35e6c9ca9afad08ec12cd9b28d22f515e9d7883c02ca53d1827e6a013f0d30f",
+          "pickup_ggl90.0000343200.meta": "00c4b969d92d79c4cf658c6432421cc757ad31f8595aa0d421e79e079471ae53"
+        },
+        "ocean_at_end": {
+          "pickup.0000360360.data": "ddc54b92013decf7c0b009f1fd5b79a3e04dd1260d2c716a125a08eb8c95bd32",
+          "pickup.0000360360.meta": "ddd621b5b07a263972c7242a610ea99082742cd8da60f0fd4475cc544605166f",
+          "pickup_ggl90.0000360360.data": "475b4bff6394d96a0e0a0ad461ac9382d4f187be07e9198656e0cd817bb2b599",
+          "pickup_ggl90.0000360360.meta": "34ccb812fd782182bb034752bec6b0ffd316166c338e6d439b9746a936fd28e5"
+        },
+        "global_K": 284.1187017329545,
+        "net_W_m2": 5.384667686081087,
+        "storage_W_m2": 13.121229967416813,
+        "deep_W_m2": 11.148984523626265,
+        "heat_error_W_m2": 3.074923012673612e-05,
+        "water_error_m_s": 7.07415211342386e-20,
+        "relative_salt_error": 8.276268559370692e-12,
+        "seconds": 262.5546748249326
+      },
+      {
+        "year": 82,
+        "start": "0e8d07a0fccc28671bbbc8b100b499e42cf5b64369efe57961e285561cb43461",
+        "end": "2c0036ffbb625b7a76e8a33fe2617ab249e48d80f77e9a72cd193e6f628e7e59",
+        "raw": "7ede874976dcf436b6f094ec3d6b5ec298f0490d33660c3c97c43f69a6798c1f",
+        "ice": "2c570c426c03b58e12224a078af185bb51193c2a7992393df0b6b639ebd3b654",
+        "series": "c3cd5852bbdb3fe39894f956edee47b78bb86d50fe3445c97a26532992fbcd75",
+        "weather": "492076f6c570ead796435d3b0d65f694f4066c82d81519544c50ee484d44d3ce",
+        "ocean": "e26de59d537a96bc5217cdfc5fbc4cc4e5cc06128a5077b6d87cf0b4cd23a2cd",
+        "salt": "9499217cf1a74f6d8441d4ffe2ec9b71c30580ffa4737b462724cf4684726644",
+        "ocean_at_start": {
+          "pickup.0000360360.data": "ddc54b92013decf7c0b009f1fd5b79a3e04dd1260d2c716a125a08eb8c95bd32",
+          "pickup.0000360360.meta": "ddd621b5b07a263972c7242a610ea99082742cd8da60f0fd4475cc544605166f",
+          "pickup_ggl90.0000360360.data": "475b4bff6394d96a0e0a0ad461ac9382d4f187be07e9198656e0cd817bb2b599",
+          "pickup_ggl90.0000360360.meta": "34ccb812fd782182bb034752bec6b0ffd316166c338e6d439b9746a936fd28e5"
+        },
+        "ocean_at_end": {
+          "pickup.0000377520.data": "be3a4b1c7da3738f0ad41b81b0c28b295b3f084f04dba9d0dbea28df952672b4",
+          "pickup.0000377520.meta": "caab20be41dbc2f88216fff4311f0db965ba85a88b08ab3c97a23718e916959b",
+          "pickup_ggl90.0000377520.data": "94bee49b5ade30a5b20acff6dcc7314f732dd35f72dced5fc96d585b8af057cf",
+          "pickup_ggl90.0000377520.meta": "a80ee6a879741b160409451a98cd80d85066419177b4f19e9bf169e5c9f4c865"
+        },
+        "global_K": 284.1207655547659,
+        "net_W_m2": 5.390883999196149,
+        "storage_W_m2": 13.282756085987305,
+        "deep_W_m2": 10.883399632610363,
+        "heat_error_W_m2": -8.186749099995287e-05,
+        "water_error_m_s": 6.508859715112259e-20,
+        "relative_salt_error": 9.398259948056875e-12,
+        "seconds": 267.7994721669238
+      },
+      {
+        "year": 83,
+        "start": "2c0036ffbb625b7a76e8a33fe2617ab249e48d80f77e9a72cd193e6f628e7e59",
+        "end": "54495b67117447949991bd734ec27ef274f6c201df0c45753eb54f0da20cca44",
+        "raw": "6659e197edfa94f9075cb23016455d410cef26bc71d1a448248fffce205097af",
+        "ice": "23fca6c0ef2095a29ef4668ae3500df415202bab90b90a6d78a4d195587ccfb5",
+        "series": "315b90117bb5121676a188fb99cb6a1b06f9305ef8b3d66c8ee34b8dd9cb803a",
+        "weather": "850f38610bbfc106a815fd90fe630dbd120fa1cea45082f7ad71130fb553736e",
+        "ocean": "37d71ce50fd696800740dd120e251b6760a6f90a8e357af434d28cd9c15142da",
+        "salt": "baaf88dd707b859b4f0d18cacc5aa30d2ac0cd7e482ddbc4ea6bd617e7464ae2",
+        "ocean_at_start": {
+          "pickup.0000377520.data": "be3a4b1c7da3738f0ad41b81b0c28b295b3f084f04dba9d0dbea28df952672b4",
+          "pickup.0000377520.meta": "caab20be41dbc2f88216fff4311f0db965ba85a88b08ab3c97a23718e916959b",
+          "pickup_ggl90.0000377520.data": "94bee49b5ade30a5b20acff6dcc7314f732dd35f72dced5fc96d585b8af057cf",
+          "pickup_ggl90.0000377520.meta": "a80ee6a879741b160409451a98cd80d85066419177b4f19e9bf169e5c9f4c865"
+        },
+        "ocean_at_end": {
+          "pickup.0000394680.data": "0d0acef9bb082c0515d499a2c38cb9fa488d42e37ffb2a6bcc6628db57e03d96",
+          "pickup.0000394680.meta": "9fbdb45ce2578c72d2b59323be57dfe7e238e2ada5ceea177fc79928558781d8",
+          "pickup_ggl90.0000394680.data": "18d3cd9119f03e3edc7916049d7d2dde64bc12682fa304886d01db19c359f3f7",
+          "pickup_ggl90.0000394680.meta": "75844a12d185f51f46adb6d864bdae5f24e35863edef34b8b7f4e53cde4eedae"
+        },
+        "global_K": 284.28145817087454,
+        "net_W_m2": 5.900669125290449,
+        "storage_W_m2": 13.62430047321188,
+        "deep_W_m2": 10.406374810718678,
+        "heat_error_W_m2": 5.665285397177241e-05,
+        "water_error_m_s": 4.761445430991573e-20,
+        "relative_salt_error": 8.595790745857812e-12,
+        "seconds": 277.48006466100924
+      },
+      {
+        "year": 84,
+        "start": "54495b67117447949991bd734ec27ef274f6c201df0c45753eb54f0da20cca44",
+        "end": "e475a034870a686b8a6a29badaea7f785351a70aabbee74d82d9d5ec68a9c2d0",
+        "raw": "304ecab5ae905c238fd5aa6a938a12accb332e54a6d9d2097a823bd46a66e64e",
+        "ice": "9c86556aa7cf1536e610f44da9c3a52f85311ad26ca5aeebea4ed6c615e2e8d7",
+        "series": "962d0a5cc39d8520c7bd872bef96452a82c980f9b1a977e4ca4f158da31721eb",
+        "weather": "3ffcac52e10d27e820250065161e0a0ea3a0ad84ad3b0f7d3e92318f3cae61dd",
+        "ocean": "26bf87a595ebcc13abe038cdd824e7204683df38ccd36425b82e85a976652110",
+        "salt": "f9ccb08d503c86835675b6472886374e76b7576e3563eda2dc1289e8b8c9ad0b",
+        "ocean_at_start": {
+          "pickup.0000394680.data": "0d0acef9bb082c0515d499a2c38cb9fa488d42e37ffb2a6bcc6628db57e03d96",
+          "pickup.0000394680.meta": "9fbdb45ce2578c72d2b59323be57dfe7e238e2ada5ceea177fc79928558781d8",
+          "pickup_ggl90.0000394680.data": "18d3cd9119f03e3edc7916049d7d2dde64bc12682fa304886d01db19c359f3f7",
+          "pickup_ggl90.0000394680.meta": "75844a12d185f51f46adb6d864bdae5f24e35863edef34b8b7f4e53cde4eedae"
+        },
+        "ocean_at_end": {
+          "pickup.0000411840.data": "e1e82924be14e123c313bf779e1bf688e1bfbd1fa23e67d1713a94c59a3ec83d",
+          "pickup.0000411840.meta": "6827f4e6c266d70888cdf8c0e9d5ee209abae20c2e0d0ca8346a516834e0d30d",
+          "pickup_ggl90.0000411840.data": "037ea06f753e1c749dbfa06cee1e19f3ca1ce5cf521c54955636e3d80af31ed1",
+          "pickup_ggl90.0000411840.meta": "7e4b321c3d5dbaa8cda51dae343945ffe4963730589c5eaf05967943fa374852"
+        },
+        "global_K": 284.32173557260785,
+        "net_W_m2": 4.903308628754473,
+        "storage_W_m2": 12.536604118050436,
+        "deep_W_m2": 10.066289240587833,
+        "heat_error_W_m2": -2.02986229691418e-05,
+        "water_error_m_s": 7.663462841700878e-20,
+        "relative_salt_error": 9.168221737354543e-12,
+        "seconds": 277.1026138700545
+      },
+      {
+        "year": 85,
+        "start": "e475a034870a686b8a6a29badaea7f785351a70aabbee74d82d9d5ec68a9c2d0",
+        "end": "9d935715433629e5fcfe42a8fc3b149dde8797a4fbc6e6888018573fffb33dbb",
+        "raw": "4cb66e94fc991f6597a8b27d57e2a24f3ab32cfb3446b0fccd6ee6c1ff34e50a",
+        "ice": "5eb8f65d7d44463403872e0c5c16964dcc733c3259fd8ce2cbab9137c30d1011",
+        "series": "b0dda3b3ab3a5641318fb3d1554fe885ab17189446edfa264879a1e1ca0fc68c",
+        "weather": "49a4ad0b0979092a9d3d2a44d985bdaca743b513e3121a0fec94c323e6bde701",
+        "ocean": "b5b1345ceef93bcf0366dfb95426ab18883fb4a82b1d72f07fc90d1e7967a7f9",
+        "salt": "53b03a0fb64c5a9f954a69c5d13ba67d8916a8deed99eba6cca5f5fa7c064a90",
+        "ocean_at_start": {
+          "pickup.0000411840.data": "e1e82924be14e123c313bf779e1bf688e1bfbd1fa23e67d1713a94c59a3ec83d",
+          "pickup.0000411840.meta": "6827f4e6c266d70888cdf8c0e9d5ee209abae20c2e0d0ca8346a516834e0d30d",
+          "pickup_ggl90.0000411840.data": "037ea06f753e1c749dbfa06cee1e19f3ca1ce5cf521c54955636e3d80af31ed1",
+          "pickup_ggl90.0000411840.meta": "7e4b321c3d5dbaa8cda51dae343945ffe4963730589c5eaf05967943fa374852"
+        },
+        "ocean_at_end": {
+          "pickup.0000429000.data": "03ee3c3c95b6bdff60527a92bba63a412664b1bd4ccf1655e21a0855178a96b6",
+          "pickup.0000429000.meta": "692f1801efa93a71268c427d211e025ffee39a64a3b74635120c721860d3aa62",
+          "pickup_ggl90.0000429000.data": "ae7a8f0d494bbaeb37525972df2547f03d1d9136c9cd8b15bed020f88c541909",
+          "pickup_ggl90.0000429000.meta": "46e40095b5640219563e6a8863c20f1a707c4b6d69d3e08f99486fbcae17a63e"
+        },
+        "global_K": 284.36553392124966,
+        "net_W_m2": 5.095460661295476,
+        "storage_W_m2": 12.136634444635147,
+        "deep_W_m2": 9.795039221950962,
+        "heat_error_W_m2": 3.582358928422661e-05,
+        "water_error_m_s": 6.651892639749356e-20,
+        "relative_salt_error": 9.25903798076888e-12,
+        "seconds": 272.4429492210038
+      },
+      {
+        "year": 86,
+        "start": "9d935715433629e5fcfe42a8fc3b149dde8797a4fbc6e6888018573fffb33dbb",
+        "end": "0b69345f9a0f26c974bb459ade93d6e4ac630aca240899b3de5922e28d4879fc",
+        "raw": "3896e3f39fa413b5e2acaa4bbc7c39a6b58ca573cd66638e44662f71fe3f48b2",
+        "ice": "543de27c4a1156c20e5818d6ab55872ea888f8dd00b2cd1387131f85b00ce2cb",
+        "series": "d4b6d876b956e3d23dec9967db895c724b886c0a542c2d33647f23db4e1db52a",
+        "weather": "5af5936c0db33b062c9be82a5aaf296dc215089147904412c2698b319517114d",
+        "ocean": "7f785ee67048b8605bd9a35178f765028b0229440b8565c71e30900f02855aac",
+        "salt": "b9cb6d71df305e13757cfb42eea0792e05e05570de62a9d9656f0e286cc5ad8d",
+        "ocean_at_start": {
+          "pickup.0000429000.data": "03ee3c3c95b6bdff60527a92bba63a412664b1bd4ccf1655e21a0855178a96b6",
+          "pickup.0000429000.meta": "692f1801efa93a71268c427d211e025ffee39a64a3b74635120c721860d3aa62",
+          "pickup_ggl90.0000429000.data": "ae7a8f0d494bbaeb37525972df2547f03d1d9136c9cd8b15bed020f88c541909",
+          "pickup_ggl90.0000429000.meta": "46e40095b5640219563e6a8863c20f1a707c4b6d69d3e08f99486fbcae17a63e"
+        },
+        "ocean_at_end": {
+          "pickup.0000446160.data": "886609098d81ae544e7d1d31dcb37bf93b066ed09b45cb19a86f477827316577",
+          "pickup.0000446160.meta": "85d4e03f43637f110d97733b0d77f96827d35306c72b915836dc9289609a680e",
+          "pickup_ggl90.0000446160.data": "91b7f82e9b8979bb0833eee2c1e30623151d736ed8c78f871e6cd3298cf1379e",
+          "pickup_ggl90.0000446160.meta": "c18a1b097be1e699e2d1c08775228dcb87adba4f27995e62600e9a3074832181"
+        },
+        "global_K": 284.4111014869246,
+        "net_W_m2": 4.833842581983561,
+        "storage_W_m2": 11.725237297223831,
+        "deep_W_m2": 9.666390904565585,
+        "heat_error_W_m2": -0.00010052250209181464,
+        "water_error_m_s": 8.124442448212005e-20,
+        "relative_salt_error": 1.042410602281052e-11,
+        "seconds": 266.88604181306437
+      },
+      {
+        "year": 87,
+        "start": "0b69345f9a0f26c974bb459ade93d6e4ac630aca240899b3de5922e28d4879fc",
+        "end": "1a8efcf8a2ddb37c2ec5fd3d918364172fbced8a83114a6b20cf044d62784622",
+        "raw": "c0040214a4fd7b8d3ea2058c3ee161879c873c9dd1215753a8d48119128773cb",
+        "ice": "3a89f19c5e6bf672d5611cdefebbaf28d326ebcf13ca7f5b4824c6843de7b8f0",
+        "series": "41d454dee354e539e87decff37dd47659d35d7eb45e7778b2d576531c791c8c5",
+        "weather": "9bf44ca92043de204a26b3c4c07e8509c9ec6162fbc3b8409c0cabd917c8e94d",
+        "ocean": "5c2f2bd244782583e41bfb9d323e525ac25f02aa436e14d84706354a6143ff45",
+        "salt": "bd09270f116afd9652234ce8f3953163293e3686159196fce3b1893f3d3fbca1",
+        "ocean_at_start": {
+          "pickup.0000446160.data": "886609098d81ae544e7d1d31dcb37bf93b066ed09b45cb19a86f477827316577",
+          "pickup.0000446160.meta": "85d4e03f43637f110d97733b0d77f96827d35306c72b915836dc9289609a680e",
+          "pickup_ggl90.0000446160.data": "91b7f82e9b8979bb0833eee2c1e30623151d736ed8c78f871e6cd3298cf1379e",
+          "pickup_ggl90.0000446160.meta": "c18a1b097be1e699e2d1c08775228dcb87adba4f27995e62600e9a3074832181"
+        },
+        "ocean_at_end": {
+          "pickup.0000463320.data": "be9f6a8727a8d9cbbd69959551b0cf3e7b6371c1b577ab231e141992e63368d9",
+          "pickup.0000463320.meta": "f4a8e362271350b520579cfa9d5d0ca5fc8491fd8badb60da481b2dda4a61345",
+          "pickup_ggl90.0000463320.data": "acb5baef0b8e7e567aecefe886e267dc7eaa9b7156de0aebcf8b68dcf245d209",
+          "pickup_ggl90.0000463320.meta": "8dbec81d2be394d23752f9b92e092f66ec0bea4156d6965861e0bf455c537d05"
+        },
+        "global_K": 284.46221174062157,
+        "net_W_m2": 4.759643260362282,
+        "storage_W_m2": 11.428103119908645,
+        "deep_W_m2": 9.351593989769741,
+        "heat_error_W_m2": 6.789102544450682e-05,
+        "water_error_m_s": 5.612749825819599e-20,
+        "relative_salt_error": 1.0793810290010697e-11,
+        "seconds": 263.8299092880916
+      },
+      {
+        "year": 88,
+        "start": "1a8efcf8a2ddb37c2ec5fd3d918364172fbced8a83114a6b20cf044d62784622",
+        "end": "4b01b713c5f949f83be7289157c9a0af9805790e4e291596115dab690b70d628",
+        "raw": "ac9582291ba24edb88c0921cd512360f2b190fac43f00a4c759143cdeec00570",
+        "ice": "b9dcd039224c65f76424c41db2fd7ed57ca6110c945b50126c76e367cd82d296",
+        "series": "80f395937582b16dd25a4282606a0996cfd3ce5b11e0c6c715f222ded62f34a3",
+        "weather": "16fb03ba874a3c473b806362b51039b4fd8ee9701b692a4ec63b20dce133fa06",
+        "ocean": "43c7a12f4dce2375a7accded79e4ea6d83ba086857eb21dd4cd3ac012061d529",
+        "salt": "509ae432542f908d91a1e4e2d2266e25ba04857fe939a82f33e07a1cc58adbb9",
+        "ocean_at_start": {
+          "pickup.0000463320.data": "be9f6a8727a8d9cbbd69959551b0cf3e7b6371c1b577ab231e141992e63368d9",
+          "pickup.0000463320.meta": "f4a8e362271350b520579cfa9d5d0ca5fc8491fd8badb60da481b2dda4a61345",
+          "pickup_ggl90.0000463320.data": "acb5baef0b8e7e567aecefe886e267dc7eaa9b7156de0aebcf8b68dcf245d209",
+          "pickup_ggl90.0000463320.meta": "8dbec81d2be394d23752f9b92e092f66ec0bea4156d6965861e0bf455c537d05"
+        },
+        "ocean_at_end": {
+          "pickup.0000480480.data": "8bd230d66ba3106fd98de152fcc0989bf238d429038e139684f15747a75fec49",
+          "pickup.0000480480.meta": "c034a103d2c28c4e0b7adc77f55e371582e70b44309a52513d22d5bacdcd66b1",
+          "pickup_ggl90.0000480480.data": "57bac047a52230510da94881d976c88b78af078f527202fc100e36bdd9f8c731",
+          "pickup_ggl90.0000480480.meta": "06dda6398e066a020e44830d8df5523915a670bc1120a00f65564325d252fd00"
+        },
+        "global_K": 284.49966274820747,
+        "net_W_m2": 4.653480547672785,
+        "storage_W_m2": 10.7880959036632,
+        "deep_W_m2": 9.219842625553426,
+        "heat_error_W_m2": -1.165833709132707e-05,
+        "water_error_m_s": 6.670310282906693e-20,
+        "relative_salt_error": 1.0257128479906896e-11,
+        "seconds": 263.1760432908777
+      },
+      {
+        "year": 89,
+        "start": "4b01b713c5f949f83be7289157c9a0af9805790e4e291596115dab690b70d628",
+        "end": "d3c4df9ac22ca64be61eb7a0de1d5891733543c96d6784ea9869d0f3992bf02a",
+        "raw": "363559f5272fa4c0c26c29426d8502eaa56ca56e20ed0204a0a8cfa12e5f10c3",
+        "ice": "1f203058db35b3ff173555df49a980a3886e4ce0e655c43736cbda1bb1f3d7d4",
+        "series": "1e9ea2e625724f98c41001b52fbc5ef2530c0077acdd0e41b28121ebd952747d",
+        "weather": "31f4faabafc41124acbc17b2f9f0e3b7012b5d78923eb4118f5daee275aecbf2",
+        "ocean": "e8b19b2224d0f11006f77444276a4613c531c135952383eed6d6d501ba3ae268",
+        "salt": "5766818b6d80cce7c0b916d0ef974b69fda9f1acd0600e4dea38c04dce9c0b8d",
+        "ocean_at_start": {
+          "pickup.0000480480.data": "8bd230d66ba3106fd98de152fcc0989bf238d429038e139684f15747a75fec49",
+          "pickup.0000480480.meta": "c034a103d2c28c4e0b7adc77f55e371582e70b44309a52513d22d5bacdcd66b1",
+          "pickup_ggl90.0000480480.data": "57bac047a52230510da94881d976c88b78af078f527202fc100e36bdd9f8c731",
+          "pickup_ggl90.0000480480.meta": "06dda6398e066a020e44830d8df5523915a670bc1120a00f65564325d252fd00"
+        },
+        "ocean_at_end": {
+          "pickup.0000497640.data": "50127975191f7f779bb79832b69451b04484f776795eaa632b4c71cbfc7fb8ad",
+          "pickup.0000497640.meta": "01203ebe1d3b879c2132f483e0e4071fc555f093d726c741860a2d2fd853bc16",
+          "pickup_ggl90.0000497640.data": "6650d49de1ba0c9f66e5d5b76d527e1dc4d5c4b2e951d529ec9e5c0cf00685f4",
+          "pickup_ggl90.0000497640.meta": "2d1f5db56686b73d4ac523d2857e09cf26d5e30424bdf3697e4b8ccf2aa2a050"
+        },
+        "global_K": 284.5094291346758,
+        "net_W_m2": 4.340532989655401,
+        "storage_W_m2": 10.252413822532029,
+        "deep_W_m2": 8.500834795984888,
+        "heat_error_W_m2": -1.7928022422321275e-05,
+        "water_error_m_s": 6.681188539976232e-20,
+        "relative_salt_error": 1.0639711334192725e-11,
+        "seconds": 269.9012655648403
+      }
+    ]
+  }
+}
