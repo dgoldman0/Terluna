@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terluna · Carbon over ten millennia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3ee;color:#173334;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:36px 24px}
+h1,h2,p{margin:0 0 .65rem}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.15}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-1px}h2{font-size:27px}
+header p{max-width:760px}.tag{letter-spacing:.14em;font-size:12px;text-transform:uppercase;font-weight:750;color:#346e63}
+section{margin:20px 0;padding:24px;background:#fff;border:1px solid #d5e0dc;border-radius:15px}
+.choices,.figures{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+.choices{grid-template-columns:2fr 1.3fr 1fr}
+label{font-weight:600;font-size:14px;display:block}select{font:inherit;font-weight:500;background:#f8faf8;border:1px solid #a6b9b4;color:inherit;width:100%;margin-top:5px;padding:9px;border-radius:6px;min-height:41px}
+.note,details{font-size:14px;color:#49615f}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:650}
+.key span::before{display:inline-block;content:"";width:19px;margin:0 6px 3px 0;border-top:3px solid currentColor}
+figure{margin:0;min-width:0}figcaption{font-weight:700;font-size:15px;margin-bottom:2px}
+svg{width:100%;display:block;overflow:visible;font:12px system-ui;fill:#526a68}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 15px}th,td{padding:8px 6px;border-bottom:1px solid #dce5de;text-align:right}
+th:first-child,td:first-child{text-align:left}td:first-child{font-weight:650}
+thead{font-size:13px;color:#465c5b;background:#f3f6f3}
+.bars{margin:20px 0}.bar{display:flex;align-items:center;gap:10px;font-size:14px;margin:9px 0}
+.track{height:14px;flex:1;background:#ecf0ee;border-radius:4px}.fill{height:100%;background:#197560;border-radius:4px}
+.bar:nth-child(2) .fill{background:#7954a1}.bar span{width:210px}.bar b{text-align:right;width:54px}
+summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#warning{color:#864419}#limits{padding:10px 14px;border-left:3px solid #8e6749;background:#fcf6eb}
+@media(max-width:780px){.choices,.figures{grid-template-columns:1fr;gap:12px}main{padding:20px 12px}section{padding:15px}.bar span{width:142px}.bar{gap:5px}table{font-size:13px}td,th{padding:6px 3px}thead{font-size:12px}}
+@media(max-width:540px){table,tbody,tr,th,td{display:block}thead{display:none}td{display:flex;justify-content:space-between}td::before{content:attr(data-label);font-weight:400;color:#4d6964}td:first-child{display:block;background:#f5f7f5;margin-top:10px}.tag{letter-spacing:.06em}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="tag">Terluna research &nbsp; / &nbsp; Carbon cycle</p>
+<h1>Can the biosphere replenish its CO₂?</h1>
+<p>Follow the air for 10,000 years after the biosphere’s first millennium. Plants, soils and food already recycle carbon. What matters here is the fraction that stays in sediments, water or rock.</p>
+</header>
+<section>
+<h2>Three ways to manage carbon</h2>
+<p class="note">Each world starts with 400 parts per million (ppm) CO₂, 1.87 ppm methane and 0.10 ppm nitrous oxide. Methane and nitrous oxide accumulate without deliberate controls. Eight billion residents keep the same food system.</p>
+<div class="choices">
+<label>Assumptions<select id="test"></select></label>
+<label>Time shown<select id="time"></select></label>
+<label>Chart span<select id="span"><option value="10000">10,000 years</option><option value="2000">2,000 years</option></select></label>
+</div>
+<p class="key"><span style="color:#ae4d24">No added carbon</span><span style="color:#63549b">≈354 ppm floor</span><span style="color:#087565">Hold 400 ppm</span></p>
+<div class="figures">
+<figure><figcaption>CO₂ in the air (ppm)</figcaption><svg id="carbon" role="img" aria-label="Carbon dioxide concentration over time"></svg></figure>
+<figure><figcaption>Warming from changes in gases (°C)</figcaption><svg id="temperature" role="img" aria-label="Temperature change relative to the initial atmosphere"></svg></figure>
+</div>
+<p id="threshold" aria-live="polite"></p>
+<table><thead><tr><th>Carbon policy</th><th>CO₂<br>ppm</th><th>Methane<br>ppm</th><th>Nitrous oxide<br>ppm</th><th>Change<br>°C</th><th>Carbon supplied<br>Mt per year</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="warning" class="note"></p>
+<p class="note">Both charts show years since management changed. Lines connect saved samples. The vertical line marks the selected year. The 354 ppm floor corresponds to the project’s 43 Pa plant benchmark. Annual supply is the carbon needed in that period, in millions of tonnes (Mt). The temperature estimate assumes an immediate response to changing gases. Weather and currents are held fixed.</p>
+</section>
+<section>
+<h2>What decomposers can return</h2>
+<p>This separate comparison uses the same weather at three temperatures. At the lake bed, the fraction decomposed depends on temperature, how quickly material becomes buried and how long oxygen remains available.</p>
+<div class="choices" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+<label>Global mean surface temperature<select id="climate"></select></label>
+<label>Lake conditions<select id="bed"></select></label>
+</div>
+<p id="load"></p>
+<div class="bars" id="bars"></div>
+<p id="limits"></p>
+<p class="note">The bars show million tonnes of carbon per year needed to hold 400 ppm at world age 10,000, before any sediment or carbonate recovery. Each rate includes normal recycling. The complete recycling cases are hypothetical limits.</p>
+</section>
+<details><summary>Assumptions and source records</summary>
+<p>These estimates use a reduced carbon model and ten archived climate years. The warming estimate uses a fixed infrared profile and heat loss per degree inferred over a narrow range. It cannot establish whether the planet could undergo a runaway greenhouse. The carbon model uses a single fresh sea for chemistry in the main comparison. Sediment supply and oxygen exposure are uncertain.</p>
+<pre>%%SOURCE%%</pre></details>
+</main>
+<script>
+const model=%%MODEL%%;
+const $=id=>document.getElementById(id), num=(v,d=2)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const labels={reference:"Central estimates",faster:"Double decomposition rate",spatial_fit:"Burial follows air temperature",cool_fit:"Cool-region lake fit",lower_food:"Lower food emissions",higher_food:"Higher food emissions",weaker_loss:"Lower heat loss per degree",stronger_loss:"Higher heat loss per degree",lower_factor:"Lower gas adjustment",higher_factor:"Higher gas adjustment",more_nitrous:"Higher soil nitrous oxide"};
+const options={fixed:"Central rate, fixed supply",faster:"Double rate",slower:"Half rate",complete:"All lake deposits recycled",fast_shallow:"Double rate above 200 m",slow_deep:"Half rate from 200 m down",cool_fit:"Cool-region lake fit",spatial_fit:"Burial follows air temperature",half_supply:"Half the deposited carbon",double_supply:"Twice the deposited carbon"};
+const paths=[["free","No added carbon","#ae4d24"],["floor","≈354 ppm floor","#63549b"],["supply","Hold 400 ppm","#087565"]];
+function opt(id,key,label){$(id).add(new Option(label,key))}
+Object.entries(labels).forEach(([k,v])=>opt("test",k,v));
+Object.entries(options).forEach(([k,v])=>opt("bed",k,v));
+model.return.cases.forEach((r,i)=>opt("climate",i,num(r.surface_C)+" °C"+(i?" (+"+r.offset+" °C)":"")));
+function times(){
+ const last=+$("time").value||1000;
+ $("time").replaceChildren();
+ Object.keys(model.response.runs.reference.free.series).filter(y=>+y>0&&+y<=+$("span").value).forEach(y=>opt("time",y,num(+y,0)+" years"));
+ $("time").value=Math.min(+$("span").value,last); draw()
+}
+function chart(id,field,data,hi,lo,ticks){
+ const el=$(id), duration=+$("span").value, year=+$("time").value;
+ const x=v=>38+342*v/duration, y=v=>12+170*(hi-v)/(hi-lo);
+ el.setAttribute("viewBox","0 0 408 218");
+ let s=ticks.map(v=>'<path stroke="#d9e3dc" d="M38 '+y(v)+' H380"/><text x="31" text-anchor="end" y="'+(y(v)+4)+'">'+v+'</text>').join("");
+ for(let k=0;k<=4;k++){const t=k*duration/4;s+='<text text-anchor="middle" x="'+x(t)+'" y="201">'+num(t,0)+'</text>'}
+ s+='<path stroke="#89968c" stroke-dasharray="3,3" d="M'+x(year)+' 12 V182"/>';
+ paths.slice().reverse().forEach(([key,label,color])=>{
+ const row=data[key].series, coords=Object.keys(row).filter(t=>t<=duration).map(t=>x(+t)+","+y(row[t][field]));
+ s+='<polyline fill="none" points="'+coords.join(' ')+'" stroke="'+color+'" stroke-width="2.7"/>';
+ s+='<circle r="4.5" cx="'+x(year)+'" cy="'+y(row[year][field])+'" fill="'+color+'" stroke="white"><title>'+label+' '+num(row[year][field])+'</title></circle>'
+ });
+ el.innerHTML=s
+}
+function draw(){
+ const data=model.response.runs[$("test").value], year=$("time").value;
+ chart("carbon","co2",data,415,0,[0,100,200,300,400]);
+ chart("temperature","change_C",data,5,-1,[-1,0,1,2,3,4,5]);
+ $("threshold").textContent="Without replenishment, CO₂ falls to the plant benchmark after about "+num(data.free.to_Pa_yr["43"],0)+" years.";
+ const fields=["CO₂ (ppm)","Methane (ppm)","Nitrous oxide (ppm)","Change (°C)","Carbon (Mt/year)"];
+ $("rows").innerHTML=paths.map(([key,label,color])=>{
+ const v=data[key].series[year];
+ return '<tr><td style="color:'+color+'">'+label+'</td>'+[num(v.co2,1),num(v.methane),num(v.nitrous,3),num(v.change_C),num(v.annual_Mt,1)].map((f,i)=>'<td data-label="'+fields[i]+'">'+f+'</td>').join("")+'</tr>';
+ }).join("");
+ $("warning").textContent=(Object.values(data).some(p=>p.outside_yr>0)?"Outside the 0 to +3 °C test range, biological rates stay at the nearest endpoint. ":"")+
+ (Object.values(data).some(p=>p.series[year].below_CO2_table)?"At this date the CO₂ effect below 150 ppm relies on extrapolation.":"");
+}
+function deposits(){
+ const c=model.return.cases[+$("climate").value], key=$("bed").value;
+ const t=c.sediment.cases[key], base=c.paths.supply.series["9000"].annual_Mt;
+ const rate=k=>k==="fixed"?base:c.sensitivity[k].at_9000;
+ $("load").textContent="Of "+num(t.delivered,1)+" million tonnes of carbon reaching lake beds per year in this case, decomposers recycle "+num(t.recycled,1)+" million and "+num(t.buried,1)+" million remain buried.";
+ $("bars").innerHTML=[["Central rate","fixed"],["Selected case",key],["All lake carbon recycled","complete"],["All organic burial ends","no_burial"]].map(([label,k])=>'<div class="bar"><span>'+label+'</span><div class="track"><div class="fill" style="width:'+rate(k)/1.75+'%"></div></div><b>'+num(rate(k),1)+'</b></div>').join("");
+ $("limits").textContent="Even if no organic matter remained buried in lakes, peat or seas, the air would still need "+num(rate("no_burial"),1)+" million tonnes of carbon a year to replace losses, mainly to water and minerals."
+}
+$("bed").value="faster";
+$("span").onchange=times; $("time").onchange=$("test").onchange=draw; $("bed").onchange=$("climate").onchange=deposits;
+times();deposits();
+</script>
+</body>
+</html>

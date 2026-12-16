@@ -1,0 +1,3994 @@
+{
+  "schema": "terluna.research.carbon-feedback/1",
+  "producer": {
+    "response.py": "8efd4109166bd4719ea47b0f0158104a216093342f024f8f84b67d3d188ffe1e",
+    "radiation.py": "9c5791b5e516cb5fd1a8c06d659253f1db977bbcea3c8b383fca1cfb0ca44aa7"
+  },
+  "inputs": {
+    "research/studies/carbon_return/beds.json": "1490e1da5ce25da53c817fb575ff71011f22731e0d8dec7ca3405e575d069368",
+    "research/studies/climate_emissions/emission_budget.json": "c3c4137903cc10306bf23bce242b5c488e08930694ab4bde3edda08704779af1",
+    "research/studies/carbon_cycle/results/carbon_cycle.json": "ff2167a488f67c5a6eb48aa52561104362a8ffc230a0b769f636f34892830844",
+    "research/studies/greenhouse_gases/greenhouse_gases.json": "85e066f1604debe7061b2f81dbe06186c955712b072cf6b2b1f94f4dcc483680",
+    "research/studies/carbon_return/radiation.json": "175f0c581073cafc25845368cd4e81e8ee73c58154451eae9123936b7c219ac0",
+    "research/studies/carbon_return/return.json": "98c629b18f188c03abf7d45ac98ad5c1fcfad8dcb0954df6d57a7cfe817bd3e9"
+  },
+  "sensitivity_W_m2_K": 2.779981273720906,
+  "clear_to_adjusted": 0.6134564381627909,
+  "checks": {
+    "reference_W_m2": [
+      0.0,
+      0.0
+    ],
+    "interpolation_W_m2": [
+      0.03886709632265806,
+      0.03096709236958972,
+      0.0266019583368724,
+      0.016803250729882535
+    ]
+  },
+  "half_step": {
+    "free": {
+      "co2_ppm": 0.034507837800930474,
+      "ch4_ppm": 0.002296362869653734,
+      "total_Mt": 0.0,
+      "max_error": 5.531251440515952e-15,
+      "crossing_yr": 1.7050086434119294
+    },
+    "supply": {
+      "co2_ppm": 0.0,
+      "ch4_ppm": 0.00041557542366454925,
+      "total_Mt": 2.2691126163117588,
+      "max_error": 7.440224999599162e-15,
+      "crossing_yr": 0.0
+    },
+    "floor": {
+      "co2_ppm": 0.01322555656190616,
+      "ch4_ppm": 0.0005696838360513823,
+      "total_Mt": 8.963097596028092,
+      "max_error": 1.3350009009522199e-14,
+      "crossing_yr": 0.24348137688741645
+    }
+  },
+  "runs": {
+    "reference": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.4408445026816,
+            "methane": 3.9173891127050204,
+            "nitrous": 0.1342467307747546,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8788076891100645,
+            "carbon_W_m2": -0.13808314190464266,
+            "change_C": 0.266449473673608,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 362.0462652968212,
+            "methane": 10.093017336044381,
+            "nitrous": 0.27539520408908275,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.458402698185421,
+            "carbon_W_m2": -0.5691175710148642,
+            "change_C": 0.6796035444662603,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 335.76360157604097,
+            "methane": 14.491081656742614,
+            "nitrous": 0.4556247654072109,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.379068606750091,
+            "carbon_W_m2": -0.9993539190142329,
+            "change_C": 0.8560182438030218,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 294.1467075910918,
+            "methane": 17.569150728554863,
+            "nitrous": 0.8196101371712283,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.325129419319997,
+            "carbon_W_m2": -1.7547824368209586,
+            "change_C": 0.9245914736176335,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 202.8928630249625,
+            "methane": 15.642785541840485,
+            "nitrous": 1.9031159181243682,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.562486144418483,
+            "carbon_W_m2": -3.7899643973766306,
+            "change_C": 0.6376020456675218,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 123.7707110717236,
+            "methane": 11.934912135610881,
+            "nitrous": 3.293164428654116,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.4047194414387505,
+            "carbon_W_m2": -6.480998251743603,
+            "change_C": -0.027438605801382382,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 110.07619766677023,
+            "methane": 11.303547018656564,
+            "nitrous": 3.6315063490111155,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.563721390466791,
+            "carbon_W_m2": -7.11943373145612,
+            "change_C": -0.19989787206211204,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 647.6000955090309,
+          "35": 2167.705263842295,
+          "29": 3675.498669817442,
+          "20": 6722.014715697972
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 2.0473916717655847e-15,
+          "calcium": 1.7983906464562616e-15,
+          "magnesium": 4.696423726505018e-15,
+          "sodium_potassium": 3.946587684800178e-15,
+          "alkalinity": 4.219008002548959e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 1135.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 3.9348057165455943,
+            "nitrous": 0.13431946149224683,
+            "supplied_Mt": 15413.667881643072,
+            "annual_Mt": 149.34440879795403,
+            "added_gas_W_m2": 0.8836639644937747,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.3178668766034607,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 10.450469902636867,
+            "nitrous": 0.27704373133748456,
+            "supplied_Mt": 69408.52380908171,
+            "annual_Mt": 124.0540072660393,
+            "added_gas_W_m2": 2.504684264170946,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.9009716316608548,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 15.536762939048792,
+            "nitrous": 0.46163292079943347,
+            "supplied_Mt": 127486.66425832202,
+            "annual_Mt": 110.29948001150012,
+            "added_gas_W_m2": 3.473533616630326,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.2494809405608422,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 20.15401356516989,
+            "nitrous": 0.8410791031299716,
+            "supplied_Mt": 232188.97225061385,
+            "annual_Mt": 101.20965813980305,
+            "added_gas_W_m2": 4.510380636461799,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.6224500068033965,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 22.368375763139497,
+            "nitrous": 2.0196733885727567,
+            "supplied_Mt": 528049.0257822332,
+            "annual_Mt": 97.77666002811351,
+            "added_gas_W_m2": 6.013646340558393,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.163196708339456,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 22.649239414008356,
+            "nitrous": 3.6496026566211675,
+            "supplied_Mt": 919014.870199547,
+            "annual_Mt": 97.78299610530988,
+            "added_gas_W_m2": 7.148030207803705,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.5712512078314544,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 22.690621567285916,
+            "nitrous": 4.064602498903264,
+            "supplied_Mt": 1001808.2437808329,
+            "annual_Mt": 82.77984422424463,
+            "added_gas_W_m2": 7.361400301601323,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.6480035571420775,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 3.004031102882323e-15,
+          "calcium": 1.2434908815770367e-15,
+          "magnesium": 4.426819338753856e-15,
+          "sodium_potassium": 4.464929251182457e-15,
+          "alkalinity": 3.2111279284447384e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {
+          "1000": {
+            "lakes": 28.960344698415934,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 10.063439891357312,
+            "dissolved": 16.817869279468198,
+            "crust_water": 19.494472878520078,
+            "rock": 7.31843668141135,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 27.25651257847913,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.05798701276993139,
+            "dissolved": 11.476015714916782,
+            "crust_water": 25.30363469909727,
+            "rock": 8.242529276446305,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 27.15842863168178,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.05137150233340669,
+            "dissolved": 18.42491876370942,
+            "crust_water": 3.476898376020368,
+            "rock": 8.221910127835903,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.4408445026816,
+            "methane": 3.9173891127050204,
+            "nitrous": 0.1342467307747546,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8788076891100645,
+            "carbon_W_m2": -0.13808314190464266,
+            "change_C": 0.266449473673608,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 362.0462652968212,
+            "methane": 10.093017336044381,
+            "nitrous": 0.27539520408908275,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.458402698185421,
+            "carbon_W_m2": -0.5691175710148642,
+            "change_C": 0.6796035444662603,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 14.60265870661883,
+            "nitrous": 0.45617263896395693,
+            "supplied_Mt": 31409.45801582822,
+            "annual_Mt": 91.92298143730562,
+            "added_gas_W_m2": 3.388904370666385,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 0.9661199217554827,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 18.701366576911354,
+            "nitrous": 0.8274791135205211,
+            "supplied_Mt": 124097.56384403392,
+            "annual_Mt": 92.02344439753838,
+            "added_gas_W_m2": 4.406535323964932,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.3321766872877498,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 20.67510601474732,
+            "nitrous": 1.9808807426393178,
+            "supplied_Mt": 394819.29227822524,
+            "annual_Mt": 89.54414307553964,
+            "added_gas_W_m2": 5.902736647750362,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.8703822277095448,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 20.87265567323802,
+            "nitrous": 3.572357640130515,
+            "supplied_Mt": 752989.0921126015,
+            "annual_Mt": 89.61166648850227,
+            "added_gas_W_m2": 7.03494933800809,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.2776557230242456,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 20.907582001696053,
+            "nitrous": 3.9776667829307866,
+            "supplied_Mt": 829192.5210369171,
+            "annual_Mt": 76.1925733795852,
+            "added_gas_W_m2": 7.248003591600916,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.3542944599851103,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 647.6000955090309
+        },
+        "first_return": 648.0,
+        "check": {
+          "carbon": 9.244099719787103e-15,
+          "calcium": 1.5576936989109726e-15,
+          "magnesium": 3.958891263026725e-15,
+          "sodium_potassium": 2.494667148199648e-15,
+          "alkalinity": 3.411670976950252e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      }
+    },
+    "lower_food": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.9208729213833,
+            "methane": 3.329600955074623,
+            "nitrous": 0.12392030689037618,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.6611629135542648,
+            "carbon_W_m2": -0.13106884396986906,
+            "change_C": 0.19068260444606652,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 363.7781282328686,
+            "methane": 7.694627437227364,
+            "nitrous": 0.22208601946206827,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 1.976451724384309,
+            "carbon_W_m2": -0.5418747475409145,
+            "change_C": 0.5160383598279654,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 338.22837873130794,
+            "methane": 10.7398273876332,
+            "nitrous": 0.34710849362245577,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.7552418099049736,
+            "carbon_W_m2": -0.9576002925876068,
+            "change_C": 0.6466379951226389,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 296.97107098358794,
+            "methane": 12.661588350128294,
+            "nitrous": 0.5989354450902542,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.553287236982222,
+            "carbon_W_m2": -1.7002293673694737,
+            "change_C": 0.6665720690745863,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 205.17389448640242,
+            "methane": 10.20574223101703,
+            "nitrous": 1.3431752166095905,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.5486110207246,
+            "carbon_W_m2": -3.7290935406640084,
+            "change_C": 0.29479244619647976,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 125.77886081948961,
+            "methane": 6.353972482408521,
+            "nitrous": 2.296367939116671,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.169566391280104,
+            "carbon_W_m2": -6.393368118315234,
+            "change_C": -0.44021941392328684,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 112.0858735211814,
+            "methane": 5.700960504313,
+            "nitrous": 2.5332470496192347,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.289783980309573,
+            "carbon_W_m2": -7.020925441965643,
+            "change_C": -0.6227169506573684,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 686.1220823933818,
+          "35": 2244.601601176851,
+          "29": 3762.548851936865,
+          "20": 6823.967270705884
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 3.5317506337956533e-15,
+          "calcium": 1.5162883976782748e-15,
+          "magnesium": 4.191657049941386e-15,
+          "sodium_potassium": 1.8634567656611916e-15,
+          "alkalinity": 3.2092285307327336e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 3290.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 3.3461188196887477,
+            "nitrous": 0.12397460747163885,
+            "supplied_Mt": 14639.381270638603,
+            "annual_Mt": 141.94627475606873,
+            "added_gas_W_m2": 0.6657403393548347,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.23947655534519657,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 8.036712422598253,
+            "nitrous": 0.2233338517925343,
+            "supplied_Mt": 66225.54898352473,
+            "annual_Mt": 119.26287190465159,
+            "added_gas_W_m2": 2.0282540789894434,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.7295927127864057,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 11.754494072693843,
+            "nitrous": 0.35169821703018406,
+            "supplied_Mt": 122484.97616695169,
+            "annual_Mt": 107.62054555902087,
+            "added_gas_W_m2": 2.870305521408509,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.032490955439677,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 15.223820678848917,
+            "nitrous": 0.6155381138942552,
+            "supplied_Mt": 225626.8582660094,
+            "annual_Mt": 100.40035649683185,
+            "added_gas_W_m2": 3.782069247840165,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.3604657281658592,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 17.0523166372493,
+            "nitrous": 1.4351671248250826,
+            "supplied_Mt": 520774.80220783834,
+            "annual_Mt": 97.68513682574795,
+            "added_gas_W_m2": 5.150459255485508,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.852695665317127,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 17.360451631812474,
+            "nitrous": 2.566768063705482,
+            "supplied_Mt": 911406.0323637425,
+            "annual_Mt": 97.70403813918173,
+            "added_gas_W_m2": 6.216289444402831,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.2360904021783385,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 17.4202808910679,
+            "nitrous": 2.855250323083138,
+            "supplied_Mt": 994122.7771583518,
+            "annual_Mt": 82.70300595924274,
+            "added_gas_W_m2": 6.432548810144506,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.3138820649445484,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 4.060831616079235e-15,
+          "calcium": 1.1939142464438353e-15,
+          "magnesium": 5.986445077614857e-15,
+          "sodium_potassium": 1.801107960861412e-15,
+          "alkalinity": 4.83173102578683e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {
+          "1000": {
+            "lakes": 29.241461877121388,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 7.430251635757555,
+            "dissolved": 16.56747657264201,
+            "crust_water": 19.48231218329765,
+            "rock": 7.254126707842858,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 27.684693312718316,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.08097356417899064,
+            "dissolved": 11.200631208173693,
+            "crust_water": 25.16760999251352,
+            "rock": 8.123813237975037,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 27.585264052353455,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.07575415049038349,
+            "dissolved": 18.033996928032277,
+            "crust_water": 3.4576733304670624,
+            "rock": 8.104000675225471,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.9208729213833,
+            "methane": 3.329600955074623,
+            "nitrous": 0.12392030689037618,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.6611629135542648,
+            "carbon_W_m2": -0.13106884396986906,
+            "change_C": 0.19068260444606652,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 363.7781282328686,
+            "methane": 7.694627437227364,
+            "nitrous": 0.22208601946206827,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 1.976451724384309,
+            "carbon_W_m2": -0.5418747475409145,
+            "change_C": 0.5160383598279654,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 10.82683576107394,
+            "nitrous": 0.34743753924019294,
+            "supplied_Mt": 26768.147581199795,
+            "annual_Mt": 88.5816117207651,
+            "added_gas_W_m2": 2.7653180320550943,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 0.7418067781720936,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 13.739559456917688,
+            "nitrous": 0.604685429068051,
+            "supplied_Mt": 117625.0062775264,
+            "annual_Mt": 91.11744838749814,
+            "added_gas_W_m2": 3.6513821001866744,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.0605370072234623,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 15.316809998158218,
+            "nitrous": 1.4040305158983695,
+            "supplied_Mt": 387536.2882886724,
+            "annual_Mt": 89.46304393848669,
+            "added_gas_W_m2": 5.006501228369578,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.5479932145701847,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 15.56053146153846,
+            "nitrous": 2.5072808408986575,
+            "supplied_Mt": 745309.5015904335,
+            "annual_Mt": 89.48730235771025,
+            "added_gas_W_m2": 6.069346740204821,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.930314319349665,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 15.598216529394731,
+            "nitrous": 2.7879160404325845,
+            "supplied_Mt": 821390.3206128501,
+            "annual_Mt": 76.07212698610893,
+            "added_gas_W_m2": 6.285895647319387,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.0082101343904344,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 686.1220823933818
+        },
+        "first_return": 688.0,
+        "check": {
+          "carbon": 1.3433167355438728e-14,
+          "calcium": 1.2148011573765548e-15,
+          "magnesium": 3.5084911135726135e-15,
+          "sodium_potassium": 3.246142566973173e-15,
+          "alkalinity": 4.623022351699183e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      }
+    },
+    "higher_food": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 389.9612782532127,
+            "methane": 4.504651577823099,
+            "nitrous": 0.14461396677065705,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 1.0703869723806396,
+            "carbon_W_m2": -0.145099303091488,
+            "change_C": 0.33283953314213766,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 360.3261494277759,
+            "methane": 12.476604261421917,
+            "nitrous": 0.3291088518555171,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.8746454622318325,
+            "carbon_W_m2": -0.5963049101251876,
+            "change_C": 0.8195524817536511,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 333.35914767568806,
+            "methane": 18.199972043425454,
+            "nitrous": 0.5650817376168947,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.8882499771370282,
+            "carbon_W_m2": -1.0403820622299715,
+            "change_C": 1.0244198195965855,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 291.3843877073485,
+            "methane": 22.38824151585424,
+            "nitrous": 1.042318809875679,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.922851163352375,
+            "carbon_W_m2": -1.8086461838589916,
+            "change_C": 1.120225164439734,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 200.71511261850569,
+            "methane": 20.935605123722997,
+            "nitrous": 2.4683550160877505,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.311730089134121,
+            "carbon_W_m2": -3.848721099375016,
+            "change_C": 0.8859804247754717,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 122.00130401797631,
+            "methane": 17.37337262223727,
+            "nitrous": 4.308915288549592,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 7.259434095717649,
+            "carbon_W_m2": -6.55939673487188,
+            "change_C": 0.2518136965393271,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 108.33122494220748,
+            "methane": 16.80802578456513,
+            "nitrous": 4.754532589282399,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 7.437311484933639,
+            "carbon_W_m2": -7.206436950722118,
+            "change_C": 0.08304895302496189,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 612.3872052182305,
+          "35": 2093.4840642907434,
+          "29": 3591.416795228982,
+          "20": 6626.275311630331
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 2.610424381501118e-15,
+          "calcium": 1.0852157335187495e-15,
+          "magnesium": 4.139162975452625e-15,
+          "sodium_potassium": 2.4626194420117305e-15,
+          "alkalinity": 3.239742132411045e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 4.522959930211819,
+            "nitrous": 0.14470660067511798,
+            "supplied_Mt": 16187.226315126856,
+            "annual_Mt": 156.7201496826338,
+            "added_gas_W_m2": 1.0748893327004694,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.38665344362617526,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 12.84905728120564,
+            "nitrous": 0.33119334078336193,
+            "supplied_Mt": 72570.66455600417,
+            "annual_Mt": 128.77849533497056,
+            "added_gas_W_m2": 2.9142096896430716,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.0482839280936973,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 19.275014623203752,
+            "nitrous": 0.5726264937731209,
+            "supplied_Mt": 132427.58247732063,
+            "annual_Mt": 112.89608551561253,
+            "added_gas_W_m2": 3.9690431393679977,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.427722976729111,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 24.989656072197626,
+            "nitrous": 1.0689763017036917,
+            "supplied_Mt": 238617.85189548752,
+            "annual_Mt": 101.95749747464005,
+            "added_gas_W_m2": 5.0860558943555745,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.8295288325982388,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 27.57126058480447,
+            "nitrous": 2.6130343927168083,
+            "supplied_Mt": 535148.3276289689,
+            "annual_Mt": 97.83087701343712,
+            "added_gas_W_m2": 6.685127431737595,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.4047382962367183,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 27.76566044937638,
+            "nitrous": 4.7478019636646644,
+            "supplied_Mt": 926315.5176612424,
+            "annual_Mt": 97.84118781143715,
+            "added_gas_W_m2": 7.849681364073166,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.823645410232079,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 27.788376728720763,
+            "nitrous": 5.290728842833109,
+            "supplied_Mt": 1009168.1051232897,
+            "annual_Mt": 82.84063862768879,
+            "added_gas_W_m2": 8.066133112983492,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.9015062760430967,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 5.061202073937442e-15,
+          "calcium": 9.53879891888307e-16,
+          "magnesium": 4.022401677967137e-15,
+          "sodium_potassium": 3.84603691427147e-15,
+          "alkalinity": 4.4394578088168666e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {
+          "1000": {
+            "lakes": 28.72924556809353,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 12.61901818097496,
+            "dissolved": 17.02609494849998,
+            "crust_water": 19.504831476809063,
+            "rock": 7.371978758869118,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 26.934086853500514,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.031984186759274696,
+            "dissolved": 11.683220044353826,
+            "crust_water": 25.411954621251493,
+            "rock": 8.33362528197095,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 26.834567570114466,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.027956632445652198,
+            "dissolved": 18.726568994147602,
+            "crust_water": 3.4921519642363683,
+            "rock": 8.31307664407438,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 389.9612782532127,
+            "methane": 4.504651577823099,
+            "nitrous": 0.14461396677065705,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 1.0703869723806396,
+            "carbon_W_m2": -0.145099303091488,
+            "change_C": 0.33283953314213766,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 360.3261494277759,
+            "methane": 12.476604261421917,
+            "nitrous": 0.3291088518555171,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.8746454622318325,
+            "carbon_W_m2": -0.5963049101251876,
+            "change_C": 0.8195524817536511,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 18.337210346757857,
+            "nitrous": 0.5659184140686464,
+            "supplied_Mt": 36040.412393456114,
+            "annual_Mt": 95.08208279406391,
+            "added_gas_W_m2": 3.898547295161992,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.149445949636767,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 23.5681719352548,
+            "nitrous": 1.0525825964670137,
+            "supplied_Mt": 130447.03961952121,
+            "annual_Mt": 92.8527681483361,
+            "added_gas_W_m2": 4.996092672040087,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.5442491043389817,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 25.891093992225017,
+            "nitrous": 2.5645308371895448,
+            "supplied_Mt": 401873.91973693384,
+            "annual_Mt": 89.62661009895946,
+            "added_gas_W_m2": 6.588137495022961,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.116930955843679,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 26.03610547015901,
+            "nitrous": 4.653314227400119,
+            "supplied_Mt": 760362.6916896258,
+            "annual_Mt": 89.68864079181103,
+            "added_gas_W_m2": 7.754311856121816,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.536420961809788,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 26.052214774797704,
+            "nitrous": 5.184761402302735,
+            "supplied_Mt": 836643.7498479985,
+            "annual_Mt": 76.27197592493008,
+            "added_gas_W_m2": 7.971635123053487,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.614595325423681,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 612.3872052182305
+        },
+        "first_return": 614.0,
+        "check": {
+          "carbon": 9.863551869557382e-15,
+          "calcium": 2.9146132298870296e-15,
+          "magnesium": 4.187433180153788e-15,
+          "sodium_potassium": 2.4626194420117305e-15,
+          "alkalinity": 3.5254907301771126e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      }
+    },
+    "weaker_loss": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.4275687770461,
+            "methane": 3.931728691933069,
+            "nitrous": 0.13455441075832988,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8840823619890619,
+            "carbon_W_m2": -0.13827725272585134,
+            "change_C": 0.46612819328950655,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 361.91698820930213,
+            "methane": 10.2351373698675,
+            "nitrous": 0.28011626797697026,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.491257419660591,
+            "carbon_W_m2": -0.5711563698414022,
+            "change_C": 1.200063156136993,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 335.54025634508065,
+            "methane": 14.722252438520123,
+            "nitrous": 0.468842283878749,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.429654755373995,
+            "carbon_W_m2": -1.0031525481116343,
+            "change_C": 1.5165638795389753,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 293.8502628756443,
+            "methane": 17.763672890332888,
+            "nitrous": 0.8527116991563101,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.391475607532348,
+            "carbon_W_m2": -1.7605386649212296,
+            "change_C": 1.6443355891319489,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 202.43567911808776,
+            "methane": 15.611172933071554,
+            "nitrous": 1.9903218229327628,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.643630828661324,
+            "carbon_W_m2": -3.802246953706815,
+            "change_C": 1.1508649218465683,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 123.25655475654277,
+            "methane": 11.8880242485043,
+            "nitrous": 3.4115147257701754,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.474447420410979,
+            "carbon_W_m2": -6.503663252743568,
+            "change_C": -0.01825989520786775,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 109.63564994112882,
+            "methane": 11.27541781337319,
+            "nitrous": 3.7498566461271747,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.628239954373445,
+            "carbon_W_m2": -7.141268314441346,
+            "change_C": -0.3206427250424382,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 644.580512332689,
+          "35": 2159.481677755131,
+          "29": 3662.454984508709,
+          "20": 6696.13623352511
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 2.0473916717655847e-15,
+          "calcium": 1.1985863750746664e-15,
+          "magnesium": 6.2294874217128646e-15,
+          "sodium_potassium": 2.6144689800469824e-15,
+          "alkalinity": 5.2558914898524854e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 1050.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 3.9519337962342345,
+            "nitrous": 0.13468151715146268,
+            "supplied_Mt": 15438.561167705391,
+            "annual_Mt": 149.78224031489208,
+            "added_gas_W_m2": 0.8899122868260803,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.5561951792663001,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 10.645432416304963,
+            "nitrous": 0.2830240142561549,
+            "supplied_Mt": 69712.45984938444,
+            "annual_Mt": 124.82056224831051,
+            "added_gas_W_m2": 2.5469142081522,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.5918213800951249,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 15.911618226334921,
+            "nitrous": 0.4795852514554388,
+            "supplied_Mt": 128136.14429574617,
+            "annual_Mt": 110.94530931548442,
+            "added_gas_W_m2": 3.545406681143058,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.215879175714411,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 20.719326336690308,
+            "nitrous": 0.8937789990231982,
+            "supplied_Mt": 233422.35581214487,
+            "annual_Mt": 101.75754009351989,
+            "added_gas_W_m2": 4.622506365450048,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.8890664784062796,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 22.8378428254462,
+            "nitrous": 2.176975798755548,
+            "supplied_Mt": 532402.2535236094,
+            "annual_Mt": 99.3996885390083,
+            "added_gas_W_m2": 6.168927818623897,
+            "carbon_W_m2": 0.0,
+            "change_C": 3.8555798866399353,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 22.889491038078916,
+            "nitrous": 3.8885015144528965,
+            "supplied_Mt": 932324.8109747632,
+            "annual_Mt": 100.55048841196667,
+            "added_gas_W_m2": 7.2814097447640185,
+            "carbon_W_m2": 0.0,
+            "change_C": 4.550881090477511,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 22.889745244356707,
+            "nitrous": 4.316382943377233,
+            "supplied_Mt": 1017983.7437701792,
+            "annual_Mt": 85.74821084540609,
+            "added_gas_W_m2": 7.491065795904599,
+            "carbon_W_m2": 0.0,
+            "change_C": 4.6819161224403745,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 4.9436042622596575e-15,
+          "calcium": 1.947352114943311e-15,
+          "magnesium": 4.036715015570347e-15,
+          "sodium_potassium": 2.831731134530186e-15,
+          "alkalinity": 4.355223664422781e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 7755.0,
+        "accounts": {
+          "1000": {
+            "lakes": 27.712464526990626,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 10.444872502635334,
+            "dissolved": 17.981683514019576,
+            "crust_water": 19.545402605959467,
+            "rock": 7.6159695835317915,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 26.708268038155534,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.0005859416008313,
+            "dissolved": 13.307637015332478,
+            "crust_water": 26.08949924733895,
+            "rock": 8.998181345949785,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 26.708268038155534,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.00016865286006959997,
+            "dissolved": 21.00700519174084,
+            "crust_water": 3.5896518990838735,
+            "rock": 8.99680024089849,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.4275687770461,
+            "methane": 3.931728691933069,
+            "nitrous": 0.13455441075832988,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8840823619890619,
+            "carbon_W_m2": -0.13827725272585134,
+            "change_C": 0.46612819328950655,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 361.91698820930213,
+            "methane": 10.2351373698675,
+            "nitrous": 0.28011626797697026,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.491257419660591,
+            "carbon_W_m2": -0.5711563698414022,
+            "change_C": 1.200063156136993,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 14.84991688390346,
+            "nitrous": 0.4698196487426614,
+            "supplied_Mt": 31855.038915722376,
+            "annual_Mt": 92.40466606144847,
+            "added_gas_W_m2": 3.4415360928333487,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.7115168830099454,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 19.034358975562487,
+            "nitrous": 0.8672220712257794,
+            "supplied_Mt": 124980.256885922,
+            "annual_Mt": 92.48531401862073,
+            "added_gas_W_m2": 4.489678304099928,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.3666057650515575,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 21.126794101249832,
+            "nitrous": 2.1346291247146683,
+            "supplied_Mt": 397647.1912274963,
+            "annual_Mt": 90.53664366162613,
+            "added_gas_W_m2": 6.058135327319911,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 3.3468914045640465,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 21.191904595575338,
+            "nitrous": 3.8461548404120167,
+            "supplied_Mt": 761944.9471510872,
+            "annual_Mt": 91.61602868539282,
+            "added_gas_W_m2": 7.193130372987432,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 4.056263308106248,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 21.1922250615811,
+            "nitrous": 4.274036269336354,
+            "supplied_Mt": 840243.421013269,
+            "annual_Mt": 78.3831633247666,
+            "added_gas_W_m2": 7.40563737633582,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 4.18908018519899,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 644.580512332689
+        },
+        "first_return": 646.0,
+        "check": {
+          "carbon": 1.1886130199464418e-14,
+          "calcium": 1.2308398987153618e-15,
+          "magnesium": 3.3313688300488472e-15,
+          "sodium_potassium": 4.2097955450683965e-15,
+          "alkalinity": 4.8068143598596456e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 6300.0,
+        "accounts": {}
+      }
+    },
+    "stronger_loss": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.443516169045,
+            "methane": 3.914490970221138,
+            "nitrous": 0.13418456980860735,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8777394764228028,
+            "carbon_W_m2": -0.13804407897316473,
+            "change_C": 0.22620654356258046,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 362.07184438044646,
+            "methane": 10.064382942259794,
+            "nitrous": 0.2744495527231304,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.451733774484112,
+            "carbon_W_m2": -0.5687142555203124,
+            "change_C": 0.5758469476953515,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 335.8071895329328,
+            "methane": 14.444209391477953,
+            "nitrous": 0.45298809029676895,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.368756764526754,
+            "carbon_W_m2": -0.9986128749234418,
+            "change_C": 0.7248146451386277,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 294.20263266972125,
+            "methane": 17.52886496082461,
+            "nitrous": 0.8130335689745597,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.311552959771629,
+            "carbon_W_m2": -1.7536971596490893,
+            "change_C": 0.7822188991200427,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 202.97578076180625,
+            "methane": 15.648291531311752,
+            "nitrous": 1.8859163499653486,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.545991634456977,
+            "carbon_W_m2": -3.7877397213329083,
+            "change_C": 0.5376917165517029,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 123.86434873095601,
+            "methane": 11.943329896764984,
+            "nitrous": 3.2700585910322486,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.390755245688324,
+            "carbon_W_m2": -6.476880660133753,
+            "change_C": -0.026338047231018073,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 110.15449369671381,
+            "methane": 11.308601541050866,
+            "nitrous": 3.608400511389248,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.550844728273657,
+            "carbon_W_m2": -7.1155623430063635,
+            "change_C": -0.1726965182668827,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 648.1984166268049,
+          "35": 2169.2515662077835,
+          "29": 3677.879491527035,
+          "20": 6726.75059321079
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 1.6379133374124684e-15,
+          "calcium": 1.3579459958944332e-15,
+          "magnesium": 3.692003699952772e-15,
+          "sodium_potassium": 4.0133757904773615e-15,
+          "alkalinity": 4.100789602827116e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 1155.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 3.931344524790258,
+            "nitrous": 0.1342463284943565,
+            "supplied_Mt": 15408.66197121659,
+            "annual_Mt": 149.25676303375886,
+            "added_gas_W_m2": 0.8823982702098163,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.2698465658133995,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 10.41118397267886,
+            "nitrous": 0.27584674490600136,
+            "supplied_Mt": 69348.59831282862,
+            "annual_Mt": 123.90515340399782,
+            "added_gas_W_m2": 2.4960888689866865,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.7633299293537268,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 15.461716681289815,
+            "nitrous": 0.45807628562288943,
+            "supplied_Mt": 127362.30603880834,
+            "annual_Mt": 110.19291364714546,
+            "added_gas_W_m2": 3.4589229575153615,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.057774604744759,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 20.05842323924217,
+            "nitrous": 0.8312067267956601,
+            "supplied_Mt": 231989.08311374328,
+            "annual_Mt": 101.15162244916702,
+            "added_gas_W_m2": 4.48921631374862,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.3728490256111987,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 22.258912366043823,
+            "nitrous": 1.9841513418436245,
+            "supplied_Mt": 527619.5450312531,
+            "annual_Mt": 97.65518034262072,
+            "added_gas_W_m2": 5.97683490878972,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.8277782595687218,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 22.455996411797823,
+            "nitrous": 3.565772226088248,
+            "supplied_Mt": 918054.5843238562,
+            "annual_Mt": 97.65250341432589,
+            "added_gas_W_m2": 7.0948089637589575,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.1696663497733817,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 22.4912403525788,
+            "nitrous": 3.9673088191966857,
+            "supplied_Mt": 1000717.8259968163,
+            "annual_Mt": 82.64804362016793,
+            "added_gas_W_m2": 7.304978360193875,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.233938336450726,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 6.458035474367032e-15,
+          "calcium": 9.983314978826915e-16,
+          "magnesium": 2.61381721192998e-15,
+          "sodium_potassium": 3.0797959675920762e-15,
+          "alkalinity": 3.695251478293343e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {
+          "1000": {
+            "lakes": 29.208702511730618,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 9.997538281184433,
+            "dissolved": 16.595562115770164,
+            "crust_water": 19.484619223949917,
+            "rock": 7.261574932136269,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 27.769460401484857,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.048614835977491194,
+            "dissolved": 11.130801550518349,
+            "crust_water": 25.156697417159634,
+            "rock": 8.100612385581133,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 27.68731043882452,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.0440317418041776,
+            "dissolved": 17.938403714013923,
+            "crust_water": 3.455796986259002,
+            "rock": 8.07618391660645,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.443516169045,
+            "methane": 3.914490970221138,
+            "nitrous": 0.13418456980860735,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8777394764228028,
+            "carbon_W_m2": -0.13804407897316473,
+            "change_C": 0.22620654356258046,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 362.07184438044646,
+            "methane": 10.064382942259794,
+            "nitrous": 0.2744495527231304,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.451733774484112,
+            "carbon_W_m2": -0.5687142555203124,
+            "change_C": 0.5758469476953515,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 14.552587253830762,
+            "nitrous": 0.453451422076152,
+            "supplied_Mt": 31322.636742357194,
+            "annual_Mt": 91.83172751905097,
+            "added_gas_W_m2": 3.3781758736662324,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 0.81806323964795,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 18.63753095944384,
+            "nitrous": 0.819698395518497,
+            "supplied_Mt": 123938.01042024688,
+            "annual_Mt": 91.96002612686975,
+            "added_gas_W_m2": 4.389909378753181,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.127461865056803,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 20.612930125936554,
+            "nitrous": 1.9517520400916015,
+            "supplied_Mt": 394429.56649156054,
+            "annual_Mt": 89.44943926817285,
+            "added_gas_W_m2": 5.873090350503986,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.5810340276717278,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 20.757000859742053,
+            "nitrous": 3.504583665720454,
+            "supplied_Mt": 752085.4976958976,
+            "annual_Mt": 89.45560354445938,
+            "added_gas_W_m2": 6.992472946383873,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.9233528643322437,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 20.772527639349256,
+            "nitrous": 3.8981977315957286,
+            "supplied_Mt": 828131.9753304136,
+            "annual_Mt": 76.03364958865565,
+            "added_gas_W_m2": 7.202840048118314,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.9876853113458344,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 648.1984166268049
+        },
+        "first_return": 650.0,
+        "check": {
+          "carbon": 1.0603409996754784e-14,
+          "calcium": 1.0668377321737845e-15,
+          "magnesium": 4.25948855029758e-15,
+          "sodium_potassium": 3.631008808938417e-15,
+          "alkalinity": 4.100789602827116e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      }
+    },
+    "lower_factor": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.44213203627834,
+            "methane": 3.9159935634724747,
+            "nitrous": 0.1342167976742976,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8242558668034534,
+            "carbon_W_m2": -0.13806431660276175,
+            "change_C": 0.24683315556375984,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 362.0594515358219,
+            "methane": 10.078319063980427,
+            "nitrous": 0.27490975516749455,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.3039379826038817,
+            "carbon_W_m2": -0.5689096548283548,
+            "change_C": 0.6241151133558728,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 335.7875289693526,
+            "methane": 14.465607049597008,
+            "nitrous": 0.4541926530658755,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.165918420378617,
+            "carbon_W_m2": -0.9989471146174473,
+            "change_C": 0.77949133191849,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 294.18120485051776,
+            "methane": 17.54491884371237,
+            "nitrous": 0.8156764019034187,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.051405554953888,
+            "carbon_W_m2": -1.754112961648378,
+            "change_C": 0.8263698086824397,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 202.96578984228555,
+            "methane": 15.649312706426752,
+            "nitrous": 1.8894729771432175,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.208108370270178,
+            "carbon_W_m2": -3.788007728720526,
+            "change_C": 0.5108310098970191,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 123.95265463560102,
+            "methane": 11.957823007715595,
+            "nitrous": 3.266131751081724,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.99614954035035,
+            "carbon_W_m2": -6.473000376305986,
+            "change_C": -0.17153023312181817,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 110.305997752968,
+            "methane": 11.31672447619067,
+            "nitrous": 3.6044736714387233,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.146214152742795,
+            "carbon_W_m2": -7.108078952819477,
+            "change_C": -0.34599686306133304,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 647.9143980079998,
+          "35": 2168.6780712425225,
+          "29": 3677.2834432403442,
+          "20": 6727.305432862566
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 1.8426525045890268e-15,
+          "calcium": 1.2270051775729551e-15,
+          "magnesium": 4.82256404625109e-15,
+          "sodium_potassium": 4.263538902146618e-15,
+          "alkalinity": 3.7548318222050256e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 1875.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 3.9333838625192437,
+            "nitrous": 0.13428941730615898,
+            "supplied_Mt": 15411.610469851077,
+            "annual_Mt": 149.30837044738985,
+            "added_gas_W_m2": 0.8288081620513545,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.2981344406475171,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 10.434326562526842,
+            "nitrous": 0.2765515418123182,
+            "supplied_Mt": 69383.84709170951,
+            "annual_Mt": 123.99261868941763,
+            "added_gas_W_m2": 2.3472706553470184,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.8443476499412818,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 15.505949341303735,
+            "nitrous": 0.460169820670832,
+            "supplied_Mt": 127435.36886600703,
+            "annual_Mt": 110.25533629466936,
+            "added_gas_W_m2": 3.2541979805297783,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.1705826982690966,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 20.114856357212425,
+            "nitrous": 0.8370163308831942,
+            "supplied_Mt": 232106.14442255115,
+            "annual_Mt": 101.18515937584166,
+            "added_gas_W_m2": 4.224738188659622,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.5197002327303304,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 22.313846521486788,
+            "nitrous": 2.004792574678766,
+            "supplied_Mt": 527854.7456509286,
+            "annual_Mt": 97.71273203296576,
+            "added_gas_W_m2": 5.628881425472684,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.024791130315287,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 22.569873488129186,
+            "nitrous": 3.6144900799991184,
+            "supplied_Mt": 918606.4674825452,
+            "annual_Mt": 97.72797533356564,
+            "added_gas_W_m2": 6.687518885484883,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.405598537192258,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 22.60907831096958,
+            "nitrous": 4.023936121718464,
+            "supplied_Mt": 1001344.6088275274,
+            "annual_Mt": 82.72357649442553,
+            "added_gas_W_m2": 6.886328545378223,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.477113285069405,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 4.603713433346532e-15,
+          "calcium": 1.0138184505027387e-15,
+          "magnesium": 4.8045052203641884e-15,
+          "sodium_potassium": 2.398502643529888e-15,
+          "alkalinity": 5.637080469528553e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {
+          "1000": {
+            "lakes": 29.06255830716176,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 10.036462195697457,
+            "dissolved": 16.726041429006845,
+            "crust_water": 19.490407696681515,
+            "rock": 7.2949500837471,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 27.468102287725294,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.054890886489798084,
+            "dissolved": 11.332457752748217,
+            "crust_water": 25.242662281333494,
+            "rock": 8.183545301679331,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 27.37671153933757,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.04855311374619549,
+            "dissolved": 18.22255926320229,
+            "crust_water": 3.468140275299781,
+            "rock": 8.161295480157932,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.44213203627834,
+            "methane": 3.9159935634724747,
+            "nitrous": 0.1342167976742976,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8242558668034534,
+            "carbon_W_m2": -0.13806431660276175,
+            "change_C": 0.24683315556375984,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 362.0594515358219,
+            "methane": 10.078319063980427,
+            "nitrous": 0.27490975516749455,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.3039379826038817,
+            "carbon_W_m2": -0.5689096548283548,
+            "change_C": 0.6241151133558728,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 14.576288812755426,
+            "nitrous": 0.4547384383331248,
+            "supplied_Mt": 31363.502121234418,
+            "annual_Mt": 91.87602833531841,
+            "added_gas_W_m2": 3.1751019064682175,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 0.8892120424761377,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 18.669124178114526,
+            "nitrous": 0.8235087680522057,
+            "supplied_Mt": 124016.1023117852,
+            "annual_Mt": 91.99351400482877,
+            "added_gas_W_m2": 4.127493784372867,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.2318013566228143,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 20.645891497125895,
+            "nitrous": 1.9667453300965858,
+            "supplied_Mt": 394629.00381030876,
+            "annual_Mt": 89.49933462310858,
+            "added_gas_W_m2": 5.526156576875568,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.7349208580828512,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 20.80900709365644,
+            "nitrous": 3.539646547003491,
+            "supplied_Mt": 752540.9142363574,
+            "annual_Mt": 89.5434852363072,
+            "added_gas_W_m2": 6.582670731853544,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.114964481025631,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 20.840293019093913,
+            "nitrous": 3.9394991498775416,
+            "supplied_Mt": 828677.4651092364,
+            "annual_Mt": 76.12586749890275,
+            "added_gas_W_m2": 6.781721265831922,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.186565874840761,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 647.9143980079998
+        },
+        "first_return": 648.0,
+        "check": {
+          "carbon": 1.3185808294685591e-14,
+          "calcium": 1.604382610453061e-15,
+          "magnesium": 3.1425681373865607e-15,
+          "sodium_potassium": 4.352634864691969e-15,
+          "alkalinity": 3.860981617421596e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      }
+    },
+    "higher_factor": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.4395551005811,
+            "methane": 3.9187857178492274,
+            "nitrous": 0.13427668836590378,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.933423028735872,
+            "carbon_W_m2": -0.1381019945885278,
+            "change_C": 0.2860886300442,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 362.03302395259834,
+            "methane": 10.107730980806311,
+            "nitrous": 0.27588164939337184,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.6132874282523324,
+            "carbon_W_m2": -0.5693263637022827,
+            "change_C": 0.7352427456514052,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 335.73951503242887,
+            "methane": 14.516548111893474,
+            "nitrous": 0.45706065696116643,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.592899463044801,
+            "carbon_W_m2": -0.9997634585044786,
+            "change_C": 0.9327890187797926,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 294.11173994126574,
+            "methane": 17.593258220770288,
+            "nitrous": 0.8235562220646584,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.599827865933159,
+            "carbon_W_m2": -1.755461120814278,
+            "change_C": 1.0231603975201593,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 202.8180748188134,
+            "methane": 15.636102446586328,
+            "nitrous": 1.9168099407698649,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.918398062564334,
+            "carbon_W_m2": -3.791971738757427,
+            "change_C": 0.7649067077925892,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 123.60605317890602,
+            "methane": 11.898304791188625,
+            "nitrous": 3.322315064572055,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.815464370660218,
+            "carbon_W_m2": -6.488246424656753,
+            "change_C": 0.11770508999346438,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 109.86124128663747,
+            "methane": 11.280943997698628,
+            "nitrous": 3.6618503025125353,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.984193914086457,
+            "carbon_W_m2": -7.1300765374879695,
+            "change_C": -0.05247611729637812,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 647.2845356786258,
+          "35": 2166.7184909566636,
+          "29": 3673.674970665087,
+          "20": 6716.6043397129615
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 2.252130838942153e-15,
+          "calcium": 9.562525658624554e-16,
+          "magnesium": 2.5739709320735396e-15,
+          "sodium_potassium": 4.526451966865007e-15,
+          "alkalinity": 4.790559124940344e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 295.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 3.9362286579283476,
+            "nitrous": 0.134349530365641,
+            "supplied_Mt": 15415.728249579024,
+            "annual_Mt": 149.38052163627214,
+            "added_gas_W_m2": 0.9385839691600707,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.3376224070401055,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 10.466632122592463,
+            "nitrous": 0.2775369515331665,
+            "supplied_Mt": 69433.30281136997,
+            "annual_Mt": 124.11577957393251,
+            "added_gas_W_m2": 2.662531210830146,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.9577514913495956,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 15.567578284926999,
+            "nitrous": 0.4630999796166375,
+            "supplied_Mt": 127538.29385225997,
+            "annual_Mt": 110.34417590071334,
+            "added_gas_W_m2": 3.693598319108775,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.3286414387119323,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 20.193044930729588,
+            "nitrous": 0.8451550116215397,
+            "supplied_Mt": 232272.87572579374,
+            "annual_Mt": 101.2351115980418,
+            "added_gas_W_m2": 4.797064462245856,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.7255743797961471,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 22.431726023949217,
+            "nitrous": 2.0351330122240676,
+            "supplied_Mt": 528263.2103866527,
+            "annual_Mt": 97.82849182877702,
+            "added_gas_W_m2": 6.401195651065253,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.3026038741971377,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 22.728089720560995,
+            "nitrous": 3.685426372885935,
+            "supplied_Mt": 919441.6702906227,
+            "annual_Mt": 97.84094983245913,
+            "added_gas_W_m2": 7.611420235870671,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.737939391110738,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 22.771549658550718,
+            "nitrous": 4.106015560999639,
+            "supplied_Mt": 1002293.3749520897,
+            "annual_Mt": 82.83932548923453,
+            "added_gas_W_m2": 7.839501678646469,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.8199836282183206,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 3.805531877577883e-15,
+          "calcium": 1.5518010094459279e-15,
+          "magnesium": 5.478189067276818e-15,
+          "sodium_potassium": 3.2505560373871827e-15,
+          "alkalinity": 4.95819884012689e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {
+          "1000": {
+            "lakes": 28.85779132103563,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 10.0903045347123,
+            "dissolved": 16.910476838212574,
+            "crust_water": 19.498565514398535,
+            "rock": 7.342121109980321,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 27.04360010671541,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.0608761767043277,
+            "dissolved": 11.622120463365388,
+            "crust_water": 25.365517794421457,
+            "rock": 8.302518467654293,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 26.93875361218408,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.05407606415337309,
+            "dissolved": 18.630802618930712,
+            "crust_water": 3.4857900192828075,
+            "rock": 8.28358635201629,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.4395551005811,
+            "methane": 3.9187857178492274,
+            "nitrous": 0.13427668836590378,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.933423028735872,
+            "carbon_W_m2": -0.1381019945885278,
+            "change_C": 0.2860886300442,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 362.03302395259834,
+            "methane": 10.107730980806311,
+            "nitrous": 0.27588164939337184,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.6132874282523324,
+            "carbon_W_m2": -0.5693263637022827,
+            "change_C": 0.7352427456514052,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 14.629026274099534,
+            "nitrous": 0.4576106370494284,
+            "supplied_Mt": 31455.718172774607,
+            "annual_Mt": 91.97047570508018,
+            "added_gas_W_m2": 3.6033939444615215,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.0432749644252666,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 18.73350309716536,
+            "nitrous": 0.8314621306833987,
+            "supplied_Mt": 124180.05322888588,
+            "annual_Mt": 92.05429875122654,
+            "added_gas_W_m2": 4.686592325918242,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.432917294643879,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 20.70413188506447,
+            "nitrous": 1.9950723103677037,
+            "supplied_Mt": 395015.1121216857,
+            "annual_Mt": 89.59285641541628,
+            "added_gas_W_m2": 6.281016540574251,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.0064550481992938,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 20.938001914399457,
+            "nitrous": 3.6061691292760276,
+            "supplied_Mt": 753458.8631364558,
+            "annual_Mt": 89.67940562312303,
+            "added_gas_W_m2": 7.4902951051761875,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.4414502677834027,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 20.97501293088628,
+            "nitrous": 4.016971163912338,
+            "supplied_Mt": 829730.2082095527,
+            "annual_Mt": 76.26145467631876,
+            "added_gas_W_m2": 7.717678396956914,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.5232433697478567,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 647.2845356786258
+        },
+        "first_return": 648.0,
+        "check": {
+          "carbon": 1.23942025340186e-14,
+          "calcium": 1.0748372211712912e-15,
+          "magnesium": 3.2628460840672604e-15,
+          "sodium_potassium": 2.823050932882716e-15,
+          "alkalinity": 4.17272754514316e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      }
+    },
+    "more_nitrous": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.43910188560994,
+            "methane": 3.919278193902198,
+            "nitrous": 0.14872154731099213,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.9501455018086815,
+            "carbon_W_m2": -0.1381086211774285,
+            "change_C": 0.29210156496643247,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 362.02636265051444,
+            "methane": 10.115034310549056,
+            "nitrous": 0.35116920563336745,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.698590549037803,
+            "carbon_W_m2": -0.569431403596333,
+            "change_C": 0.7658897437793407,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 335.7255450257948,
+            "methane": 14.530978281312894,
+            "nitrous": 0.6114162928955128,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.723749792614893,
+            "carbon_W_m2": -1.0000010016634278,
+            "change_C": 0.9797723519575455,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 294.0878272569397,
+            "methane": 17.609078562753133,
+            "nitrous": 1.1395941151660878,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.811214595287014,
+            "carbon_W_m2": -1.7559252864285373,
+            "change_C": 1.0990323344045698,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 202.7537175701108,
+            "methane": 15.629965577233143,
+            "nitrous": 2.719155767936305,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.237273347353226,
+            "carbon_W_m2": -3.793699702253484,
+            "change_C": 0.8789892465099615,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 123.45919998480997,
+            "methane": 11.866086247596616,
+            "nitrous": 4.745276330960659,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 7.167238064195164,
+            "carbon_W_m2": -6.494718992471416,
+            "change_C": 0.24191496470895477,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 109.69228452234498,
+            "methane": 11.246247765682993,
+            "nitrous": 5.232417897201619,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 7.337247524988449,
+            "carbon_W_m2": -7.138456461607355,
+            "change_C": 0.07150805843919204,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 647.1247144185188,
+          "35": 2166.0260299008405,
+          "29": 3672.20235923496,
+          "20": 6711.780742438645
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 4.504261677884275e-15,
+          "calcium": 1.0597597378987873e-15,
+          "magnesium": 2.7155631381947996e-15,
+          "sodium_potassium": 2.9230185710740102e-15,
+          "alkalinity": 3.363042391143047e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 3.9367262102898697,
+            "nitrous": 0.14883899664083672,
+            "supplied_Mt": 15416.448935295344,
+            "annual_Mt": 149.39143643333173,
+            "added_gas_W_m2": 0.9551344983347666,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.34357587490377334,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 10.474471901962048,
+            "nitrous": 0.35383523947244444,
+            "supplied_Mt": 69445.34969005003,
+            "annual_Mt": 124.1494650713539,
+            "added_gas_W_m2": 2.7455344331643112,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.9876089666926104,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 15.584465866319187,
+            "nitrous": 0.621135805921012,
+            "supplied_Mt": 127566.6963411465,
+            "annual_Mt": 110.37091274752376,
+            "added_gas_W_m2": 3.8191126154327986,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.3737907702957481,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 20.21779037499679,
+            "nitrous": 1.1743428719391087,
+            "supplied_Mt": 232326.2486438214,
+            "annual_Mt": 101.25881464265059,
+            "added_gas_W_m2": 5.003224725103724,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.7997332472700744,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 22.48197336825523,
+            "nitrous": 2.910926996099771,
+            "supplied_Mt": 528429.9240822481,
+            "annual_Mt": 97.86628060392519,
+            "added_gas_W_m2": 6.6989102500364925,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.4096961779423207,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 22.781122639451937,
+            "nitrous": 5.333598916606898,
+            "supplied_Mt": 919755.7821848938,
+            "annual_Mt": 97.87771191695532,
+            "added_gas_W_m2": 7.916396428250363,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.8476437964110985,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 22.82382324692071,
+            "nitrous": 5.952153879731817,
+            "supplied_Mt": 1002643.7883857079,
+            "annual_Mt": 82.87504082728388,
+            "added_gas_W_m2": 8.140626612711062,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.9283026794691756,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 2.4621284874207707e-15,
+          "calcium": 1.4317665565552478e-15,
+          "magnesium": 2.723906722108052e-15,
+          "sodium_potassium": 3.831057694531318e-15,
+          "alkalinity": 4.79787549473569e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {
+          "1000": {
+            "lakes": 28.79921036965355,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 10.106579191658124,
+            "dissolved": 16.963678067135884,
+            "crust_water": 19.500824245740365,
+            "rock": 7.3557042909483386,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 26.903447624305006,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.059927465364317,
+            "dissolved": 11.71526125814841,
+            "crust_water": 25.41039981719144,
+            "rock": 8.34235892832859,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 26.800351746270316,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.0526685448777945,
+            "dissolved": 18.76076522146129,
+            "crust_water": 3.4921431875799387,
+            "rock": 8.32279530442892,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.43910188560994,
+            "methane": 3.919278193902198,
+            "nitrous": 0.14872154731099213,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.9501455018086815,
+            "carbon_W_m2": -0.1381086211774285,
+            "change_C": 0.29210156496643247,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 362.02636265051444,
+            "methane": 10.115034310549056,
+            "nitrous": 0.35116920563336745,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.698590549037803,
+            "carbon_W_m2": -0.569431403596333,
+            "change_C": 0.7658897437793407,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 14.64399176304904,
+            "nitrous": 0.6123037002154967,
+            "supplied_Mt": 31482.34252960972,
+            "annual_Mt": 92.00063913857426,
+            "added_gas_W_m2": 3.733653812654057,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.090131347748377,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 18.75464485920263,
+            "nitrous": 1.1523238279875643,
+            "supplied_Mt": 124234.69760077019,
+            "annual_Mt": 92.08166034153514,
+            "added_gas_W_m2": 4.8948244592266645,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.5078214442785676,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 20.735038113321018,
+            "nitrous": 2.8451888855401886,
+            "supplied_Mt": 395179.7012452476,
+            "annual_Mt": 89.65608419795169,
+            "added_gas_W_m2": 6.580800828005582,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.114291849211295,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 20.98371998769722,
+            "nitrous": 5.204792243202659,
+            "supplied_Mt": 753817.5183755852,
+            "annual_Mt": 89.72411185217976,
+            "added_gas_W_m2": 7.8003022515138545,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.552964380942422,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 21.02019856640442,
+            "nitrous": 5.8076163066962145,
+            "supplied_Mt": 830133.0808529808,
+            "annual_Mt": 76.3055557656502,
+            "added_gas_W_m2": 8.025676595783684,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.634034835049537,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 647.1247144185188
+        },
+        "first_return": 648.0,
+        "check": {
+          "carbon": 1.0541269049979703e-14,
+          "calcium": 1.6965233336809906e-15,
+          "magnesium": 3.736849396698018e-15,
+          "sodium_potassium": 2.6605736589998974e-15,
+          "alkalinity": 3.243784835089238e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      }
+    },
+    "faster": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 391.0715019612725,
+            "methane": 3.9185280712145727,
+            "nitrous": 0.13425153040508658,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.87912611779022,
+            "carbon_W_m2": -0.12886958926842063,
+            "change_C": 0.26987826702789536,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 364.7237955367584,
+            "methane": 10.117441859274932,
+            "nitrous": 0.27551183436905363,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.461627226209752,
+            "carbon_W_m2": -0.5270537563617061,
+            "change_C": 0.6958944249500961,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 340.50205143002944,
+            "methane": 14.565422877961149,
+            "nitrous": 0.45607772920054085,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.3858535218734866,
+            "carbon_W_m2": -0.9193529219099599,
+            "change_C": 0.8872364081295423,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 302.01052461146026,
+            "methane": 17.765711265449195,
+            "nitrous": 0.8213391060672555,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.340200114910006,
+            "carbon_W_m2": -1.604167824774951,
+            "change_C": 0.9841909066074295,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 215.28918288101272,
+            "methane": 16.130778963002914,
+            "nitrous": 1.9129220922779862,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.6014929844262555,
+            "carbon_W_m2": -3.4670707650645998,
+            "change_C": 0.7677829485897246,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 137.5520338761861,
+            "methane": 12.454508581057537,
+            "nitrous": 3.3227038390970285,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.457351487096188,
+            "carbon_W_m2": -5.906191808009664,
+            "change_C": 0.1982602128642458,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 123.74286637893472,
+            "methane": 11.814470805711561,
+            "nitrous": 3.664589739257957,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.617301127638699,
+            "carbon_W_m2": -6.482223286012264,
+            "change_C": 0.048589478966395414,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 714.8406258811011,
+          "35": 2413.805067486659,
+          "29": 4082.9048209401612,
+          "20": 7414.2592412218155
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 1.3450432885166402e-15,
+          "calcium": 1.6049813917367602e-15,
+          "magnesium": 2.954105167736838e-15,
+          "sodium_potassium": 2.4766355421141022e-15,
+          "alkalinity": 3.989357545713116e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 3.9348057165455943,
+            "nitrous": 0.13431946149224683,
+            "supplied_Mt": 14388.729663256778,
+            "annual_Mt": 139.123483794996,
+            "added_gas_W_m2": 0.8836639644937747,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.3178668766034607,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 10.450469902636867,
+            "nitrous": 0.27704373133748456,
+            "supplied_Mt": 64322.67900640966,
+            "annual_Mt": 113.95121179244845,
+            "added_gas_W_m2": 2.504684264170946,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.9009716316608548,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 15.536762939048792,
+            "nitrous": 0.46163292079943347,
+            "supplied_Mt": 117368.79217720222,
+            "annual_Mt": 100.26710769850432,
+            "added_gas_W_m2": 3.473533616630326,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.2494809405608422,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 20.15401356516989,
+            "nitrous": 0.8410791031299716,
+            "supplied_Mt": 212080.28010008184,
+            "annual_Mt": 91.25240601212752,
+            "added_gas_W_m2": 4.510380636461799,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.6224500068033965,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 22.368375763139497,
+            "nitrous": 2.0196733885727567,
+            "supplied_Mt": 478255.1425014837,
+            "annual_Mt": 87.93431718788416,
+            "added_gas_W_m2": 6.013646340558393,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.163196708339456,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 22.649239414008356,
+            "nitrous": 3.6496026566211675,
+            "supplied_Mt": 830059.9685397571,
+            "annual_Mt": 88.03745814718863,
+            "added_gas_W_m2": 7.148030207803705,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.5712512078314544,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 22.690621567285916,
+            "nitrous": 4.064602498903264,
+            "supplied_Mt": 903117.0628346972,
+            "annual_Mt": 73.05250946247457,
+            "added_gas_W_m2": 7.361400301601323,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.6480035571420775,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 4.68683271084367e-15,
+          "calcium": 1.2434908815770367e-15,
+          "magnesium": 4.426819338753856e-15,
+          "sodium_potassium": 4.464929251182457e-15,
+          "alkalinity": 3.2111279284447384e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {
+          "1000": {
+            "lakes": 18.927972385392994,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 10.063439891357312,
+            "dissolved": 16.817869279468198,
+            "crust_water": 19.494472878520078,
+            "rock": 7.31843668141135,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 17.51097462035188,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.05798701276993139,
+            "dissolved": 11.476015714916782,
+            "crust_water": 25.30363469909727,
+            "rock": 8.242529276446305,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 17.431093869898934,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.05137150233340669,
+            "dissolved": 18.42491876370942,
+            "crust_water": 3.476898376020368,
+            "rock": 8.221910127835903,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 391.0715019612725,
+            "methane": 3.9185280712145727,
+            "nitrous": 0.13425153040508658,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.87912611779022,
+            "carbon_W_m2": -0.12886958926842063,
+            "change_C": 0.26987826702789536,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 364.7237955367584,
+            "methane": 10.117441859274932,
+            "nitrous": 0.27551183436905363,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.461627226209752,
+            "carbon_W_m2": -0.5270537563617061,
+            "change_C": 0.6958944249500961,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 14.6322305666827,
+            "nitrous": 0.4563982489107186,
+            "supplied_Mt": 22597.90924606665,
+            "annual_Mt": 81.89750645288164,
+            "added_gas_W_m2": 3.3917041988055012,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 0.9671270609637871,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 18.7109187106932,
+            "nitrous": 0.8277218669654626,
+            "supplied_Mt": 105941.15840477844,
+            "annual_Mt": 82.98610104263332,
+            "added_gas_W_m2": 4.407493632249215,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.3325214048199656,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 20.675416068193414,
+            "nitrous": 1.9811371246017087,
+            "supplied_Mt": 349916.69958033296,
+            "annual_Mt": 80.68315868181196,
+            "added_gas_W_m2": 5.902984787736116,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.8704714872984851,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 20.87268199993466,
+            "nitrous": 3.572622532803759,
+            "supplied_Mt": 672815.3667785961,
+            "annual_Mt": 80.83341454267646,
+            "added_gas_W_m2": 7.0350964466889865,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.277708640172389,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 20.907604261425636,
+            "nitrous": 3.97793333578831,
+            "supplied_Mt": 740248.842362574,
+            "annual_Mt": 67.43057081096106,
+            "added_gas_W_m2": 7.248136435451621,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.354342245864807,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 714.8406258811011
+        },
+        "first_return": 716.0,
+        "check": {
+          "carbon": 9.159589921738989e-15,
+          "calcium": 1.6049813917367602e-15,
+          "magnesium": 3.59842030707413e-15,
+          "sodium_potassium": 2.8705269006898923e-15,
+          "alkalinity": 5.415649586451265e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      }
+    },
+    "spatial_fit": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.41051640689494,
+            "methane": 3.9173529128077056,
+            "nitrous": 0.13424657177037466,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8787975336593146,
+            "carbon_W_m2": -0.13852659338175677,
+            "change_C": 0.2662863046148262,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 361.65678778082935,
+            "methane": 10.090278981199818,
+            "nitrous": 0.2753824438157956,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.458041851414224,
+            "carbon_W_m2": -0.5752621391275294,
+            "change_C": 0.6772634514068726,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 334.8282457900588,
+            "methane": 14.478581658836553,
+            "nitrous": 0.4555523826771609,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.3779343280727043,
+            "carbon_W_m2": -1.0152792395958077,
+            "change_C": 0.8498816559704975,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 292.2315901683687,
+            "methane": 17.525368665477842,
+            "nitrous": 0.8192461690653658,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.321787666312906,
+            "carbon_W_m2": -1.7920720945533901,
+            "change_C": 0.9099757597912094,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 199.91356509043254,
+            "methane": 15.522574461474798,
+            "nitrous": 1.9007004362608098,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.552720351414554,
+            "carbon_W_m2": -3.870507859782675,
+            "change_C": 0.6051164831697939,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 121.35665857052425,
+            "methane": 11.83605656543864,
+            "nitrous": 3.2867065576907524,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.39397825685738,
+            "carbon_W_m2": -6.588242443176034,
+            "change_C": -0.0698796744262373,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 107.89316979951046,
+            "methane": 11.211600917999785,
+            "nitrous": 3.6250484780477517,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.5535918670075946,
+            "carbon_W_m2": -7.228498170430244,
+            "change_C": -0.24277368693182294,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 637.7024432056546,
+          "35": 2113.6858513608895,
+          "29": 3581.8147041506545,
+          "20": 6579.991355577134
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 2.0473916717655847e-15,
+          "calcium": 1.1009176974531913e-15,
+          "magnesium": 3.2479020111678816e-15,
+          "sodium_potassium": 3.1256947926926797e-15,
+          "alkalinity": 8.31322183549554e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 1355.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 3.9348057165455943,
+            "nitrous": 0.13431946149224683,
+            "supplied_Mt": 15470.696241200036,
+            "annual_Mt": 150.38357237877543,
+            "added_gas_W_m2": 0.8836639644937747,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.3178668766034607,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 10.450469902636867,
+            "nitrous": 0.27704373133748456,
+            "supplied_Mt": 70333.72365075795,
+            "annual_Mt": 127.03955380768492,
+            "added_gas_W_m2": 2.504684264170946,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.9009716316608548,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 15.536762939048792,
+            "nitrous": 0.46163292079943347,
+            "supplied_Mt": 130223.79829748948,
+            "annual_Mt": 114.44536673632652,
+            "added_gas_W_m2": 3.473533616630326,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.2494809405608422,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 20.15401356516989,
+            "nitrous": 0.8410791031299716,
+            "supplied_Mt": 239756.63621401743,
+            "annual_Mt": 106.59327644214461,
+            "added_gas_W_m2": 4.510380636461799,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.6224500068033965,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 22.368375763139497,
+            "nitrous": 2.0196733885727567,
+            "supplied_Mt": 554803.1741952286,
+            "annual_Mt": 104.98731162542836,
+            "added_gas_W_m2": 6.013646340558393,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.163196708339456,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 22.649239414008356,
+            "nitrous": 3.6496026566211675,
+            "supplied_Mt": 977686.1960203848,
+            "annual_Mt": 106.42215370385665,
+            "added_gas_W_m2": 7.148030207803705,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.5712512078314544,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 22.690621567285916,
+            "nitrous": 4.064602498903264,
+            "supplied_Mt": 1069255.3532454935,
+            "annual_Mt": 91.68761818446423,
+            "added_gas_W_m2": 7.361400301601323,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.6480035571420775,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 2.5728711886992663e-15,
+          "calcium": 1.2434908815770367e-15,
+          "magnesium": 4.426819338753856e-15,
+          "sodium_potassium": 4.464929251182457e-15,
+          "alkalinity": 3.2111279284447384e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {
+          "1000": {
+            "lakes": 33.10623142321862,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 10.063439891357312,
+            "dissolved": 16.817869279468198,
+            "crust_water": 19.494472878520078,
+            "rock": 7.31843668141135,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 35.895670177030105,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.05798701276993139,
+            "dissolved": 11.476015714916782,
+            "crust_water": 25.30363469909727,
+            "rock": 8.242529276446305,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 36.06620259189264,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.05137150233340669,
+            "dissolved": 18.42491876370942,
+            "crust_water": 3.476898376020368,
+            "rock": 8.221910127835903,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 390.41051640689494,
+            "methane": 3.9173529128077056,
+            "nitrous": 0.13424657177037466,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8787975336593146,
+            "carbon_W_m2": -0.13852659338175677,
+            "change_C": 0.2662863046148262,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 361.65678778082935,
+            "methane": 10.090278981199818,
+            "nitrous": 0.2753824438157956,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.458041851414224,
+            "carbon_W_m2": -0.5752621391275294,
+            "change_C": 0.6772634514068726,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 14.599244380524517,
+            "nitrous": 0.4561467720737965,
+            "supplied_Mt": 33248.54156561631,
+            "annual_Mt": 94.90470043621616,
+            "added_gas_W_m2": 3.388581243192137,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 0.9660036880681185,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 18.700263690051504,
+            "nitrous": 0.8274512706414346,
+            "supplied_Mt": 129442.42106384976,
+            "annual_Mt": 95.9852725441399,
+            "added_gas_W_m2": 4.406424954636527,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.3321369858230498,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 20.675070230765353,
+            "nitrous": 1.9808513329770387,
+            "supplied_Mt": 414712.0358140351,
+            "annual_Mt": 95.09754660258997,
+            "added_gas_W_m2": 5.902708171498132,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.8703719843843472,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 20.872652651279495,
+            "nitrous": 3.572327254058765,
+            "supplied_Mt": 797763.2262961924,
+            "annual_Mt": 96.41947626108848,
+            "added_gas_W_m2": 7.034932462265674,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.2776496525724137,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 20.90757944759221,
+            "nitrous": 3.9776362064097732,
+            "supplied_Mt": 880897.0627561723,
+            "annual_Mt": 83.24031345215579,
+            "added_gas_W_m2": 7.247988352368127,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.3542889782097713,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 637.7024432056546
+        },
+        "first_return": 638.0,
+        "check": {
+          "carbon": 9.505636142081072e-15,
+          "calcium": 2.4178885033825056e-15,
+          "magnesium": 3.9763365025708575e-15,
+          "sodium_potassium": 2.278633064088654e-15,
+          "alkalinity": 6.615667912134619e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      }
+    },
+    "cool_fit": {
+      "free": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 388.87402801456295,
+            "methane": 3.9146222269577695,
+            "nitrous": 0.13423502545057917,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8780335237598776,
+            "carbon_W_m2": -0.1610380251383976,
+            "change_C": 0.25791378718958313,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 354.5871160584448,
+            "methane": 10.027523922103649,
+            "nitrous": 0.2750801993814225,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.4497124002387607,
+            "carbon_W_m2": -0.6879615765155265,
+            "change_C": 0.6337275867204649,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 322.20654798087963,
+            "methane": 14.276230997627271,
+            "nitrous": 0.4543326423053996,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 3.3593252251310037,
+            "carbon_W_m2": -1.2346365812303244,
+            "change_C": 0.7642816388676097,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 271.41220372394463,
+            "methane": 16.98877644108952,
+            "nitrous": 0.8144370507651447,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 4.279626937130272,
+            "carbon_W_m2": -2.205767780913545,
+            "change_C": 0.7459975273290026,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 170.61161813856938,
+            "methane": 14.339353956356742,
+            "nitrous": 1.8739076540527853,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 5.45312784210253,
+            "carbon_W_m2": -4.73346932078965,
+            "change_C": 0.2588717154736954,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 93.99965791461966,
+            "methane": 10.739171773947856,
+            "nitrous": 3.2321856544095864,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.28094679006742,
+            "carbon_W_m2": -7.9790539081700835,
+            "change_C": -0.6108340132197394,
+            "below_CO2_table": true
+          },
+          "10000": {
+            "co2": 81.76760109443545,
+            "methane": 10.155937952684496,
+            "nitrous": 3.5705275747665857,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 6.443941242847944,
+            "carbon_W_m2": -8.73810136183797,
+            "change_C": -0.8252430117701383,
+            "below_CO2_table": true
+          }
+        },
+        "to_Pa_yr": {
+          "43": 512.8650479919405,
+          "35": 1645.6708921574234,
+          "29": 2796.8828720987217,
+          "20": 5247.575919971692
+        },
+        "first_return": null,
+        "check": {
+          "carbon": 3.79674033413519e-15,
+          "calcium": 8.525210215727824e-16,
+          "magnesium": 2.286722945483503e-15,
+          "sodium_potassium": 3.29568703499373e-15,
+          "alkalinity": 5.3214757531444885e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 3680.0,
+        "accounts": {}
+      },
+      "supply": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 400.00000000000006,
+            "methane": 3.9348057165455943,
+            "nitrous": 0.13431946149224683,
+            "supplied_Mt": 17998.16235016661,
+            "annual_Mt": 176.8102411165445,
+            "added_gas_W_m2": 0.8836639644937747,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.3178668766034607,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 400.00000000000006,
+            "methane": 10.450469902636867,
+            "nitrous": 0.27704373133748456,
+            "supplied_Mt": 84543.63520780441,
+            "annual_Mt": 158.2483589718046,
+            "added_gas_W_m2": 2.504684264170946,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.9009716316608548,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 400.00000000000006,
+            "methane": 15.536762939048792,
+            "nitrous": 0.46163292079943347,
+            "supplied_Mt": 160822.2700890635,
+            "annual_Mt": 148.50505231229684,
+            "added_gas_W_m2": 3.473533616630326,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.2494809405608422,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 400.00000000000006,
+            "methane": 20.15401356516989,
+            "nitrous": 0.8410791031299716,
+            "supplied_Mt": 306096.917423089,
+            "annual_Mt": 143.69398805576094,
+            "added_gas_W_m2": 4.510380636461799,
+            "carbon_W_m2": 0.0,
+            "change_C": 1.6224500068033965,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 400.00000000000006,
+            "methane": 22.368375763139497,
+            "nitrous": 2.0196733885727567,
+            "supplied_Mt": 740098.255123046,
+            "annual_Mt": 146.9128464795486,
+            "added_gas_W_m2": 6.013646340558393,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.163196708339456,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 400.00000000000006,
+            "methane": 22.649239414008356,
+            "nitrous": 3.6496026566211675,
+            "supplied_Mt": 1340053.5665788986,
+            "annual_Mt": 152.70124413778544,
+            "added_gas_W_m2": 7.148030207803705,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.5712512078314544,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 400.00000000000006,
+            "methane": 22.690621567285916,
+            "nitrous": 4.064602498903264,
+            "supplied_Mt": 1478318.1996652475,
+            "annual_Mt": 138.78535149362403,
+            "added_gas_W_m2": 7.361400301601323,
+            "carbon_W_m2": 0.0,
+            "change_C": 2.6480035571420775,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {},
+        "first_return": 2.0,
+        "check": {
+          "carbon": 2.1859826103406755e-15,
+          "calcium": 1.2434908815770367e-15,
+          "magnesium": 4.426819338753856e-15,
+          "sodium_potassium": 4.464929251182457e-15,
+          "alkalinity": 3.2111279284447384e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {
+          "1000": {
+            "lakes": 67.16591699921409,
+            "peat": 22.683532203429504,
+            "seas": 2.7627846191731518,
+            "land_and_sky": 2.198599759762526,
+            "methane_change": 10.063439891357312,
+            "dissolved": 16.817869279468198,
+            "crust_water": 19.494472878520078,
+            "rock": 7.31843668141135,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "9000": {
+            "lakes": 82.17476061095778,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 9.993152e-10,
+            "methane_change": 0.05798701276993139,
+            "dissolved": 11.476015714916782,
+            "crust_water": 25.30363469909727,
+            "rock": 8.242529276446305,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          },
+          "10000": {
+            "lakes": 83.16393590104761,
+            "peat": 22.683532203429515,
+            "seas": 2.762784619173152,
+            "land_and_sky": 6.72616e-11,
+            "methane_change": 0.05137150233340669,
+            "dissolved": 18.42491876370942,
+            "crust_water": 3.476898376020368,
+            "rock": 8.221910127835903,
+            "carbonate": 0.0,
+            "recovered": -0.0
+          }
+        }
+      },
+      "floor": {
+        "series": {
+          "0": {
+            "co2": 400.00000000000006,
+            "methane": 1.87,
+            "nitrous": 0.1,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.0,
+            "carbon_W_m2": 0.0,
+            "change_C": 0.0,
+            "below_CO2_table": false
+          },
+          "100": {
+            "co2": 388.87402801456295,
+            "methane": 3.9146222269577695,
+            "nitrous": 0.13423502545057917,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 0.8780335237598776,
+            "carbon_W_m2": -0.1610380251383976,
+            "change_C": 0.25791378718958313,
+            "below_CO2_table": false
+          },
+          "500": {
+            "co2": 354.5871160584448,
+            "methane": 10.027523922103649,
+            "nitrous": 0.2750801993814225,
+            "supplied_Mt": 0.0,
+            "annual_Mt": 0.0,
+            "added_gas_W_m2": 2.4497124002387607,
+            "carbon_W_m2": -0.6879615765155265,
+            "change_C": 0.6337275867204649,
+            "below_CO2_table": false
+          },
+          "1000": {
+            "co2": 353.6475039065713,
+            "methane": 14.547879961415994,
+            "nitrous": 0.45571890560404393,
+            "supplied_Mt": 58677.93727832923,
+            "annual_Mt": 124.82135714126906,
+            "added_gas_W_m2": 3.38361331247455,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 0.9642166505925253,
+            "below_CO2_table": false
+          },
+          "2000": {
+            "co2": 353.6475039065713,
+            "methane": 18.683663607433605,
+            "nitrous": 0.826992858228019,
+            "supplied_Mt": 185276.8034267645,
+            "annual_Mt": 127.16661687197113,
+            "added_gas_W_m2": 4.404698151066259,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.3315158292754892,
+            "below_CO2_table": false
+          },
+          "5000": {
+            "co2": 353.6475039065713,
+            "methane": 20.674528194522782,
+            "nitrous": 1.980367849875087,
+            "supplied_Mt": 570382.6160981712,
+            "annual_Mt": 130.09232907457437,
+            "added_gas_W_m2": 5.902242107453949,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 1.870204334318288,
+            "below_CO2_table": false
+          },
+          "9000": {
+            "co2": 353.6475039065713,
+            "methane": 20.872603365970146,
+            "nitrous": 3.5718277377130416,
+            "supplied_Mt": 1100749.5343468648,
+            "annual_Mt": 135.00847488409482,
+            "added_gas_W_m2": 7.034655037632273,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.2775498588665988,
+            "below_CO2_table": false
+          },
+          "10000": {
+            "co2": 353.6475039065713,
+            "methane": 20.907537576738783,
+            "nitrous": 3.9771335591595585,
+            "supplied_Mt": 1222846.079078083,
+            "annual_Mt": 122.56066657366064,
+            "added_gas_W_m2": 7.247737822604927,
+            "carbon_W_m2": -0.7031090800174358,
+            "change_C": 2.354198858982866,
+            "below_CO2_table": false
+          }
+        },
+        "to_Pa_yr": {
+          "43": 512.8650479919405
+        },
+        "first_return": 514.0,
+        "check": {
+          "carbon": 1.092059229742208e-14,
+          "calcium": 9.949041634237026e-16,
+          "magnesium": 5.274098555511461e-15,
+          "sodium_potassium": 4.121084493001879e-15,
+          "alkalinity": 3.842970505319168e-15,
+          "lime": 0.0
+        },
+        "outside_yr": 0.0,
+        "accounts": {}
+      }
+    }
+  },
+  "evidence": "Instantaneous temperature sensitivity to gases, without ocean lag. Same rain, light, soils, food and geometry. No radiation limit or stability assessment.",
+  "reading_rule": "Years since age 1000. Degrees relative to the starting 400, 1.87, 0.10 ppm CO2, methane and nitrous oxide. Biology uses the nearest endpoint outside 0\u20133 \u00b0C. outside_yr counts that time. CO2 forcing below 150 ppm extends the earlier fit."
+}

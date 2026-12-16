@@ -1,5 +1,7 @@
 # Methane and nitrous oxide in the cooler climate
 
+The [carbon return study](../carbon_return/README.md) follows these gases together with changing CO₂ and plant stocks after deliberate methane and nitrous oxide controls cease. It also estimates how much decomposition can reduce carbon replenishment.
+
 16 December 2026 · [Annual and ten-year budgets](emission_budget.json) · [Rebuild the comparison](#reproduction)
 
 **A cooler world gives us less methane from open water, but it does not guarantee less work removing methane from the air.** The nutrient-poor lake and sea calculation falls from 0.57 to about 0.12 million tonnes a year. Wetlands matter more. At the assumed extent of 986,000 km² they supply 26.33 million tonnes a year before prevention. The old accounts allowed 19.7 million tonnes. That increase comes from changing the estimate of wetland emissions. Cooling itself reduces the flux in this calculation.

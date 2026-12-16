@@ -1,5 +1,7 @@
 # The Open Moon's carbon cycle
 
+The [cooler climate comparison](../carbon_return/README.md) revisits organic burial lake by lake, updates land runoff and weathering, and follows three gas management paths for 10,000 years. The calculations below retain the earlier climate for comparison.
+
 12 October 2026. On the author's request the carbon cycle is worked out again with the project's present parameters.
 This box model answers resources' [question 7](../../../resources/questions.md) and the
 [CO2 study](../atmospheric_co2/README.md)'s next work: the air, the land's plants and soils with their carbonate, the
