@@ -32,6 +32,21 @@ For a garden needing 0.5 mm per day, that high snow alone implies about **10 km�
 
 A regional irrigation experiment would need to remove intercepted water from the source levels, track its storage, transport and release, and return it to the receiving column or soil. The comparison should count the lost evaporation and sublimation aloft, the heat needed to melt snow, evaporation of released rain, soil moisture, evapotranspiration, clouds and precipitation downwind. The unmanaged experiment provides a comparison for such work. It contains no imposed garden rainfall.
 
+## At the target temperature during year 35
+
+Coupled year 35 averaged **287.5038 K**, within 0.02 K of the target. The world gained 7.82 W/m² that year and the seas stored 17.33 W/m² of water area. Year 36 rose to 287.73 K. The [year 35 map](crossing35.json) therefore describes a passage through the temperature range. The viewer is `crossing35.html` in the same research archive as the first comparison.
+
+To check what a collector at a fixed altitude might encounter, [a second calculation](flight_heights.py) follows the moving layer heights through all 1,320 intervals before averaging the fluxes. It uses the 565 land cells below 0.1 mm of mean surface precipitation per Earth day in this year. They cover 22.96% of the land. The [six-height record](altitudes_35_35.json) keeps the mean flux separate from how often a substantial event occurred.
+
+| Altitude above sea level | Falling water (mm/day) | During intervals with no surface arrival (mm/day over all time) | Time at or above 0.1 mm/day | Mean longest gap below 0.1 mm/day (Earth days) |
+|---|---:|---:|---:|---:|
+| 10 km | 0.02500 | 0 | 0.89% | 185 |
+| 20 km | 0.00869 | 0.00083 | 0.66% | 200 |
+| 45 km | 0.04940 | 0.03787 | 8.77% | 26.7 |
+| 60 km | 0.05021 | 0.04579 | 12.88% | 17.4 |
+
+At 45 km, **77% of the snow** crossed that height during intervals with no ground arrival. Interpolation through the mean heights gave a dry-interval contribution of 0.037873 mm/day. Following the level heights at each interval gave 0.037866 mm/day. The difference is small in this regional average. A flyer could experience much larger differences over a particular route. The last column takes the longest observed gap separately at each cell, then averages those durations over area. Weaker precipitation may still occur in a gap. The high snow would require capture, descent and melting before the water could reach a garden.
+
 ## Reading the maps
 
 The offline viewer opens on falling water during intervals with no surface arrival. Select a cell to see its rain and snow profile. Choose local height, sea-level altitude or a model level and a solar bin. The [methods and file guide](methods.md) give the altitude convention, evidence limits, convergence tests and reproduction commands. The portable products and viewers are in `/media/projectspace/terluna-research/water-lock-20261218-fp5vEqTC/` as `reference.npz`, `reference.html`, `warming.npz` and `warming.html`. The adjacent JSON receipts pin the data and their producers. Generated maps stay on the research drive.

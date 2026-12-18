@@ -127,3 +127,21 @@ def test_temperature_alone_cannot_pass():
     assert not review([dict(y, temperature_K=TARGET+.2) for y in years])['eligible']
     assert not review([dict(y, temperature_K=TARGET+.008*(y['year']-9.5)) for y in years])['eligible']
     assert not review([dict(y, net_W_m2=.03*(y['year']-9.5)) for y in years])['eligible']
+
+
+def test_altitudes_follow_moving_faces():
+    from research.studies.water_lock.flight_heights import cross, HEIGHTS
+    receipt = combine.read(HERE/'altitudes_35_35.json')
+    near = combine.read(HERE/'crossing35.json')
+    assert receipt['records'] == [near['years'][0]['source']]
+    assert receipt['script'] == combine.digest(HERE/'flight_heights.py')
+    assert receipt['height_km'] == list(HEIGHTS)
+    np.testing.assert_allclose(receipt['mean_levels']['snow_dry'],
+                               [near['dry_land']['above_sea'][str(int(k))]['snow_dry'] for k in HEIGHTS])
+    assert abs(receipt['mean_levels']['snow_dry'][4]-receipt['interval']['snow_dry'][4]) < 1.e-5
+    assert receipt['interval']['snow_dry'][0] == receipt['interval']['rain_dry'][0] == 0.
+    z = np.array([[[80000., 70000.]], [[15000., 30000.]], [[0., 0.]]])
+    calculated = cross(z, z*.002)
+    np.testing.assert_allclose(calculated, np.broadcast_to(2*HEIGHTS[:, None, None], calculated.shape))
+    with pytest.raises(ValueError):
+        cross(z[::-1], z)
