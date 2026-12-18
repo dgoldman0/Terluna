@@ -1,0 +1,25 @@
+{
+  "schema": "terluna.water-lock.biological-rates/1",
+  "parent": "5c86f9aa416740ec34145f2b4633c2892542e5431b06560f4d6bdc91c07502f2",
+  "balance": "6724554e030dbd3396d57f773e521e6543362fe95744eba4ec9426b26bdda104",
+  "state": "3eaaa60d066788039956f94ef4bb660385964be0344404fd8d23a11a713d03fd",
+  "start_K": 284.5179828000669,
+  "initial_ppm": 22.561926413611236,
+  "Mt_per_ppm": 1755.1042,
+  "offset_K": [
+    0.0,
+    2.0,
+    3.0
+  ],
+  "source_Mt_per_year": [
+    41.356652359014895,
+    46.86272220999211,
+    50.03188526023051
+  ],
+  "uptake_Mt_per_year_ppm": [
+    1.8974978207098245,
+    2.0920065345752823,
+    2.1857674761528902
+  ],
+  "rule": "Linear interpolation in annual temperature anomaly, endpoints held outside the range."
+}

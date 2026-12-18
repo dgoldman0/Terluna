@@ -1,0 +1,144 @@
+{
+  "schema": "terluna.water-lock.atlas/1",
+  "run": "water-lock-20261218-fp5vEqTC",
+  "case": "warm",
+  "coupled_years": [
+    30,
+    31
+  ],
+  "producer": {
+    "domain": "climate",
+    "model": "ExoPlaSim + MITgcm",
+    "atmosphere": "e304c6256c083fbe33834b3952abc92477e5461fa63a89736a88b7f896f5574f",
+    "ocean": "06dcd9b55c6cc2f44362c1e069b9c17c193c87d2ecce9af2732a9812fe9e83f2",
+    "cloud_and_gases": "3649390b1b8cd875a56fe07027cd95794a4bf60a958417183dbbb54d58bbdc72",
+    "water": "467753b6b239aa6220ede73d48bafd669253e4e39b1c99bbf67c410fb85f33c5",
+    "precipitation": "f8e71fb205c1159d451234a1bdb9bea569a102d9c597cf6aeb8d6fe837ca2c46",
+    "input_record": "7ee0696f8265d6bad7c44203cc6071be10faf5cb56df49e1c0d47a0ddffd7366",
+    "driver": "b4368cee5586027353a3715e8a6eb0623910f46caaf42548c9efed58a7c887ba",
+    "reader": "e3822c05d3c7fdc68e587d4c357db16788ece7ec570e58e91f3ea9de1e6626eb",
+    "exporter": "7029b26bde8b2c19c2ff5408558795703dc3daba481e5e2d9c4732c7d2157731",
+    "study": "research/studies/water_lock"
+  },
+  "units": {
+    "fluxes": "mm of liquid equivalent per 86400 s",
+    "cloud": "g per m3 of total air",
+    "height": "m above local ground",
+    "elevation": "m above sea level",
+    "humidity": "kg per kg moist air",
+    "pressure": "Pa",
+    "temperature": "K",
+    "spells": "counts of 6.5 hour blocks or contiguous episodes",
+    "phase": "24 bins per local solar cycle",
+    "trace": "W per m2",
+    "frequency": "fraction"
+  },
+  "years": [
+    {
+      "year": 30,
+      "source": "2e1bf2a42e6ca122f50a995b351dd48303b002373874735580f283857b5e1604",
+      "atlas": "3dae02c406b00e56e01af98ec271363604b47508f152f427d07283bdde5b5654",
+      "air": "4023c377bcf3a62b64745f3879f91dfa527316f450fd91d2e47f325c4d02ed6c",
+      "temperature_K": 285.471626980637,
+      "net_W_m2": 13.186204293976687,
+      "start_ppm": 22.561926413611236,
+      "end_ppm": 22.56141271459796,
+      "trace_W_m2": 10.900700281605916
+    },
+    {
+      "year": 31,
+      "source": "c52acbf732bbf9447f046a9ccf16fe96ad576807cf1a26b1f365d63158b0d547",
+      "atlas": "2ada49fd69b4e19e5b98b331a38156052c073f1505e2e48c7d836799f4e01f98",
+      "air": "b38caf3999c78e4140a917a65120b6db4076a3e15ff725d088902100cabe6539",
+      "temperature_K": 286.2961182713324,
+      "net_W_m2": 10.624168666649666,
+      "start_ppm": 22.56141271459796,
+      "end_ppm": 22.561156398430303,
+      "trace_W_m2": 11.142836690217482
+    }
+  ],
+  "dry_land": {
+    "cells": 552,
+    "share": 0.21267401499299207,
+    "ground_mm_day": 0.03435320342531779,
+    "dry_fraction": 0.9610012834345213,
+    "above_sea": {
+      "5": {
+        "rain_out": 0.02345566461056761,
+        "snow_out": 0.0,
+        "rain_dry": 1.890969163280773e-09,
+        "snow_dry": 0.0,
+        "liquid_g_m3": 1.349509633460018e-05,
+        "ice_g_m3": 0.0,
+        "vapour_g_m3": 5.470378605598206,
+        "coverage": 1.0
+      },
+      "10": {
+        "rain_out": 0.023776616994748163,
+        "snow_out": 0.0005712422031048704,
+        "rain_dry": 2.0786195206452488e-09,
+        "snow_dry": 3.737100397375166e-11,
+        "liquid_g_m3": 4.664812262917587e-05,
+        "ice_g_m3": 2.695079288986619e-09,
+        "vapour_g_m3": 2.8235548636872156,
+        "coverage": 1.0
+      },
+      "15": {
+        "rain_out": 0.0011073049222218559,
+        "snow_out": 0.01113009749113811,
+        "rain_dry": 2.2389688471073375e-10,
+        "snow_dry": 7.357002500649015e-05,
+        "liquid_g_m3": 3.442923260161674e-05,
+        "ice_g_m3": 3.1700492185411695e-06,
+        "vapour_g_m3": 1.6386492905450516,
+        "coverage": 1.0
+      },
+      "20": {
+        "rain_out": 0.0,
+        "snow_out": 0.008982830419766628,
+        "rain_dry": 0.0,
+        "snow_dry": 0.001779181063352198,
+        "liquid_g_m3": 3.34561275560099e-06,
+        "ice_g_m3": 2.2397019266713815e-06,
+        "vapour_g_m3": 0.87133881953576,
+        "coverage": 1.0
+      },
+      "30": {
+        "rain_out": 0.0,
+        "snow_out": 0.02253259087121908,
+        "rain_dry": 0.0,
+        "snow_dry": 0.014350170441886086,
+        "liquid_g_m3": 8.264043404293858e-09,
+        "ice_g_m3": 3.106562372189325e-07,
+        "vapour_g_m3": 0.28147743691167815,
+        "coverage": 1.0
+      },
+      "45": {
+        "rain_out": 0.0,
+        "snow_out": 0.059101318130732154,
+        "rain_dry": 0.0,
+        "snow_dry": 0.050045430264007866,
+        "liquid_g_m3": 0.0,
+        "ice_g_m3": 1.93285392670703e-05,
+        "vapour_g_m3": 0.04483180038173397,
+        "coverage": 1.0
+      },
+      "60": {
+        "rain_out": 0.0,
+        "snow_out": 0.05067441073211383,
+        "rain_dry": 0.0,
+        "snow_dry": 0.04776431883549717,
+        "liquid_g_m3": 0.0,
+        "ice_g_m3": 5.35371929576236e-05,
+        "vapour_g_m3": 0.006775865591428996,
+        "coverage": 1.0
+      }
+    }
+  },
+  "temperature_K": 285.8838726259847,
+  "net_W_m2": 11.905186480313176,
+  "ground_mm_day": 1.6070373848763637,
+  "evidence": "Numerical model. Climate settlement requires separate window review.",
+  "reading_rule": "Fluxes cross lower faces. Cloud water and vapour occupy layer centres. Dry contributions are averaged over all intervals. Levels run from space to ground.",
+  "sha256": "fde60eb2dd82ad6ebbee87d9bdc73e2c05304a21b94fdfcbb2698b4a7b433f1e"
+}
