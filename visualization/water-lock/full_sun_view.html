@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terluna · Full sunlight</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f4ec;color:#18343b;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1240px;padding:28px 3vw;margin:auto}
+h1,h2{font:normal clamp(32px,4vw,53px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:3px 0 8px}
+h2{font-size:29px;margin-top:22px}p{margin:6px 0 12px}small,.note{font-size:13px;color:#49646b}a{color:#086b68;font-weight:650}
+.label,summary{font-size:12px;font-weight:650;letter-spacing:.065em;text-transform:uppercase;color:#49646b}
+.card{border-radius:6px;border:1px solid #cbd3c9;padding:16px;background:#fffef9;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,2.9fr) minmax(215px,1fr);gap:16px;margin-top:18px}
+select{font:inherit;padding:7px;border:1px solid #a6b6ae;border-radius:4px;color:inherit;background:#fffef9;max-width:100%}
+.between,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+#chart{display:block;width:100%;touch-action:pan-y;cursor:crosshair}input{width:100%;accent-color:#136966;cursor:pointer}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin:14px 0}.num{font-size:18px;font-weight:650;line-height:1.3}
+#readout{font-size:21px;color:#086b68;font-weight:650}#focus{font:28px Georgia,serif}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #d2d8d0;padding:9px 12px}th{font-weight:600;color:#49646b;font-size:13px}
+td:first-child,th:first-child{text-align:left;white-space:nowrap}tr.active{background:#e2efe4}
+.scroll{overflow-x:auto;margin-bottom:8px}.key{display:inline-block;width:11px;height:11px;margin:0 6px 0 4px}
+details{margin-top:24px;border-top:1px solid #cbd3c9;padding:15px 0}code{overflow-wrap:anywhere}summary{cursor:pointer}
+@media(max-width:840px){.layout{grid-template-columns:1fr}.card{padding:12px}#stats{grid-template-columns:repeat(auto-fit,minmax(123px,1fr))}main{padding:18px 12px}td,th{padding:7px}#readout{font-size:17px}}
+</style>
+<main>
+<div class="label">Terluna / Coupled atmosphere and seas</div>
+<h1>Full sunlight and water aloft</h1>
+<p id="intro"></p>
+<p id="limit" hidden style="font-size:14px;background:#f7eada;border-left:3px solid #b26022;padding:8px 12px"></p>
+<div class="layout">
+<section class="card">
+<div class="between"><select id="metric" aria-label="Chart quantity"></select><span id="readout"></span></div>
+<svg id="chart" viewBox="0 0 790 304" role="img" aria-label="Annual results by coupled year"></svg>
+<input type="range" id="year" aria-label="Coupled year" min="30" step="1">
+<div class="between"><small id="legend"></small><small>Coupled year · drag to inspect</small></div>
+</section>
+<aside class="card">
+<div class="label">Selected year</div><div id="focus"></div>
+<div id="stats"></div>
+<a id="open" href="">Open this period’s atlas ↗</a>
+</aside>
+</div>
+<p class="note" id="explain"></p>
+<div class="between"><h2>Water over dry land</h2><label>Altitude above sea level &nbsp;<select id="height"></select></label></div>
+<p>Open a period to explore the full map. Dry land receives less than 0.1 mm of precipitation per Earth day on average in that period. The final column counts water crossing the selected altitude in intervals with zero precipitation on the ground, averaged over the entire period.</p>
+<div class="scroll"><table>
+<thead><tr><th>Coupled years</th><th>Surface<br>K</th><th>Net energy<br>W/m²</th><th>Deep uptake<br>W/m² of sea</th><th>Dry share<br>of land</th><th>Rain aloft<br>mm/day</th><th>Snow aloft<br>mm/day</th><th>No ground arrival<br>mm/day</th></tr></thead>
+<tbody id="windows"></tbody></table></div>
+<p id="regional"></p><p class="note" id="common"></p>
+<p class="note">Heights here follow the changing atmosphere at each 6.5-hour interval. The detailed map interpolates through mean layer heights for the selected solar time. Snow is expressed as liquid water. No collection efficiency is assumed.</p>
+<details><summary>Evidence and files</summary>
+<p>The atmosphere receives constant full sunlight through the shield. Carbon dioxide remains at 400 parts per million and nitrous oxide at 0.10. Methane begins near the estimated balance with soil uptake. In the coupled run the global biological rates use the upper value in their temperature table after 3 K of warming. Total methane and heat can continue to accumulate. The local comparison follows methane separately using saved weather. Only the coupled inventory affects the climate.</p>
+<p>The original comparison temperature is 287.52 K. The model uses a fixed background for the extra gases’ spectral absorption and changing local clouds and temperatures. The energy terms describe what the simulation did. They cannot establish a unique cause or predict the eventual equilibrium.</p>
+<div id="files" class="note"></div>
+</details>
+</main>
+<script>
+const bundle=/*RECORDS*/;
+const $=s=>document.getElementById(s), data=bundle.data, H=bundle.history, a=H.years;
+const curves=[
+ ['Global surface temperature','K',['K'],['Surface','287.52 K comparison'],'The dashed line is 3 K above the year 29 reference, rounded to 287.52 K. The model can warm past it.'],
+ ['Heat storage and net flux','W/m²',['net','ocean','deep'],['Net into world','Into seas','Into deep water'],'Positive means a gain. The global flux uses total area. Sea and deep storage both use wet area. Deep storage is part of sea storage.'],
+ ['Radiation at the top','W/m²',['absorbed','outgoing'],['Absorbed sunlight','Outgoing infrared'],'The difference is net energy gain. The incoming beam remains fixed while reflection can change.'],
+ ['Cloud contribution','W/m²',['cloud_solar','cloud_thermal'],['Solar','Infrared'],'Differences from a diagnostic with the clouds removed at the same weather. Positive values warm the world.'],
+ ['Methane at year end','ppm',['ppm','local_ppm'],['Coupled run','Local weather check'],'The second series uses local air, soil and water conditions to recalculate emissions and uptake. It has no feedback on the climate shown.'],
+ ['Water vapour','kg/m²',['vapour'],['Global column'],'Vapour above a square metre of surface, averaged over the world. Condensation would require cooling.'],
+ ['Surface precipitation','mm/day',['rain'],['Rain and snow'],'Liquid equivalent per 24 hours averaged over land and water.']
+];
+const colors=['#08706b','#b26022','#5c64aa'];
+const c=a.at(-1), end=data.windows.at(-1);
+$('year').max=c.year;$('year').value=c.year;
+curves.forEach(([name],i)=>$('metric').add(new Option(name,i)));
+H.km.forEach((h,i)=>$('height').add(new Option(h+' km',i)));$('height').value=H.km.indexOf(45);
+$('intro').textContent='Of the '+a.length+' years simulated with methane at full light, the last 20 averaged '+end.climate.temperature_K.toFixed(2)+' K ('+(end.climate.temperature_K-273.15).toFixed(2)+'°C). '+(end.stable_with_full_light?'That interval passed the climate stability checks.':'The climate was still adjusting.')+' Year 29 averaged '+data.reference_K.toFixed(2)+' K before the trace gases were added to radiation.';
+const pretty=(x,d=2)=>x.toFixed(d),year=()=>+$('year').value;
+if(bundle.column){
+ const col=bundle.column;
+ $('limit').hidden=false;
+ $('limit').textContent='For the average clear atmosphere in year '+col.year+', the model estimated that methane and nitrous oxide retained '+pretty(col.model[0])+' W/m². Recalculating absorption for the warmer, wetter air gave '+pretty(col.direct[0])+' W/m². The global effect with clouds remains uncertain.';
+}
+const atlas=g=>'sky'+g.last+'.html';
+function table(){
+ let j=+$('height').value;
+ $('windows').innerHTML=data.windows.map(g=>{
+  const p=g.water.profiles[j],w=p.snow_dry+p.rain_dry;
+  return '<tr id="w'+g.last+'"><td><a href="'+atlas(g)+'">'+g.first+'–'+g.last+' ↗</a></td>'+
+   [pretty(g.climate.temperature_K),pretty(g.climate.net_W_m2),pretty(g.climate.deep),pretty(100*g.water.land_fraction,1)+'%',pretty(p.rain_out,5),pretty(p.snow_out,5),w>0&&w<.00001?'&lt;0.00001':pretty(w,5)].map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ }).join('');
+ const common=H.common_dry.map(g=>g.rain_dry[j]+g.snow_dry[j]);
+ const fmt=v=>v===0?'0':v<1e-5?v.toExponential(2):v.toFixed(5);
+ $('common').textContent='Restricting every period to the same '+H.dry_cells+' cells that stayed dry ('+pretty(H.dry_land_share*100,1)+'% of land), the supply during intervals with no surface arrival went from '+fmt(common[0])+' to '+fmt(common.at(-1))+' mm/day at '+H.km[j]+' km.';
+ draw()
+}
+function draw(){
+ let m=+$('metric').value,[label,unit,keys,labels,note]=curves[m],row=a[year()-30],all=a.flatMap(r=>keys.map(k=>r[k]));
+ if(m===0)all.push(data.comparison_K);
+ if([1,3].includes(m))all.push(0);
+ const top=Math.max(...all), bottom=Math.min(...all), margin=Math.max(.001,(top-bottom)*.09);
+ const lo=bottom-margin,hi=top+margin,x=t=>74+692*(t-30)/(a.length-1),y=v=>260-235*(v-lo)/(hi-lo);
+ const line=(x1,y1,x2,y2,color,extra='')=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+color+'" '+extra+'/>';
+ let svg='<g fill="#405964" font-family="system-ui" font-size="14">';
+ for(let j=0;j<=4;j++){
+  let v=lo+(hi-lo)*j/4;
+  svg+=line(74,y(v),766,y(v),'#d8ddd6')+'<text text-anchor="end" x="66" y="'+(y(v)+5)+'">'+pretty(v,(hi-lo)<1?3:1)+'</text>'
+ }
+ for(const g of data.windows){
+  svg+='<text x="'+x((g.first+g.last)/2)+'" text-anchor="middle" y="288">'+g.first+'–'+g.last+'</text>';
+  if(g.first>30)svg+=line(x(g.first-.5),25,x(g.first-.5),260,'#c0c9bc','stroke-dasharray="3 4"')
+ }
+ if(m===0)svg+=line(74,y(data.comparison_K),766,y(data.comparison_K),colors[1],'stroke-width="2" stroke-dasharray="5 4"');
+ if([1,3].includes(m))svg+=line(74,y(0),766,y(0),'#687777');
+ svg+=line(x(row.year),20,x(row.year),260,'#465863');
+ keys.forEach((k,j)=>{
+  svg+='<polyline stroke="'+colors[j]+'" fill="none" stroke-width="2.6" stroke-linejoin="round" points="'+a.map(r=>x(r.year)+','+y(r[k])).join(' ')+'"/>';
+  svg+='<circle cx="'+x(row.year)+'" cy="'+y(row[k])+'" r="5" fill="'+colors[j]+'" stroke="white"/>'
+ });
+ $('chart').innerHTML=svg+'</g>';
+ $('legend').innerHTML=labels.map((s,j)=>'<span class="key" style="background:'+colors[j]+'"></span>'+s).join(' ');
+ $('explain').textContent=note;
+ $('readout').textContent=keys.map(k=>pretty(row[k],m===4?4:2)).join(' / ')+' '+unit;
+ $('focus').textContent='Year '+row.year;
+ $('stats').innerHTML=[['Surface',pretty(row.K)+' K'],['Net flux',pretty(row.net)+' W/m²'],['Precipitation',pretty(row.rain)+' mm/d'],['Vapour',pretty(row.vapour,1)+' kg/m²'],['Methane at end',pretty(row.ppm,4)+' ppm'],['Local estimate',pretty(row.local_ppm,4)+' ppm']].map(([k,v])=>'<div><small>'+k+'</small><div class="num">'+v+'</div></div>').join('');
+ for(const g of data.windows){
+  const match=g.first<=row.year&&row.year<=g.last;
+  $('w'+g.last).classList.toggle('active',match);
+  if(match){
+   $('open').href=atlas(g);
+   const region=H.regions.find(a=>a.last===g.last),j=+$('height').value;
+   const share=region.above_ground[j]*100,portion=share>0&&share<.05?'less than 0.05%':pretty(share,1)+'%';
+   $('regional').textContent='In years '+g.first+'–'+g.last+', the water falling at '+H.km[j]+' km during intervals with no surface arrival exceeded the total reaching the ground across '+portion+' of the dry land area.';
+  }
+ }
+}
+$('year').oninput=draw;$('metric').onchange=draw;$('height').onchange=table;
+$('chart').onpointerdown=e=>{
+ let rect=$('chart').getBoundingClientRect();
+ $('year').value=30+Math.round(((e.clientX-rect.left)*790/rect.width-74)*(a.length-1)/692);draw()
+};
+$('files').innerHTML='Annual series SHA-256 <code>'+bundle.history_sha+'</code><br>Window summaries <code>'+H.full_light+'</code><br>Viewer builder <code>'+bundle.builder+'</code><br>Template <code>'+bundle.template+'</code>';
+if(bundle.column_sha)$('files').innerHTML+='<br>Clear atmosphere check <code>'+bundle.column_sha+'</code>';
+table();
+</script>
+</html>

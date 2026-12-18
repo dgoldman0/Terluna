@@ -180,3 +180,54 @@ def test_full_light_windows_and_local_inventory():
     assert first['last_K'] == pytest.approx(289.8432, abs=.0001)
     assert not first['stable_with_full_light']
     assert first['water']['profiles'][4]['snow_dry'] == pytest.approx(.03964, abs=.00001)
+
+
+def test_radiation_history_and_common_dry_cells():
+    from research.studies.water_lock import energy_history as history
+    data = combine.read(HERE/'energy_history.json')
+    report = combine.read(HERE/'full_light.json', data['full_light'])
+    assert data['producer']['exporter'] == combine.digest(Path(history.__file__))
+    assert data['producer']['model'] == report['producer']
+    assert len(data['years']) == report['years'] == 100
+    assert [r['year'] for r in data['years']] == list(range(30, 130))
+    assert data['dry_cells'] > 0
+    for r in data['years'] + data['decades']:
+        assert r['absorbed']-r['outgoing'] == pytest.approx(r['net'], abs=1.e-9)
+        assert r['clear_absorbed']+r['cloud_solar'] == pytest.approx(r['absorbed'])
+        assert r['clear_outgoing']-r['cloud_thermal'] == pytest.approx(r['outgoing'])
+        assert r['vapour'] > 0 and 0 <= r['cover'] <= 1
+    for i, (fixed, w) in enumerate(zip(data['common_dry'], report['windows'], strict=True)):
+        years = data['years'][20*i:20*(i+1)]
+        assert fixed['last'] == years[-1]['year'] == w['last']
+        assert data['dry_land_share'] <= w['water']['land_fraction']
+        assert 0 <= fixed['ground'] < .1
+        assert np.mean([r['K'] for r in years]) == pytest.approx(w['climate']['temperature_K'])
+        assert np.mean([r['rain'] for r in years]) == pytest.approx(w['ground_mm_day'], rel=1.e-6)
+        assert years[-1]['ppm'] == w['last_methane']['recorded_ppm']
+        assert years[-1]['local_ppm'] == w['last_methane']['local_ppm']
+        assert np.all(np.asarray(fixed['snow_dry']) <= fixed['snow_out'])
+        assert np.all(np.asarray(fixed['rain_dry']) <= fixed['rain_out'])
+        region = data['regions'][i]
+        assert region['last'] == fixed['last'] and region['cells'] >= data['dry_cells']
+        for high, low in zip(region['above_point_one'], region['above_ground'], strict=True):
+            assert 0 <= high <= low <= 1
+        assert len(region['above_ground']) == len(data['km']) == 6
+
+
+def test_clear_mean_columns_use_the_saved_atmosphere():
+    comparison = combine.read(HERE/'clear_columns.json')
+    history = combine.read(HERE/'energy_history.json')
+    for name, digest in comparison['producer'].items():
+        if name.endswith('.py'):
+            assert combine.digest(HERE/name) == digest
+    ref, end = comparison['rows']
+    assert ref['year'] == 29 and end['year'] == 129
+    assert ref['ppm'] == rates.rates()['initial_ppm']
+    assert end['ppm'] == history['years'][-2]['ppm']
+    for column, row in ((ref, history['reference']), (end, history['years'][-1])):
+        assert column['reduction'] == row['weather']
+        assert column['profile']['model_vapour_kg_m2'] == pytest.approx(row['vapour'])
+        assert column['rebuilt_vapour_kg_m2'] > 0
+        np.testing.assert_allclose(np.subtract(column['model'], column['direct']), column['error'])
+    assert max(map(abs, ref['error'])) < .1
+    assert end['profile']['skin'] == pytest.approx(history['years'][-1]['K'])
