@@ -145,3 +145,38 @@ def test_altitudes_follow_moving_faces():
     np.testing.assert_allclose(calculated, np.broadcast_to(2*HEIGHTS[:, None, None], calculated.shape))
     with pytest.raises(ValueError):
         cross(z[::-1], z)
+
+
+def test_full_light_windows_and_local_inventory():
+    from research.studies.water_lock import full_light, local_methane
+    report = combine.read(HERE/'full_light.json')
+    assert report['producer']['script'] == combine.digest(Path(full_light.__file__))
+    assert report['comparison_K'] == 287.52
+    assert report['max_closure_mm_day'] < 1.e-9
+    assert report['years'] == 20*len(report['windows'])
+    expected = 30
+    for window in report['windows']:
+        assert window['first'] == expected
+        expected += 20
+        assert window['last'] == expected-1
+        climate = window['climate']
+        assert window['stable_with_full_light'] == (climate['passed'] and climate['small_imbalance'])
+        assert window['warming_K'] == pytest.approx(climate['temperature_K']-report['reference_K'])
+        methane = window['last_methane']
+        assert methane['year'] == window['last']
+        assert methane['effect_above_3K_ppm'] == pytest.approx(methane['local_ppm']-methane['normalized_ppm'])
+        assert methane['local_minus_recorded_ppm'] == pytest.approx(methane['local_ppm']-methane['recorded_ppm'])
+        terms = methane['source_terms']
+        assert terms['source'] == pytest.approx(terms['wetland']+terms['food']+terms['aquatic'])
+        check = local_methane.follow(terms, methane['local_ppm']-methane['change_ppm'], rates.rates(),
+                                     methane['temperature_K'], 31558149.504)
+        assert check['end_ppm'] == pytest.approx(methane['local_ppm'])
+        for p in window['water']['profiles']:
+            assert 0 <= p['rain_dry'] <= p['rain_out']
+            assert 0 <= p['snow_dry'] <= p['snow_out']
+            assert 0 <= p['episode_dry_fraction'] <= p['episode_fraction'] <= 1
+            assert 0 <= p['mean_longest_gap_days'] <= window['days']
+    first = report['windows'][0]
+    assert first['last_K'] == pytest.approx(289.8432, abs=.0001)
+    assert not first['stable_with_full_light']
+    assert first['water']['profiles'][4]['snow_dry'] == pytest.approx(.03964, abs=.00001)

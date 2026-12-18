@@ -1,0 +1,151 @@
+{
+  "schema": "terluna.water-lock.full-light/1",
+  "archive": "water-lock-20261218-fp5vEqTC",
+  "remote": "terluna_lock_20261218_fp5vEqTC",
+  "producer": {
+    "script": "1f8e35a45872a124004f749b7197d02adb3a0f37ddb5cac5bda615094112af01",
+    "atmosphere": "e304c6256c083fbe33834b3952abc92477e5461fa63a89736a88b7f896f5574f",
+    "sea": "06dcd9b55c6cc2f44362c1e069b9c17c193c87d2ecce9af2732a9812fe9e83f2",
+    "projection": "22dc1b58bafa860ba2712d4fff46f10d45c63a7db5bd9b2482f6fd4e8ced5bf6",
+    "smoke": "02acb307429651310dbfd957f44b6c9207fa18968d170e0ab249a0440ae8735a"
+  },
+  "audit": "5c6cccb686f7467f3486c6f262b84d789c5e1471dbed930128710280a9d22945",
+  "biology": "5ee6671a6bbad13929051ca124e3a2f24ef85d429e93ef6c6a2ff59b8481b686",
+  "illumination": "486e2a39740d6a8e467fea9f30337690f4367ce6fc83af2b11d9f9bc20bf3289",
+  "reference_K": 284.5179828000669,
+  "comparison_K": 287.52,
+  "years": 20,
+  "year_of_maximum": 49,
+  "peak_K": 289.84320962937176,
+  "max_closure_mm_day": 2.2737367544323206e-13,
+  "max_ground_error_mm_day": 5.0413222822953685e-06,
+  "compressed_bytes": 38334011247,
+  "windows": [
+    {
+      "first": 30,
+      "last": 49,
+      "climate": {
+        "first": 30,
+        "last": 49,
+        "temp_trend": 0.20398987795290913,
+        "net_trend": -0.28875758680891483,
+        "storage": 15.917359474279966,
+        "deep": 10.330393834808415,
+        "temperature_K": 288.25050173889207,
+        "net_W_m2": 7.360001767891066,
+        "ch4_change_ppm": 0.005432744229956654,
+        "passed": false,
+        "near_target": false,
+        "small_imbalance": false,
+        "eligible": false
+      },
+      "stable_with_full_light": false,
+      "last_K": 289.84320962937176,
+      "warmest_K": 289.84320962937176,
+      "warming_K": 3.7325189388251943,
+      "mean_trace_W_m2": 11.631196506487571,
+      "ground_mm_day": 1.6595411887439067,
+      "atlas": "0cbd87b8677a4dae8cb9591193afccbcfa3c426532e02d0f6b61f3a494d78e1f",
+      "viewer": "b82c72593128b7f2b37f07b2dab1aac48c6b882f04aaf42dd678637394a361a9",
+      "water": {
+        "land_fraction": 0.21585947492470536,
+        "dry_ground_mm_day": 0.03789000304902778,
+        "receipt": "d9a93ee512899552caee6f903206efb8482c0d3895b7951091a5c0d4eab72d1d",
+        "profiles": [
+          {
+            "height_km": 10.0,
+            "rain_out": 0.028009880631834978,
+            "snow_out": 7.551282957448661e-05,
+            "rain_dry": 2.0162138293397799e-10,
+            "snow_dry": 6.939955761109927e-12,
+            "episode_fraction": 0.009636469977335154,
+            "episode_dry_fraction": 0.0,
+            "mean_longest_gap_days": 950.5967995399756,
+            "starts_per_year": 7.004052035899695
+          },
+          {
+            "height_km": 15.0,
+            "rain_out": 0.006328608674033927,
+            "snow_out": 0.005138234901809159,
+            "rain_dry": 2.2196381578505124e-11,
+            "snow_dry": 1.1487899634621483e-05,
+            "episode_fraction": 0.0055431054139277,
+            "episode_dry_fraction": 3.405548605983594e-05,
+            "mean_longest_gap_days": 1226.3423680609249,
+            "starts_per_year": 4.431824898344222
+          },
+          {
+            "height_km": 20.0,
+            "rain_out": 0.0,
+            "snow_out": 0.007823677194292363,
+            "rain_dry": 0.0,
+            "snow_dry": 0.0008686061695633588,
+            "episode_fraction": 0.006397132677400166,
+            "episode_dry_fraction": 0.002683115736261648,
+            "mean_longest_gap_days": 995.5820964901022,
+            "starts_per_year": 5.736863291573625
+          },
+          {
+            "height_km": 30.0,
+            "rain_out": 0.0,
+            "snow_out": 0.018093649877732067,
+            "rain_dry": 0.0,
+            "snow_dry": 0.008688524004386043,
+            "episode_fraction": 0.020710895014231588,
+            "episode_dry_fraction": 0.016951749871999523,
+            "mean_longest_gap_days": 257.7999392313529,
+            "starts_per_year": 17.817094952138923
+          },
+          {
+            "height_km": 45.0,
+            "rain_out": 0.0,
+            "snow_out": 0.05087393773149259,
+            "rain_dry": 0.0,
+            "snow_dry": 0.03963971815967502,
+            "episode_fraction": 0.09035954222994598,
+            "episode_dry_fraction": 0.08457373283884818,
+            "mean_longest_gap_days": 44.153096486788705,
+            "starts_per_year": 73.72271352230558
+          },
+          {
+            "height_km": 60.0,
+            "rain_out": 0.0,
+            "snow_out": 0.05199662383621104,
+            "rain_dry": 0.0,
+            "snow_dry": 0.04773110959892913,
+            "episode_fraction": 0.13292051139063205,
+            "episode_dry_fraction": 0.12589908640431088,
+            "mean_longest_gap_days": 27.126655649780613,
+            "starts_per_year": 106.62369171892979
+          }
+        ]
+      },
+      "last_methane": {
+        "year": 49,
+        "temperature_K": 289.84320962937176,
+        "recorded_ppm": 22.567359157841192,
+        "local_ppm": 22.576670468658577,
+        "normalized_ppm": 22.560742797933706,
+        "change_ppm": 0.002208011937903337,
+        "local_minus_recorded_ppm": 0.009311310817384566,
+        "effect_above_3K_ppm": 0.01592767072487078,
+        "reference_shift_K": -2.3252268293048814,
+        "emitted_Mt": 56.20423754048107,
+        "removed_Mt": 52.32894651461678,
+        "source_terms": {
+          "wetland": 42.308014017604286,
+          "food": 14.91,
+          "aquatic": 0.20563694914106384,
+          "source": 57.423650966745356,
+          "uptake": 2.368236504986233
+        },
+        "source_weather": "66f12b93e240e1553051ccc5504a9ccd0a20d9a1644581fcd3adbaef2bfcf17a",
+        "series": "04092613cd5adbf5bb56b4ed2bcc27cad816b2f645a22c183d1d143e7625523e",
+        "fields": "9856cd38b8a2a393fe2c4a3a30806a17344df7114c359bb550c93a316f7ba79b"
+      },
+      "days": 7150.0
+    }
+  ],
+  "evidence": "Coupled climate at constant full shield light. The temperature comparison is independent of stability. Only the recorded methane inventory affected the radiation.",
+  "reading_rule": "Coupled years. For each window select dry land anew below 0.1 mm per Earth day. Dry contributions average over all intervals. Altitudes are above sea level. Heat storage uses ocean area. Global net flux is positive downward."
+}

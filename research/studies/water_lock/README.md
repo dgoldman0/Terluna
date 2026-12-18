@@ -1,6 +1,16 @@
 # How much water reaches the sky above dry ground?
 
-The [coupled climate experiment](methods.md) tests whether an atmosphere prepared near the estimated methane balance can sustain a global surface temperature of **287.52 K**. It records the entire vertical water budget as the ocean adjusts. An ecological comparison can then distinguish a place with little surface precipitation from a dry air column.
+The [coupled climate experiment](methods.md) measures how warm the world gets under full sunlight with methane free to change from its estimated biological balance. It records the entire vertical water budget as the ocean adjusts. An ecological comparison can then distinguish a place with little surface precipitation from a dry air column.
+
+## Full sunlight and changing methane
+
+**The surface warmed past 287.52 K under full sunlight.** The first 20 years averaged 288.25 K. By year 49 the global surface was at **289.84 K (16.69°C)** and the deep ocean was still gaining heat. The experiment keeps full light and measures the warming as it develops. The annual temperature at year 49 was 5.33 K above the year 29 control. Part of that change includes continuing ocean adjustment. A full attribution to methane would require a parallel climate with the other conditions held equal.
+
+The [full-light record](full_light.json) contains the first 20-year review. Over coupled years 30–49 the temperature rose at 0.204 K per model year. The planet gained 7.36 W/m². The seas stored 15.92 W/m² of wet area, including 10.33 W/m² in deep water. The global ground precipitation rate was 1.660 mm per Earth day. These years failed the settlement tests.
+
+Methane reached 22.56736 ppm by year 49. In the running climate, the biological rates cease responding to further warming above the upper temperature in the source table. The atmospheric inventory continues to evolve. A [separate calculation with the saved local weather](methods.md#how-much-does-the-biological-temperature-range-matter) reached 22.57667 ppm. The difference was 0.00931 ppm after the first 20 years. That calculation measures sensitivity without changing the climate run.
+
+In those years, dry land covered 21.59% of land by area. At 45 km above sea level the mean falling flux there was 0.05087 mm per Earth day, all snow. Intervals without surface arrival accounted for 0.03964 mm per day, or **78%**. At 10 km the corresponding contribution was below 0.000001 mm per day. The longest gap below 0.1 mm per day averaged 44 Earth days at 45 km and 951 Earth days at 10 km over the 20-year record. The viewer `sky49.html` in the research archive displays the entire first window.
 
 ## First comparison
 
